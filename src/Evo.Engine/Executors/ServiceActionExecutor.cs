@@ -26,9 +26,9 @@ public sealed class ServiceActionExecutor : IActionExecutor
         var previousStatus = context.Services.GetStatus(serviceAction.ServiceName);
         var previousStartup = context.Services.GetStartupType(serviceAction.ServiceName);
 
-        string? target = null;
-        bool startupChanged = false;
-        bool statusChanged = false;
+        string? target;
+        bool startupChanged;
+        bool statusChanged;
         try
         {
             switch (serviceAction.Operation)
@@ -36,17 +36,9 @@ public sealed class ServiceActionExecutor : IActionExecutor
                 case ServiceOperation.SetStartupType:
                     target = serviceAction.StartupType;
                     startupChanged = true;
+                    // Cambiar el arranque NO cambia el estado de ejecución: el
+                    // diario sólo devuelve el tipo previo.
                     statusChanged = false;
-                    // Idempotencia: si el tipo de inicio ya es el destino, no hay
-                    // nada que hacer (Omitido, sin journal).
-                    if (previousStartup == ParseStartup(serviceAction.StartupType))
-                    {
-                        return Task.FromResult(ActionResult.Skip(
-                            action.Key,
-                            $"el servicio '{serviceAction.ServiceName}' ya tiene el tipo de inicio '{serviceAction.StartupType}'.",
-                            $"Servicio {serviceAction.ServiceName}: arranque = {serviceAction.StartupType}",
-                            $"status={previousStatus};startup={previousStartup}"));
-                    }
                     if (context.Mutates)
                     {
                         context.Services.SetStartupType(
@@ -59,15 +51,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     target = ServiceStatus.Running.ToString();
                     startupChanged = false;
                     statusChanged = true;
-                    // Idempotencia: si ya está corriendo, no hay nada que hacer.
-                    if (previousStatus == ServiceStatus.Running)
-                    {
-                        return Task.FromResult(ActionResult.Skip(
-                            action.Key,
-                            $"el servicio '{serviceAction.ServiceName}' ya está en ejecución.",
-                            $"Servicio {serviceAction.ServiceName}: iniciar",
-                            $"status={previousStatus};startup={previousStartup}"));
-                    }
                     if (context.Mutates)
                     {
                         context.Services.StartService(serviceAction.ServiceName);
@@ -79,16 +62,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     target = ServiceStatus.Stopped.ToString();
                     startupChanged = false;
                     statusChanged = true;
-                    // Idempotencia: si ya está detenido (o parándose), no hay nada que hacer.
-                    if (previousStatus == ServiceStatus.Stopped ||
-                        previousStatus == ServiceStatus.StopPending)
-                    {
-                        return Task.FromResult(ActionResult.Skip(
-                            action.Key,
-                            $"el servicio '{serviceAction.ServiceName}' ya estaba detenido.",
-                            $"Servicio {serviceAction.ServiceName}: detener",
-                            $"status={previousStatus};startup={previousStartup}"));
-                    }
                     if (context.Mutates)
                     {
                         context.Services.StopService(serviceAction.ServiceName);
@@ -103,9 +76,13 @@ public sealed class ServiceActionExecutor : IActionExecutor
         }
         catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
         {
+            // Iniciar o detener puede fallar (dependencias, permisos, servicio que
+            // ya no existe). El motor falla la acción y el coordinador revierte lo
+            // ya aplicado de la capacidad: no se deja a medias.
             return Task.FromResult(ActionResult.Fail(
                 action.Key,
-                $"No se pudo aplicar '{serviceAction.Operation}' sobre '{serviceAction.ServiceName}': {ex.Message}",
+                $"No se pudo aplicar '{serviceAction.Operation}' sobre '{serviceAction.ServiceName}': " +
+                ex.Message,
                 $"status={previousStatus};startup={previousStartup}",
                 Describe(serviceAction)));
         }
