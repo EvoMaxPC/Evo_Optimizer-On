@@ -42,7 +42,7 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     statusChanged = false;
                     // Idempotencia: si el tipo de inicio ya es el destino, no hay
                     // nada que hacer (Omitido, sin journal).
-                    if (previousStartup == ParseStartup(serviceAction.StartupType))
+                    if (previousStartup == ParseStartup(serviceAction.StartupType) && context.Mutates)
                     {
                         omitido = true;
                         omitidoReason = $"el servicio '{serviceAction.ServiceName}' ya tiene el tipo de inicio '{serviceAction.StartupType}'.";
@@ -50,7 +50,7 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     }
                     // Servicio inexistente: no se puede cambiar el arranque de algo
                     // que no está en este equipo.
-                    if (previousStatus == ServiceStatus.Unknown && previousStartup == ServiceStartupType.Unknown)
+                    if (previousStatus == ServiceStatus.Unknown && previousStartup == ServiceStartupType.Unknown && context.Mutates)
                     {
                         omitido = true;
                         omitidoReason = $"el servicio '{serviceAction.ServiceName}' no existe en este equipo.";
@@ -69,14 +69,14 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     startupChanged = false;
                     statusChanged = true;
                     // Idempotencia: si ya está corriendo, no hay nada que hacer.
-                    if (previousStatus == ServiceStatus.Running)
+                    if (previousStatus == ServiceStatus.Running && context.Mutates)
                     {
                         omitido = true;
                         omitidoReason = $"el servicio '{serviceAction.ServiceName}' ya está en ejecución.";
                         break;
                     }
                     // Servicio inexistente: no se puede arrancar algo que no está.
-                    if (previousStatus == ServiceStatus.Unknown)
+                    if (previousStatus == ServiceStatus.Unknown && context.Mutates)
                     {
                         omitido = true;
                         omitidoReason = $"el servicio '{serviceAction.ServiceName}' no existe en este equipo.";
@@ -94,15 +94,15 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     startupChanged = false;
                     statusChanged = true;
                     // Idempotencia: si ya está detenido (o parándose), no hay nada que hacer.
-                    if (previousStatus == ServiceStatus.Stopped ||
-                        previousStatus == ServiceStatus.StopPending)
+                    if ((previousStatus == ServiceStatus.Stopped ||
+                        previousStatus == ServiceStatus.StopPending) && context.Mutates)
                     {
                         omitido = true;
                         omitidoReason = $"el servicio '{serviceAction.ServiceName}' ya estaba detenido.";
                         break;
                     }
                     // Servicio inexistente: no se puede detener algo que no está.
-                    if (previousStatus == ServiceStatus.Unknown)
+                    if (previousStatus == ServiceStatus.Unknown && context.Mutates)
                     {
                         omitido = true;
                         omitidoReason = $"el servicio '{serviceAction.ServiceName}' no existe en este equipo.";
