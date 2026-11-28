@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Evo.Core.Actions;
 using Evo.Core.System;
 using Evo.Engine.Execution;
@@ -125,22 +124,9 @@ public sealed class ServiceActionExecutor : IActionExecutor
             // Iniciar o detener puede fallar (dependencias, permisos, servicio que
             // ya no existe). El motor falla la acción y el coordinador revierte lo
             // ya aplicado de la capacidad: no se deja a medias.
-            // Incluye la cadena completa de excepciones (InnerException) y el código
-            // Win32 si existe (HRESULT).
-            var causa = ex.Message;
-            var inner = ex.InnerException;
-            while (inner is not null)
-            {
-                causa += $"; causa: {inner.Message}";
-                inner = inner.InnerException;
-            }
-            var win32 = Win32ErrorCode(ex);
-            if (!string.IsNullOrEmpty(win32))
-                causa += $" (Win32 {win32})";
-
             return Task.FromResult(ActionResult.Fail(
                 action.Key,
-                $"No se pudo aplicar '{serviceAction.Operation}' sobre '{serviceAction.ServiceName}': {causa}",
+                $"No se pudo aplicar '{serviceAction.Operation}' sobre '{serviceAction.ServiceName}': {ex.Message}",
                 $"status={previousStatus};startup={previousStartup}",
                 Describe(serviceAction)));
         }
@@ -172,24 +158,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
 
         return Task.FromResult(ActionResult.Ok(
             action.Key, previous, target, context.Mutates, Describe(serviceAction)));
-    }
-
-    /// <summary>Código Win32 (HRESULT bajo) de la excepción, si existe.</summary>
-    private static string? Win32ErrorCode(Exception ex)
-    {
-        try
-        {
-            var hr = Marshal.GetHRForException(ex);
-            // FACILITY_WIN32 = 7; el código Win32 está en los 16 bits bajos.
-            if ((hr & 0xFFFF0000) == (7 << 16))
-                return ((hr & 0x0000FFFF)).ToString();
-        }
-        catch
-        {
-            // Si no se puede obtener el HR, se ignora.
-        }
-
-        return null;
     }
 
     public string? ReadCurrentState(CapabilityAction action, ActionContext context)
