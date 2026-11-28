@@ -390,7 +390,7 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
     # Hay un barrido de TODO el catálogo que no depende de listas de ids.
     sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
     assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
-    assert "Assert.Equal(104, all.Count)" in sweep
+    assert "Assert.Equal(116, all.Count)" in sweep
 
 
 # --------------------------------------------------------------------- ADR-0005

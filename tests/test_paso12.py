@@ -343,7 +343,7 @@ def test_las_cifras_del_ledger_son_las_medidas() -> None:
                  "Wave3CatalogTests.cs", "Wave4CatalogTests.cs"):
         text = (ROOT / "tests" / "Evo.Catalog.Tests" / name).read_text(encoding="utf-8")
         assert "Assert.Equal(86, " not in text, name
-        assert "Assert.Equal(104, " in text, name
+        assert "Assert.Equal(116, " in text, name
 
 
 def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
