@@ -484,7 +484,7 @@ def test_el_ci_tiene_el_job_del_paso_12_con_doble_ejecucion() -> None:
     assert "r1[\"capacidades\"] == 116" in job
     assert "len(caps9) == 20 and acts9 == 48" in job
     assert "len(caps10) == 30 and acts10 == 60" in job
-    assert 'aud["filas"] == 219' in job
+    assert 'aud["filas"] == 220' in job
 
 
 def test_los_generadores_no_editan_json_a_mano() -> None:
