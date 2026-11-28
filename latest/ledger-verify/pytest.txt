@@ -80,5 +80,5 @@ tools/ledger_extract/build_section10_catalog.py:375
 FAILED tests/test_paso11.py::test_las_relajaciones_del_ci_estan_reparadas - assert 'Assert.Equal(104, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
 FAILED tests/test_paso12.py::test_las_cifras_del_ledger_son_las_medidas - AssertionError: Wave1CatalogTests.cs
 assert 'Assert.Equal(104, ' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...   {\n                    return cycle;\n                }\n            }\n        }\n\n        return [];\n    }\n}\n'
-2 failed, 571 passed, 2 warnings in 15.38s
+2 failed, 571 passed, 2 warnings in 21.19s
 pytest_exit=1
