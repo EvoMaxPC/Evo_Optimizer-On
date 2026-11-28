@@ -1,36 +1,36 @@
-Build started 11/28/2026 9:27:06 AM.
+Build started 11/28/2026 9:27:21 AM.
 Test run for C:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)
-[xUnit.net 00:00:00.11]   Discovering: Evo.App.Tests
-[xUnit.net 00:00:00.17]   Discovered:  Evo.App.Tests
-[xUnit.net 00:00:00.18]   Starting:    Evo.App.Tests
-  Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X86, esperado: "x86") [18 ms]
+[xUnit.net 00:00:00.13]   Discovering: Evo.App.Tests
+[xUnit.net 00:00:00.19]   Discovered:  Evo.App.Tests
+[xUnit.net 00:00:00.20]   Starting:    Evo.App.Tests
+  Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X86, esperado: "x86") [28 ms]
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm, esperado: "desconocido-Arm") [1 ms]
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X64, esperado: "x64") [< 1 ms]
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm64, esperado: "arm64") [< 1 ms]
-  Passed Evo.App.Tests.Tests.TrustedInstaller_No_Disponible [42 ms]
-  Passed Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada [43 ms]
-  Passed Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo [47 ms]
-  Passed Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake [29 ms]
+  Passed Evo.App.Tests.Tests.TrustedInstaller_No_Disponible [52 ms]
+  Passed Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo [45 ms]
+  Passed Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada [135 ms]
+  Passed Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake [105 ms]
   Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DeshacerDiceNoHayNada [11 ms]
-  Passed Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B [42 ms]
-  Passed Evo.App.Tests.Tests.Build_Conocido_Cliente_Compatible [2 ms]
+  Passed Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B [33 ms]
   Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_EliminaValorCreado [< 1 ms]
   Passed Evo.App.Tests.UndoTests.DosClicsEnDeshacer_ElSegundo_DiceNoHayNada [< 1 ms]
   Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera [< 1 ms]
+  Passed Evo.App.Tests.Tests.Build_Conocido_Cliente_Compatible [2 ms]
   Passed Evo.App.Tests.UndoTests.AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal [< 1 ms]
   Passed Evo.App.Tests.UndoTests.Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original [< 1 ms]
-[xUnit.net 00:00:00.33]       Assert.Contains() Failure: Sub-string not found
-[xUnit.net 00:00:00.33]       String:    "[Execute] cap.omitted\r\n  Acciones: 0 | Éx"···
-[xUnit.net 00:00:00.33]       Not found: "Nada que cambiar: el sistema ya estaba en"···
-[xUnit.net 00:00:00.33]       Stack Trace:
-[xUnit.net 00:00:00.33]         /_/tests/Evo.App.Tests/Tests.cs(515,0): at Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar()
-[xUnit.net 00:00:00.33]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.33]     Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar [FAIL]
-[xUnit.net 00:00:00.33]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.App.Tests.Tests.Specified_No_Ejecutable [2 ms]
+[xUnit.net 00:00:00.44]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.44]       String:    "[Execute] cap.omitted\r\n  Acciones: 0 | Éx"···
+[xUnit.net 00:00:00.43]     Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar [FAIL]
+[xUnit.net 00:00:00.44]       Not found: "Nada que cambiar: el sistema ya estaba en"···
+[xUnit.net 00:00:00.44]       Stack Trace:
+[xUnit.net 00:00:00.44]         /_/tests/Evo.App.Tests/Tests.cs(515,0): at Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar()
+[xUnit.net 00:00:00.44]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.44]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
   Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_RestauraValorPrevio [< 1 ms]
+  Passed Evo.App.Tests.Tests.Specified_No_Ejecutable [2 ms]
   Passed Evo.App.Tests.Tests.RestorePoint_Bloqueada_SinServicio [< 1 ms]
   Failed Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar [2 ms]
   Error Message:
@@ -46,9 +46,9 @@ Not found: "Nada que cambiar: el sistema ya estaba en"···
   Passed Evo.App.Tests.Tests.Diecisiete_Secciones_Titulos_Exactos [< 1 ms]
   Passed Evo.App.Tests.Tests.Privilege_Admin_NoAdmin_Muestra_Aviso [< 1 ms]
   Passed Evo.App.Tests.Tests.Build_Desconocido_NoAplicaNada [1 ms]
-[xUnit.net 00:00:00.34]   Finished:    Evo.App.Tests
+[xUnit.net 00:00:00.45]   Finished:    Evo.App.Tests
   Passed Evo.App.Tests.Tests.Restauracion_Pendiente_No_Llama_Al_Motor [< 1 ms]
-  Passed Evo.App.Tests.Tests.Tarea_O_Comando_No_Disponible_Todavia [1 ms]
+  Passed Evo.App.Tests.Tests.Tarea_O_Comando_No_Disponible_Todavia [2 ms]
   Passed Evo.App.Tests.Tests.Windows_NoCompatible_NoAplicaNada [< 1 ms]
   Passed Evo.App.Tests.Tests.AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original [< 1 ms]
   Passed Evo.App.Tests.Tests.Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia [< 1 ms]
@@ -58,7 +58,7 @@ Test Run Failed.
 Total tests: 30
      Passed: 29
      Failed: 1
- Total time: 0.9048 Seconds
+ Total time: 1.0853 Seconds
      1>Project "C:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.App.Tests\Evo.App.Tests.csproj" on node 1 (VSTest target(s)).
      1>_VSTestConsole:
          MSB4181: The "VSTestTask" task returned false but did not log an error.
@@ -68,4 +68,4 @@ Build FAILED.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.16
+Time Elapsed 00:00:02.59
