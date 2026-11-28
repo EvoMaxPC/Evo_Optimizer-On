@@ -78,6 +78,11 @@ DECLARED_SOURCES: dict[tuple[str, str], str] = {
     # system.registry-backup.enable (seccion 9); linea 406 (System Restore Point)
     # se expresa como ui.logon.acrylic-blur (seccion 10). No se crean
     # capacidades duplicadas en seccion 12.
+    # DESVIACIÓN: WPFToggleLoginBlur (DisableAcrylicBackgroundOnLogon) no es
+    # técnicamente un "System Restore Point", pero el mapped_id de la línea 406
+    # del ledger cita esa operación (paso 4e) y no existe otra capacidad que la
+    # cubra. Se mantiene el mapeo forzado para evitar huecos no declarados;
+    # la desviación queda documentada en docs/reports/etapa8.md.
     ("12", "405"): "system.registry-backup.enable",
     ("12", "406"): "ui.logon.acrylic-blur",
 }
