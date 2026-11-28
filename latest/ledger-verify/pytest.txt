@@ -1,0 +1,84 @@
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 37%]
+...............................F..............F......................... [ 50%]
+........................................................................ [ 62%]
+........................................................................ [ 75%]
+........................................................................ [ 87%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+_________________ test_las_relajaciones_del_ci_estan_reparadas _________________
+
+    def test_las_relajaciones_del_ci_estan_reparadas() -> None:
+        """El job «Paso 9» ya no acepta `capacidades >= 68`: comprueba §10 por
+        invariantes propias. Y ninguna prueba de catálogo deja de enumerar una
+        sección sin sustituirlo por algo más estricto."""
+        workflow = (ROOT / ".github" / "workflows" / "ledger-verify.yml").read_text(encoding="utf-8")
+        assert 'cov["capacidades"] >= 68' not in workflow
+        # Paso 12: la sección 10 creció a 30 capacidades / 60 acciones y el job del
+        # paso 9 se actualizó con ella; lo que este test protege es que la
+        # comprobación sea por invariantes del fichero, no un umbral flojo.
+        assert 'len(caps10) == 30' in workflow
+        assert 'acts10 == 60' in workflow
+    
+        wave1 = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave1CatalogTests.cs").read_text(encoding="utf-8")
+        assert "SectionId is not 10 and not 9" in wave1
+        # Paso 12: la sección 9 creció a 19 capacidades; lo que el test protege es
+        # que la sección se enumere por su cuenta, no el número de aquel día.
+        assert "catalog.Definitions.Count(d => d.SectionId == 9)" in wave1
+    
+        # Hay un barrido de TODO el catálogo que no depende de listas de ids.
+        sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
+        assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
+>       assert "Assert.Equal(104, all.Count)" in sweep
+E       assert 'Assert.Equal(104, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
+
+tests/test_paso11.py:394: AssertionError
+__________________ test_las_cifras_del_ledger_son_las_medidas __________________
+
+    def test_las_cifras_del_ledger_son_las_medidas() -> None:
+        """88 capacidades, 243 acciones; §9 19/47 y §10 30/60. Ninguna cifra del
+        paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
+        caps = all_capabilities()
+        assert len(caps) == 104
+        assert sum(len(c["actions"]) for c in caps.values()) == 310
+        assert len(CAPS9) == 20 and sum(len(c["actions"]) for c in CAPS9.values()) == 48
+        assert len(CAPS10) == 30 and sum(len(c["actions"]) for c in CAPS10.values()) == 60
+        assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 76
+        assert sum(1 for c in caps.values() if c["state"] == "Specified") == 28
+    
+        cov = json.loads(run("verify_catalog_coverage.py", "--json"))
+        assert cov["capacidades"] == 104
+        # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
+        # línea más del inventario queda cubierta, así que 98 -> 99.
+        # Etapa 8 Parte B: sec 12 añade 5 Mapped, así que 99 -> 104.
+        assert cov["cubiertas"] == 104 and cov["lineas_mapped_1_3"] == 104
+        assert cov["huecos"] == 0 and cov["huecos_no_declarados"] == 0
+        assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12"]
+    
+        # Los tres tests xUnit que fijan el total ya dicen 88, no 86.
+        for name in ("Wave1CatalogTests.cs", "Wave2CatalogTests.cs",
+                     "Wave3CatalogTests.cs", "Wave4CatalogTests.cs"):
+            text = (ROOT / "tests" / "Evo.Catalog.Tests" / name).read_text(encoding="utf-8")
+            assert "Assert.Equal(86, " not in text, name
+>           assert "Assert.Equal(104, " in text, name
+E           AssertionError: Wave1CatalogTests.cs
+E           assert 'Assert.Equal(104, ' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...   {\n                    return cycle;\n                }\n            }\n        }\n\n        return [];\n    }\n}\n'
+
+tests/test_paso12.py:346: AssertionError
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:257
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:257: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:375
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:375: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_paso11.py::test_las_relajaciones_del_ci_estan_reparadas - assert 'Assert.Equal(104, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
+FAILED tests/test_paso12.py::test_las_cifras_del_ledger_son_las_medidas - AssertionError: Wave1CatalogTests.cs
+assert 'Assert.Equal(104, ' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...   {\n                    return cycle;\n                }\n            }\n        }\n\n        return [];\n    }\n}\n'
+2 failed, 571 passed, 2 warnings in 23.97s
+pytest_exit=1
