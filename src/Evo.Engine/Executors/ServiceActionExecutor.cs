@@ -30,7 +30,7 @@ public sealed class ServiceActionExecutor : IActionExecutor
         string? target;
         bool startupChanged;
         bool statusChanged;
-        bool omitido;
+        bool omitido = false;
         string omitidoReason = string.Empty;
         try
         {
