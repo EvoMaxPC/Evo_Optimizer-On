@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Evo.Core.Actions;
 using Evo.Core.System;
 using Evo.Engine.Execution;
@@ -27,11 +26,9 @@ public sealed class ServiceActionExecutor : IActionExecutor
         var previousStatus = context.Services.GetStatus(serviceAction.ServiceName);
         var previousStartup = context.Services.GetStartupType(serviceAction.ServiceName);
 
-        string? target;
-        bool startupChanged;
-        bool statusChanged;
-        bool omitido;
-        string omitidoReason = string.Empty;
+        string? target = null;
+        bool startupChanged = false;
+        bool statusChanged = false;
         try
         {
             switch (serviceAction.Operation)
@@ -44,17 +41,11 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     // nada que hacer (Omitido, sin journal).
                     if (previousStartup == ParseStartup(serviceAction.StartupType))
                     {
-                        omitido = true;
-                        omitidoReason = $"el servicio '{serviceAction.ServiceName}' ya tiene el tipo de inicio '{serviceAction.StartupType}'.";
-                        break;
-                    }
-                    // Servicio inexistente: no se puede cambiar el arranque de algo
-                    // que no está en este equipo.
-                    if (previousStatus == ServiceStatus.Unknown && previousStartup == ServiceStartupType.Unknown)
-                    {
-                        omitido = true;
-                        omitidoReason = $"el servicio '{serviceAction.ServiceName}' no existe en este equipo.";
-                        break;
+                        return Task.FromResult(ActionResult.Skip(
+                            action.Key,
+                            $"el servicio '{serviceAction.ServiceName}' ya tiene el tipo de inicio '{serviceAction.StartupType}'.",
+                            $"Servicio {serviceAction.ServiceName}: arranque = {serviceAction.StartupType}",
+                            $"status={previousStatus};startup={previousStartup}"));
                     }
                     if (context.Mutates)
                     {
@@ -71,16 +62,11 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     // Idempotencia: si ya está corriendo, no hay nada que hacer.
                     if (previousStatus == ServiceStatus.Running)
                     {
-                        omitido = true;
-                        omitidoReason = $"el servicio '{serviceAction.ServiceName}' ya está en ejecución.";
-                        break;
-                    }
-                    // Servicio inexistente: no se puede arrancar algo que no está.
-                    if (previousStatus == ServiceStatus.Unknown)
-                    {
-                        omitido = true;
-                        omitidoReason = $"el servicio '{serviceAction.ServiceName}' no existe en este equipo.";
-                        break;
+                        return Task.FromResult(ActionResult.Skip(
+                            action.Key,
+                            $"el servicio '{serviceAction.ServiceName}' ya está en ejecución.",
+                            $"Servicio {serviceAction.ServiceName}: iniciar",
+                            $"status={previousStatus};startup={previousStartup}"));
                     }
                     if (context.Mutates)
                     {
@@ -97,16 +83,11 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     if (previousStatus == ServiceStatus.Stopped ||
                         previousStatus == ServiceStatus.StopPending)
                     {
-                        omitido = true;
-                        omitidoReason = $"el servicio '{serviceAction.ServiceName}' ya estaba detenido.";
-                        break;
-                    }
-                    // Servicio inexistente: no se puede detener algo que no está.
-                    if (previousStatus == ServiceStatus.Unknown)
-                    {
-                        omitido = true;
-                        omitidoReason = $"el servicio '{serviceAction.ServiceName}' no existe en este equipo.";
-                        break;
+                        return Task.FromResult(ActionResult.Skip(
+                            action.Key,
+                            $"el servicio '{serviceAction.ServiceName}' ya estaba detenido.",
+                            $"Servicio {serviceAction.ServiceName}: detener",
+                            $"status={previousStatus};startup={previousStartup}"));
                     }
                     if (context.Mutates)
                     {
@@ -122,34 +103,11 @@ public sealed class ServiceActionExecutor : IActionExecutor
         }
         catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
         {
-            // Iniciar o detener puede fallar (dependencias, permisos, servicio que
-            // ya no existe). El motor falla la acción y el coordinador revierte lo
-            // ya aplicado de la capacidad: no se deja a medias.
-            // Incluye la cadena completa de excepciones (InnerException) y el código
-            // Win32 si existe (HRESULT).
-            var causa = ex.Message;
-            var inner = ex.InnerException;
-            while (inner is not null)
-            {
-                causa += $"; causa: {inner.Message}";
-                inner = inner.InnerException;
-            }
-            var win32 = Win32ErrorCode(ex);
-            if (!string.IsNullOrEmpty(win32))
-                causa += $" (Win32 {win32})";
-
             return Task.FromResult(ActionResult.Fail(
                 action.Key,
-                $"No se pudo aplicar '{serviceAction.Operation}' sobre '{serviceAction.ServiceName}': {causa}",
+                $"No se pudo aplicar '{serviceAction.Operation}' sobre '{serviceAction.ServiceName}': {ex.Message}",
                 $"status={previousStatus};startup={previousStartup}",
                 Describe(serviceAction)));
-        }
-
-        if (omitido)
-        {
-            return Task.FromResult(ActionResult.Skip(
-                action.Key, omitidoReason, Describe(serviceAction),
-                $"status={previousStatus};startup={previousStartup}"));
         }
 
         var previous = $"status={previousStatus};startup={previousStartup}";
@@ -172,24 +130,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
 
         return Task.FromResult(ActionResult.Ok(
             action.Key, previous, target, context.Mutates, Describe(serviceAction)));
-    }
-
-    /// <summary>Código Win32 (HRESULT bajo) de la excepción, si existe.</summary>
-    private static string? Win32ErrorCode(Exception ex)
-    {
-        try
-        {
-            var hr = Marshal.GetHRForException(ex);
-            // FACILITY_WIN32 = 7; el código Win32 está en los 16 bits bajos.
-            if ((hr & 0xFFFF0000) == (7 << 16))
-                return ((hr & 0x0000FFFF)).ToString();
-        }
-        catch
-        {
-            // Si no se puede obtener el HR, se ignora.
-        }
-
-        return null;
     }
 
     public string? ReadCurrentState(CapabilityAction action, ActionContext context)
