@@ -177,12 +177,21 @@ public sealed class ServiceActionExecutor : IActionExecutor
     /// <summary>Código Win32 (HRESULT bajo) de la excepción, si existe.</summary>
     private static string? Win32ErrorCode(Exception ex)
     {
+        // Buscar Win32Exception en toda la cadena de InnerException.
+        var current = ex;
+        while (current is not null)
+        {
+            if (current is System.ComponentModel.Win32Exception w32)
+                return w32.NativeErrorCode.ToString();
+            current = current.InnerException;
+        }
+
         try
         {
             var hr = Marshal.GetHRForException(ex);
             // FACILITY_WIN32 = 7; el código Win32 está en los 16 bits bajos.
-            if ((hr & 0xFFFF0000) == (7 << 16))
-                return ((hr & 0x0000FFFF)).ToString();
+            if (((hr >> 16) & 0xFFF) == 7)
+                return (hr & 0xFFFF).ToString();
         }
         catch
         {

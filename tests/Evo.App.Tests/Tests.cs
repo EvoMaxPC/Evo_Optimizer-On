@@ -142,7 +142,8 @@ public class Tests
         CompatibilityResult compatibility,
         IReadOnlyList<CapabilityDefinition> capabilities,
         IConfirmationProvider? confirmations = null,
-        IRestorePointService? restorePoints = null)
+        IRestorePointService? restorePoints = null,
+        IServiceAccessor? services = null)
     {
         return MainViewModel.CreateForTest(
             ClientEnv(),
@@ -150,7 +151,8 @@ public class Tests
             capabilities,
             confirmations ?? new FakeConfirmationProvider(),
             restorePoints ?? new FakeRestorePointService(),
-            new FakeCommandRunner());
+            new FakeCommandRunner(),
+            services: services);
     }
 
     #region Detección de Windows
@@ -463,6 +465,97 @@ public class Tests
         var capComando = Assert.Single(vmComando.Sections.SelectMany(s => s.Capabilities));
         var resultComando = vmComando.Apply(capComando);
         Assert.Contains("no disponible todavía", resultComando.ResultsText);
+    }
+
+    #endregion
+
+    #region Nada que cambiar / deshacer sin journal
+
+    /// <summary>1B: Todas las acciones omitidas en Execute → texto exacto "Nada que cambiar".</summary>
+    [Fact]
+    public void Execute_TodasOmitidas_DiceNadaQueCambiar()
+    {
+        var services = new FakeServiceAccessor();
+        services.Seed("DiagTrack", ServiceStatus.Stopped, ServiceStartupType.Disabled);
+
+        var caps = new List<CapabilityDefinition>
+        {
+            new CapabilityDefinition
+            {
+                Id = "cap.omitted",
+                Name = "Capacidad omitida",
+                Description = "Detener DiagTrack",
+                SectionId = 1,
+                Risk = RiskLevel.Safe,
+                SecurityImpact = SecurityImpact.Neutral,
+                Privilege = PrivilegeLevel.Admin,
+                Restore = RestoreLevel.SessionUndo,
+                Reversibility = Reversibility.Reversible,
+                Confirmation = ConfirmationType.None,
+                State = CapabilityState.Implemented,
+                SupportedBuilds = [TestBuild],
+                Actions = new List<CapabilityAction>
+                {
+                    new ServiceAction
+                    {
+                        Order = 1,
+                        Description = "Detener DiagTrack",
+                        ServiceName = "DiagTrack",
+                        Operation = ServiceOperation.Stop,
+                    },
+                },
+            },
+        };
+
+        var vm = CreateVm(SupportedResult(), caps, services: services);
+        var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
+        var result = vm.Apply(cap);
+
+        Assert.Contains("Nada que cambiar: el sistema ya estaba en el estado pedido.", result.ResultsText);
+    }
+
+    /// <summary>1B: Después de todo omitido, Deshacer dice "No hay nada para deshacer".</summary>
+    [Fact]
+    public void Execute_TodasOmitidas_DeshacerDiceNoHayNada()
+    {
+        var services = new FakeServiceAccessor();
+        services.Seed("DiagTrack", ServiceStatus.Stopped, ServiceStartupType.Disabled);
+
+        var caps = new List<CapabilityDefinition>
+        {
+            new CapabilityDefinition
+            {
+                Id = "cap.omitted2",
+                Name = "Capacidad omitida 2",
+                Description = "Detener DiagTrack",
+                SectionId = 1,
+                Risk = RiskLevel.Safe,
+                SecurityImpact = SecurityImpact.Neutral,
+                Privilege = PrivilegeLevel.Admin,
+                Restore = RestoreLevel.SessionUndo,
+                Reversibility = Reversibility.Reversible,
+                Confirmation = ConfirmationType.None,
+                State = CapabilityState.Implemented,
+                SupportedBuilds = [TestBuild],
+                Actions = new List<CapabilityAction>
+                {
+                    new ServiceAction
+                    {
+                        Order = 1,
+                        Description = "Detener DiagTrack",
+                        ServiceName = "DiagTrack",
+                        Operation = ServiceOperation.Stop,
+                    },
+                },
+            },
+        };
+
+        var vm = CreateVm(SupportedResult(), caps, services: services);
+        var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
+        _ = vm.Apply(cap);
+
+        var undone = vm.Undo(cap.Id);
+        Assert.Contains("No hay nada para deshacer", undone.ResultsText);
     }
 
     #endregion

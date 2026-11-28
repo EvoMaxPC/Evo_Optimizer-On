@@ -31,6 +31,7 @@ public sealed class MainViewModel
     private readonly IRestorePointService _restorePoints;
     private readonly ICommandRunner _commands;
     private readonly IRegistryAccessor? _registry;
+    private readonly IServiceAccessor? _services;
     private readonly IReadOnlyDictionary<ActionKind, IActionExecutor> _executors;
     private readonly IReadOnlyDictionary<string, CapabilityContract> _catalog;
     /// <summary>Un diario por capacidad (indexado por Id), para que el deshacer
@@ -52,7 +53,8 @@ public sealed class MainViewModel
         string resultsText,
         bool hasResults,
         bool canApplyAny,
-        IRegistryAccessor? registry = null)
+        IRegistryAccessor? registry = null,
+        IServiceAccessor? services = null)
     {
         _environment = environment;
         _detector = detector;
@@ -75,6 +77,7 @@ public sealed class MainViewModel
         CanApplyAny = canApplyAny;
 
         _byCapabilityId = capabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
+        _services = services;
     }
 
     /// <summary>Build detectado.</summary>
@@ -164,7 +167,8 @@ public sealed class MainViewModel
         IConfirmationProvider confirmations,
         IRestorePointService restorePoints,
         ICommandRunner commands,
-        IRegistryAccessor? registry = null)
+        IRegistryAccessor? registry = null,
+        IServiceAccessor? services = null)
     {
         var executors = new IActionExecutor[]
         {
@@ -211,7 +215,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry);
+            sections, string.Empty, false, canApplyAny, registry, services);
     }
 
     private static ObservableCollection<SectionViewModel> BuildSections(
@@ -394,7 +398,7 @@ public sealed class MainViewModel
         var context = new ActionContext
         {
             Registry = _registry ?? new WindowsRegistryAccessor(),
-            Services = new WindowsServiceAccessor(),
+            Services = _services ?? new WindowsServiceAccessor(),
             Tasks = new UnavailableTaskAccessor(),
             Processes = new WindowsProcessAccessor(),
             Commands = _commands,
@@ -422,6 +426,8 @@ public sealed class MainViewModel
             lines.Add($"  Abortado: {summary.AbortedReason}");
         if (!string.IsNullOrEmpty(summary.RestorePointId))
             lines.Add($"  Punto de restauración: {summary.RestorePointId}");
+        if (summary.Mode == ExecutionMode.Execute && summary.Succeeded == 0 && summary.Failed == 0 && summary.Skipped > 0)
+            lines.Add("  Nada que cambiar: el sistema ya estaba en el estado pedido.");
 
         foreach (var r in summary.Results)
         {

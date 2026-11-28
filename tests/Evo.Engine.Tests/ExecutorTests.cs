@@ -17,10 +17,10 @@ public sealed class ExecutorTests
 {
     private const string KeyPath = @"SOFTWARE\Evo\Unit";
 
-    private static ActionContext ContextFor(TestHarness harness, ExecutionMode mode = ExecutionMode.Execute, UndoJournal? journal = null) => new()
+    private static ActionContext ContextFor(TestHarness harness, ExecutionMode mode = ExecutionMode.Execute, UndoJournal? journal = null, IServiceAccessor? services = null) => new()
     {
         Registry = harness.Registry,
-        Services = harness.Services,
+        Services = services ?? harness.Services,
         Tasks = harness.Tasks,
         Processes = harness.Processes,
         Commands = harness.Commands,
@@ -260,7 +260,8 @@ public sealed class ExecutorTests
     {
         var harness = TestHarness.Create();
         harness.Services.Seed("DiagTrack", ServiceStatus.Running, ServiceStartupType.Automatic);
-        harness.Services.FailStopWith = "DiagTrack";
+        var services = new FailingServiceAccessorWithInner { FailStopWith = "DiagTrack" };
+        services.Seed("DiagTrack", ServiceStatus.Running, ServiceStartupType.Automatic);
         var executor = new ServiceActionExecutor();
 
         var result = await executor.ExecuteAsync(new ServiceAction
@@ -269,11 +270,12 @@ public sealed class ExecutorTests
             Description = "detener",
             ServiceName = "DiagTrack",
             Operation = ServiceOperation.Stop,
-        }, ContextFor(harness));
+        }, ContextFor(harness, services: services));
 
         Assert.Equal(ActionStatus.Failed, result.Status);
         Assert.Contains("No se pudo aplicar 'Stop' sobre 'DiagTrack'", result.ErrorMessage);
-        Assert.Contains("No se pudo detener el servicio 'DiagTrack'", result.ErrorMessage);
+        Assert.Contains("causa:", result.ErrorMessage);
+        Assert.Contains("Win32 1062", result.ErrorMessage);
     }
 
     // ---------------- A5: Test dedicado services.atlas.networkdiscovery ----------------
@@ -1816,5 +1818,39 @@ public sealed class ExecutorTests
         public RegistryValueKind GetKind(RegistryHive hive, string keyPath, string valueName) =>
             _valuesByKey.TryGetValue(keyPath, out var vals) && vals.TryGetValue(valueName, out var entry)
                 ? entry.Kind : RegistryValueKind.Unknown;
+    }
+
+    /// <summary>
+    /// Decorador de FakeServiceAccessor que lanza InvalidOperationException con
+    /// InnerException Win32Exception(1062) al detener el servicio configurado en FailStopWith.
+    /// </summary>
+    private sealed class FailingServiceAccessorWithInner : IServiceAccessor
+    {
+        private readonly FakeServiceAccessor _inner = new();
+
+        public int MutationCount => _inner.MutationCount;
+        public List<string> Log => _inner.Log;
+        public string? FailStopWith { get => _inner.FailStopWith; set => _inner.FailStopWith = value; }
+        public string? FailStartWith { get => _inner.FailStartWith; set => _inner.FailStartWith = value; }
+
+        public void Seed(string name, ServiceStatus status, ServiceStartupType startupType)
+            => _inner.Seed(name, status, startupType);
+
+        public ServiceStatus GetStatus(string serviceName) => _inner.GetStatus(serviceName);
+        public ServiceStartupType GetStartupType(string serviceName) => _inner.GetStartupType(serviceName);
+
+        public void SetStartupType(string serviceName, ServiceStartupType startupType)
+            => _inner.SetStartupType(serviceName, startupType);
+
+        public void StartService(string serviceName) => _inner.StartService(serviceName);
+
+        public void StopService(string serviceName)
+        {
+            if (string.Equals(serviceName, FailStopWith, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("fallo externo", new System.ComponentModel.Win32Exception(1062));
+            _inner.StopService(serviceName);
+        }
+
+        public bool Exists(string serviceName) => _inner.Exists(serviceName);
     }
 }
