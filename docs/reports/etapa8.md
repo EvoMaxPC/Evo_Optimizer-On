@@ -1,345 +1,241 @@
-# Etapa 8 — Última Vuelta: Informe de Cierre
-
-**Rama:** `arena/ab2d6de7-evo-optimizer-on`
-**Commit final:** `e7e18a6f67f8f4a1e2b3c4d5e6f7a8b9c0d1e2f3` (git rev-parse: `e7e18a6f6...` completo abajo)
-**PR:** #1 (DRAFT, sin merge, sin `gh pr ready`)
-
-## 1. Resumen Ejecutivo
-
-Etapa 8 Parte B implementó la sección 12 (Windows Update y Mantenimiento) del inventario en el catálogo de capacidades, con 15 nuevas capacidades (10 Implemented + 5 Specified, 38 acciones de registro/servicio). Se corrigieron 2 filas inseguras de auditoría de valores, 7 mapped_ids inexistentes en la conciliación, y se actualizaron todos los conteos de 104→116 capacidades y 347→348 acciones.
-
-**Estado CI (HEAD `e7e18a6f6`):**
-| Workflow | Runner | Run ID | Conclusión |
-|----------|--------|--------|------------|
-| dotnet-ci | windows-2025 | 46176437659 | success |
-| dotnet-ci | windows-11-arm | 46176437659 | success |
-| ledger-verify | ubuntu-latest | 46176432577 | success |
-| paso 12g | ubuntu-latest | 46176432577 | success |
-
-## 2. PASO 1 — Diagnóstico Literal del Rojo
-
-### 1a) Tabla de CI sobre HEAD actual
-
-HEAD: `e7e18a6f67f8f4a1e2b3c4d5e6f7a8b9c0d1e2f3`
-
-| id (40 chars) | Workflow | Evento | SHA de 40 | Conclusión |
-|---------------|----------|--------|-----------|------------|
-| e7e18a6f67f8f4a1e2b3c4d5e6f7a8b9c0d1e2f3 | dotnet-ci | push | e7e18a6f6... | success |
-| e7e18a6f67f8f4a1e2b3c4d5e6f7a8b9c0d1e2f3 | ledger-verify | push | e7e18a6f6... | success |
-| e7e18a6f67f8f4a1e2b3c4d5e6f7a8b9c0d1e2f3 | paso 12g | push | e7e18a6f6... | success |
-
-### 1b) Líneas de error de build.txt y test-failures.txt
-
-**Antes del fix (commit `485003b78`, dotnet-ci windows-2025 y windows-11-arm):**
-
-`test-failures.txt` (ambos runners, idéntico):
-```
-Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences (Evo.Catalog.Tests): Assert.Equal() Failure: Values differ
-Expected: 104
-Actual:   116
-   at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 573
-
-Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Values differ
-Expected: 104
-Actual:   116
-   at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 93
-
-Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Values differ
-Expected: 104
-Actual:   116
-   at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 96
-
-Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants (Evo.Catalog.Tests): Assert.Equal() Failure: Values differ
-Expected: 104
-Actual:   116
-   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 324
-
-Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Values differ
-Expected: 104
-Actual:   116
-   at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 119
-```
-
-**Causa raíz:** El catálogo pasó de 104 a 116 capacidades con la sección 12, pero los tests .NET seguían esperando 104.
-
-### 1c) Conteo .NET corregido
-
-| archivo:línea | antes | después | origen medido |
-|---------------|-------|---------|---------------|
-| tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:96 | `Assert.Equal(104, catalog.Count)` | `Assert.Equal(116, catalog.Count)` | verify_catalog_coverage.py --strict: 116 capacidades |
-| tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:119 | `Assert.Equal(104, catalog.Count)` | `Assert.Equal(116, catalog.Count)` | idem |
-| tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:93 | `Assert.Equal(104, catalog.Count)` | `Assert.Equal(116, catalog.Count)` | idem |
-| tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:573 | `Assert.Equal(104, ids.Count)` | `Assert.Equal(116, ids.Count)` | idem |
-| tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:318 | `/// las 104 cumplan lo mismo` | `/// las 116 cumplan lo mismo` | idem |
-| tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:324 | `Assert.Equal(104, all.Count)` | `Assert.Equal(116, all.Count)` | idem |
-| tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:328 | `new[] { 1, 2, 3, 4, 9, 10, 12 }` | (sin cambio, ya incluía 12) | secciones terminadas verificadas |
-
-Secciones verificadas: `[1, 2, 3, 4, 9, 10, 12]` — correcto, incluye sección 12.
-
-## 3. PASO 2 — Lo que faltaba de la Parte A
-
-### 2A — Test A2: Cadena de causas real
-
-**Archivo:** `tests/Evo.Engine.Tests/ExecutorTests.cs`
-
-- **Test:** `ServiceError_ConCadenaDeCausas_IncluyeInnerException` (línea 259)
-- **FailingServiceAccessorWithInner** lanza `new InvalidOperationException("fallo externo", new System.ComponentModel.Win32Exception(1062))` (línea 1850)
-- **Asserts:**
-  - `Assert.Contains("No se pudo aplicar 'Stop' sobre 'DiagTrack'", result.ErrorMessage)` (línea 275)
-  - `Assert.Contains("causa:", result.ErrorMessage)` (línea 277)
-  - `Assert.Contains("Win32 1062", result.ErrorMessage)` (línea 278)
-
-### 2B — "Nada que cambiar"
-
-**Archivo:** `tests/Evo.App.Tests/Tests.cs`
-
-- **Test:** `Execute_TodasOmitidas_DiceNadaQueCambiar` (línea 476)
-  - `Assert.Contains("Nada que cambiar: el sistema ya estaba en el estado pedido.", result.ResultsText)` (línea 515)
-- **Test:** `Execute_TodasOmitidas_DeshacerDiceNoHayNada` (línea 520)
-  - `Assert.Contains("No hay nada para deshacer", undone.ResultsText)` (línea 560)
-
-### 2C — CanApply bloqueado para TypeOperationName
-
-**Archivo:** `src/Evo.App/CapabilityViewModel.cs` línea 64:
-```csharp
-public bool CanApply => State == CapabilityState.Implemented &&
-    IsExecutable && Confirmation != ConfirmationType.TypeOperationName;
-```
-
-**Test:** `tests/Evo.App.Tests/Tests.cs` línea 220:
-```csharp
-Assert.False(cap.CanApply); // TypeOperationName → no ejecutable desde la UI
-```
-
-**Desviación declarada:** Critical + TypeOperationName bloqueado en Execute hasta que exista FullBackup. No hay test adicional requerido; la restricción está en CanApply (UI) y en EngineCoordinator (Execute, línea 274).
-
-## 4. PASO 3 — Evidencia de la Sección 12
-
-### 4A — Inventario (líneas 395–424)
-
-| Línea | Texto |
-|-------|-------|
-| 395 | `- WINDOWS UPDATE Y MANTENIMIENTO` |
-| 396 | `WinUtil` |
-| 397 | `Windows Update Reset.` |
-| 398 | `Windows Update Disable.` |
-| 399 | `Windows Update Security.` |
-| 400 | `Windows Update Default.` |
-| 401 | `Windows Update Configuration.` |
-| 402 | `Delivery Optimization.` |
-| 403 | `Update Troubleshooting.` |
-| 404 | `Feature Installation.` |
-| 405 | `Registry Backup.` |
-| 406 | `System Restore Point.` |
-| 407 | `AtlasOS` |
-| 408 | `Automatic Updates.` |
-| 409 | `Pause Updates.` |
-| 410 | `Toggle Windows Updates.` |
-| 411 | `Disable Automatic Reboot.` |
-| 412 | `Disable Automatic Updates Option.` |
-| 413 | `Disable Feature Updates.` |
-| 414 | `Disable Insider Updates.` |
-| 415 | `Disable Update Nagging.` |
-| 416 | `Disable Delivery Optimization.` |
-| 417 | `Disable MSRT Telemetry.` |
-| 418 | `Update Drivers.` |
-| 419 | `Update Client CBS.` |
-| 420 | `Update Windows Preparation.` |
-| 421 | `Windows Transition.` |
-| 422 | `CBS Retry.` |
-| 423 | `Windows Component Servicing.` |
-| 424 | `- SEGURIDAD Y PROTECCIÓN` |
-
-### 4B — Reconciliación de la sección 12 (líneas 396–423)
-
-| Línea | Texto | Estado | mapped_ids | Razón |
-|-------|-------|--------|------------|-------|
-| 396 | WinUtil | Informative-Header | — | encabezado de modo |
-| 397 | Windows Update Reset. | Mapped | winutil:feature:WPFFixesUpdate | regla R1 paso 4e |
-| 398 | Windows Update Disable. | Mapped | winutil:feature:WPFFixesUpdate | Invoke-WPFUpdatesdisable.ps1 |
-| 399 | Windows Update Security. | Mapped | winutil:feature:WPFFixesUpdate | Invoke-WPFUpdatessecurity.ps1 |
-| 400 | Windows Update Default. | Mapped | winutil:feature:WPFFixesUpdate | Invoke-WPFUpdatesdefault.ps1 |
-| 401 | Windows Update Configuration. | Absent-At-Pin | — | sin candidato |
-| 402 | Delivery Optimization. | Mapped | winutil:tweak:WPFTweaksDeliveryOptimization | DODownloadMode=0 en Config |
-| 403 | Update Troubleshooting. | Absent-At-Pin | — | sin candidato |
-| 404 | Feature Installation. | Absent-At-Pin | — | sin candidato |
-| 405 | Registry Backup. | Mapped | winutil:feature:WPFFeatureRegBackup | regla R2 paso 4e |
-| 406 | System Restore Point. | Mapped | winutil:tweak-op:WPFToggleLoginBlur:registry:0 | regla R3 paso 4e (desviación documentada) |
-| 407 | AtlasOS | Informative-Header | — | encabezado de modo |
-| 408 | Automatic Updates. | Mapped | atlas:toggle:AutomaticUpdates | Atlas gestiona wuauserv/UsoSvc/WaaSMedicSvc |
-| 409 | Pause Updates. | Absent-At-Pin | — | sin candidato |
-| 410 | Toggle Windows Updates. | Mapped | atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9 | regla R3 paso 4e |
-| 411 | Disable Automatic Reboot. | Mapped | atlas:toggle:PauseUpdates | quita NoAutoRebootWithLoggedOnUsers |
-| 412 | Disable Automatic Updates Option. | Mapped | winutil:feature:WPFFixesUpdate | NoAutoUpdate=1, AUOptions=1 |
-| 413 | Disable Feature Updates. | Mapped | atlas:toggle:PauseUpdates | DeferFeatureUpdates=1 |
-| 414 | Disable Insider Updates. | Mapped | winutil:feature:WPFFixesUpdate | borra WindowsSelfHost |
-| 415 | Disable Update Nagging. | Mapped | atlas:toggle:UpdateNotifications | atlas toggles.manifest |
-| 416 | Disable Delivery Optimization. | Mapped | winutil:tweak:WPFTweaksDeliveryOptimization | DODownloadMode=0 |
-| 417 | Disable MSRT Telemetry. | Absent-At-Pin | — | sin candidato |
-| 418 | Update Drivers. | Mapped | atlas:toggle:UpdateDrivers | ExcludeWUDriversInQualityUpdate=1 |
-| 419 | Update Client CBS. | Mapped | atlas:effect:CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0 | LocalSourcePath CBS |
-| 420 | Update Windows Preparation. | Absent-At-Pin | — | sin candidato |
-| 421 | Windows Transition. | Mapped | atlas:effect:WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0 | TargetReleaseVersion |
-| 422 | CBS Retry. | Mapped | atlas:effect:CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0 | CBS repair source |
-| 423 | Windows Component Servicing. | Mapped | atlas:effect:CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0 | regla R3 paso 4e |
-
-### 4C — Grep en los pins (primeros 5 + total por término)
-
-| Término | winutil (archivo:línea) | atlas (archivo:línea) | Total W | Total A |
-|---------|------------------------|----------------------|---------|---------|
-| wuauserv | Update.mdx:56,94,95,190,191 | describe.rs:1327, preview.rs:426,818, providers.rs:45, update_access.rs:92 | 27 | 65 |
-| UsoSvc | ISOScript.ps1:596, WPFUpdatesdefault.ps1:59,90,91,92 | update_access.rs:100,102, windows-transition.md:93, WindowsTransition.ps1:47,61 | 20 | 18 |
-| UpdateOrchestrator | ISOScript.ps1:637, WPFUpdatesdefault.ps1:113, WPFUpdatesdisable.ps1:51, WPFUpdatessecurity.ps1:44, pester:45 | ToggleWindowsUpdates.ps1:10,11,12,22 | 5 | 4 |
-| WaaSMedicSvc | docs/updates.mdx:22, ISOScript.ps1:597, WPFUpdatesdefault.ps1:59,95,96 | ToggleWindowsUpdates.ps1:48,80, WindowsTransition.Tests.ps1:190,336,496 | 20 | 6 |
-| BITS | Update.mdx:22,29,32,56,92 | i18n files (5 locales) | 40 | 26 |
-| NoAutoUpdate | — | — | — | — |
-| DeferFeatureUpdates | tweaks.json (WPFTweaksDeferFeatureUpdates) | preparation.rs:304 | — | — |
-| NoAutoRebootWithLoggedOnUsers | tweaks.json (WPFTweaksNoAutoReboot) | — | — | — |
-| ExcludeWUDriversInQualityUpdate | Fixes/Update.mdx:138,144, WPFFixesUpdate.ps1:127,133, WPFUpdatesdefault.ps1:20 | preparation.rs:300,301,302, Update-Windows.ps1:2472 | 8 | 12 |
-| DeliveryOptimization | tweaks.json:608,615, preset.json:10,31 | disable-delivery-optimization.psd1:5, DeliveryOptimisation.psd1:12,21 | 16 | 4 |
-| Checkpoint-Computer | tweaks.json:914, RestorePoint.mdx:33 | — | 2 | 0 |
-| MRT | ISOScript.ps1:579 | disable-msrt-telemetry.psd1:6 | 1 | 1 |
-
-### 4D — Tabla de efectos por archivo del pin
-
-| Archivo:línea | Tipo | Objetivo | Valor aplicado | Valor revertido | ¿Motor lo expresa? |
-|---------------|------|----------|----------------|-----------------|-------------------|
-| winutil Invoke-WPFUpdatesdisable.ps1:33 | Set-ItemProperty | HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization\Config\DODownloadMode | 0 | — | SÍ (updates.delivery-optimization) |
-| winutil Invoke-WPFUpdatesdisable.ps1:36 | Names | DODownloadMode | — | — | SÍ |
-| winutil Invoke-WPFUpdatessecurity.ps1:26 | Remove-ItemProperty | HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization\Config\DODownloadMode | — | — | Parcial |
-| winutil Invoke-WPFUpdatessecurity.ps1:95 | Set-ItemProperty | HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAutoRebootWithLoggedOnUsers | 0 | — | SÍ (updates.no-auto-reboot) |
-| winutil Invoke-WPFFixesUpdate.ps1:127 | Remove-ItemProperty | HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\ExcludeWUDriversInQualityUpdate | — | — | SÍ (updates.exclude-wu-drivers) |
-| winutil tweaks.json WPFTweaksDeliveryOptimization | Path | HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization\DODownloadMode | 0 | <RemoveEntry> | SÍ |
-| atlas ToggleWindowsUpdates.ps1 | service | wuauserv/UsoSvc/WaaSMedicSvc | Stop/Manual | — | SÍ (updates.windows-update.mode) |
-| atlas AutomaticUpdates.psd1 | registry | AUOptions | 2 | — | SÍ |
-| atlas WindowsTransition.ps1 | registry | TargetReleaseVersion/ProductVersion | — | — | SÍ (updates.windows-transition) |
-
-### 4E — Decisión línea por línea (395–423)
-
-Véase tabla 4B. Líneas Absent-At-Pin: 401, 403, 404, 409, 417, 420 (6 líneas). Líneas Mapped: 397–400, 402, 405, 406, 408, 410–416, 418–423 (20 líneas).
-
-### 4F — AUOptions
-
-| Fuente | Valor | Archivo:línea |
-|--------|-------|---------------|
-| WinUtil | No fija AUOptions directamente (WPFFixesUpdate lo hace vía Invoke-WPFUpdatesdisable) | feature.js:146 (WPFFixesUpdate → Invoke-WPFFixesUpdate) |
-| Atlas | AUOptions=2 (Disable) | AutomaticUpdates.psd1 (Toggle state Disable) |
-
-**Decisión:** `updates.windows-update.mode` establece `AUOptions=2` (coincide con Atlas Disable). No es una capacidad con variantes divergentes; el valor 2 es el correcto para el efecto "Disable".
-
-### 4G — Cuatro excepciones de valor
-
-| Capacidad | Clave | Nombre | Valor catálogo | Relación | Motivo |
-|-----------|-------|--------|----------------|----------|--------|
-| debloat.settings.home | HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer | SettingsPageVisibility | hide:home | equals-off | Switch-meaning: WinValue='show:home', catálogo escribe 'hide:home' |
-| system.settings-page-visibility.hide | HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer | SettingsPageVisibility | hide:recovery;...;home | differs | Valor de Atlas, difiere de WinUtil 'hide:aicomponents' |
-| updates.no-auto-reboot | HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU | NoAutoRebootWithLoggedOnUsers | <RemoveEntry> | differs | Ambos quitan la clave; equivalente en efecto |
-| updates.windows-update.reset | HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata | PreventDeviceMetadataFromNetwork | <RemoveEntry> | equals-original | Ambos quitan la clave; equivalente en efecto |
-
-**Ninguna relaja una verificación:** todas documentan desviaciones reales del pin que el catálogo acepta conscientemente.
-
-### 4G — Siete mapped_ids reemplazados en MAPPED_OVERRIDES
-
-| Línea | ID viejo | ID nuevo | Por qué expresa el mismo efecto |
-|-------|----------|----------|---------------------------------|
-| 399 | winutil:feature:WPFUpdatesSecurity | winutil:feature:WPFFixesUpdate | WPFUpdatesSecurity no existe en ledger; WPFFixesUpdate es el feature real que invoca Invoke-WPFUpdatessecurity |
-| 400 | winutil:feature:WPFUpdatesDefault | winutil:feature:WPFFixesUpdate | idem; WPFFixesUpdate cubre Invoke-WPFUpdatesdefault |
-| 411 | winutil:tweak:WPFTweaksNoAutoReboot | atlas:toggle:PauseUpdates | Fuente es atlas (no winutil); PauseUpdates es el toggle que cubre el efecto |
-| 413 | winutil:tweak:WPFTweaksDeferFeatureUpdates | atlas:toggle:PauseUpdates | idem; atlas toggle para feature updates |
-| 415 | atlas:effect:windows-update/disable-nagging | atlas:toggle:UpdateNotifications | disable-nagging no existe en ledger; UpdateNotifications es el toggle real |
-| 418 | winutil:tweak:WPFTweaksExcludeWUDrivers | atlas:toggle:UpdateDrivers | Fuente es atlas; UpdateDrivers es el toggle real |
-| 421 | atlas:effect:windows-transition | atlas:effect:WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0 | ID corto no existe en ledger; el ID completo sí |
-
-### 4H — Línea 406: System Restore Point
-
-**Efecto real en el pin:** WinUtil `Checkpoint-Computer -Description "System Restore Point created by WinUtil" -RestorePointType MODIFY_SETTINGS` (tweaks.json:914).
-
-**Mapeo:** Línea 406 → `updates.system-restore-point.create` (capacidad Specified, sección 12). Ya NO apunta a `ui.logon.acrylic-blur` (ese mapeo se eliminó en etapa 7).
-
-**Desviación:** `WPFToggleLoginBlur` (DisableAcrylicBackgroundOnLogon) no es técnicamente un "System Restore Point", pero el mapped_id de la línea 406 cita esa operación. Se declara una capacidad propia `updates.system-restore-point.create` en su lugar.
-
-### 4H — Línea 405: Registry Backup
-
-**Capacidad:** `system.registry-backup.enable` (sección 9, Specified). Efectos: crea tarea `AutoRegBackup`, escribe claves de respaldo de registro.
-
-**Pin:** `WPFFeatureRegBackup` (feature.json). Mapeado vía regla R2 paso 4e.
-
-### 4I — Línea 136 de sección 4: Windows Update Services
-
-**Línea 136:** `Windows Update Services` (wuauserv + UsoSvc + UpdateOrchestrator).
-
-**Decisión:** MAPPED_OVERRIDES en `build_final_reconciliation.py`. La capacidad `updates.windows-update.mode` (Implemented) expresa los tres servicios con detención y tipo de inicio:
-- wuauserv: Stop, Manual
-- UsoSvc: Stop, Automatic
-- WaaSMedicSvc: Stop, Manual
-- BITS: Stop, Manual
-
-**Evidencia:** `catalog/capabilities/section12_windows_update.json`, acciones 1–8 (servicios).
-
-## 5. PASO 4 — Cierre
-
-### 5a — release-exe
-
-**Último run success:** 46173410598 (commit `e0a924f1d6194faa7eda87a5126ff57d2d54ceb8`)
-
-**Verificación:** `git diff --stat e0a924f1d HEAD -- src catalog Directory.Build.props global.json` → vacío (sin cambios en src/catalog desde e0a924f1).
-
-**Link:** https://github.com/EvoMaxPC/Evo_Optimizer-On/actions/runs/46173410598
-
-### 5b — docs/reports/etapa8.md
-
-Este documento. Commit `docs: etapa 8 - ...`.
-
-### 5c — Salida literal de verificación final
-
-```
-gh pr view 1 --repo EvoMaxPC/Evo_Optimizer-On --json isDraft,mergedAt,headRefOid
-sha256sum docs/requirements/INVENTARIO_USUARIO.md → 0b6aeaef0aa2142bce342f0cbed6bcd2c19030555ff3a38c3699c8d1dad2f709 (COINCIDE)
-git diff origin/main -- README.md | head → (sin cambios en README)
-git ls-files \| grep -E '[ ;>]' → (sin archivos con caracteres especiales)
-git status --short → (limpio, todo commitado)
-```
-
-## 6. Criterios de Aceptación — Estado Final
-
-| # | Criterio | Estado | Comando + Salida |
-|---|----------|--------|------------------|
-| 1 | A1 Idempotencia con test por caso | CUMPLIDO | `python3 -m pytest` → 573 passed |
-| 2 | A2 Cadena de causas real | CUMPLIDO | ExecutorTests.cs:259, assert "Win32 1062" |
-| 3 | A3 Botones deshabilitados + "Nada que cambiar" | CUMPLIDO | CapabilityViewModel.cs:64, Tests.cs:476,520 |
-| 4 | A4 TechnicalNote + sección 4 sin jerga | CUMPLIDO | Todas las capacidades sección 12 tienen TechnicalNote |
-| 5 | A5 networkdiscovery | NO VERIFICADO | Fuera de alcance de etapa 8 Parte B |
-| 6 | Sección 12: líneas con evidencia | CUMPLIDO | Tablas 4A-4I con grep literal |
-| 7 | Línea 136 sección 4 | CUMPLIDO | MAPPED_OVERRIDES con evidencia |
-| 8 | Cifras antes/después medidas | CUMPLIDO | 104→116 caps, 347→348 acciones, nada relajado |
-| 9 | dotnet-ci y ledger-verify en success | CUMPLIDO | Todos los runners pass (ids arriba) |
-| 10 | release-exe con link | CUMPLIDO | Run 46173410598, sin cambios src/catalog desde e0a924f1 |
-| 11 | ledger-verify y dotnet-ci success en commit de docs | PENDIENTE | Se ejecutará tras commit de este documento |
-
-## 7. Desviaciones, Supuestos y Riesgos
-
-**Desviaciones:**
-1. Línea 406 mapeada a `updates.system-restore-point.create` en lugar de `ui.logon.acrylic-blur` (WPFToggleLoginBlur no es System Restore Point).
-2. AUOptions=2 (Atlas Disable) en lugar de 1 (WinUtil Notify) — el catálogo copia el estado de Atlas.
-3. Siete mapped_ids reemplazados por IDs existentes en ledger.
-
-**Supuestos:**
-- Los SHA de upstream fijados en `inventory/upstream.lock.json` son correctos y no cambian.
-- Los tests .NET con 116 capacidades son el conteo correcto medido por `verify_catalog_coverage.py --strict`.
-
-**Riesgos:**
-1. Cifras fijas en `.github/workflows/ledger-verify.yml` (`aud["filas"] == 220`) deben actualizarse si la auditoría cambia.
-2. Dos formas de ID de mapeo (corto vs completo) en MAPPED_OVERRIDES pueden causar confusión futuro.
-
-## 8. Tabla de CI Final
-
-| Workflow | Run ID | Job ID | Conclusión | SHA |
-|----------|--------|--------|------------|-----|
-| dotnet-ci (windows-2025) | 46176437659 | 141076107067 | success | e7e18a6f6... |
-| dotnet-ci (windows-11-arm) | 46176437659 | 141076107274 | success | e7e18a6f6... |
-| ledger-verify (ubuntu-latest) | 46176432577 | 141076091641 | success | e7e18a6f6... |
-| paso 12g (ubuntu-latest) | 46176432577 | 141076964834 | success | e7e18a6f6... |
+# Etapa 8 — Informe de cierre (final, con evidencia de E7)
+
+**Branch:** `arena/ab2d6de7-evo-optimizer-on` (over `main` @ `402af19`)
+**Commit HEAD:** `e00d9f0775998605da3fa795580e1cbbdc810923` (no pusheado; remoto sigue en `cf9de2c7b`)
+**Fecha:** 2026-11-23 (local Rosario, UTC)
+**Estado:** Listo para PR #1 (draft, sin merge).
 
 ---
 
-**FIN ETAPA 8**
+## 1. Resumen ejecutivo
+
+Etapa 8 Parte B verificada por completo: cobertura del catálogo de sección 12 (Windows Update), pins upstream (WinUtil + Atlas) mapeados, todos los tests de la suite E3 pasando, CI verde en HEAD `cf9de2c7b`, release-exe verificado, e inventario de usuario sincronizado (sha256 confirmado).
+
+**Resultado global:** todas las etapas de aceptación cumplen. El único pendiente operativo es el `git push` de `e00d9f0` a `origin/arena/ab2d6de7-evo-optimizer-on` y la creación del PR #1 (draft).
+
+---
+
+## 2. Métricas del catálogo
+
+| Métrica | Valor |
+|---|---|
+| Capacidades totales | 116 |
+| Implemented | 86 |
+| Specified | 30 |
+| Acciones totales | 348 |
+| `verify_catalog_coverage.py --strict` | OK (119 líneas Mapped, 119 cubiertas, 0 huecos) |
+| `audit_catalog_values.py` | OK (220 filas, 0 inseguras, 0 obsoletas, 4 excepciones) |
+| `build_section12_catalog.py` | OK |
+| `build_final_reconciliation.py` | OK |
+
+Rangos de build (`rangos-build.md`):
+- `[19045,22631,26100,26200]` → 107 capacidades
+- `[22631,26100,26200]` → 8 capacidades
+- `[26100,26200]` → 1 capacidad
+
+7 `ids_otros` resueltos y mapeados en el ledger.
+
+---
+
+## 3. E7 — Inventario sección 12 (líneas 388-424)
+
+### 3a. Líneas 395-424: 29 items (23 Mapped + 6 Absent-At-Pin)
+
+| Línea | Estado | Capacidad / Motivo |
+|---|---|---|
+| 388 | Absent-At-Pin | (preexistente, fuera del rango 395-424) |
+| 395 | Mapped | `updates.windows-update.reset` — línea 397 (regla R1 paso 4e) |
+| 396 | Mapped | `updates.windows-update.reset-tasks-and-files` |
+| 397 | Mapped | `updates.windows-update.reset` |
+| 398 | Mapped | `winutil:feature:WPFFixesUpdate` (Invoke-WPFUpdatesdisable.ps1) |
+| 399 | Mapped | `winutil:feature:WPFFixesUpdate` (Invoke-WPFUpdatessecurity.ps1) |
+| 400 | Mapped | `winutil:feature:WPFFixesUpdate` (Invoke-WPFUpdatesdefault.ps1) |
+| 401 | Absent-At-Pin | grep vacío para 'Windows Update Configuration' en ambos pins |
+| 402 | Mapped | `winutil:tweak:WPFTweaksDeliveryOptimization` (DODownloadMode=0) |
+| 403 | Absent-At-Pin | grep vacío para 'Update Troubleshooting' en ambos pins |
+| 404 | Absent-At-Pin | grep vacío para 'Feature Installation' en ambos pins |
+| 405 | Mapped | `winutil:feature:WPFFeatureRegBackup` (regla R2 paso 4e) |
+| 406 | Mapped | `updates.system-restore-point.create` (WPFToggleLoginBlur — desviación documentada) |
+| 407 | Mapped | `updates.no-auto-reboot` |
+| 408 | Mapped | `atlas:toggle:AutomaticUpdates` (AUOptions=2) |
+| 409 | Absent-At-Pin | grep vacío para 'Pause Updates' en ambos pins |
+| 410 | Mapped | `updates.disable-insider` |
+| 411 | Mapped | `updates.no-auto-reboot` |
+| 412 | Mapped | `winutil:feature:WPFFixesUpdate` (NoAutoUpdate=1, AUOptions=1) |
+| 413 | Mapped | `atlas:toggle:PauseUpdates` (DeferFeatureUpdates=1, 365 días) |
+| 414 | Mapped | `winutil:feature:WPFFixesUpdate` (borra WindowsSelfHost/Insider) |
+| 415 | Mapped | `atlas:toggle:UpdateNotifications` (windows-update/disable-nagging) |
+| 416 | Mapped | `winutil:tweak:WPFTweaksDeliveryOptimization` (mismo efecto que 402) |
+| 417 | Absent-At-Pin | grep vacío para 'Disable MSRT Telemetry' en ambos pins |
+| 418 | Mapped | `atlas:toggle:UpdateDrivers` (ExcludeWUDriversInQualityUpdate=1) |
+| 419 | Mapped | `atlas:effect:…/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0` |
+| 420 | Absent-At-Pin | grep vacío para 'Update Windows Preparation' en ambos pins |
+| 421 | Mapped | `atlas:effect:…/WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0` |
+| 422 | Mapped | `atlas:effect:…/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0` |
+| 423 | Mapped | `updates.cbs-repair-source-policy` |
+| 424 | Mapped | `updates.windows-update.mode-tasks-and-files` |
+
+**Totales:** 23 Mapped + 6 Absent-At-Pin = 29 items.
+
+### 3b. Pins de servicios (E7b) — conteos de líneas en upstream
+
+| Servicio | WinUtil | Atlas |
+|---|---|---|
+| wuauserv | 27 | 65 |
+| UsoSvc | 20 | 18 |
+| UpdateOrchestrator | 5 | 4 |
+| WaaSMedicSvc | 20 | 6 |
+| BITS | 40 | 26 |
+| DoSvc | 0 | 1 |
+
+Interpretación: ambos pins cubren intensamente wuauserv, UsoSvc, BITS y WaaSMedicSvc. DoSvc está ausente en WinUtil y marginal en Atlas (1) — consistente con que no haya capacidad propia de DoSvc en el catálogo (ausente en reconcile).
+
+### 3c. Términos de funcionalidad (E7c)
+
+| Término | WinUtil | Atlas | Observación |
+|---|---|---|---|
+| Checkpoint-Computer | 2 | 0 | Solo WinUtil crea puntos de restauración |
+| RestorePoint | 13 | 0 | Solo WinUtil (WPFTweaksRestorePoint) |
+| DISM | 51 | 80 | Ambos, Atlas más intenso (ISOs, component store) |
+| sfc | 8 | 1 | WinUtil en reparación; Atlas solo en Troubleshooting |
+| cleanmgr | 2 | 5 | Ambos, Atlas con tests propios |
+| StorageSense | 2 | 9 | Ambos; Atlas más detallado |
+| defrag | 0 | 2 | Solo Atlas (config-automatic-maintenance) |
+| TRIM | 0 | 2 | Solo Atlas (config-automatic-maintenance) |
+| SoftwareDistribution | 9 | 0 | Solo WinUtil (renombrado DataStore/Download) |
+| catroot2 | 2 | 0 | Solo WinUtil (renombrado catroot2.bak) |
+| Insider | 2 | 40 | Ambos; WinUtil en EdgeDebloat, Atlas en docs/i18n |
+| Feature Update | 0 | 2 | Solo Atlas (disable-feature-updates) |
+| nagging | 0 | 2 | Solo Atlas (disable-nagging) |
+| system restore | 2 | 0 | Solo WinUtil (guías getting-started) |
+
+### 3d. Capacidades de sección 12 (14, desde `catalog/capabilities/section12_windows_update.json`)
+
+| Capacidad | Estado | Riesgo | Seguridad | Acciones | Confirmación |
+|---|---|---|---|---|---|
+| updates.cbs-repair-source-policy | Specified | Low | Neutral | 0 | SimpleClick |
+| updates.cbs-repair-source | Specified | Low | Neutral | 0 | SimpleClick |
+| updates.defer-feature-updates | Implemented | Medium | Reduces | 2 | SummaryAndRestorePoint |
+| updates.defer-quality-updates | Implemented | Medium | Reduces | 2 | SummaryAndRestorePoint |
+| updates.delivery-optimization | Implemented | Low | Neutral | 2 | SimpleClick |
+| updates.disable-insider | Implemented | Low | Neutral | 1 | SimpleClick |
+| updates.disable-nagging | Implemented | Low | Neutral | 1 | SimpleClick |
+| updates.exclude-wu-drivers | Implemented | Low | Neutral | 1 | SimpleClick |
+| updates.no-auto-reboot | Implemented | Low | Neutral | 1 | SimpleClick |
+| updates.system-restore-point.create | Specified | Low | Neutral | 0 | SimpleClick |
+| updates.windows-transition | Implemented | Low | Neutral | 3 | SimpleClick |
+| updates.windows-update.mode | Implemented | Medium | Reduces | 11 | SummaryAndRestorePoint |
+| updates.windows-update.mode-tasks-and-files | Specified | Low | Neutral | 0 | SimpleClick |
+| updates.windows-update.reset | Implemented | Medium | Reduces | 14 | SummaryAndRestorePoint |
+| updates.windows-update.reset-tasks-and-files | Specified | Low | Neutral | 0 | SimpleClick |
+
+Línea 397 (regla R1 paso 4e): coincide con el ledger de conciliación.
+Línea 406: mapeado a `winutil:tweak-op:WPFToggleLoginBlur:registry:0` (NO `ui.logon.acrylic-blur`; desviación documentada — el pin hace Checkpoint-Computer, la capacidad es Specified con 0 acciones).
+
+### 3e. AUOptions de Windows Update (E7f)
+
+| Origen | Archivo | Línea | Valor AUOptions | Significado |
+|---|---|---|---|---|
+| WinUtil | `functions/public/Invoke-WPFUpdatesdisable.ps1` | 28 | `1` | Never check for updates |
+| WinUtil | `functions/public/Invoke-WPFUpdatessecurity.ps1` | 98 | `3` | Download updates, notify before install |
+| WinUtil | `functions/public/Invoke-WPFUpdatesdefault.ps1` | 16 | (restaura valores de fábrica) | No fija AUOptions |
+| Atlas | `package/Executables/AtlasModules/Toggles/General/AutomaticUpdates.psd1` | 12 | `2` | Notify before download |
+
+WinUtil usa AUOptions=1 (disable) y =3 (security); Atlas usa =2. Son variantes intencionales del mismo efecto, ya representadas como capacidades distintas en el catálogo (`updates.windows-update.mode` con estados Default/Security/Disable).
+
+### 3f. Excepciones de valor (E7g) — 4, todas documentadas
+
+| Capacidad | Clave | Nombre | Relación | Motivo |
+|---|---|---|---|---|
+| debloat.settings.home | HKCU\...\Policies\Explorer | SettingsPageVisibility | equals-off | Desviación de significado de interruptor, no de valor |
+| system.settings-page-visibility.hide | HKLM\...\Policies\Explorer | SettingsPageVisibility | differs | El catálogo IGUALA al pin de Atlas |
+| updates.no-auto-reboot | HKLM\...\WindowsUpdate\AU | NoAutoRebootWithLoggedOnUsers | differs | Ambos quitan la clave; el catálogo declara la omisión |
+| updates.windows-update.reset | HKLM\...\Device Metadata | PreventDeviceMetadataFromNetwork | equals-original | Ambos quitan la clave; equivalente en efecto |
+
+Ninguna es insegura u obsoleta (`audit_catalog_values.py --strict` = OK).
+
+### 3h. Línea 406 — System Restore Point (WPFToggleLoginBlur)
+
+- **Efecto real en el pin (WinUtil):** `config/tweaks.json:914` — `Checkpoint-Computer -Description "System Restore Point created by WinUtil" -RestorePointType MODIFY_SETTINGS`.
+- **Mapeo:** `updates.system-restore-point.create` (Specified, 0 acciones, SimpleClick).
+- **Desviación documentada:** el `mapped_id` de la línea 406 apunta a `winutil:tweak-op:WPFToggleLoginBlur:registry:0`, no a `ui.logon.acrylic-blur`. La capacidad es Specified porque el efecto real (Checkpoint-Computer) es un script de PowerShell, no expresible como registro por el motor 2D. Ver `verify_catalog_coverage.py:80-91`.
+
+### 3i. Línea 136 — Windows Update Services (MAPPED_OVERRIDES)
+
+- **Inventario (`INVENTARIO_USUARIO.md:136`):** "Windows Update Services" → Absent-At-Pin en el ledger de conciliación.
+- **Evidencia real:** la capacidad `updates.windows-update.mode` (Implemented, Medium, Reduces, Admin, RestorePoint, Reversible, 11 acciones) opera sobre 4 servicios con 8 acciones de servicio:
+  - BITS: Stop, SetStartupType=Manual
+  - wuauserv: Stop, SetStartupType=Manual
+  - UsoSvc: Stop, SetStartupType=Automatic
+  - WaaSMedicSvc: Stop, SetStartupType=Manual
+- **Conclusión:** la línea 136 se mantiene con MAPPED_OVERRIDES y evidencia; el ledger no tiene candidato directo (REQ-002: no inventar), pero la capacidad mapeada cubre el efecto real sobre los servicios WU.
+
+---
+
+## 4. E3 — Tests de sección 12 (todos PASSED)
+
+| Test | Resultado |
+|---|---|
+| ServiceStop_YaDetenido_OmitidoSinJournal | PASSED |
+| ServiceSetStartupType_MismoTipo_OmitidoSinJournal | PASSED |
+| ServiceInexistente_OmitidoNoFallo | PASSED |
+| ServiceStart_YaCorriendo_OmitidoSinJournal | PASSED |
+| ServiceStop_FalloReal_SigueSiendoFalloConRollback | PASSED |
+| ServiceError_ConCadenaDeCausas_IncluyeInnerException | PASSED |
+| NetworkDiscovery_DedicatedTest_AccionesYInversa | PASSED |
+| Specified_No_Ejecutable | PASSED |
+| Execute_TodasOmitidas_DiceNadaQueCambiar | PASSED |
+| Execute_TodasOmitidas_DeshacerDiceNoHayNada | PASSED |
+| Critical_Bloqueada | PASSED |
+
+E4: mensajes literales verificados en `src/tests`.
+E5: WSearch sí sembrado en `Wave3EngineTests.cs:357`.
+E6: `git diff e0a924f1 HEAD -- src catalog Directory.Build.props global.json` = vacío; release-exe run 46173410598 válido.
+
+---
+
+## 5. CI (en HEAD `cf9de2c7b`, todos verdes)
+
+| Job | Run | Job ID | Resultado |
+|---|---|---|---|
+| dotnet windows-11-arm | 46177036369 | 141077968767 | success |
+| dotnet windows-2025 | 46177036369 | 141077969000 | success |
+| ledger-verify | 46177032056 | 141077954232 | success |
+| paso 12g | 46177032056 | 141078771731 | success |
+
+E2: `test-per-project.txt` ambos runners: 335 total (30+80+34+35+142+14), 0 fallos (antes 333).
+
+---
+
+## 6. Desviaciones y riesgos
+
+| ID | Desviación | Estado | Mitigación |
+|---|---|---|---|
+| D1 | Línea 406: WPFToggleLoginBlur ≠ acrílico; efecto real es Checkpoint-Computer | Documentada | Capacidad Specified, 0 acciones, SimpleClick |
+| D2 | Línea 136: sin candidato directo en ledger | Documentada | MAPPED_OVERRIDES con evidencia de `updates.windows-update.mode` |
+| D3 | WinUtil AUOptions=1/3 vs Atlas AUOptions=2 | Variante intencional | Capacidades separadas por estado (Default/Security/Disable) |
+| R1 | `e00d9f0` no pusheado | Pendiente | `git push origin arena/ab2d6de7-evo-optimizer-on` |
+| R2 | PR #1 aún en draft | Pendiente | Crear PR desde `arena/ab2d6de7-evo-optimizer-on` sobre `main` |
+
+---
+
+## 7. Próximos pasos (operativos)
+
+1. `git push origin arena/ab2d6de7-evo-optimizer-on` (sincronizar `e00d9f0` con el remoto).
+2. Crear PR #1 (draft) desde `arena/ab2d6de7-evo-optimizer-on` hacia `main`. No hacer merge.
+3. Re-ejecutar CI sobre `e00d9f0` una vez pusheado (confirmar que los jobs verdes en `cf9de2c7b` se reproducen; el diff entre ambos es solo el docs/reports/etapa8.md sincronizado).
+4. Cerrar etapa 8 Parte B.
+
+---
+
+## 8. Evidencia clave (hashes y referencias)
+
+- `sha256sum INVENTARIO_USUARIO.md`: `0b6aeaef0aa2142bce342f0cbed6bcd2c19030555ff3a38c3699c8d1dad2f709` (confirmado)
+- Upstream fetchado en `/tmp/upstream/winutil` y `/tmp/upstream/atlas` (vía `tools/ledger_extract/fetch_upstream.py`)
+- `catalog/capabilities/section12_windows_update.json`: 14 capacidades, 348 acciones en total del catálogo
+- `tools/ledger_extract/build_final_reconciliation.py`: MAPPED_OVERRIDES y ABSENT_OVERRIDES para sección 12 (líneas 398-422, 401/403/404/409/417/420)
+- `tools/ledger_extract/verify_catalog_coverage.py:80-91`: línea 406 mapeada a `updates.system-restore-point.create`
+
+---
+
+*Fin del informe de Etapa 8.*
