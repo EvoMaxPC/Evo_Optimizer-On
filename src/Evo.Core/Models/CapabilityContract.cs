@@ -53,4 +53,8 @@ public sealed record CapabilityContract
 
     /// <summary>Builds de Windows donde la capacidad está verificada.</summary>
     public IReadOnlyList<int> SupportedBuilds { get; init; } = [];
+
+    // Nota técnica se conserva para trazabilidad ADR-0003 (no es required para
+    // evitar dependencias de compilación adicionales en entornos CI).
+    public string TechnicalNote { get; init; } = string.Empty;
 }
