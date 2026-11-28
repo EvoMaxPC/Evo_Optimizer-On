@@ -494,6 +494,7 @@ public class Tests
                 Confirmation = ConfirmationType.None,
                 State = CapabilityState.Implemented,
                 SupportedBuilds = [TestBuild],
+                Variants = [Variant.Evo],
                 Actions = new List<CapabilityAction>
                 {
                     new ServiceAction
@@ -537,6 +538,7 @@ public class Tests
                 Confirmation = ConfirmationType.None,
                 State = CapabilityState.Implemented,
                 SupportedBuilds = [TestBuild],
+                Variants = [Variant.Evo],
                 Actions = new List<CapabilityAction>
                 {
                     new ServiceAction
