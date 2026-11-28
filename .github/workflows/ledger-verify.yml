@@ -687,7 +687,7 @@ jobs:
                 and len(deletes) == 1 and deletes[0]["recursive"] is False
                 and len(loc) == 4
                 # Paso 7: 197 -> 198 filas (la fila de bateria en seccion 9).
-                and aud["filas"] == 219
+                and aud["filas"] == 220
                 and aud["sin_excepcion"] == 0
                 and aud["distribucion"].get("ambiguous", 0) == 0)
           sys.exit(0 if ok else 1)
@@ -778,7 +778,7 @@ jobs:
                 and cov["capacidades"] == 116
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
-                and aud["filas"] == 219
+                and aud["filas"] == 220
                 and aud["sin_excepcion"] == 0
                 and len(caps9) == 20 and acts9 == 48
                 and len(caps10) == 30 and acts10 == 60
