@@ -89,6 +89,5 @@ public sealed record CapabilityDefinition
         ConflictsWith = ConflictsWith,
         DependsOn = DependsOn,
         SupportedBuilds = SupportedBuilds,
-        TechnicalNote = TechnicalNote,
     };
 }
