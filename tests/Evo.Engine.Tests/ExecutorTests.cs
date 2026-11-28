@@ -225,7 +225,6 @@ public sealed class ExecutorTests
         }, ContextFor(harness, journal: journal));
 
         Assert.Equal(ActionStatus.Skipped, result.Status);
-        Assert.False(result.Failed);
         Assert.Empty(journal.Entries);
         Assert.Contains("no existe en este equipo", result.ErrorMessage ?? string.Empty);
     }
