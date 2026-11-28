@@ -273,7 +273,7 @@ public sealed class ExecutorTests
 
         Assert.Equal(ActionStatus.Failed, result.Status);
         Assert.Contains("No se pudo aplicar 'Stop' sobre 'DiagTrack'", result.ErrorMessage);
-        Assert.Contains("causa:", result.ErrorMessage);
+        Assert.Contains("No se pudo detener el servicio 'DiagTrack'", result.ErrorMessage);
     }
 
     // ---------------- A5: Test dedicado services.atlas.networkdiscovery ----------------
