@@ -326,7 +326,7 @@ winutil:feature:WPFFeatureslegacymedia	winutil	Legacy Media Components (WMP, Dir
 winutil:feature:WPFFeaturewsl	winutil	Windows Subsystem for Linux (WSL) - Enable	16	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFixesNTPPool	winutil	NTP Server - Enable	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFixesNetwork	winutil	Network - Reset	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFFixesUpdate	winutil	Windows Update - Reset	12	item-name-rule	services.winutil.windows-update-reset	covered	cubierta por services.winutil.windows-update-reset (ledger_refs de su provenance)
+winutil:feature:WPFFixesUpdate	winutil	Windows Update - Reset	12	item-name-rule	updates.disable-insider	covered	cubierta por updates.disable-insider (ledger_refs de su provenance)
 winutil:feature:WPFFixesWinget	winutil	WinGet - Reinstall	16	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelAutologin	winutil	AutoLogon - Run	8	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelComputer	winutil	Computer Management		none		pending	ninguna capacidad del catalogo la cita todavia
@@ -398,7 +398,7 @@ winutil:tweak:WPFTweaksBlockAdobeNet	winutil	Adobe URL Block List - Enable	2	ite
 winutil:tweak:WPFTweaksBraveDebloat	winutil	Brave Browser - Debloat	2	item-name-rule	privacy.browser.brave-debloat	covered	cubierta por privacy.browser.brave-debloat (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksConsumerFeatures	winutil	ConsumerFeatures - Disable	3	item-effect	debloat.content.delivery	covered	cubierta por debloat.content.delivery (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDeleteTempFiles	winutil	Temporary Files - Remove	1	item-effect	cleanup.temp.user	covered	cubierta por cleanup.temp.user (ledger_refs de su provenance)
-winutil:tweak:WPFTweaksDeliveryOptimization	winutil	Delivery Optimization - Disable	12	item-effect	cleanup.delivery.optimization	covered	cubierta por cleanup.delivery.optimization (ledger_refs de su provenance)
+winutil:tweak:WPFTweaksDeliveryOptimization	winutil	Delivery Optimization - Disable	12	item-effect	updates.delivery-optimization	covered	cubierta por updates.delivery-optimization (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableBGapps	winutil	Background Apps - Disable	7	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFTweaksDisableBitLocker	winutil	BitLocker - Disable	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFTweaksDisableExplorerAutoDiscovery	winutil	File Explorer Automatic Folder Discovery - Disable	10	item-name-rule	debloat.explorer.auto-folder-discovery	covered	cubierta por debloat.explorer.auto-folder-discovery (ledger_refs de su provenance)

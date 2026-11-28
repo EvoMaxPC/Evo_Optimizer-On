@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**104** capacidades, 76 `Implemented` y 28 `Specified`" in text
+    assert "**116** capacidades, 86 `Implemented` y 30 `Specified`" in text
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -179,12 +179,12 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     # Explorer y sistema: 3 de `explorer.home.restore` (crear la clave + 2 valores),
     # 1 `ServiceAction Stop` de WSearch y 1 `registryCreateKey` de
     # `system.network.location-wizard.disable`.
-    # Etapa 8 Parte B: +5 seccion 12 (todas Specified, 0 acciones) = 106.
-    assert total == 104
+    # Etapa 8 Parte B: +15 seccion 12 (10 Implemented + 5 Specified) = 116.
+    assert total == 116
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
-    assert actions == 310
+    assert actions == 348
 
 
 def test_la_copia_de_seguridad_lleva_registro_y_tarea() -> None:
@@ -274,10 +274,11 @@ def test_la_auditoria_incluye_el_borrado_de_clave_con_su_fuente() -> None:
     assert report["ok"] is True
     assert report["sin_excepcion"] == 0
     assert report["distribucion"].get("ambiguous", 0) == 0
-    assert report["excepciones"] == 2
+    assert report["excepciones"] == 4
     # 194 del paso 10 + la fila del DeleteKey de Inicio (195) + los dos valores
-    # de explorer.home.restore (197) + la fila de bateria seccion 9 (198).
-    assert report["filas"] == 198
+    # de explorer.home.restore (197) + la fila de bateria seccion 9 (198)
+    # + 21 acciones de registro de la seccion 12 (etapa 8) = 219.
+    assert report["filas"] == 220
     assert report["por_seccion"]["9"] == 34
     assert report["por_seccion"]["10"] == 59
 
@@ -298,15 +299,13 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     assert report["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12"]
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
-    # Etapa 8 Parte B: sec 12 añade 5 Mapped, así que 99 -> 104.
-    assert report["lineas_mapped_1_3"] == 104
-    assert report["cubiertas"] == 104
+    # Etapa 8 Parte B: sec 12 pasa de 5 a 20 Mapped, así que 104 -> 119.
+    assert report["lineas_mapped_1_3"] == 119
+    assert report["cubiertas"] == 119
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
-    # Paso 12: 86 -> 88 capacidades (la cobertura sigue 85/85, no cambian las
-    # líneas Mapped del inventario).
-    # Etapa 8 Parte B: +5 seccion 12 = 106.
-    assert report["capacidades"] == 104
+    # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +15 seccion 12 = 116.
+    assert report["capacidades"] == 116
     for section in ("1", "2", "3", "9", "10"):
         assert report["por_seccion"][section]["huecos"] == 0, section
 
@@ -329,8 +328,8 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     text = RANGES.read_text(encoding="utf-8")
     # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
     # acción equivalente en el motor).
-    # Etapa 8 Parte B: +3 seccion 12 (todas Specified) = 104 capacidades, 76 Implemented y 28 Specified.
-    assert "**104** capacidades, 76 `Implemented` y 28 `Specified`" in text
+    # Etapa 8 Parte B: +15 seccion 12 (10 Implemented + 5 Specified) = 116 capacidades, 86 Implemented y 30 Specified.
+    assert "**116** capacidades, 86 `Implemented` y 30 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan

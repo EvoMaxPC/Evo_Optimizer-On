@@ -233,7 +233,7 @@ def test_la_auditoria_de_valores_no_tiene_ninguna_fila_ambigua() -> None:
     assert result.returncode == 0
     assert report["sin_excepcion"] == 0
     assert report["distribucion"].get("ambiguous", 0) == 0
-    assert report["distribucion"].get("differs", 0) == 1   # declarada con excepción
+    assert report["distribucion"].get("differs", 0) == 2   # 2 declaradas con excepción (no-auto-reboot, windows-update.reset)
     rows = [r for r in read_tsv(AUDIT) if r["capability_id"].startswith("system.")]
     assert len(rows) == 34
     assert {r["relation"] for r in rows} <= {
@@ -243,7 +243,9 @@ def test_la_auditoria_de_valores_no_tiene_ninguna_fila_ambigua() -> None:
 def test_la_desviacion_de_settings_page_visibility_esta_declarada() -> None:
     deviations = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["deviations"]
     by_cap = {d["capability_id"]: d for d in deviations}
-    assert set(by_cap) == {"debloat.settings.home", "system.settings-page-visibility.hide"}
+    assert set(by_cap) == {
+        "debloat.settings.home", "system.settings-page-visibility.hide",
+        "updates.no-auto-reboot", "updates.windows-update.reset"}
     dev = by_cap["system.settings-page-visibility.hide"]
     assert dev["relation"] == "differs"
     assert dev["deviation_kind"] == "value"
@@ -262,9 +264,8 @@ def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
                                          "huecos": 0}
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
-    # Paso 12: 86 -> 88 capacidades; paso 7: +12 seccion 4 +1 bateria seccion 9 = 101.
-    # Etapa 8 Parte B: +5 seccion 12 = 106.
-    assert report["capacidades"] == 104
+    # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +15 seccion 12 = 116.
+    assert report["capacidades"] == 116
 
 
 def test_las_correcciones_medidas_del_paso_10_estan_en_el_ledger() -> None:
@@ -322,8 +323,8 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     ranges = RANGES.read_text(encoding="utf-8")
     # 12h: 88 capacidades (69 Implemented / 19 Specified; ntp-servers pasa a
     # Specified por R1: w32tm sin acción equivalente en el motor).
-    # Etapa 8 Parte B: +3 seccion 12 (todas Specified) = 104 capacidades, 76 Implemented y 28 Specified.
-    assert "**104** capacidades, 76 `Implemented` y 28 `Specified`" in ranges
+    # Etapa 8 Parte B: +15 seccion 12 (10 Implemented + 5 Specified) = 116 capacidades.
+    assert "**116** capacidades, 86 `Implemented` y 30 `Specified`" in ranges
     assert "`system.hibernation.hide`" in ranges
 
 

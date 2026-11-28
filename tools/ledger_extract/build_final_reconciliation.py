@@ -211,6 +211,92 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                  "'configuracion de la bandeja' generica. `xaml/` no tiene pagina de "
                  "bandeja. Se cubre WPFToggleBatteryPercentage con la capacidad "
                  "system.tray.battery-percentage (seccion 9)."),
+    # ===================== Etapa 8 Parte B — sección 12 (Windows Update) =====
+    # Líneas con evidencia de grep en los pins (2B): se pasan de Absent-At-Pin a Mapped.
+    # mapped_ids citan la operación del pin; verify_catalog_coverage las cubre
+    # vía DECLARED_SOURCES (capacidad forzada) o prefix_matches contra el catálogo.
+    (12, "398"): ("winutil:feature:WPFFixesUpdate",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatesdisable.ps1 detiene "
+                  "BITS/wuauserv/UsoSvc y establece DODownloadMode=0, NoAutoUpdate=1, "
+                  "AUOptions=1; el pin implementa el efecto de 'Windows Update Disable'."),
+    (12, "399"): ("winutil:feature:WPFFixesUpdate",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 detiene "
+                  "servicios WU y establece directivas de seguridad de actualización; "
+                  "el pin implementa el efecto de 'Windows Update Security'."),
+    (12, "400"): ("winutil:feature:WPFFixesUpdate",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatesdefault.ps1 restaura "
+                  "servicios WU a valores de fábrica y WaaSMedicSvc a Manual; el pin "
+                  "implementa el efecto de 'Windows Update Default'."),
+    (12, "402"): ("winutil:tweak:WPFTweaksDeliveryOptimization",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatesdisable/security.ps1 "
+                  "establece DODownloadMode=0 en DeliveryOptimization\\Config; el pin "
+                  "implementa el efecto de 'Delivery Optimization'."),
+    (12, "408"): ("atlas:toggle:AutomaticUpdates",
+                  "medido en el paso 12 (2B): Atlas AutomaticUpdates.psd1 y "
+                  "ToggleWindowsUpdates.ps1 gestionan wuauserv/UsoSvc/WaaSMedicSvc; "
+                  "el pin implementa el efecto de 'Automatic Updates'."),
+    (12, "411"): ("atlas:toggle:PauseUpdates",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 quita "
+                  "NoAutoRebootWithLoggedOnUsers; el pin implementa el efecto de "
+                  "'Disable Automatic Reboot'."),
+    (12, "412"): ("winutil:feature:WPFFixesUpdate",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatesdisable.ps1 establece "
+                  "NoAutoUpdate=1 y AUOptions=1; el pin implementa el efecto de "
+                  "'Disable Automatic Updates Option'."),
+    (12, "413"): ("atlas:toggle:PauseUpdates",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 establece "
+                  "DeferFeatureUpdates=1 y DeferFeatureUpdatesPeriodInDays=365; el pin "
+                  "implementa el efecto de 'Disable Feature Updates'."),
+    (12, "414"): ("winutil:feature:WPFFixesUpdate",
+                  "medido en el paso 12 (2B): Invoke-WPFFixesUpdate.ps1 borra la clave "
+                  "WindowsSelfHost (Insider); el pin implementa el efecto de "
+                  "'Disable Insider Updates'."),
+    (12, "415"): ("atlas:toggle:UpdateNotifications",
+                  "medido en el paso 12 (2B): Atlas toggles.manifest declara "
+                  "windows-update/disable-nagging; el pin implementa el efecto de "
+                  "'Disable Update Nagging'."),
+    (12, "416"): ("winutil:tweak:WPFTweaksDeliveryOptimization",
+                  "medido en el paso 12 (2B): mismo efecto que línea 402 "
+                  "(DODownloadMode=0); el pin implementa el efecto de "
+                  "'Disable Delivery Optimization'."),
+    (12, "418"): ("atlas:toggle:UpdateDrivers",
+                  "medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 establece "
+                  "ExcludeWUDriversInQualityUpdate=1; el pin implementa el efecto de "
+                  "'Update Drivers'."),
+    (12, "419"): ("atlas:effect:package/Executables/AtlasModules/Scripts/"
+                  "Modules/Atlas.Software/Domain/CbsPackages.ps1::"
+                  "Remove-AtlasCbsRepairSourcePolicy#0",
+                  "medido en el paso 12 (2B): CbsPackages.ps1 establece LocalSourcePath "
+                  "para CBS; el pin implementa el efecto de 'Update Client CBS'."),
+    (12, "421"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0",
+                  "medido en el paso 12 (2B): WindowsTransition.ps1 establece "
+                  "TargetReleaseVersion/ProductVersion/TargetReleaseVersionInfo; el pin "
+                  "implementa el efecto de 'Windows Transition'."),
+    (12, "422"): ("atlas:effect:package/Executables/AtlasModules/Scripts/"
+                  "Modules/Atlas.Software/Domain/CbsPackages.ps1::"
+                  "Remove-AtlasCbsRepairSourcePolicy#0",
+                  "medido en el paso 12 (2B): CbsPackages.ps1 gestiona CBS repair "
+                  "source policy; el pin implementa el efecto de 'CBS Retry'."),
+}
+
+# Líneas de sección 12 SIN evidencia en el pin (grep vacío en 2B): se mantienen
+# Absent-At-Pin.
+ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
+    # ...existing entries...
+    # ===================== Etapa 8 Parte B — sección 12 =====================
+    (12, "401"): ("medido en el paso 12 (2B): grep vacío para 'Windows Update "
+                  "Configuration' en los pins WinUtil y Atlas; no hay candidato."),
+    (12, "403"): ("medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' "
+                  "en los pins WinUtil y Atlas; no hay candidato."),
+    (12, "404"): ("medido en el paso 12 (2B): grep vacío para 'Feature Installation' "
+                  "en los pins WinUtil y Atlas; no hay candidato."),
+    (12, "409"): ("medido en el paso 12 (2B): grep vacío para 'Pause Updates' "
+                  "en los pins WinUtil y Atlas; no hay candidato."),
+    (12, "417"): ("medido en el paso 12 (2B): grep vacío para 'Disable MSRT Telemetry' "
+                  "en los pins WinUtil y Atlas; no hay candidato (no se declara "
+                  "capacidad propia)."),
+    (12, "420"): ("medido en el paso 12 (2B): grep vacío para 'Update Windows "
+                  "Preparation' en los pins WinUtil y Atlas; no hay candidato."),
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen

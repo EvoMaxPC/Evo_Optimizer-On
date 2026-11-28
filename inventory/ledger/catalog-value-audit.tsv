@@ -197,3 +197,25 @@ ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explore
 ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explorer\visualeffects	VisualFXSetting	3	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/visual-effects.psd1:13	3			equals-apply
 ui.visual-effects.minimal	HKCU	software\microsoft\windows\dwm	AlwaysHibernateThumbnails	0	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/visual-effects.psd1:15	0			equals-apply
 ui.visual-effects.minimal	HKCU	software\microsoft\windows\dwm	EnableAeroPeek	0	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/visual-effects.psd1:14	0			equals-apply
+updates.defer-feature-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferFeatureUpdates	1						no-source
+updates.defer-feature-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferFeatureUpdatesPeriodInDays	365						no-source
+updates.defer-quality-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferQualityUpdates	1						no-source
+updates.defer-quality-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferQualityUpdatesPeriodInDays	4						no-source
+updates.delivery-optimization	HKLM	software\microsoft\windows\currentversion\deliveryoptimization\config	DODownloadMode	0						no-source
+updates.delivery-optimization	HKLM	software\policies\microsoft\windows\deliveryoptimization	DODownloadMode	0	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-delivery-optimization.psd1:5	0			equals-apply
+updates.disable-insider	HKLM	software\microsoft\windowsselfhost	(clave completa: borrado de clave)	DeleteKey						no-source
+updates.disable-nagging	HKLM	software\microsoft\windows\currentversion\windowsupdate\ux\settings	IsUxOptIn	0						no-source
+updates.exclude-wu-drivers	HKLM	software\policies\microsoft\windows\windowsupdate	ExcludeWUDriversInQualityUpdate	1						no-source
+updates.no-auto-reboot	HKLM	software\policies\microsoft\windows\windowsupdate\au	NoAutoRebootWithLoggedOnUsers	<RemoveEntry>	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:11	1			differs
+updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	ProductVersion	Windows 11						no-source
+updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	TargetReleaseVersion	1	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-feature-updates.psd1:7	1			equals-apply
+updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	TargetReleaseVersionInfo	22H2						no-source
+updates.windows-update.mode	HKLM	software\policies\microsoft\windows\windowsupdate	DisableWindowsUpdateAccess	1						no-source
+updates.windows-update.mode	HKLM	software\policies\microsoft\windows\windowsupdate\au	AUOptions	2	atlas-toggle	atlas@ec3c4058:package/Executables/AtlasModules/Toggles/General/AutomaticUpdates.psd1:Disable	2			equals-apply
+updates.windows-update.mode	HKLM	software\policies\microsoft\windows\windowsupdate\au	NoAutoUpdate	1						no-source
+updates.windows-update.reset	HKLM	software\microsoft\windows\currentversion\windowsupdate	AccountDomainSid	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\microsoft\windows\currentversion\windowsupdate	PingID	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\microsoft\windows\currentversion\windowsupdate	SusClientId	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\policies\microsoft\windows\device metadata	PreventDeviceMetadataFromNetwork	<RemoveEntry>	winutil	winutil:tweak-op:WPFTweaksPreventDeviceMetadataFromNetwork:registry:0	1	<RemoveEntry>	none	equals-original
+updates.windows-update.reset	HKLM	software\policies\microsoft\windows\windowsupdate	ExcludeWUDriversInQualityUpdate	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\policies\microsoft\windows\windowsupdate\au	(clave completa: borrado de clave)	DeleteKey						no-source

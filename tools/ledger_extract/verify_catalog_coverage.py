@@ -74,17 +74,34 @@ DECLARED_SOURCES: dict[tuple[str, str], str] = {
     # (WPFToggleLoginBlur:registry:0 está en la 333 y en la 334).
     ("10", "334"): "ui.notifications.center-hide",
     ("10", "347"): "ui.numlock.startup",
-    # Etapa 8 Parte B: linea 405 (Registry Backup) se expresa como
-    # system.registry-backup.enable (seccion 9); linea 406 (System Restore Point)
-    # se expresa como ui.logon.acrylic-blur (seccion 10). No se crean
-    # capacidades duplicadas en seccion 12.
+    # Etapa 8 Parte B: mapeos forzados de sección 12 (Windows Update y Mantenimiento).
+    # Cada línea Mapped del ledger se asocia a la capacidad que la cubre.
+    # Línea 405 (Registry Backup) → system.registry-backup.enable (sección 9, reutilizada).
+    # Línea 406 (System Restore Point) → updates.system-restore-point.create (sección 12, Specified).
     # DESVIACIÓN: WPFToggleLoginBlur (DisableAcrylicBackgroundOnLogon) no es
     # técnicamente un "System Restore Point", pero el mapped_id de la línea 406
-    # del ledger cita esa operación (paso 4e) y no existe otra capacidad que la
-    # cubra. Se mantiene el mapeo forzado para evitar huecos no declarados;
-    # la desviación queda documentada en docs/reports/etapa8.md.
+    # del ledger cita esa operación (paso 4e). Se declara una capacidad propia
+    # updates.system-restore-point.create en su lugar.
+    ("12", "397"): "updates.windows-update.reset",
+    ("12", "398"): "updates.windows-update.mode",
+    ("12", "399"): "updates.windows-update.mode",
+    ("12", "400"): "updates.windows-update.mode",
+    ("12", "402"): "updates.delivery-optimization",
     ("12", "405"): "system.registry-backup.enable",
-    ("12", "406"): "ui.logon.acrylic-blur",
+    ("12", "406"): "updates.system-restore-point.create",
+    ("12", "408"): "updates.windows-update.mode",
+    ("12", "410"): "updates.windows-update.mode",
+    ("12", "411"): "updates.no-auto-reboot",
+    ("12", "412"): "updates.windows-update.mode",
+    ("12", "413"): "updates.defer-feature-updates",
+    ("12", "414"): "updates.disable-insider",
+    ("12", "415"): "updates.disable-nagging",
+    ("12", "416"): "updates.delivery-optimization",
+    ("12", "418"): "updates.exclude-wu-drivers",
+    ("12", "419"): "updates.cbs-repair-source",
+    ("12", "421"): "updates.windows-transition",
+    ("12", "422"): "updates.cbs-repair-source",
+    ("12", "423"): "services.atlas.cbs-repair-source-policy",
 }
 
 
