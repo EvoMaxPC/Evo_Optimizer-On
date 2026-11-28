@@ -329,7 +329,7 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     text = RANGES.read_text(encoding="utf-8")
     # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
     # acción equivalente en el motor).
-    # Etapa 8 Parte B: +5 seccion 12 (todas Specified) = 106 capacidades, 76 Implemented y 30 Specified.
+    # Etapa 8 Parte B: +3 seccion 12 (todas Specified) = 104 capacidades, 76 Implemented y 28 Specified.
     assert "**104** capacidades, 76 `Implemented` y 28 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")

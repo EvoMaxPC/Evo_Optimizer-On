@@ -322,7 +322,7 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     ranges = RANGES.read_text(encoding="utf-8")
     # 12h: 88 capacidades (69 Implemented / 19 Specified; ntp-servers pasa a
     # Specified por R1: w32tm sin acción equivalente en el motor).
-    # Etapa 8 Parte B: +5 seccion 12 (todas Specified) = 106 capacidades, 76 Implemented y 30 Specified.
+    # Etapa 8 Parte B: +3 seccion 12 (todas Specified) = 104 capacidades, 76 Implemented y 28 Specified.
     assert "**104** capacidades, 76 `Implemented` y 28 `Specified`" in ranges
     assert "`system.hibernation.hide`" in ranges
 

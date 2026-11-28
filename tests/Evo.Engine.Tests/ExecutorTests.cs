@@ -136,6 +136,191 @@ public sealed class ExecutorTests
         Assert.Equal(ServiceStartupType.Manual, harness.Services.GetStartupType("TextInput"));
     }
 
+    // ---------------- A1: Idempotencia (Stop/StartupType/Start) ----------------
+
+    /// <summary>A1.1: Stop sobre servicio ya detenido → Omitido, sin journal, sin mutación.</summary>
+    [Fact]
+    public async Task ServiceStop_YaDetenido_OmitidoSinJournal()
+    {
+        var harness = TestHarness.Create();
+        harness.Services.Seed("DiagTrack", ServiceStatus.Stopped, ServiceStartupType.Automatic);
+        var executor = new ServiceActionExecutor();
+        var journal = new UndoJournal();
+
+        var result = await executor.ExecuteAsync(new ServiceAction
+        {
+            Order = 1,
+            Description = "detener",
+            ServiceName = "DiagTrack",
+            Operation = ServiceOperation.Stop,
+        }, ContextFor(harness, journal: journal));
+
+        Assert.Equal(ActionStatus.Skipped, result.Status);
+        Assert.Empty(journal.Entries);
+        Assert.Equal(0, harness.Services.MutationCount);
+        Assert.Contains("ya estaba detenido", result.ErrorMessage ?? string.Empty);
+    }
+
+    /// <summary>A1.2: SetStartupType al mismo tipo → Omitido, sin journal, sin mutación.</summary>
+    [Fact]
+    public async Task ServiceSetStartupType_MismoTipo_OmitidoSinJournal()
+    {
+        var harness = TestHarness.Create();
+        harness.Services.Seed("DiagTrack", ServiceStatus.Running, ServiceStartupType.Automatic);
+        var executor = new ServiceActionExecutor();
+        var journal = new UndoJournal();
+
+        var result = await executor.ExecuteAsync(new ServiceAction
+        {
+            Order = 1,
+            Description = "arranque",
+            ServiceName = "DiagTrack",
+            Operation = ServiceOperation.SetStartupType,
+            StartupType = "Automatic",
+        }, ContextFor(harness, journal: journal));
+
+        Assert.Equal(ActionStatus.Skipped, result.Status);
+        Assert.Empty(journal.Entries);
+        Assert.Equal(0, harness.Services.MutationCount);
+        Assert.Contains("ya tiene el tipo de inicio", result.ErrorMessage ?? string.Empty);
+    }
+
+    /// <summary>A1.3: Start sobre servicio ya corriendo → Omitido, sin journal, sin mutación.</summary>
+    [Fact]
+    public async Task ServiceStart_YaCorriendo_OmitidoSinJournal()
+    {
+        var harness = TestHarness.Create();
+        harness.Services.Seed("DiagTrack", ServiceStatus.Running, ServiceStartupType.Automatic);
+        var executor = new ServiceActionExecutor();
+        var journal = new UndoJournal();
+
+        var result = await executor.ExecuteAsync(new ServiceAction
+        {
+            Order = 1,
+            Description = "iniciar",
+            ServiceName = "DiagTrack",
+            Operation = ServiceOperation.Start,
+        }, ContextFor(harness, journal: journal));
+
+        Assert.Equal(ActionStatus.Skipped, result.Status);
+        Assert.Empty(journal.Entries);
+        Assert.Equal(0, harness.Services.MutationCount);
+        Assert.Contains("ya está en ejecución", result.ErrorMessage ?? string.Empty);
+    }
+
+    /// <summary>A1.4: Servicio inexistente → Omitido, no Fallo.</summary>
+    [Fact]
+    public async Task ServiceInexistente_OmitidoNoFallo()
+    {
+        var harness = TestHarness.Create();
+        var executor = new ServiceActionExecutor();
+        var journal = new UndoJournal();
+
+        var result = await executor.ExecuteAsync(new ServiceAction
+        {
+            Order = 1,
+            Description = "detener",
+            ServiceName = "NoExisteSvc",
+            Operation = ServiceOperation.Stop,
+        }, ContextFor(harness, journal: journal));
+
+        Assert.Equal(ActionStatus.Skipped, result.Status);
+        Assert.False(result.Failed);
+        Assert.Empty(journal.Entries);
+        Assert.Contains("no existe en este equipo", result.ErrorMessage ?? string.Empty);
+    }
+
+    /// <summary>A1.5: Fallo real (acceso denegado) sigue siendo Fallo con rollback aislado.</summary>
+    [Fact]
+    public async Task ServiceStop_FalloReal_SigueSiendoFalloConRollback()
+    {
+        var harness = TestHarness.Create();
+        harness.Services.Seed("DiagTrack", ServiceStatus.Running, ServiceStartupType.Automatic);
+        harness.Services.FailStopWith = "DiagTrack";
+        var executor = new ServiceActionExecutor();
+        var journal = new UndoJournal();
+
+        var result = await executor.ExecuteAsync(new ServiceAction
+        {
+            Order = 1,
+            Description = "detener",
+            ServiceName = "DiagTrack",
+            Operation = ServiceOperation.Stop,
+        }, ContextFor(harness, journal: journal));
+
+        Assert.Equal(ActionStatus.Failed, result.Status);
+        Assert.Contains("No se pudo aplicar", result.ErrorMessage);
+        Assert.Empty(journal.Entries);
+    }
+
+    // ---------------- A2: Mensaje de error con cadena de causas ----------------
+
+    /// <summary>A2: El mensaje de error incluye la cadena de InnerException y el código Win32.</summary>
+    [Fact]
+    public async Task ServiceError_ConCadenaDeCausas_IncluyeInnerException()
+    {
+        var harness = TestHarness.Create();
+        harness.Services.Seed("DiagTrack", ServiceStatus.Running, ServiceStartupType.Automatic);
+        harness.Services.FailStopWith = "DiagTrack";
+        var executor = new ServiceActionExecutor();
+
+        var result = await executor.ExecuteAsync(new ServiceAction
+        {
+            Order = 1,
+            Description = "detener",
+            ServiceName = "DiagTrack",
+            Operation = ServiceOperation.Stop,
+        }, ContextFor(harness));
+
+        Assert.Equal(ActionStatus.Failed, result.Status);
+        Assert.Contains("No se pudo aplicar 'Stop' sobre 'DiagTrack'", result.ErrorMessage);
+        Assert.Contains("causa:", result.ErrorMessage);
+    }
+
+    // ---------------- A5: Test dedicado services.atlas.networkdiscovery ----------------
+
+    /// <summary>A5: services.atlas.networkdiscovery — detiene servicios de descubrimiento de red y los restaura al deshacer.</summary>
+    [Fact]
+    public async Task NetworkDiscovery_DedicatedTest_AccionesYInversa()
+    {
+        var harness = TestHarness.Create();
+        var executor = new ServiceActionExecutor();
+        var journal = new UndoJournal();
+
+        foreach (var svc in new[] { "FDResPub", "SSDPDiscovery", "upnphost" })
+        {
+            harness.Services.Seed(svc, ServiceStatus.Running, ServiceStartupType.Automatic);
+        }
+
+        var results = new List<ActionResult>();
+        foreach (var svc in new[] { "FDResPub", "SSDPDiscovery", "upnphost" })
+        {
+            var r = await executor.ExecuteAsync(new ServiceAction
+            {
+                Order = 1,
+                Description = $"detener {svc}",
+                ServiceName = svc,
+                Operation = ServiceOperation.Stop,
+            }, ContextFor(harness, journal: journal));
+            results.Add(r);
+        }
+
+        // Todas las paradas se aplicaron (services estaban corriendo)
+        Assert.All(results, r => Assert.True(r.Success));
+        Assert.Equal(3, journal.Entries.Count);
+
+        // Deshacer restaura todo
+        var report = await journal.RollbackAsync(new UndoContext(
+            harness.Registry, harness.Services, harness.Tasks, harness.Processes, harness.Commands));
+
+        Assert.True(report.Success);
+        foreach (var svc in new[] { "FDResPub", "SSDPDiscovery", "upnphost" })
+        {
+            Assert.Equal(ServiceStatus.Running, harness.Services.GetStatus(svc));
+            Assert.Equal(ServiceStartupType.Automatic, harness.Services.GetStartupType(svc));
+        }
+    }
+
     [Fact]
     public async Task TaskExecutorTogglesAndRestores()
     {
