@@ -44,7 +44,7 @@ public sealed record CapabilityContract
 
     /// <summary>Nota técnica interna (motivo R1/R3, efectos no expresables, etc.).
     /// Nunca se muestra en la UI; se conserva en el JSON y en la documentación.</summary>
-    public required string TechnicalNote { get; init; }
+    public string TechnicalNote { get; init; } = string.Empty;
 
     /// <summary>Linajes que aportan esta capacidad. Nunca vacío.</summary>
     public required IReadOnlyList<Variant> Variants { get; init; }
