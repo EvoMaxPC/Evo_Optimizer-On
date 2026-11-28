@@ -27,10 +27,10 @@ public sealed class ServiceActionExecutor : IActionExecutor
         var previousStatus = context.Services.GetStatus(serviceAction.ServiceName);
         var previousStartup = context.Services.GetStartupType(serviceAction.ServiceName);
 
-        string? target;
-        bool startupChanged;
-        bool statusChanged;
-        bool omitido;
+        string? target = null;
+        bool startupChanged = false;
+        bool statusChanged = false;
+        bool omitido = false;
         string omitidoReason = string.Empty;
         try
         {
