@@ -1,7 +1,7 @@
 # Etapa 8 — Cierre (evidencia literal)
 
 **Rama:** `arena/ab2d6de7-evo-optimizer-on` (over `main` @ `402af19`)
-**HEAD actual:** `8780e279418df5a922e83b5ca0ac7e4c69af005c`
+**HEAD actual:** `21c35b36624d5ab19abb30918bff066c02dbdd51`
 **PR #1:** https://github.com/EvoMaxPC/Evo_Optimizer-On/pull/1 (headRefOid=`8780e27`, isDraft=true, mergedAt=null — **no se hace merge**)
 
 ---
