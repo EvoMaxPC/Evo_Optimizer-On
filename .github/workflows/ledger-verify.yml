@@ -580,7 +580,7 @@ jobs:
           # Secciones terminadas: [1, 2, 3, 4, 9, 10, 12]. Seccion 9: 31 lineas mapped
           # (278 ahora Mapped con WPFToggleBatteryPercentage).
           ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
-                and cov["capacidades"] == 129
+                and cov["capacidades"] == 135
                 and sec9["lineas_mapped"] == 31
                 and sec9["cubiertas"] == 31
                 and sec9["huecos"] == 0
@@ -670,7 +670,7 @@ jobs:
           ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
                 # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +12 seccion 12 = 116. (+12 seccion 4, +1 bateria seccion 9).
                 # Seccion 9: 20 caps / 48 acciones (+1 bateria). Specified: 6 (lista cerrada).
-                and cov["capacidades"] == 129
+                and cov["capacidades"] == 135
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
                 and len(caps9) == 20 and acts9 == 48
@@ -898,8 +898,8 @@ jobs:
           r1 = json.load(open("ci-out/paso12g-r1.json", encoding="utf-8"))
           print("R1:", r1["capacidades"], "caps | Implemented", r1["implemented"],
                 "| Specified", r1["specified"], "| violaciones", r1["violaciones_r1"])
-          sys.exit(0 if (r1["capacidades"] == 129 and r1["violaciones_r1"] == []
-                         and r1["implemented"] + r1["specified"] == 129) else 1)
+          sys.exit(0 if (r1["capacidades"] == 135 and r1["violaciones_r1"] == []
+                         and r1["implemented"] + r1["specified"] == 135) else 1)
           PYEOF
 
       - name: G3 - estados de toggles y estados contrarios (T3)
