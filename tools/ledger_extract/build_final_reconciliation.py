@@ -249,10 +249,10 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 12 (2B): Atlas AutomaticUpdates.psd1 y "
                   "ToggleWindowsUpdates.ps1 gestionan wuauserv/UsoSvc/WaaSMedicSvc; "
                   "el pin implementa el efecto de 'Automatic Updates'."),
-    (12, "411"): ("atlas:toggle:PauseUpdates",
-                  "medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 quita "
-                  "NoAutoRebootWithLoggedOnUsers; el pin implementa el efecto de "
-                  "'Disable Automatic Reboot'."),
+    (12, "411"): ("atlas:manifest:qol/windows-update/disable-auto-reboot",
+                  "medido en el paso 12 (2B): Atlas disable-auto-reboot.psd1:11 "
+                  "establece NoAutoRebootWithLoggedOnUsers=1; el pin implementa el "
+                  "efecto de 'Disable Automatic Reboot' (no PauseUpdates)."),
     (12, "412"): ("winutil:feature:WPFFixesUpdate",
                   "medido en el paso 12 (2B): Invoke-WPFUpdatesdisable.ps1 establece "
                   "NoAutoUpdate=1 y AUOptions=1; el pin implementa el efecto de "
@@ -291,6 +291,22 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "Remove-AtlasCbsRepairSourcePolicy#0",
                   "medido en el paso 12 (2B): CbsPackages.ps1 gestiona CBS repair "
                   "source policy; el pin implementa el efecto de 'CBS Retry'."),
+    (12, "404"): ("winutil:feature:WPFFeatureInstall",
+                   "medido en el paso 12 (2B): winutil config/feature.json WPFFeatureInstall "
+                   "e Invoke-WinUtilFeatureInstall.ps1 instalan características de Windows; "
+                   "el pin implementa el efecto de 'Feature Installation'."),
+    (12, "409"): ("atlas:toggle:PauseUpdates",
+                  "medido en el paso 12 (2B): atlas update_access.rs declara const "
+                  "PAUSE_UPDATES y escribe valores pause.*; el pin implementa el efecto de "
+                  "'Pause Updates'."),
+    (12, "417"): ("atlas:manifest:qol/windows-update/disable-msrt-telemetry",
+                  "medido en el paso 12 (2B): atlas disable-msrt-telemetry.psd1:6 establece "
+                  "DontReportInfectionInformation=1; el pin implementa el efecto de "
+                  "'Disable MSRT Telemetry'."),
+    (12, "420"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0",
+                  "medido en el paso 12 (2B): preparation.rs:806 crea la entrada de ejecución "
+                  "AtlasWindowsPreparation y el mutex Global\\AtlasOS.WindowsPreparation; el pin "
+                  "implementa el efecto de 'Update Windows Preparation'."),
 }
 
 # Líneas de sección 12 SIN evidencia en el pin (grep vacío en 2B): se mantienen

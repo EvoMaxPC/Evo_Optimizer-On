@@ -594,6 +594,87 @@ def build() -> dict:
     ]
     capabilities.append(c)
 
+    # ---- updates.pause-updates (línea 409)
+    c = _implemented(
+        id_="updates.pause-updates",
+        name="Pausar actualizaciones de Windows",
+        desc="Establece los valores de pausa de Windows Update (PausedFeatureStatus, "
+             "PauseFeatureUpdatesStartTime/EndTime, PauseQualityUpdatesStartTime/EndTime, "
+             "PauseUpdatesStartTime/ExpiryTime) para suspender la búsqueda e instalación "
+             "de actualizaciones. Reversible.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/catalog.json "
+                f"(PauseUpdates)",
+        ledger_ref="atlas:toggle:PauseUpdates",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 409 inventario sección 12: Pause Updates. "
+            "Efecto expresible como registro (Set-ItemProperty en pausa.*) vía "
+            "update_access.rs:64 y WindowsTransition.ps1:66-70."
+        ),
+        provenance_extra="Línea 409 inventario sección 12.",
+    )
+    c["actions"] = [
+        _registry_action(1, "PausedFeatureStatus=1",
+                         "LocalMachine",
+                         r"SOFTWARE\Microsoft\Windows\WindowsUpdate\UX\Settings",
+                         "PausedFeatureStatus", "Set", "1"),
+        _registry_action(2, "PauseFeatureUpdatesStartTime",
+                         "LocalMachine",
+                         r"SOFTWARE\Microsoft\Windows\WindowsUpdate\UX\Settings",
+                         "PauseFeatureUpdatesStartTime", "Set", "3000-12-31T14:03:37Z"),
+        _registry_action(3, "PauseQualityUpdatesStartTime",
+                         "LocalMachine",
+                         r"SOFTWARE\Microsoft\Windows\WindowsUpdate\UX\Settings",
+                         "PauseQualityUpdatesStartTime", "Set", "3000-12-31T14:03:37Z"),
+    ]
+    capabilities.append(c)
+
+    # ---- updates.msrt-telemetry.disable (línea 417)
+    c = _implemented(
+        id_="updates.msrt-telemetry.disable",
+        name="Desactivar telemetría de MSRT",
+        desc="Establece DontReportInfectionInformation=1, HeartbeatTrackingIndex=0 y "
+             "SpyNetReportingLocation vacío para detener el informe de infección y el "
+             "latido del MSRT a Microsoft. Reversible.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/qol/"
+                f"windows-update/disable-msrt-telemetry.psd1",
+        ledger_ref="atlas:manifest:qol/windows-update/disable-msrt-telemetry",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 417 inventario sección 12: Disable MSRT Telemetry. "
+            "Efecto expresible como registro (Set-ItemProperty/DeleteItemValue) vía "
+            "disable-msrt-telemetry.psd1:6-8."
+        ),
+        provenance_extra="Línea 417 inventario sección 12.",
+    )
+    c["actions"] = [
+        _registry_action(1, "DontReportInfectionInformation=1",
+                         "LocalMachine",
+                         r"SOFTWARE\Policies\Microsoft\MRT",
+                         "DontReportInfectionInformation", "Set", "1"),
+        _registry_action(2, "HeartbeatTrackingIndex=0",
+                         "LocalMachine",
+                         r"SOFTWARE\Microsoft\RemovalTools\MpGears",
+                         "HeartbeatTrackingIndex", "Set", "0"),
+        _registry_action(3, "SpyNetReportingLocation vacío (MultiString)",
+                         "LocalMachine",
+                         r"SOFTWARE\Microsoft\RemovalTools\MpGears",
+                         "SpyNetReportingLocation", "Set", "", "MultiString"),
+    ]
+    capabilities.append(c)
+
     # =====================================================================
     # Capacidades Specified (efectos NO expresibles por el motor)
     # =====================================================================
@@ -747,6 +828,63 @@ def build() -> dict:
             "con el ledger de conciliación. Capacidad preexistente de la Etapa 8."
         ),
         provenance_extra="Línea 423 inventario sección 12.",
+    )
+    capabilities.append(c)
+
+    # ---- updates.feature-install (línea 404)
+    c = _specified(
+        id_="updates.feature-install",
+        name="Instalar características de Windows",
+        desc="Instala características y componentes opcionales de Windows (DISM / "
+             "opcionales). El pin usa Invoke-WinUtilFeatureInstall.ps1 y "
+             "Invoke-WPFFeatureInstall.ps1 (config/feature.json WPFFeatureInstall). "
+             "Motivo R1: la instalación de características es una operación de "
+             "comando/DISM no expresable por el motor 2D. Queda especificada.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json "
+                f"(WPFFeatureInstall, Invoke-WinUtilFeatureInstall)",
+        ledger_ref="winutil:feature:WPFFeatureInstall",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "WinUtil"],
+        technical_note=(
+            "Línea 404 inventario sección 12: Feature Installation. "
+            "Efecto NO expresable por el motor (2D): instalación de características "
+            "vía DISM/comando (Invoke-WinUtilFeatureInstall.ps1)."
+        ),
+        provenance_extra="Línea 404 inventario sección 12.",
+    )
+    capabilities.append(c)
+
+    # ---- updates.windows-preparation (línea 420)
+    c = _specified(
+        id_="updates.windows-preparation",
+        name="Preparación de actualizaciones de Windows",
+        desc="Prepara el equipo para actualizaciones de Windows: crea la entrada de "
+             "ejecución AtlasWindowsPreparation y el mutex Global\AtlasOS.WindowsPreparation. "
+             "El pin usa preparation.rs:806 y Update-Windows.ps1. Motivo R1: la creación "
+             "de entradas de ejecución y mutexes no es expresable por el motor 2D. "
+             "Queda especificada.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Preparation/"
+                f"Update-Windows.ps1",
+        ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
+                   f"Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 420 inventario sección 12: Update Windows Preparation. "
+            "Efecto NO expresable por el motor (2D): entrada de ejecución y mutex "
+            "vía preparation.rs:806."
+        ),
+        provenance_extra="Línea 420 inventario sección 12.",
     )
     capabilities.append(c)
 
