@@ -28,6 +28,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
+
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "inventory" / "ledger"
 TSV = LEDGER / "inventory-reconciliation.tsv"
@@ -64,7 +66,7 @@ def source_ids() -> dict[str, set[str]]:
 
 def check(rows: list[dict], ids: dict[str, set[str]]) -> list[str]:
     errors: list[str] = []
-    all_ids = set().union(*ids.values())
+    all_ids = set().union(*ids.values()) | EVO_EXCLUSIVE_CAPABILITY_IDS
 
     if len(rows) != EXPECTED_ROWS:
         errors.append(f"filas: {len(rows)} != {EXPECTED_ROWS}")

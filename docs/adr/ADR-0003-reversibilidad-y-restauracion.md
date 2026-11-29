@@ -81,7 +81,7 @@ test; el validador nunca ve el valor por defecto.
   `docs/reports/paso8b.md`, tabla T2. Ningún cambio sube el riesgo sin bajar el
   `Restore` correspondiente.
 
-## Anexo (paso 8c) — las 13 capacidades `Irreversible`, una a una
+## Anexo (paso 8c) — las 15 capacidades `Irreversible`, una a una
 
 Tabla **documental**: no reclasifica nada. «Vía de recuperación» dice qué haría
 falta para volver al estado anterior, no si EVO puede hacerlo (el motor sólo
@@ -102,9 +102,7 @@ revierte lo que tiene en el diario). Cuando el pin no dice nada, la celda dice
 | `debloat.explorer.auto-folder-discovery` | Borra las vistas de carpeta guardadas (`Shell\Bags` y `BagMRU`). | No hay copia previa: Windows las vuelve a generar al navegar, no las restaura. | Se queda `Irreversible` (regenerable ≠ restaurable). |
 | `debloat.drivers.razer` | Dos valores de política (`SearchOrderConfig=0`, `DisableCoInstallers=1`) **y** un `Remove-Item` sobre `%SystemRoot%\Installer\Razer\*`: borra los instaladores en caché del fabricante. | Los valores de registro se revierten con el diario; los ficheros borrados **no**. Recuperar el instalador exige descargarlo de nuevo. | Se queda `Irreversible` por el borrado de ficheros. Si se quitara el `Remove-Item`, sería `Reversible`. |
 | `debloat.drivers.logitech` | `Stop-Process` del asistente de Logitech **y** borrado de su directorio bajo `Program Files`. | No: el directorio borrado no se restaura; habría que reinstalar el software del fabricante. | Se queda `Irreversible` (borrado de ficheros, no sólo políticas). |
-| `debloat.network.adobe-blocklist` | Añade (`Add-Content`) la lista de bloqueo de Adobe al fichero `hosts`, descargada de un repositorio de terceros en tiempo de ejecución; el contenido añadido no queda registrado en el diario. | Parcial: se pueden borrar las líneas añadidas, pero la lista del repositorio cambia con el tiempo y el pin no guarda cuáles se añadieron. | **NO VERIFICADO**: con un `UndoAction` que registre las líneas añadidas sería `Reversible`; hoy no existe. |
-
-### Qué sale de esta tabla
+| `debloat.network.adobe-blocklist` | Añade (`Add-Content`) la lista de bloqueo de Adobe al fichero `hosts`, descargada de un repositorio de terceros en tiempo de ejecución; el contenido añadido no queda registrado en el diario. | Parcial: se pueden borrar las líneas añadidas, pero la lista del repositorio cambia con el tiempo y el pin no guarda cuáles se añadieron. | **NO VERIFICADO**: con un `UndoAction` que registre las líneas añadidas sería `Reversible`; hoy no existe. |\n| `repair.dism-restore-health` | `DISM /Online /Cleanup-Image /RestoreHealth` reescribe la imagen de Windows; no existe diario de deshacer del motor para deshacer una reparación de imagen. | No hay. Sólo restauración de imagen completa o reinstalación. | Se queda `Irreversible`. |\n| `repair.sfc-scan` | `sfc /scannow` repara archivos de sistema protegidos; los cambios sobre archivos del sistema no son deshacibles por el diario de EVO. | No hay. Sólo restauración de imagen o punto de restauración del sistema. | Se queda `Irreversible`. |\n\n### Qué sale de esta tabla
 
 - **6 de las 13** son irreversibles sin discusión (papelera, WinSxS ×2, AppX de
   consumidor, vistas de carpeta y —con reservas de build— Cortana).

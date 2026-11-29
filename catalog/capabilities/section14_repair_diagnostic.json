@@ -2,14 +2,99 @@
    "metadata": {
       "version": "1.0.0",
       "schemaVersion": 1,
-      "provenance": "Etapa 9, sección 14 (Reparación y Diagnóstico). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y las referencias se leen del pin con tools/ledger_extract/build_section14_catalog.py; ninguno se escribe a mano.",
-      "generatedBy": "etapa 9 (sección 14)"
+      "provenance": "Etapa 9C, sección 14 (Reparación y Diagnóstico). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y las referencias se leen del pin con tools/ledger_extract/build_section14_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 9C (sección 14)"
    },
    "capabilities": [
       {
-         "id": "repair.dism-repair",
-         "name": "Reparación con DISM del almacén de componentes",
-         "description": "Ejecuta DISM /Online /Cleanup-Image /RestoreHealth para reparar el almacén de componentes de Windows. DISM es un comando externo, no una operación de registro ni servicio del motor. Motivo R1: comandos DISM no son expresibles por el motor 2D. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "id": "repair.atlas-network-defaults",
+         "name": "Valores predeterminados de red de Atlas",
+         "description": "Aplica los valores predeterminados de red de Atlas (configuración de adaptadores de red). Es una operación de configuración de red que no se expresa como registro ni servicio del motor. Motivo R1: configuración de red no es expresible por el motor 2D.",
+         "sectionId": 14,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/networking/atlas-network-settings.psd1. ledger_refs: atlas:effect:DefaultAtlasNetwork | atlas:toggle:DefaultAtlasNetwork. Línea 468 inventario sección 14.",
+         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. Efecto NO expresable por el motor (2D): DefaultAtlasNetwork aplica valores predeterminados de red de Atlas (archivo:línea package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1 y package/Executables/AtlasModules/Scripts/Tweaks/networking/atlas-network-settings.psd1).",
+         "actions": []
+      },
+      {
+         "id": "repair.dism-restore-health",
+         "name": "Reparación de imagen de Windows con DISM",
+         "description": "Ejecuta DISM /Online /Cleanup-Image /RestoreHealth para reparar la imagen de Windows. DISM es un comando externo, no una operación de registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "sectionId": 14,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:164 (WPFPanelDISM → Invoke-WPFSystemRepair) + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. ledger_refs: winutil:feature:WPFPanelDISM | atlas:effect:.../Troubleshooting/RepairWindowsComponents.ps1::Repair-AtlasWindowsComponents#0. Líneas 452, 453, 472 inventario sección 14.",
+         "technicalNote": "Líneas 452, 453 y 472 inventario sección 14: System Corruption Scan, DISM Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:29 y atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "actions": []
+      },
+      {
+         "id": "repair.environment-report",
+         "name": "Informe de entorno",
+         "description": "Genera un informe de entorno en formato JSON con información del sistema (versión, hardware, servicios, red). Es una operación de diagnóstico de solo lectura: no modifica el sistema. Motivo R1: generación de informe no es una acción de registro, servicio ni tarea programada del motor.",
+         "sectionId": 14,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilEnvironmentReport.ps1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFExportEnvironmentReport.ps1. ledger_refs: winutil:feature:Get-WinUtilEnvironmentReport | winutil:feature:Invoke-WPFExportEnvironmentReport. Líneas 459-460 inventario sección 14.",
+         "technicalNote": "Líneas 459-460 inventario sección 14: Environment Report y Export Environment Report. Efecto NO expresable por el motor (2D): informe JSON de solo lectura, sin modificación del sistema (archivo:línea functions/private/Get-WinUtilEnvironmentReport.ps1 y functions/public/Invoke-WPFExportEnvironmentReport.ps1).",
+         "actions": []
+      },
+      {
+         "id": "repair.explorer-restart",
+         "name": "Reiniciar el Explorador de archivos",
+         "description": "Finaliza el proceso explorer.exe con taskkill para reiniciar el Explorador de archivos y resolver errores de tiempo de ejecución. Es una operación de proceso externo, no una operación de registro ni servicio del motor. Motivo R1: taskkill no es expresible por el motor 2D.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -30,26 +115,25 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:164 (WPFPanelDISM, Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Línea 453 inventario sección 14.",
-         "technicalNote": "Línea 453 inventario sección 14: DISM Repair. Efecto NO expresable por el motor (2D): DISM /RestoreHealth vía Invoke-WPFSystemRepair (archivo:línea config/feature.json:164). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37. ledger_refs: winutil:feature:Invoke-WinUtilExplorerUpdate. Línea 470 inventario sección 14.",
+         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill.exe /F /IM explorer.exe (archivo:línea functions/private/Invoke-WinUtilExplorerUpdate.ps1:37).",
          "actions": []
       },
       {
-         "id": "repair.edge-state-detection",
-         "name": "Detección de estado de Microsoft Edge",
-         "description": "Detecta el estado actual de Microsoft Edge (telemetry, popups, accesorios directos). Combina detección de solo lectura con ajustes de registro de Edge. Los efectos de detección no son expresibles por el motor. Motivo R1: detección de estado no es una acción de registro, servicio ni tarea programada del motor.",
+         "id": "repair.microsoft-store-reset",
+         "name": "Restablecer Microsoft Store",
+         "description": "Ejecuta wsreset -i para restablecer Microsoft Store. Es un comando externo, no una operación de registro ni servicio del motor. Motivo R1: wsreset no es expresible por el motor 2D.",
          "sectionId": 14,
-         "risk": "Safe",
+         "risk": "Low",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "NothingToRestore",
-         "confirmation": "None",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
             "Evo",
-            "Atlas",
-            "WinUtil"
+            "Atlas"
          ],
          "conflictsWith": [],
          "dependsOn": [],
@@ -59,8 +143,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:app/resources/iso/Desktop.ps1::<top>#0 | winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:316 (WPFTweaksEdgeDebloat, registry:0). ledger_refs: atlas:effect:app/resources/iso/Desktop.ps1::<top>#0 | winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0. Línea 476 inventario sección 14.",
-         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Efecto NO expresable por el motor (2D): detección de estado de Edge más ajustes de registro de Edge (archivo:línea config/tweaks.json:316, WPFTweaksEdgeDebloat).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1174. ledger_refs: atlas:effect:.../Preparation/Update-Windows.ps1. Línea 471 inventario sección 14.",
+         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. Efecto NO expresable por el motor (2D): wsreset -i (archivo:línea package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1174).",
          "actions": []
       },
       {
@@ -88,7 +172,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:155 (WPFFixesNetwork, Invoke-WPFFixesNetwork). ledger_refs: winutil:feature:WPFFixesNetwork. Línea 456 inventario sección 14.",
-         "technicalNote": "Línea 456 inventario sección 14: Network Reset. Efecto NO expresable por el motor (2D): netsh winsock reset y netsh int ip reset (archivo:línea functions/public/Invoke-WPFFixesNetwork.ps1).",
+         "technicalNote": "Línea 456 inventario sección 14: Network Reset. Efecto NO expresable por el motor (2D): netsh winsock reset y netsh int ip reset (archivo:línea winutil/functions/public/Invoke-WPFFixesNetwork.ps1).",
          "actions": []
       },
       {
@@ -148,16 +232,16 @@
          "actions": []
       },
       {
-         "id": "repair.repair-windows-components",
-         "name": "Reparación de componentes de Windows",
-         "description": "Repara los componentes de Windows con DISM RestoreHealth y SFC /scannow. Son comandos externos, no operaciones de registro ni servicio del motor. Motivo R1: comandos DISM y SFC no son expresibles por el motor 2D. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "id": "repair.safe-mode",
+         "name": "Modo seguro",
+         "description": "Configura el arranque en modo seguro de Windows. Es una operación de configuración de inicio del sistema que no se expresa como registro ni servicio individual del motor. Motivo R1: configuración de modo seguro no es expresible por el motor 2D.",
          "sectionId": 14,
-         "risk": "Low",
+         "risk": "Medium",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "SessionUndo",
+         "restore": "RestorePoint",
          "reversibility": "Reversible",
-         "confirmation": "SimpleClick",
+         "confirmation": "Summary",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -171,21 +255,21 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1::Repair-AtlasWindowsComponents#0. Línea 472 inventario sección 14.",
-         "technicalNote": "Línea 472 inventario sección 14: Repair Windows Components. Efecto NO expresable por el motor (2D): DISM /RestoreHealth y sfc /scannow vía Repair-AtlasWindowsComponents (archivo:línea package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14-21). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/catalog/toggles.md:1125. ledger_refs: atlas:toggle:SafeMode | atlas:effect:Set-AtlasSafeModeBoot. Línea 473 inventario sección 14.",
+         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. Efecto NO expresable por el motor (2D): Set-AtlasSafeModeBoot (archivo:línea docs/catalog/toggles.md:1125).",
          "actions": []
       },
       {
-         "id": "repair.sfc-repair",
-         "name": "Reparación de archivos del sistema con SFC",
-         "description": "Ejecuta sfc /scannow para reparar archivos de sistema protegidos. SFC es un comando externo, no una operación de registro ni servicio del motor. Motivo R1: comandos SFC no son expresibles por el motor 2D. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "id": "repair.service-state-backup",
+         "name": "Copia de seguridad del estado de servicios",
+         "description": "Crea una copia de seguridad del estado actual de los servicios de Windows antes de aplicar cambios. Es una operación de copia de seguridad de solo lectura: no modifica el estado de los servicios. Motivo R1: copia de seguridad de estado no es una acción de registro, servicio ni tarea programada del motor.",
          "sectionId": 14,
-         "risk": "Low",
+         "risk": "Safe",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "SessionUndo",
-         "reversibility": "Reversible",
-         "confirmation": "SimpleClick",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -199,21 +283,78 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. ledger_refs: atlas:effect:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1::Repair-AtlasWindowsComponents#0. Línea 454 inventario sección 14.",
-         "technicalNote": "Línea 454 inventario sección 14: SFC Repair. Efecto NO expresable por el motor (2D): sfc /scannow vía Repair-AtlasWindowsComponents (archivo:línea package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23. ledger_refs: atlas:effect:.../Install/Phases/Invoke-ServicesPhase.ps1. Línea 478 inventario sección 14.",
+         "technicalNote": "Línea 478 inventario sección 14: Service State Backup. Efecto NO expresable por el motor (2D): Export-AtlasServicesBackup (archivo:línea package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23).",
          "actions": []
       },
       {
-         "id": "repair.system-corruption-scan",
-         "name": "Análisis de corrupción del sistema",
-         "description": "Ejecuta un análisis de corrupción del sistema con DISM (/Online /Cleanup-Image /RestoreHealth). DISM es un comando externo, no una operación de registro ni servicio del motor. Motivo R1: comandos DISM no son expresibles por el motor 2D.",
+         "id": "repair.service-state-restoration",
+         "name": "Restauración del estado de servicios",
+         "description": "Restaura el estado previo de los servicios de Windows desde una copia de seguridad. Es una operación de restauración que puede modificar múltiples servicios a la vez; no es una acción de registro ni servicio individual del motor. Motivo R1: restauración masiva de estado no es expresible por el motor 2D.",
          "sectionId": 14,
-         "risk": "Low",
+         "risk": "Medium",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "SessionUndo",
+         "restore": "RestorePoint",
          "reversibility": "Reversible",
-         "confirmation": "SimpleClick",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:35. ledger_refs: atlas:effect:.../Entry/Invoke-AtlasResetServices.ps1. Línea 479 inventario sección 14.",
+         "technicalNote": "Línea 479 inventario sección 14: Service State Restoration. Efecto NO expresable por el motor (2D): Invoke-AtlasResetServices (archivo:línea package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:35).",
+         "actions": []
+      },
+      {
+         "id": "repair.sfc-scan",
+         "name": "Análisis de archivos del sistema con SFC",
+         "description": "Ejecuta sfc /scannow para examinar y reparar archivos de sistema protegidos. SFC es un comando externo, no una operación de registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "sectionId": 14,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:170 (WPFPanelDISM → Invoke-WPFSystemRepair) + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. ledger_refs: winutil:feature:WPFPanelDISM | atlas:effect:.../Troubleshooting/RepairWindowsComponents.ps1::Repair-AtlasWindowsComponents#0. Línea 454 inventario sección 14.",
+         "technicalNote": "Línea 454 inventario sección 14: SFC Repair. Efecto NO expresable por el motor (2D): sfc /scannow (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:29 y atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "actions": []
+      },
+      {
+         "id": "repair.tweak-state-detection",
+         "name": "Detección de estado de ajustes",
+         "description": "Detecta el estado actual de los ajustes aplicados (tweaks) en el sistema. Es una operación de detección de solo lectura: no modifica el sistema. Motivo R1: detección de estado no es una acción de registro, servicio ni tarea programada del motor.",
+         "sectionId": 14,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -227,8 +368,36 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:164 (WPFPanelDISM, Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Línea 452 inventario sección 14.",
-         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan. Efecto NO expresable por el motor (2D): DISM /RestoreHealth vía Invoke-WPFSystemRepair (archivo:línea config/feature.json:164).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilTweaksStateReport.ps1. ledger_refs: winutil:feature:Get-WinUtilTweaksStateReport. Línea 462 inventario sección 14.",
+         "technicalNote": "Línea 462 inventario sección 14: Tweak State Detection. Efecto NO expresable por el motor (2D): detección de estado de ajustes, operación de solo lectura (archivo:línea functions/private/Get-WinUtilTweaksStateReport.ps1).",
+         "actions": []
+      },
+      {
+         "id": "repair.windows-installer-errors",
+         "name": "Reparar errores del instalador de Windows",
+         "description": "Repara errores de instalación 2502 y 2503 restableciendo los permisos de la carpeta TEMP de Windows. Es una operación de reparación de permisos que no se expresa como registro ni servicio del motor. Motivo R1: reparación de permisos no es expresible por el motor 2D.",
+         "sectionId": 14,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1. ledger_refs: atlas:effect:.../Modules/Atlas.Security/Domain/Permissions.ps1. Línea 469 inventario sección 14.",
+         "technicalNote": "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. Efecto NO expresable por el motor (2D): repara permisos de TEMP para errores del instalador de Windows (archivo:línea package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1).",
          "actions": []
       },
       {

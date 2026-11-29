@@ -307,26 +307,74 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 12 (2B): preparation.rs:806 crea la entrada de ejecución "
                   "AtlasWindowsPreparation y el mutex Global\\AtlasOS.WindowsPreparation; el pin "
                   "implementa el efecto de 'Update Windows Preparation'."),
-    # ===================== Etapa 9B — sección 14 (Reparación y Diagnóstico) ====
-    # Líneas con evidencia real en el pin (medido en Etapa 9B): se pasan de
-    # Absent-At-Pin a Mapped con la capacidad correspondiente.
-    (14, "453"): ("winutil:feature:WPFPanelDISM",
-                  "medido en el paso 9B: Invoke-WPFSystemRepair ejecuta DISM "
-                  "/RestoreHealth (config/feature.json:164); la línea 453 del "
-                  "inventario anuncia 'DISM Repair' y el pin lo implementa."),
-    (14, "454"): ("atlas:effect:package/Executables/AtlasModules/Toggles/"
-                  "Troubleshooting/RepairWindowsComponents.ps1::"
-                  "Repair-AtlasWindowsComponents#0",
-                  "medido en el paso 9B: Repair-AtlasWindowsComponents ejecuta "
-                  "sfc /scannow (RepairWindowsComponents.ps1:21); la línea 454 "
-                  "del inventario anuncia 'SFC Repair' y el pin lo implementa."),
-    (14, "472"): ("atlas:effect:package/Executables/AtlasModules/Toggles/"
-                  "Troubleshooting/RepairWindowsComponents.ps1::"
-                  "Repair-AtlasWindowsComponents#0",
-                  "medido en el paso 9B: Repair-AtlasWindowsComponents ejecuta "
-                  "DISM RestoreHealth + sfc /scannow (RepairWindowsComponents.ps1:14-21); "
-                  "la línea 472 del inventario anuncia 'Repair Windows Components' "
-                  "y el pin lo implementa."),
+    # Línea 136 sección 4 "Windows Update Services." restaurada en Etapa 9C:
+    # el pin tiene updates.windows-update.mode que cubre este efecto.
+    (4, "136"): ("updates.windows-update.mode",
+                 "medido en el paso 9C: el pin tiene updates.windows-update.mode "
+                 "que gestiona servicios de Windows Update (wuauserv, UsoSvc, "
+                 "BITS, WaaSMedicSvc); la línea 136 del inventario anuncia "
+                 "'Windows Update Services.' y el pin lo implementa."),
+
+    # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
+    # Líneas con evidencia real en el pin (medido en Etapa 9C con greps reales):
+    (14, "452"): ("repair.dism-restore-health",
+                  "medido en el paso 9C: WinUtil WPFPanelDISM (config/feature.json:164) "
+                  "llama Invoke-WPFSystemRepair que ejecuta DISM /RestoreHealth; la línea "
+                  "452 anuncia 'System Corruption Scan' y el pin lo implementa."),
+    (14, "453"): ("repair.dism-restore-health",
+                  "medido en el paso 9C: DISM /Online /Cleanup-Image /RestoreHealth en "
+                  "RepairWindowsComponents.ps1:14; la línea 453 anuncia 'DISM Repair' y "
+                  "el pin lo implementa."),
+    (14, "454"): ("repair.sfc-scan",
+                  "medido en el paso 9C: sfc /scannow en Invoke-WPFSystemRepair.ps1:29 "
+                  "(winutil) y RepairWindowsComponents.ps1:21 (atlas); la línea 454 "
+                  "anuncia 'SFC Repair' y el pin lo implementa."),
+    (14, "458"): ("system.time.ntp-servers",
+                  "medido en el paso 9C: w32tm /config /update en Invoke-WPFFixesNTPPool.ps1:12; "
+                  "mapeado a la capacidad existente system.time.ntp-servers (sección 3)."),
+    (14, "459"): ("repair.environment-report",
+                  "medido en el paso 9C: Get-WinUtilEnvironmentReport.ps1 genera informe "
+                  "de entorno; la línea 459 anuncia 'Environment Report' y el pin lo implementa."),
+    (14, "460"): ("repair.environment-report",
+                  "medido en el paso 9C: Invoke-WPFExportEnvironmentReport.ps1 exporta "
+                  "informe de entorno como JSON; la línea 460 anuncia 'Export Environment "
+                  "Report' y el pin lo implementa."),
+    (14, "462"): ("repair.tweak-state-detection",
+                  "medido en el paso 9C: Get-WinUtilTweaksStateReport.ps1 detecta estado "
+                  "de tweaks; la línea 462 anuncia 'Tweak State Detection' y el pin lo "
+                  "implementa."),
+    (14, "464"): ("repair.package-log-summary",
+                  "medido en el paso 9B: Invoke-AtlasAppxPerUserRemoval#0 genera resumen "
+                  "de logs de paquetes; la línea 464 anuncia 'Package Log Summary' y el "
+                  "pin lo implementa."),
+    (14, "468"): ("repair.atlas-network-defaults",
+                  "medido en el paso 9C: DefaultAtlasNetwork toggle en Atlas aplica "
+                  "valores predeterminados de red (atlas-network-settings.psd1); la línea "
+                  "468 anuncia 'Default Atlas Network' y el pin lo implementa."),
+    (14, "469"): ("repair.windows-installer-errors",
+                  "medido en el paso 9C: Invoke-AtlasWindowsTempPermissionsRepair repara "
+                  "permisos de TEMP para errores 2502/2503 (Permissions.ps1); la línea 469 "
+                  "anuncia 'Fix Errors 2502 and 2503' y el pin lo implementa."),
+    (14, "470"): ("repair.explorer-restart",
+                  "medido en el paso 9C: taskkill.exe /F /IM explorer.exe en "
+                  "Invoke-WinUtilExplorerUpdate.ps1:37; la línea 470 anuncia 'Fix Explorer "
+                  "Runtime Error' y el pin lo implementa."),
+    (14, "471"): ("repair.microsoft-store-reset",
+                  "medido en el paso 9C: wsreset -i en Update-Windows.ps1:1174 repara "
+                  "Microsoft Store; la línea 471 anuncia 'Fix Microsoft Store Issues' y el "
+                  "pin lo implementa."),
+    (14, "472"): ("repair.dism-restore-health",
+                  "medido en el paso 9C: DISM RestoreHealth + sfc /scannow en "
+                  "RepairWindowsComponents.ps1:14-21; la línea 472 anuncia 'Repair "
+                  "Windows Components' y el pin lo implementa."),
+    (14, "473"): ("repair.safe-mode",
+                  "medido en el paso 9C: Set-AtlasSafeModeBoot en Safe Mode toggle "
+                  "(toggles.md:1125); la línea 473 anuncia 'Safe Mode' y el pin lo "
+                  "implementa."),
+    (14, "474"): ("privacy.telemetry.diagtrack",
+                  "medido en el paso 9C: WPFTweaksTelemetry deshabilita DiagTrack y "
+                  "AllowTelemetry (config/tweaks.json:460-536); mapeado a la capacidad "
+                  "existente privacy.telemetry.diagtrack (sección 3)."),
     (14, "475"): ("atlas:effect:package/Executables/AtlasModules/Scripts/"
                   "Operations/ProcessExplorer-Package.ps1::<top>#0",
                   "medido en el paso 9B: ProcessExplorer-Package.ps1 declara "
@@ -334,60 +382,39 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "Uninstall-AtlasProcessExplorer; la línea 475 del inventario "
                   "anuncia 'Process Explorer Installation and Removal' y el pin "
                   "lo implementa."),
-    (14, "476"): ("winutil:tweak:WPFTweaksEdgeDebloat",
-                  "medido en el paso 9B: WPFTweaksEdgeDebloat escribe valores de "
-                  "registro de Edge (config/tweaks.json:316, CreateDesktopShortcutDefault, "
-                  "PersonalizationReportingEnabled, ExtensionInstallBlocklist); la "
-                  "línea 476 del inventario anuncia 'Edge State Detection' y el pin "
-                  "tiene el efecto de registro de Edge."),
-}
-
-# Líneas de sección 12 SIN evidencia en el pin (grep vacío en 2B): se mantienen
-# Absent-At-Pin.
-ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
-    # ...existing entries...
-    # ===================== Etapa 8 Parte B — sección 12 =====================
-    (12, "401"): ("medido en el paso 12 (2B): grep vacío para 'Windows Update "
-                  "Configuration' en los pins WinUtil y Atlas; no hay candidato."),
-    (12, "403"): ("medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' "
-                  "en los pins WinUtil y Atlas; no hay candidato."),
+    (14, "478"): ("repair.service-state-backup",
+                  "medido en el paso 9C: Export-AtlasServicesBackup en "
+                  "Invoke-ServicesPhase.ps1:23; la línea 478 anuncia 'Service State "
+                  "Backup' y el pin lo implementa."),
+    (14, "479"): ("repair.service-state-restoration",
+                  "medido en el paso 9C: Invoke-AtlasResetServices restaura servicios "
+                  "(Entry/Invoke-AtlasResetServices.ps1:35); la línea 479 anuncia "
+                  "'Service State Restoration' y el pin lo implementa."),
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
 # el efecto que anuncia la linea. Se corrigen a `Absent-At-Pin`, con la medicion.
 ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
-    # Seccion 4, linea 136 "Windows Update Services." (bloque AtlasOS).
-    (4, "136"): ("medido en el paso 7: el pin tiene toggles generales de actualizacion "
-                 "(ToggleWindowsUpdates.psd1, AutomaticUpdates.psd1) pero no un toggle "
-                 "especifico llamado 'Windows Update Services'. No hay candidato de ledger "
-                 "que mapee a esta linea (REQ-002: no inventar)."),
     # Seccion 4, linea 144 "Reset Services." (bloque AtlasOS).
     (4, "144"): ("medido en el paso 7: el pin tiene Defaults.ps1 en Atlas.Network/Domain "
                  "(Invoke-AtlasWindowsNetworkDefault) pero es un script de restablecimiento de red, "
                  "no un toggle de servicios con el efecto que anuncia la linea. "
                  "El mapped_id que puso el paso 4e (regla R3 contra tests de Atlas) no es producto. (REQ-002)"),
-    # ===================== Etapa 9B — sección 14 (Reparación y Diagnóstico) ====
-    # Líneas sin efecto real en el pin (medido en Etapa 9B): se mantienen o
-    # pasan a Absent-At-Pin.
-    (14, "459"): ("medido en el paso 9B: Remove-OneDriveCurrentUserData.ps1 remueve "
-                  "OneDrive, no genera un informe de entorno. No hay candidato de "
-                  "ledger que mapee a 'Environment Report'."),
-    (14, "460"): ("medido en el paso 9B: Remove-OneDriveCurrentUserData.ps1 remueve "
-                  "OneDrive, no exporta un informe de entorno. No hay candidato de "
-                  "ledger que mapee a 'Export Environment Report'."),
-    (14, "462"): ("medido en el paso 9B: Desktop.ps1 es el setup de escritorio de "
-                  "Atlas, no detección de estado de tweaks. No hay candidato de "
-                  "ledger que mapee a 'Tweak State Detection'."),
-    (14, "470"): ("medido en el paso 9B: WPFToggleHideSettingsHome (config/tweaks.json:1741) "
-                  "establece SettingsPageVisibility=show:home, que es un efecto distinto "
-                  "al de 'Fix Explorer Runtime Error'. No hay candidato de ledger que "
-                  "mapee a 'Fix Explorer Runtime Error'."),
-    (14, "478"): ("medido en el paso 9B: Desktop.ps1 es el setup de escritorio de "
-                  "Atlas, no copia de seguridad de estado de servicios. No hay "
-                  "candidato de ledger que mapee a 'Service State Backup'."),
-    (14, "479"): ("medido en el paso 9B: Desktop.ps1 es el setup de escritorio de "
-                  "Atlas, no restauración de estado de servicios. No hay "
-                  "candidato de ledger que mapee a 'Service State Restoration'."),
+    # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
+    # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
+    (14, "461"): ("medido en el paso 9C: grep Get-AppxPackage.*Register vacío; solo "
+                  "mocks en tests de Atlas, sin implementación real."),
+    (14, "463"): ("medido en el paso 9C: no hay herramienta de benchmark de DNS en "
+                  "los pins; solo menciones de configuración de DNS."),
+    (14, "465"): ("medido en el paso 9C: Get-WinEvent y wevtutil existen para propósitos "
+                  "específicos (eventos de Windows Update, SleepStudy), no como visor "
+                  "general de 'Recent Logs'."),
+    (14, "467"): ("medido en el paso 9C: Test-Atlas* son funciones de validación interna "
+                  "(shell, drivers, red), no una capacidad de 'Atlas Health Check'."),
+    (14, "476"): ("medido en el paso 9C: no hay detección de estado de Edge en los pins; "
+                  "WPFTweaksEdgeDebloat es debloat de Edge (sección 2), no detección."),
+    (14, "477"): ("medido en el paso 9C: no hay verificación de confianza de winget; "
+                  "solo winget install con --source, sin validación de certificados."),
 }
 
 

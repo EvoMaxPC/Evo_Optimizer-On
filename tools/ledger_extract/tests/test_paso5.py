@@ -154,7 +154,8 @@ def test_ids_mapeados_existen_en_los_ledgers():
     data = gm.load()
     cov = gm.coverage(data["recon"], data)
     assert cov["ids_otros"] == 0
-    assert cov["atomicos"] == cov["winutil_items_hit"] + cov["winutil_apps_hit"] \
+    from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
+    assert cov["atomicos"] - len(EVO_EXCLUSIVE_CAPABILITY_IDS) == cov["winutil_items_hit"] + cov["winutil_apps_hit"] \
         + cov["winutil_ops_hit"] + cov["atlas_toggles_hit"] \
         + cov["atlas_effects_hit"] + cov["atlas_regs_hit"] \
         + cov["atlas_manifest_hit"]

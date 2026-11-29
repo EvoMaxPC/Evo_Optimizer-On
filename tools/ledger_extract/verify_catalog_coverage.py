@@ -103,20 +103,31 @@ DECLARED_SOURCES: dict[tuple[str, str], str] = {
     ("12", "421"): "updates.windows-transition",
     ("12", "422"): "updates.cbs-repair-source",
     ("12", "423"): "services.atlas.cbs-repair-source-policy",
-    # Etapa 9B: mapeos forzados de sección 14 (Reparacion y Diagnostico).
+    ("4", "136"): "updates.windows-update.mode",
+    # Etapa 9C: mapeos forzados de sección 14 (Reparacion y Diagnostico).
     # Cada línea Mapped del ledger se asocia a la capacidad que la cubre.
-    # Líneas 459, 460, 462, 470, 478, 479 pasaron a Absent-At-Pin en 9B.
-    # Líneas 453, 454, 472 pasaron de Absent-At-Pin a Mapped en 9B.
-    ("14", "452"): "repair.system-corruption-scan",
-    ("14", "453"): "repair.dism-repair",
-    ("14", "454"): "repair.sfc-repair",
+    # Líneas 458 y 474 mapean a capacidades existentes en otras secciones.
+    ("14", "452"): "repair.dism-restore-health",
+    ("14", "453"): "repair.dism-restore-health",
+    ("14", "454"): "repair.sfc-scan",
     ("14", "455"): "updates.windows-update.reset",
     ("14", "456"): "repair.network-reset",
     ("14", "457"): "repair.winget-reinstall",
+    ("14", "458"): "system.time.ntp-servers",
+    ("14", "459"): "repair.environment-report",
+    ("14", "460"): "repair.environment-report",
+    ("14", "462"): "repair.tweak-state-detection",
     ("14", "464"): "repair.package-log-summary",
-    ("14", "472"): "repair.repair-windows-components",
+    ("14", "468"): "repair.atlas-network-defaults",
+    ("14", "469"): "repair.windows-installer-errors",
+    ("14", "470"): "repair.explorer-restart",
+    ("14", "471"): "repair.microsoft-store-reset",
+    ("14", "472"): "repair.dism-restore-health",
+    ("14", "473"): "repair.safe-mode",
+    ("14", "474"): "privacy.telemetry.diagtrack",
     ("14", "475"): "repair.process-explorer-install-removal",
-    ("14", "476"): "repair.edge-state-detection",
+    ("14", "478"): "repair.service-state-backup",
+    ("14", "479"): "repair.service-state-restoration",
 }
 
 

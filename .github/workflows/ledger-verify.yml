@@ -767,15 +767,15 @@ jobs:
           print("seccion 9:", len(caps9), "caps /", acts9, "acciones |",
                 "seccion 10:", len(caps10), "caps /", acts10, "acciones")
           print("registryCreateKey:", sorted(creates))
-          ok = (r1["capacidades"] == 129
+          ok = (r1["capacidades"] == 135
                 and r1["violaciones_r1"] == []
-                and r1["implemented"] + r1["specified"] == 129
+                and r1["implemented"] + r1["specified"] == 135
                 and t3["veredicto"] == "CONTRARIOS_DETECTADOS"
                 and t3["contrarios"] == ["explorer.home.hide", "explorer.home.restore", "explorer.removable-drives.sidebar"]
                 and t3["totales"]["CONTRARIO"] == 3
                 and t3["totales"]["OK"] == 7
                 and t3["totales"]["PENDIENTE"] == 16
-                and cov["capacidades"] == 129
+                and cov["capacidades"] == 135
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
                 and aud["filas"] == 227

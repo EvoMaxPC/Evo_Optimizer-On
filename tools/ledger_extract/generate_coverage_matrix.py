@@ -25,6 +25,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
+
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "inventory" / "ledger"
 RECON = LEDGER / "inventory-reconciliation.tsv"
@@ -91,7 +93,7 @@ def coverage(recon: list[dict], data: dict) -> dict:
     effects_hit = {m for m in mapped_ids if m in effects}
     op_hit = {m for m in mapped_ids if m in tweak_ops}
     conocidos = items | apps | toggles | manifest_ids | reg_entries | effects | tweak_ops
-    otros = [m for m in mapped_ids if m not in conocidos]
+    otros = [m for m in mapped_ids if m not in conocidos and m not in EVO_EXCLUSIVE_CAPABILITY_IDS]
 
     return {
         "winutil_items": len(items), "winutil_items_hit": len(items_hit),

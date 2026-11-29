@@ -12,7 +12,7 @@ atlas:manifest:misc/delete-windows-specific-files	atlas-manifest	misc/delete-win
 atlas:manifest:misc/make-measuresleep-admin	atlas-manifest	misc/make-measuresleep-admin		none		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:misc/rebuild-perf-counters	atlas-manifest	misc/rebuild-perf-counters	14	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:misc/register-user-upgrade	atlas-manifest	misc/register-user-upgrade		none		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:networking/atlas-network-settings	atlas-manifest	networking/atlas-network-settings	11	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:networking/atlas-network-settings	atlas-manifest	networking/atlas-network-settings	11	category	repair.atlas-network-defaults	covered	cubierta por repair.atlas-network-defaults (ledger_refs de su provenance)
 atlas:manifest:networking/disable-llmnr	atlas-manifest	networking/disable-llmnr	11	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:networking/shares/disable-smb-bandwidth-throttling	atlas-manifest	networking/shares/disable-smb-bandwidth-throttling	11	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:networking/shares/restrict-anonymous-access	atlas-manifest	networking/shares/restrict-anonymous-access	11	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -199,7 +199,7 @@ atlas:toggle:ContextMenuTerminals	atlas-toggle	ContextMenuTerminals	10	category	
 atlas:toggle:Copilot	atlas-toggle	Copilot	2	item-name-rule	debloat.copilot.remove	covered	cubierta por debloat.copilot.remove (ledger_refs de su provenance)
 atlas:toggle:CpuIdle	atlas-toggle	CpuIdle	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:CpuIdleContextMenu	atlas-toggle	CpuIdleContextMenu	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:DefaultAtlasNetwork	atlas-toggle	DefaultAtlasNetwork	14	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:DefaultAtlasNetwork	atlas-toggle	DefaultAtlasNetwork	14	category	repair.atlas-network-defaults	covered	cubierta por repair.atlas-network-defaults (ledger_refs de su provenance)
 atlas:toggle:DeliveryOptimisation	atlas-toggle	DeliveryOptimisation	12	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:EdgeSwipe	atlas-toggle	EdgeSwipe	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ExtractContextMenu	atlas-toggle	ExtractContextMenu	10	category	explorer.extract-context-menu.add	covered	cubierta por explorer.extract-context-menu.add (ledger_refs de su provenance)
@@ -247,7 +247,7 @@ atlas:toggle:RemovePythonStorePrompt	atlas-toggle	RemovePythonStorePrompt	15	cat
 atlas:toggle:RepairWindowsComponents	atlas-toggle	RepairWindowsComponents	14	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RestartExplorer	atlas-toggle	RestartExplorer	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RunWithPriority	atlas-toggle	RunWithPriority	10	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:SafeMode	atlas-toggle	SafeMode	14	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:SafeMode	atlas-toggle	SafeMode	14	category	repair.safe-mode	covered	cubierta por repair.safe-mode (ledger_refs de su provenance)
 atlas:toggle:SecurityHealthTray	atlas-toggle	SecurityHealthTray	13	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:SendToContextMenu	atlas-toggle	SendToContextMenu	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ShortcutIcon	atlas-toggle	ShortcutIcon	10	category	explorer.shortcut-icon.classic	covered	cubierta por explorer.shortcut-icon.classic (ledger_refs de su provenance)
@@ -331,7 +331,7 @@ winutil:feature:WPFFixesWinget	winutil	WinGet - Reinstall	16	item-name-rule	repa
 winutil:feature:WPFPanelAutologin	winutil	AutoLogon - Run	8	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelComputer	winutil	Computer Management		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelControl	winutil	Control Panel		none		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFPanelDISM	winutil	System Corruption Scan - Run	14	item-name-rule	repair.dism-repair	covered	cubierta por repair.dism-repair (ledger_refs de su provenance)
+winutil:feature:WPFPanelDISM	winutil	System Corruption Scan - Run	14	item-name-rule	repair.dism-restore-health	covered	cubierta por repair.dism-restore-health (ledger_refs de su provenance)
 winutil:feature:WPFPanelFirewall	winutil	Windows Defender Firewall	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelMouse	winutil	Mouse Properties	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelNetwork	winutil	Network Connections	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
