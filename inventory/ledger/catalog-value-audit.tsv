@@ -1,0 +1,221 @@
+capability_id	hive	key	name	catalog_value	source	source_ref	source_apply_value	source_original_value	source_tweak_type	relation
+cleanup.delivery.optimization	HKLM	software\policies\microsoft\windows\deliveryoptimization	DODownloadMode	0	winutil	winutil:tweak-op:WPFTweaksDeliveryOptimization:registry:0	0	<RemoveEntry>	none	equals-apply
+cleanup.recycle.bin	HKLM	software\microsoft\windows\currentversion\explorer\volumecaches\recycle bin	StateFlags0064	2						no-source
+cleanup.wer.reports	HKLM	software\microsoft\windows\currentversion\explorer\volumecaches\windows error reporting files	StateFlags0064	2						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	ContentDeliveryAllowed	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	FeatureManagementEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	OemPreInstalledAppsEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	PreInstalledAppsEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	PreInstalledAppsEverEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	RemediationRequired	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	RotatingLockScreenOverlayEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SilentInstalledAppsEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SoftLandingEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-310093Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-338387Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-338388Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-338389Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-338393Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-353694Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContent-353696Enabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SubscribedContentEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\contentdeliverymanager	SystemPaneSuggestionsEnabled	0						no-source
+debloat.content.delivery	HKCU	software\microsoft\windows\currentversion\systemsettings\accountnotifications	EnableAccountNotifications	0						no-source
+debloat.content.delivery	HKLM	software\policies\microsoft\windows\cloudcontent	DisableWindowsConsumerFeatures	1	winutil	winutil:tweak-op:WPFTweaksConsumerFeatures:registry:0	1	<RemoveEntry>	none	equals-apply
+debloat.copilot.remove	HKCU	software\microsoft\windows\currentversion\explorer\advanced	ShowCopilotButton	0						no-source
+debloat.copilot.remove	HKLM	software\policies\microsoft\windows\windowsai	RemoveMicrosoftCopilotApp	1						no-source
+debloat.devices.companion-apps	HKLM	software\policies\microsoft\windows\device metadata	PreventDeviceMetadataFromNetwork	1	winutil	winutil:tweak-op:WPFTweaksPreventDeviceMetadataFromNetwork:registry:0	1	<RemoveEntry>	none	equals-apply
+debloat.drivers.razer	HKLM	software\microsoft\windows\currentversion\device installer	DisableCoInstallers	1	winutil	winutil:tweak-op:WPFTweaksRazerBlock:registry:1	1	0	none	equals-apply
+debloat.drivers.razer	HKLM	software\microsoft\windows\currentversion\driversearching	SearchOrderConfig	0	winutil	winutil:tweak-op:WPFTweaksRazerBlock:registry:0	0	1	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	AlternateErrorPagesEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:4	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	ConfigureDoNotTrack	1	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:3	1	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	DefaultBrowserSettingsCampaignEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:13	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	DiagnosticData	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:10	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	EdgeAssetDeliveryServiceEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:11	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	EdgeCollectionsEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:5	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	EdgeShoppingAssistantEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:6	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	HideFirstRunExperience	1	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:1	1	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	MicrosoftEdgeInsiderPromotionEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:7	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	PersonalizationReportingEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:15	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	ShowMicrosoftRewards	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:8	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	ShowRecommendationsEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	UserFeedbackAllowed	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:2	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	WalletDonationEnabled	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:12	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge	WebWidgetAllowed	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:9	0	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edge\extensioninstallblocklist	1	ofefcgjbeghpigppfmkologfjadafddi	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:16	ofefcgjbeghpigppfmkologfjadafddi	<RemoveEntry>	none	equals-apply
+debloat.edge.policies	HKLM	software\policies\microsoft\edgeupdate	CreateDesktopShortcutDefault	0	winutil	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:14	0	<RemoveEntry>	none	equals-apply
+debloat.explorer.home-gallery	HKCU	software\classes\clsid\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}	System.IsPinnedToNameSpaceTree	0	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:1	0	<RemoveEntry>	none	equals-apply
+debloat.explorer.home-gallery	HKCU	software\classes\clsid\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}	System.IsPinnedToNameSpaceTree	0	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:0	0	<RemoveEntry>	none	equals-apply
+debloat.explorer.home-gallery	HKCU	software\microsoft\windows\currentversion\explorer\advanced	LaunchTo	1	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:2	1	<RemoveEntry>	none	equals-apply
+debloat.settings.home	HKCU	software\microsoft\windows\currentversion\policies\explorer	SettingsPageVisibility	hide:home	winutil	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	show:home	hide:home	Toggle	equals-off
+debloat.start.recommendations	HKLM	software\microsoft\policymanager\current\device\education	IsEducationEnvironment	0	winutil	winutil:tweak-op:WPFToggleStartMenuRecommendations:registry:1	0	1	Toggle	equals-on
+debloat.start.recommendations	HKLM	software\microsoft\policymanager\current\device\start	HideRecommendedSection	0	winutil	winutil:tweak-op:WPFToggleStartMenuRecommendations:registry:0	0	1	Toggle	equals-on
+debloat.start.recommendations	HKLM	software\policies\microsoft\windows\explorer	HideRecommendedSection	0	winutil	winutil:tweak-op:WPFToggleStartMenuRecommendations:registry:2	0	1	Toggle	equals-on
+debloat.start.websearch	HKCU	software\microsoft\windows\currentversion\search	BingSearchEnabled	0	winutil	winutil:tweak-op:WPFToggleBingSearch:registry:0	1	0	Toggle	equals-off
+debloat.start.websearch	HKCU	software\microsoft\windows\currentversion\search	SearchboxTaskbarMode	1	winutil	winutil:tweak-op:WPFToggleTaskbarSearch:registry:0	1	0	Toggle	equals-on
+debloat.start.websearch	HKCU	software\microsoft\windows\currentversion\search	SearchboxTaskbarModeCache	1						no-source
+debloat.start.websearch	HKCU	software\microsoft\windows\currentversion\searchsettings	IsAADCloudSearchEnabled	0						no-source
+debloat.start.websearch	HKCU	software\microsoft\windows\currentversion\searchsettings	IsDeviceSearchHistoryEnabled	0						no-source
+debloat.start.websearch	HKCU	software\microsoft\windows\currentversion\searchsettings	IsMSACloudSearchEnabled	0						no-source
+debloat.start.websearch	HKLM	software\policies\microsoft\windows\explorer	DisableSearchBoxSuggestions	1						no-source
+debloat.start.websearch	HKLM	software\policies\microsoft\windows\windows search	AllowCloudSearch	0						no-source
+debloat.start.websearch	HKLM	software\policies\microsoft\windows\windows search	AllowSearchToUseLocation	0						no-source
+debloat.start.websearch	HKLM	software\policies\microsoft\windows\windows search	ConnectedSearchUseWeb	0						no-source
+debloat.start.websearch	HKLM	software\policies\microsoft\windows\windows search	EnableDynamicContentInWSB	0						no-source
+debloat.widgets.disable	HKLM	software\policies\microsoft\dsh	AllowNewsAndInterests	0						no-source
+debloat.widgets.disable	HKLM	software\policies\microsoft\dsh	DisableWidgetsBoard	1						no-source
+debloat.widgets.disable	HKLM	software\policies\microsoft\dsh	DisableWidgetsOnLockScreen	1						no-source
+debloat.windows.ai.recall	HKLM	software\policies\microsoft\windows\windowsai	AllowRecallEnablement	0						no-source
+debloat.windows.ai.recall	HKLM	software\policies\microsoft\windows\windowsai	DisableAIDataAnalysis	1						no-source
+debloat.windows.ai.recall	HKLM	software\policies\microsoft\windows\windowsai	DisableClickToDo	1						no-source
+debloat.windows.ai.recall	HKLM	software\policies\microsoft\windows\windowsai	DisableSettingsAgent	1						no-source
+debloat.windows.ai.recall	HKLM	software\policies\windowsnotepad	DisableAIFeatures	1	winutil	winutil:tweak-op:WPFTweaksWindowsAI:registry:1	1	<RemoveEntry>	none	equals-apply
+explorer.app-icon-thumbnails.hide	HKCU	software\microsoft\windows\currentversion\explorer\advanced	ShowTypeOverlay	0						no-source
+explorer.check-boxes.disable	HKCU	software\microsoft\windows\currentversion\explorer\advanced	AutoCheckSelect	0						no-source
+explorer.compact-view.enable	HKCU	software\microsoft\windows\currentversion\explorer\advanced	UseCompactMode	1						no-source
+explorer.extract-context-menu.add	HKLM	software\microsoft\windows\currentversion\shell extensions\blocked	{BD472F60-27FA-11cf-B8B4-444553540000}	<RemoveEntry>						no-source
+explorer.extract-context-menu.add	HKLM	software\microsoft\windows\currentversion\shell extensions\blocked	{D12E3394-DE4B-4777-93E9-DF0AC88F8584}	<RemoveEntry>						no-source
+explorer.extract-context-menu.add	HKLM	software\microsoft\windows\currentversion\shell extensions\blocked	{EE07CEF5-3441-4CFB-870A-4002C724783A}	<RemoveEntry>						no-source
+explorer.extract-context-menu.add	HKLM	software\microsoft\windows\currentversion\shell extensions\blocked	{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}	<RemoveEntry>						no-source
+explorer.file-extensions.show	HKCU	software\microsoft\windows\currentversion\explorer\advanced	HideFileExt	0	winutil	winutil:tweak-op:WPFToggleShowExt:registry:0	0	1	Toggle	equals-on
+explorer.gallery.hide	HKCU	software\classes\clsid\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}	System.IsPinnedToNameSpaceTree	0	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:1	0	<RemoveEntry>	none	equals-apply
+explorer.hidden-files.show	HKCU	software\microsoft\windows\currentversion\explorer\advanced	Hidden	1	winutil	winutil:tweak-op:WPFToggleHiddenFiles:registry:0	1	0	Toggle	equals-on
+explorer.home.hide	HKCU	software\classes\clsid\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}	System.IsPinnedToNameSpaceTree	0	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:0	0	<RemoveEntry>	none	equals-apply
+explorer.home.hide	HKCU	software\microsoft\windows\currentversion\explorer\advanced	LaunchTo	1	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:2	1	<RemoveEntry>	none	equals-apply
+explorer.home.hide	HKLM	software\microsoft\windows\currentversion\explorer\desktop\namespace\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}	(clave completa: borrado de clave)	DeleteKey						no-source
+explorer.home.restore	HKCU	software\classes\clsid\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}	System.IsPinnedToNameSpaceTree	<RemoveEntry>	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:0	0	<RemoveEntry>	none	equals-original
+explorer.home.restore	HKCU	software\microsoft\windows\currentversion\explorer\advanced	LaunchTo	0	winutil	winutil:tweak-op:WPFTweaksRemoveHomeAndGallery:registry:2	1	<RemoveEntry>	none	differs
+explorer.long-paths.enable	HKLM	system\currentcontrolset\control\filesystem	LongPathsEnabled	1	winutil	winutil:tweak-op:WPFToggleLongPaths:registry:0	1	0	Toggle	equals-on
+explorer.quick-access.hide	HKLM	software\microsoft\windows\currentversion\explorer	HubMode	1						no-source
+explorer.recent-items.disable	HKCU	software\microsoft\windows\currentversion\explorer\advanced	Start_TrackDocs	0						no-source
+explorer.recent-items.disable	HKCU	software\microsoft\windows\currentversion\explorer\advanced	Start_TrackProgs	0	winutil	winutil:tweak-op:WPFTweaksTelemetry:registry:9	0	<RemoveEntry>	none	equals-apply
+explorer.recent-items.disable	HKLM	software\microsoft\windows\currentversion\policies\explorer	ClearRecentDocsOnExit	1						no-source
+explorer.recent-items.disable	HKLM	software\microsoft\windows\currentversion\policies\explorer	NoInstrumentation	1						no-source
+explorer.recent-items.disable	HKLM	software\microsoft\windows\currentversion\policies\explorer	NoRecentDocsHistory	1						no-source
+explorer.recent-items.disable	HKLM	software\microsoft\windows\currentversion\policies\explorer	NoStartMenuMFUprogramsList	1						no-source
+explorer.recent-items.disable	HKLM	software\policies\microsoft\windows\explorer	HideRecentlyAddedApps	1						no-source
+explorer.recent-items.disable	HKLM	software\policies\microsoft\windows\explorer	NoRemoteDestinations	1						no-source
+explorer.recent-items.disable	HKLM	software\policies\microsoft\windows\explorer	ShowOrHideMostUsedApps	2						no-source
+explorer.removable-drives.sidebar	HKLM	software\microsoft\windows\currentversion\explorer\desktop\namespace\delegatefolders\{f5fb2c77-0e2f-4a16-a381-3e560c68bc83}		Removable Drives						no-source
+explorer.removable-drives.sidebar	HKLM	software\wow6432node\microsoft\windows\currentversion\explorer\desktop\namespace\delegatefolders\{f5fb2c77-0e2f-4a16-a381-3e560c68bc83}		Removable Drives						no-source
+explorer.shortcut-icon.classic	HKLM	software\microsoft\windows\currentversion\explorer\shell icons	29	%SystemRoot%\AtlasModules\Other\Classic.ico,0						no-source
+explorer.shortcut-text.hide	HKCU	software\microsoft\windows\currentversion\explorer\namingtemplates	ShortcutNameTemplate	"""%s.lnk"""						no-source
+privacy.activity.history	HKLM	software\policies\microsoft\windows\system	EnableActivityFeed	0	winutil	winutil:tweak-op:WPFTweaksActivity:registry:0	1	<RemoveEntry>	none	differs
+privacy.activity.history	HKLM	software\policies\microsoft\windows\system	PublishUserActivities	0	winutil	winutil:tweak-op:WPFTweaksActivity:registry:1	0	<RemoveEntry>	none	equals-apply
+privacy.activity.history	HKLM	software\policies\microsoft\windows\system	UploadUserActivities	0	winutil	winutil:tweak-op:WPFTweaksActivity:registry:2	0	<RemoveEntry>	none	equals-apply
+privacy.advertising.id	HKCU	software\microsoft\windows\currentversion\advertisinginfo	Enabled	0	winutil	winutil:tweak-op:WPFTweaksTelemetry:registry:0	0	<RemoveEntry>	none	equals-apply
+privacy.advertising.id	HKLM	software\microsoft\windows\currentversion\advertisinginfo	Enabled	0						no-source
+privacy.advertising.id	HKLM	software\policies\microsoft\windows\advertisinginfo	DisabledByGroupPolicy	1						no-source
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveAIChatEnabled	0	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:3	0	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveNewsDisabled	1	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:5	1	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveP3AEnabled	0	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:8	0	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveRewardsDisabled	1	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:0	1	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveStatsPingEnabled	0	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:4	0	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveTalkDisabled	1	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:6	1	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveVPNDisabled	1	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:2	1	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	BraveWalletDisabled	1	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:1	1	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	MetricsReportingEnabled	0	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:11	0	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	SafeBrowsingExtendedReportingEnabled	0	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:10	0	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	TorDisabled	1	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:7	1	<RemoveEntry>	none	equals-apply
+privacy.browser.brave-debloat	HKLM	software\policies\bravesoftware\brave	UrlKeyedAnonymizedDataCollectionEnabled	0	winutil	winutil:tweak-op:WPFTweaksBraveDebloat:registry:9	0	<RemoveEntry>	none	equals-apply
+privacy.ceip.tasks	HKLM	system\currentcontrolset\control\ubpm	CriticalMaintenance_UsageDataReporting	<RemoveEntry>						no-source
+privacy.diagnostic.data.level	HKCU	software\microsoft\windows\currentversion\privacy	TailoredExperiencesWithDiagnosticDataEnabled	0	winutil	winutil:tweak-op:WPFTweaksTelemetry:registry:1	0	<RemoveEntry>	none	equals-apply
+privacy.diagnostic.data.level	HKCU	software\policies\microsoft\windows\cloudcontent	DisableTailoredExperiencesWithDiagnosticData	1						no-source
+privacy.diagnostic.data.level	HKLM	software\microsoft\windows\currentversion\policies\datacollection	AllowTelemetry	0	winutil	winutil:tweak-op:WPFTweaksTelemetry:registry:8	0	<RemoveEntry>	none	equals-apply
+privacy.diagnostic.data.level	HKLM	software\policies\microsoft\windows\datacollection	AllowTelemetry	0						no-source
+privacy.diagnostic.data.level	HKLM	software\policies\microsoft\windows\datacollection	LimitDiagnosticLogCollection	1						no-source
+privacy.diagnostic.data.level	HKLM	software\policies\microsoft\windows\datacollection	LimitDumpCollection	1						no-source
+privacy.diagnostic.data.level	HKLM	system\currentcontrolset\control\diagnostics\performance	DisableDiagnosticTracing	1						no-source
+privacy.feedback.frequency	HKCU	software\microsoft\siuf\rules	NumberOfSIUFInPeriod	0	winutil	winutil:tweak-op:WPFTweaksTelemetry:registry:11	0	<RemoveEntry>	none	equals-apply
+privacy.feedback.frequency	HKCU	software\microsoft\siuf\rules	PeriodInNanoSeconds	<RemoveEntry>	winutil	winutil:tweak-op:WPFTweaksTelemetry:registry:12	<RemoveEntry>	<RemoveEntry>	none	equals-apply
+privacy.feedback.frequency	HKLM	software\policies\microsoft\windows\datacollection	DoNotShowFeedbackNotifications	1						no-source
+privacy.kms.activation.telemetry	HKLM	software\policies\microsoft\windows nt\currentversion\software protection platform	NoGenTicket	1						no-source
+privacy.location.sensors	HKLM	software\microsoft\windows nt\currentversion\sensor\overrides\{bfa794e4-f964-4fdb-90f6-51056bfe4b44}	SensorPermissionState	0	winutil	winutil:tweak-op:WPFTweaksLocation:registry:1	0	1	none	equals-apply
+privacy.location.sensors	HKLM	software\microsoft\windows\currentversion\capabilityaccessmanager\consentstore\location	Value	Deny	winutil	winutil:tweak-op:WPFTweaksLocation:registry:0	Deny	Allow	none	equals-apply
+privacy.location.sensors	HKLM	system\maps	AutoUpdateEnabled	0	winutil	winutil:tweak-op:WPFTweaksLocation:registry:2	0	1	none	equals-apply
+privacy.telemetry.dmwappush	HKLM	system\currentcontrolset\services\dmwappushservice	Start	4						no-source
+system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	AutoReboot	0						no-source
+system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	CrashDumpEnabled	3						no-source
+system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	DisplayParameters	1	winutil	winutil:tweak-op:WPFToggleDetailedBSoD:registry:0	1	0	Toggle	equals-on
+system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	LogEvent	1						no-source
+system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol\storagetelemetry	DeviceDumpEnabled	0						no-source
+system.error-reporting.wpbt-disable	HKLM	system\currentcontrolset\control\session manager	DisableWpbtExecution	1	winutil	winutil:tweak-op:WPFTweaksWPBT:registry:0	1	<RemoveEntry>	none	equals-apply
+system.game-mode.enable	HKCU	software\microsoft\gamebar	AllowAutoGameMode	1	winutil	winutil:tweak-op:WPFToggleGameMode:registry:0	1	0	Toggle	equals-on
+system.game-mode.enable	HKCU	software\microsoft\gamebar	AutoGameModeEnabled	1	winutil	winutil:tweak-op:WPFToggleGameMode:registry:1	1	0	Toggle	equals-on
+system.hibernation.hide	HKLM	software\microsoft\windows\currentversion\explorer\flyoutmenusettings	ShowHibernateOption	0	winutil	winutil:tweak-op:WPFTweaksHiber:registry:1	0	1	none	equals-apply
+system.keyboard-shortcuts.disable	HKCU	keyboard layout\toggle	Hotkey	3						no-source
+system.keyboard-shortcuts.disable	HKCU	keyboard layout\toggle	Language Hotkey	3						no-source
+system.keyboard-shortcuts.disable	HKCU	keyboard layout\toggle	Layout Hotkey	3						no-source
+system.location.consent-deny	HKCU	software\microsoft\windows\currentversion\capabilityaccessmanager\consentstore\location	ShowGlobalPrompts	0						no-source
+system.location.consent-deny	HKLM	software\microsoft\windows\currentversion\capabilityaccessmanager\consentstore\location	Value	Deny	winutil	winutil:tweak-op:WPFTweaksLocation:registry:0	Deny	Allow	none	equals-apply
+system.menu-delay.disable	HKCU	control panel\desktop	MenuShowDelay	0	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:1	200	400	none	differs
+system.mitigations.disable	HKLM	system\currentcontrolset\control\session manager	ProtectionMode	0						no-source
+system.mitigations.disable	HKLM	system\currentcontrolset\control\session manager\kernel	DisableExceptionChainValidation	1						no-source
+system.mitigations.disable	HKLM	system\currentcontrolset\control\session manager\memory management	FeatureSettingsOverride	3						no-source
+system.mitigations.disable	HKLM	system\currentcontrolset\control\session manager\memory management	FeatureSettingsOverrideMask	3						no-source
+system.mouse-acceleration.enable	HKCU	control panel\mouse	MouseSpeed	1	winutil	winutil:tweak-op:WPFToggleMouseAcceleration:registry:0	1	0	Toggle	equals-on
+system.mouse-acceleration.enable	HKCU	control panel\mouse	MouseThreshold1	6	winutil	winutil:tweak-op:WPFToggleMouseAcceleration:registry:1	6	0	Toggle	equals-on
+system.mouse-acceleration.enable	HKCU	control panel\mouse	MouseThreshold2	10	winutil	winutil:tweak-op:WPFToggleMouseAcceleration:registry:2	10	0	Toggle	equals-on
+system.oem-information.identify	HKLM	software\microsoft\windows\currentversion\oeminformation	Manufacturer	Atlas Team						no-source
+system.oem-information.identify	HKLM	software\microsoft\windows\currentversion\oeminformation	SupportPhone	https://github.com/Atlas-OS/Atlas						no-source
+system.oem-information.identify	HKLM	software\microsoft\windows\currentversion\oeminformation	SupportURL	https://discord.atlasos.net						no-source
+system.registry-backup.enable	HKLM	system\currentcontrolset\control\session manager\configuration manager	BackupCount	2						no-source
+system.registry-backup.enable	HKLM	system\currentcontrolset\control\session manager\configuration manager	EnablePeriodicBackup	1						no-source
+system.settings-page-visibility.hide	HKLM	software\microsoft\windows\currentversion\policies\explorer	SettingsPageVisibility	hide:recovery;maps;maps-downloadmaps;privacy;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;family-group;deviceusage;home	winutil	winutil:tweak-op:WPFTweaksWindowsAI:registry:0	hide:aicomponents	<RemoveEntry>	none	differs
+system.sleep.s0-network-keep	HKCU	software\policies\microsoft\power\powersettings\f15576e8-98b7-4186-b944-eafa664402d9	ACSettingIndex	1	winutil	winutil:tweak-op:WPFToggleStandbyFix:registry:0	1	0	Toggle	equals-on
+system.sleep.s3-enable	HKLM	system\currentcontrolset\control\power	PlatformAoAcOverride	0	winutil	winutil:tweak-op:WPFToggleS3Sleep:registry:0	0	<RemoveEntry>	Toggle	equals-on
+system.time.ntp-servers	HKLM	system\currentcontrolset\services\w32time\parameters	NtpServer	0.pool.ntp.org 1.pool.ntp.org 2.pool.ntp.org 3.pool.ntp.org						no-source
+system.time.ntp-servers	HKLM	system\currentcontrolset\services\w32time\parameters	Type	NTP						no-source
+system.time.utc-rtc	HKLM	system\currentcontrolset\control\timezoneinformation	RealTimeIsUniversal	1	winutil	winutil:tweak-op:WPFTweaksUTC:registry:0	1	0	none	equals-apply
+system.tray.battery-percentage	HKCU	software\microsoft\windows\currentversion\explorer\advanced	IsBatteryPercentageEnabled	1	winutil	winutil:tweak-op:WPFToggleBatteryPercentage:registry:0	1	<RemoveEntry>	Toggle	equals-on
+ui.context-menu.classic	HKCU	software\classes\clsid\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\inprocserver32								no-source
+ui.lockscreen.hide	HKLM	software\policies\microsoft\windows\personalization	NoLockScreen	1	winutil	winutil:tweak-op:WPFToggleDisableLockscreen:registry:0	1	<RemoveEntry>	Toggle	equals-on
+ui.logon.acrylic-blur	HKLM	software\policies\microsoft\windows\system	DisableAcrylicBackgroundOnLogon	0	winutil	winutil:tweak-op:WPFToggleLoginBlur:registry:0	0	1	Toggle	equals-on
+ui.notifications.center-hide	HKCU	software\microsoft\windows\currentversion\pushnotifications	ToastEnabled	0	winutil	winutil:tweak-op:WPFTweaksDisableNotifications:registry:1	0	1	none	equals-apply
+ui.notifications.center-hide	HKCU	software\policies\microsoft\windows\explorer	DisableNotificationCenter	1	winutil	winutil:tweak-op:WPFTweaksDisableNotifications:registry:0	1	<RemoveEntry>	none	equals-apply
+ui.numlock.startup	HKCU	control panel\keyboard	InitialKeyboardIndicators	2	winutil	winutil:tweak-op:WPFToggleNumLock:registry:1	2	0	Toggle	equals-on
+ui.numlock.startup	HKU	.default\control panel\keyboard	InitialKeyboardIndicators	2	winutil	winutil:tweak-op:WPFToggleNumLock:registry:0	2	0	Toggle	equals-on
+ui.scrollbars.always-visible	HKCU	control panel\accessibility	DynamicScrollbars	0	winutil	winutil:tweak-op:WPFToggleScrollbars:registry:0	0	1	Toggle	equals-on
+ui.snap-layouts.disable	HKCU	software\microsoft\windows\currentversion\explorer\advanced	EnableSnapAssistFlyout	0						no-source
+ui.snap-layouts.disable	HKCU	software\microsoft\windows\currentversion\explorer\advanced	EnableSnapBar	0						no-source
+ui.snapping.windows	HKCU	control panel\desktop	WindowArrangementActive	1	winutil	winutil:tweak-op:WPFToggleWindowSnapping:registry:0	1	0	Toggle	equals-on
+ui.taskbar.end-task	HKCU	software\microsoft\windows\currentversion\explorer\advanced\taskbardevelopersettings	TaskbarEndTask	1	winutil	winutil:tweak-op:WPFTweaksEndTaskOnTaskbar:registry:0	1	<RemoveEntry>	none	equals-apply
+ui.taskbar.icons-centered	HKCU	software\microsoft\windows\currentversion\explorer\advanced	TaskbarAl	1	winutil	winutil:tweak-op:WPFToggleTaskbarAlignment:registry:0	1	0	Toggle	equals-on
+ui.taskbar.search-icon	HKCU	software\microsoft\windows\currentversion\search	SearchboxTaskbarMode	1	winutil	winutil:tweak-op:WPFToggleTaskbarSearch:registry:0	1	0	Toggle	equals-on
+ui.taskbar.task-view-button	HKCU	software\microsoft\windows\currentversion\explorer\advanced	ShowTaskViewButton	1	winutil	winutil:tweak-op:WPFToggleTaskView:registry:0	1	0	Toggle	equals-on
+ui.theme.dark	HKCU	software\microsoft\windows\currentversion\themes\personalize	AppsUseLightTheme	0	winutil	winutil:tweak-op:WPFToggleDarkMode:registry:0	0	1	Toggle	equals-on
+ui.theme.dark	HKCU	software\microsoft\windows\currentversion\themes\personalize	SystemUsesLightTheme	0	winutil	winutil:tweak-op:WPFToggleDarkMode:registry:1	0	1	Toggle	equals-on
+ui.verbose-messages.enable	HKLM	software\microsoft\windows\currentversion\policies\system	verbosestatus	1	winutil	winutil:tweak-op:WPFToggleVerboseLogon:registry:0	1	0	Toggle	equals-on
+ui.visual-effects.minimal	HKCU	control panel\desktop	DragFullWindows	1	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:0	0	1	none	equals-original
+ui.visual-effects.minimal	HKCU	control panel\desktop	FontSmoothing	2						no-source
+ui.visual-effects.minimal	HKCU	control panel\desktop	UserPreferencesMask	kBIDgBAAAAA=						no-source
+ui.visual-effects.minimal	HKCU	control panel\desktop\windowmetrics	MinAnimate	0	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:2	0	1	none	equals-apply
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explorer\advanced	IconsOnly	0						no-source
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explorer\advanced	ListviewAlphaSelect	1	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:4	0	1	none	equals-original
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explorer\advanced	ListviewShadow	1	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:5	0	1	none	equals-original
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explorer\advanced	TaskbarAnimations	0	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:6	0	1	none	equals-apply
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\currentversion\explorer\visualeffects	VisualFXSetting	3	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:7	3	1	none	equals-apply
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\dwm	AlwaysHibernateThumbnails	0						no-source
+ui.visual-effects.minimal	HKCU	software\microsoft\windows\dwm	EnableAeroPeek	0	winutil	winutil:tweak-op:WPFTweaksDisplay:registry:8	0	1	none	equals-apply
+updates.defer-feature-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferFeatureUpdates	1						no-source
+updates.defer-feature-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferFeatureUpdatesPeriodInDays	365						no-source
+updates.defer-quality-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferQualityUpdates	1						no-source
+updates.defer-quality-updates	HKLM	software\policies\microsoft\windows\windowsupdate	DeferQualityUpdatesPeriodInDays	4						no-source
+updates.delivery-optimization	HKLM	software\microsoft\windows\currentversion\deliveryoptimization\config	DODownloadMode	0						no-source
+updates.delivery-optimization	HKLM	software\policies\microsoft\windows\deliveryoptimization	DODownloadMode	0	winutil	winutil:tweak-op:WPFTweaksDeliveryOptimization:registry:0	0	<RemoveEntry>	none	equals-apply
+updates.disable-insider	HKLM	software\microsoft\windowsselfhost	(clave completa: borrado de clave)	DeleteKey						no-source
+updates.disable-nagging	HKLM	software\microsoft\windows\currentversion\windowsupdate\ux\settings	IsUxOptIn	0						no-source
+updates.exclude-wu-drivers	HKLM	software\policies\microsoft\windows\windowsupdate	ExcludeWUDriversInQualityUpdate	1						no-source
+updates.no-auto-reboot	HKLM	software\policies\microsoft\windows\windowsupdate\au	NoAutoRebootWithLoggedOnUsers	<RemoveEntry>						no-source
+updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	ProductVersion	Windows 11						no-source
+updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	TargetReleaseVersion	1						no-source
+updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	TargetReleaseVersionInfo	22H2						no-source
+updates.windows-update.mode	HKLM	software\policies\microsoft\windows\windowsupdate	DisableWindowsUpdateAccess	1						no-source
+updates.windows-update.mode	HKLM	software\policies\microsoft\windows\windowsupdate\au	AUOptions	2						no-source
+updates.windows-update.mode	HKLM	software\policies\microsoft\windows\windowsupdate\au	NoAutoUpdate	1						no-source
+updates.windows-update.reset	HKLM	software\microsoft\windows\currentversion\windowsupdate	AccountDomainSid	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\microsoft\windows\currentversion\windowsupdate	PingID	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\microsoft\windows\currentversion\windowsupdate	SusClientId	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\policies\microsoft\windows\device metadata	PreventDeviceMetadataFromNetwork	<RemoveEntry>	winutil	winutil:tweak-op:WPFTweaksPreventDeviceMetadataFromNetwork:registry:0	1	<RemoveEntry>	none	equals-original
+updates.windows-update.reset	HKLM	software\policies\microsoft\windows\windowsupdate	ExcludeWUDriversInQualityUpdate	<RemoveEntry>						no-source
+updates.windows-update.reset	HKLM	software\policies\microsoft\windows\windowsupdate\au	(clave completa: borrado de clave)	DeleteKey						no-source
