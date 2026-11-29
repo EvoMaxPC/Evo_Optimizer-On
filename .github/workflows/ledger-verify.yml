@@ -899,7 +899,7 @@ jobs:
           print("R1:", r1["capacidades"], "caps | Implemented", r1["implemented"],
                 "| Specified", r1["specified"], "| violaciones", r1["violaciones_r1"])
           sys.exit(0 if (r1["capacidades"] == 120 and r1["violaciones_r1"] == []
-                         and r1["implemented"] + r1["specified"] == 116) else 1)
+                         and r1["implemented"] + r1["specified"] == 120) else 1)
           PYEOF
 
       - name: G3 - estados de toggles y estados contrarios (T3)
