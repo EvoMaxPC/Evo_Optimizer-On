@@ -318,7 +318,7 @@ def test_las_desviaciones_declaradas_siguen_siendo_las_que_hay() -> None:
     # (SettingsPageVisibility la escriben Atlas y WinUtil con listas distintas).
     assert [d["capability_id"] for d in deviations] == [
         "debloat.settings.home", "system.settings-page-visibility.hide",
-        "updates.windows-update.reset"]
+        "updates.windows-update.reset", "updates.msrt-telemetry.disable"]
     kinds = {d["deviation_kind"] for d in deviations}
     assert kinds <= {"value", "switch-meaning"}
     assert all(d["reason"].strip() for d in deviations)
@@ -339,12 +339,12 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
     assert report["por_seccion"]["10"]["huecos"] == 0
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
-    # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +15 seccion 12 = 116.
-    # (10 Implemented + 5 Specified en sección 12; se reutiliza system.registry-backup.enable)
-    assert report["capacidades"] == 116
+    # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
+    # (4 Implemented + 0 Specified en sección 12; se reutiliza system.registry-backup.enable)
+    assert report["capacidades"] == 120
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
-    # Etapa 8 Parte B: sec 12 pasa de 5 a 20 Mapped (grep 2B evidencia en pins).
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 13 + 31 + 29 + 20
+    # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing 19).
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 13 + 31 + 29 + 24
 
 
 def test_la_seccion_10_del_ledger_tiene_29_mapped_y_ninguna_queda_absente() -> None:
@@ -433,8 +433,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Paso 12h: 88 capacidades (69 Implemented / 19 Specified; ntp-servers a
     # Specified por R1) y 79 + 9 de rango.
-    assert "**116** capacidades, 86 `Implemented` y 30 `Specified`" in text
-    assert "**107**" in text and "**9**" in text
+    assert "**120** capacidades, 88 `Implemented` y 32 `Specified`" in text
+    assert "**111**" in text and "**9**" in text
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",
