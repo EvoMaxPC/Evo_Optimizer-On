@@ -32,20 +32,6 @@
       "deviation_kind": "value"
     },
     {
-      "capability_id": "updates.no-auto-reboot",
-      "hive": "HKLM",
-      "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-      "name": "NoAutoRebootWithLoggedOnUsers",
-      "catalog_value": "<RemoveEntry>",
-      "source": "atlas",
-      "source_apply_value": "1",
-      "source_original_value": "<not set>",
-      "relation": "differs",
-      "evidence": "atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:11 (establece NoAutoRebootWithLoggedOnUsers=1). El catalogo quita la clave (RemoveEntry).",
-      "reason": "Ambos (pin y catalogo) quitan el efecto de reinicio automatico. El pin lo hace estableciendo NoAutoRebootWithLoggedOnUsers=1; el catalogo lo hace quitando la clave. Equivalente en efecto.",
-      "deviation_kind": "value"
-    },
-    {
       "capability_id": "updates.windows-update.reset",
       "hive": "HKLM",
       "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",

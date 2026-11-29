@@ -335,7 +335,7 @@
       {
          "id": "updates.no-auto-reboot",
          "name": "Desactivar reinicio automático tras actualización",
-         "description": "Quita NoAutoRebootWithLoggedOnUsers para evitar reinicios automáticos con sesión iniciada tras actualizaciones de Windows. Reversible.",
+         "description": "Establece NoAutoRebootWithLoggedOnUsers=1 para evitar reinicios automáticos con sesión iniciada tras actualizaciones de Windows. Reversible.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -346,7 +346,7 @@
          "state": "Implemented",
          "variants": [
             "Evo",
-            "WinUtil"
+            "Atlas"
          ],
          "conflictsWith": [],
          "dependsOn": [],
@@ -356,17 +356,19 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json (Invoke-WPFUpdatessecurity.ps1). ledger_refs: winutil:tweak:WPFTweaksNoAutoReboot. Línea 411 inventario sección 12.",
-         "technicalNote": "Línea 411 inventario sección 12: Disable Automatic Reboot. Efecto expresible como registro (Remove-ItemProperty).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:11. ledger_refs: winutil:tweak:WPFTweaksNoAutoReboot. Línea 411 inventario sección 12; valor medido en disable-auto-reboot.psd1:11 (NoAutoRebootWithLoggedOnUsers=1).",
+         "technicalNote": "Línea 411 inventario sección 12: Disable Automatic Reboot. El pin Atlas declara NoAutoRebootWithLoggedOnUsers=1 (disable-auto-reboot.psd1:11); el catálogo lo expresa como Set=1 (no RemoveEntry/Delete).",
          "actions": [
             {
                "type": "registry",
                "order": 1,
-               "description": "Quitar NoAutoRebootWithLoggedOnUsers",
+               "description": "Establece NoAutoRebootWithLoggedOnUsers=1",
                "hive": "LocalMachine",
                "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
                "valueName": "NoAutoRebootWithLoggedOnUsers",
-               "operation": "Delete"
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
             }
          ]
       },

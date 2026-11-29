@@ -318,7 +318,7 @@ def test_las_desviaciones_declaradas_siguen_siendo_las_que_hay() -> None:
     # (SettingsPageVisibility la escriben Atlas y WinUtil con listas distintas).
     assert [d["capability_id"] for d in deviations] == [
         "debloat.settings.home", "system.settings-page-visibility.hide",
-        "updates.no-auto-reboot", "updates.windows-update.reset"]
+        "updates.windows-update.reset"]
     kinds = {d["deviation_kind"] for d in deviations}
     assert kinds <= {"value", "switch-meaning"}
     assert all(d["reason"].strip() for d in deviations)

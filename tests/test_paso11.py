@@ -274,7 +274,7 @@ def test_la_auditoria_incluye_el_borrado_de_clave_con_su_fuente() -> None:
     assert report["ok"] is True
     assert report["sin_excepcion"] == 0
     assert report["distribucion"].get("ambiguous", 0) == 0
-    assert report["excepciones"] == 4
+    assert report["excepciones"] == 3   # debloat.settings.home, system.settings-page-visibility.hide, updates.windows-update.reset
     # 194 del paso 10 + la fila del DeleteKey de Inicio (195) + los dos valores
     # de explorer.home.restore (197) + la fila de bateria seccion 9 (198)
     # + 21 acciones de registro de la seccion 12 (etapa 8) = 219.

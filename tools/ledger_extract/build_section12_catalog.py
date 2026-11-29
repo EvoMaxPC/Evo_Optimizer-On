@@ -356,11 +356,11 @@ def build() -> dict:
     c = _implemented(
         id_="updates.no-auto-reboot",
         name="Desactivar reinicio automático tras actualización",
-        desc="Quita NoAutoRebootWithLoggedOnUsers para evitar reinicios "
+        desc="Establece NoAutoRebootWithLoggedOnUsers=1 para evitar reinicios "
              "automáticos con sesión iniciada tras actualizaciones de Windows. "
              "Reversible.",
-        pin_ref=f"{WINUTIL_PIN}:config/tweaks.json "
-                f"(Invoke-WPFUpdatessecurity.ps1)",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
+                f"Tweaks/qol/windows-update/disable-auto-reboot.psd1:11",
         ledger_ref="winutil:tweak:WPFTweaksNoAutoReboot",
         risk="Low",
         security_impact="Neutral",
@@ -368,18 +368,22 @@ def build() -> dict:
         restore="SessionUndo",
         reversibility="Reversible",
         confirmation="SimpleClick",
-        variants=["Evo", "WinUtil"],
+        variants=["Evo", "Atlas"],
         technical_note=(
             "Línea 411 inventario sección 12: Disable Automatic Reboot. "
-            "Efecto expresible como registro (Remove-ItemProperty)."
+            "El pin Atlas declara NoAutoRebootWithLoggedOnUsers=1 "
+            "(disable-auto-reboot.psd1:11); el catálogo lo expresa como Set=1 "
+            "(no RemoveEntry/Delete)."
         ),
-        provenance_extra="Línea 411 inventario sección 12.",
+        provenance_extra="Línea 411 inventario sección 12; valor medido en "
+                         "disable-auto-reboot.psd1:11 "
+                         "(NoAutoRebootWithLoggedOnUsers=1).",
     )
     c["actions"] = [
-        _registry_action(1, "Quitar NoAutoRebootWithLoggedOnUsers",
+        _registry_action(1, "Establece NoAutoRebootWithLoggedOnUsers=1",
                          "LocalMachine",
                          r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU",
-                         "NoAutoRebootWithLoggedOnUsers", "Delete"),
+                         "NoAutoRebootWithLoggedOnUsers", "Set", "1"),
     ]
     capabilities.append(c)
 

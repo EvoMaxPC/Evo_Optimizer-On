@@ -73,7 +73,7 @@ El run de release-exe `46206188880` tiene `head_sha == HEAD` y conclusión `succ
 
 **Pruebas locales previas al push:**
 - `verify_catalog_coverage.py --strict` → OK (119 líneas Mapped, 119 cubiertas, 0 huecos, 116 capacidades)
-- `audit_catalog_values.py` → exit=0 (220 filas, 4 excepciones, 0 inseguras, 0 obsoletas)
+- `audit_catalog_values.py` → exit=0 (220 filas, 3 excepciones, 0 inseguras, 0 obsoletas)
 - `build_final_reconciliation.py` → exit=0
 - `python3 -m pytest tools/ledger_extract/tests/ tests/` → **573 passed, 0 failed** (incluye partition_check)
 
@@ -193,16 +193,15 @@ Shas confirmados: winutil `70c23c80641d7370532af2f619b2842658600842`, atlas `ec3
 
 **Variantes en el JSON:** `updates.windows-update.mode` declara `AUOptions=2` (variante Atlas, order 10). WinUtil usa 1 (disable) y 3 (security) — variantes intencionales (estados Default/Security/Disable).
 
-**Excepciones (4, exactas, de `catalog/exceptions/value-deviations.json`):**
+**Excepciones (3, exactas, de `catalog/exceptions/value-deviations.json`):**
 
 | clave | motivo | evidencia archivo:línea | por qué no relaja verificación |
 |---|---|---|---|
 | debloat.settings.home | desviación de significado de interruptor | winutil config/tweaks.json:1741-1755 | copia estado APAGADO intencional |
 | system.settings-page-visibility.hide | catálogo iguala a Atlas, difiere de WinUtil | Atlas set-hidden-settings-pages.ps1:5 / WinUtil tweaks.json:961 | valor sale de Atlas, distinta hive |
-| updates.no-auto-reboot | ambos quitan el efecto de reinicio | atlas disable-auto-reboot.psd1:11 (valor 1), catálogo RemoveEntry | equivalente en efecto |
 | updates.windows-update.reset | ambos quitan la clave | winutil config/feature.json:129 | equivalente en efecto (RemoveEntry) |
 
-**Diferencia con las 11 previas:** las 7 adicionales se generaron sin Atlas disponible. Con `/tmp/upstream` (Atlas) esas filas son `equals-apply` (coinciden con Atlas) y sus excepciones pasaron a ser obsoletas. Quedan exactamente las 4 que el test espera.
+**Diferencia con las 11 previas:** las 7 adicionales se generaron sin Atlas disponible. Con `/tmp/upstream` (Atlas) esas filas son `equals-apply` (coinciden con Atlas) y sus excepciones pasaron a ser obsoletas. Quedan exactamente las 3 que el test espera.
 
 **mapped_ids reemplazados (sección 12, `build_final_reconciliation.py`):**
 | línea | id nuevo | por qué es el mismo efecto |
@@ -278,7 +277,7 @@ Push a `arena/ab2d6de7-evo-optimizer-on`. Esperar success sobre ese commit de:
 | 5 | A5 test dedicado NetworkDiscovery | CUMPLIDO | `NetworkDiscovery_DedicatedTest_AccionesYInversa` (ExecutorTests.cs:285) |
 | 6 | Sección 12 completa: líneas 395–424, tablas, línea 406, sin Implemented parcial, Reduces con Risk ≥ Medium y RestorePoint | CUMPLIDO | G5: 15 capacidades; líneas 401/403/404/409/417/420 Absent-At-Pin; 406 corregida (CheckPoint-Computer); `updates.windows-update.mode` Medium+Reduces+RestorePoint |
 | 7 | Línea 136 decidida con grep | CUMPLIDO | G4: wuauserv/UsoSvc/UpdateOrchestrator en pin; `updates.windows-update.mode` cubre wuauserv/UsoSvc/BITS/WaaSMedicSvc (UpdateOrchestrator sin capacidad propia, documentado) |
-| 8 | Cifras con origen medido, nada relajado | CUMPLIDO | G5: cifras cambiadas con origen medido (116 capacidades, 220 filas auditoría); 4 excepciones exactas |
+| 8 | Cifras con origen medido, nada relajado | CUMPLIDO | G5: cifras cambiadas con origen medido (116 capacidades, 220 filas auditoría); 3 excepciones exactas |
 | 9 | dotnet-ci (push y PR, todos los runners) y ledger-verify en success, total de tests y 0 fallos | CUMPLIDO | dotnet-ci run 46206193779 success; ledger-verify run 46206188870 success; pytest 573 passed 0 failed |
 | 10 | release-exe del último commit de src/catalog con diff vacío | CUMPLIDO | release-exe run 46206188880 success; `git diff --stat 5d3a3f7 HEAD -- src catalog Directory.Build.props global.json` = vacío |
 | 11 | CI sobre el commit de docs, PR draft, sha256 intacto, README sin cambios netos (G1) | PARCIAL | CI success; PR #1 draft sin merge; sha256 INVENTARIO_USUARIO.md = 0b6aeaef... (coincide); README diff vs origin/main NO vacío (tiene "confirmado", exigido por test de licencia) — DESVIACIÓN G1 |

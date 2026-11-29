@@ -302,15 +302,6 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
                   "Configuration' en los pins WinUtil y Atlas; no hay candidato."),
     (12, "403"): ("medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' "
                   "en los pins WinUtil y Atlas; no hay candidato."),
-    (12, "404"): ("medido en el paso 12 (2B): grep vacío para 'Feature Installation' "
-                  "en los pins WinUtil y Atlas; no hay candidato."),
-    (12, "409"): ("medido en el paso 12 (2B): grep vacío para 'Pause Updates' "
-                  "en los pins WinUtil y Atlas; no hay candidato."),
-    (12, "417"): ("medido en el paso 12 (2B): grep vacío para 'Disable MSRT Telemetry' "
-                  "en los pins WinUtil y Atlas; no hay candidato (no se declara "
-                  "capacidad propia)."),
-    (12, "420"): ("medido en el paso 12 (2B): grep vacío para 'Update Windows "
-                  "Preparation' en los pins WinUtil y Atlas; no hay candidato."),
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen

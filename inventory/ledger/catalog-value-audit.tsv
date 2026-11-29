@@ -206,7 +206,7 @@ updates.delivery-optimization	HKLM	software\policies\microsoft\windows\deliveryo
 updates.disable-insider	HKLM	software\microsoft\windowsselfhost	(clave completa: borrado de clave)	DeleteKey						no-source
 updates.disable-nagging	HKLM	software\microsoft\windows\currentversion\windowsupdate\ux\settings	IsUxOptIn	0						no-source
 updates.exclude-wu-drivers	HKLM	software\policies\microsoft\windows\windowsupdate	ExcludeWUDriversInQualityUpdate	1						no-source
-updates.no-auto-reboot	HKLM	software\policies\microsoft\windows\windowsupdate\au	NoAutoRebootWithLoggedOnUsers	<RemoveEntry>	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:11	1			differs
+updates.no-auto-reboot	HKLM	software\policies\microsoft\windows\windowsupdate\au	NoAutoRebootWithLoggedOnUsers	1	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:11	1			equals-apply
 updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	ProductVersion	Windows 11						no-source
 updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	TargetReleaseVersion	1	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-feature-updates.psd1:7	1			equals-apply
 updates.windows-transition	HKLM	software\policies\microsoft\windows\windowsupdate	TargetReleaseVersionInfo	22H2						no-source

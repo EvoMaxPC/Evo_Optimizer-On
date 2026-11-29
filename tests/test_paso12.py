@@ -357,7 +357,7 @@ def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
 
     rows = read_tsv(AUDIT)
     differs = [r for r in rows if r["relation"] == "differs"]
-    assert len(differs) == 2   # no-auto-reboot y windows-update.reset (declaradas con excepción)
+    assert len(differs) == 1   # 1 declarada con excepción (settings-page-visibility.hide; no-auto-reboot ya aplica el valor del pin, windows-update.reset es equals-original con excepción)
     row = differs[0]
     assert row["capability_id"] == "system.settings-page-visibility.hide"
     # Los dos lados citan ruta y línea: el catálogo en `source_ref` de la
@@ -379,7 +379,7 @@ def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
     assert re.search(r"winutil-tweak-ops\.tsv", evidence)
 
     exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["deviations"]
-    assert len(exceptions) == 4
+    assert len(exceptions) == 3   # debloat.settings.home, system.settings-page-visibility.hide, updates.windows-update.reset
     for exception in exceptions:
         assert exception["capability_id"] in all_capabilities()
         assert exception["reason"] and exception["evidence"]

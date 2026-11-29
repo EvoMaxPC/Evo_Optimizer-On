@@ -233,7 +233,7 @@ def test_la_auditoria_de_valores_no_tiene_ninguna_fila_ambigua() -> None:
     assert result.returncode == 0
     assert report["sin_excepcion"] == 0
     assert report["distribucion"].get("ambiguous", 0) == 0
-    assert report["distribucion"].get("differs", 0) == 2   # 2 declaradas con excepción (no-auto-reboot, windows-update.reset)
+    assert report["distribucion"].get("differs", 0) == 1   # 1 declarada con excepción (settings-page-visibility.hide; no-auto-reboot ya aplica el valor del pin)
     rows = [r for r in read_tsv(AUDIT) if r["capability_id"].startswith("system.")]
     assert len(rows) == 34
     assert {r["relation"] for r in rows} <= {
@@ -245,7 +245,7 @@ def test_la_desviacion_de_settings_page_visibility_esta_declarada() -> None:
     by_cap = {d["capability_id"]: d for d in deviations}
     assert set(by_cap) == {
         "debloat.settings.home", "system.settings-page-visibility.hide",
-        "updates.no-auto-reboot", "updates.windows-update.reset"}
+        "updates.windows-update.reset"}
     dev = by_cap["system.settings-page-visibility.hide"]
     assert dev["relation"] == "differs"
     assert dev["deviation_kind"] == "value"
