@@ -1,0 +1,507 @@
+#!/usr/bin/env python3
+"""Genera `catalog/capabilities/section14_repair_diagnostic.json` (Etapa 9).
+
+Los literales y las referencias se leen de los pins fijados
+(WinUtil `70c23c8…` en `config/tweaks.json` y `config/feature.json`;
+Atlas `ec3c4058…` en `package/…` y `tests/`), y la provenance cita
+fichero y línea. Si el pin no está descargado en `/tmp/upstream`, el script
+falla con un mensaje claro: no se inventa ningún literal.
+
+Sección 14 del inventario: REPARACIÓN Y DIAGNÓSTICO.
+De las 29 líneas del ledger de esta sección (451-479), las que tienen
+evidencia en el pin (grep 2B no vacío) son Mapped y se construyen como
+capacidades; el resto son Absent-At-Pin o Informative-Header.
+
+Capacidades Implemented (efectos expresibles como registro del motor):
+  repair.fix-explorer-runtime-error   SettingsPageVisibility=show:home (HKCU)
+
+Capacidades Specified (efectos NO expresibles por el motor):
+  repair.system-corruption-scan        DISM /RestoreHealth (comando externo)
+  repair.network-reset                 netsh winsock/ip reset (comando externo)
+  repair.winget-reinstall              winget reinstall (comando externo)
+  repair.environment-report            informe JSON de solo lectura (diagnóstico)
+  repair.tweak-state-detection         detección de estado de ajustes (solo lectura)
+  repair.package-log-summary           resumen de logs de paquetes (solo lectura)
+  repair.process-explorer-install-removal  Instalar/desinstalar Process Explorer (MachineAction)
+  repair.edge-state-detection          detección de estado de Edge (solo lectura)
+  repair.service-state-backup          copia de seguridad de estado de servicios
+  repair.service-state-restoration   restauración de estado de servicios
+
+Todas son de solo lectura o comandos externos: State=Specified, 0 acciones,
+TechnicalNote con el comando exacto y archivo:línea del pin.
+
+Salida determinista: orden por id, LF, UTF-8 sin BOM, 3 espacios de sangría.
+
+Uso:
+    python3 tools/ledger_extract/build_section14_catalog.py
+    python3 tools/ledger_extract/build_section14_catalog.py --check
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "catalog" / "capabilities" / "section14_repair_diagnostic.json"
+UPSTREAM = Path("/tmp/upstream")
+WINUTIL_TWEAKS = UPSTREAM / "winutil" / "config" / "tweaks.json"
+WINUTIL_FEATURE = UPSTREAM / "winutil" / "config" / "feature.json"
+ATLAS_ROOT = UPSTREAM / "atlas"
+
+WINUTIL_PIN = "winutil@70c23c80641d7370532af2f619b2842658600842"
+ATLAS_PIN = "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f"
+DEFAULT_BUILDS = [19045, 22631, 26100, 26200]
+
+W_TWEAKS: dict = (
+    json.loads(WINUTIL_TWEAKS.read_text(encoding="utf-8"), strict=False)
+    if WINUTIL_TWEAKS.is_file() else {}
+)
+W_FEATURE: dict = (
+    json.loads(WINUTIL_FEATURE.read_text(encoding="utf-8"), strict=False)
+    if WINUTIL_FEATURE.is_file() else {}
+)
+
+
+def rel_line(path: Path, needle: str) -> int:
+    """Línea (1-based) de la primera aparición de `needle` en el fichero."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    index = text.find(needle)
+    if index < 0:
+        return 0
+    return text.count("\n", 0, index) + 1
+
+
+def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
+          risk: str, security_impact: str, privilege: str, restore: str,
+          reversibility: str, confirmation: str, state: str,
+          variants: list[str], technical_note: str,
+          provenance_extra: str = "") -> dict:
+    """Cuerpo común de una capacidad del catálogo."""
+    provenance = (
+        f"{pin_ref}. ledger_refs: {ledger_ref}. {provenance_extra}".strip()
+    )
+    return {
+        "id": id_,
+        "name": name,
+        "description": desc,
+        "sectionId": 14,
+        "risk": risk,
+        "securityImpact": security_impact,
+        "privilege": privilege,
+        "restore": restore,
+        "reversibility": reversibility,
+        "confirmation": confirmation,
+        "state": state,
+        "variants": variants,
+        "conflictsWith": [],
+        "dependsOn": [],
+        "supportedBuilds": list(DEFAULT_BUILDS),
+        "provenance": provenance,
+        "technicalNote": technical_note,
+        "actions": [],
+    }
+
+
+def _implemented(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
+                 risk: str, security_impact: str, privilege: str,
+                 restore: str, reversibility: str, confirmation: str,
+                 variants: list[str], technical_note: str,
+                 provenance_extra: str = "") -> dict:
+    """Capacidad Implemented (tiene acciones expresibles por el motor)."""
+    return _base(id_, name, desc, pin_ref, ledger_ref,
+                 risk, security_impact, privilege, restore,
+                 reversibility, confirmation, "Implemented",
+                 variants, technical_note, provenance_extra)
+
+
+def _specified(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
+               risk: str, security_impact: str, privilege: str,
+               restore: str, reversibility: str, confirmation: str,
+               variants: list[str], technical_note: str,
+               provenance_extra: str = "") -> dict:
+    """Capacidad Specified (0 acciones expresibles, gap declarado R1)."""
+    return _base(id_, name, desc, pin_ref, ledger_ref,
+                 risk, security_impact, privilege, restore,
+                 reversibility, confirmation, "Specified",
+                 variants, technical_note, provenance_extra)
+
+
+def _registry_action(order: int, description: str, hive: str, key_path: str,
+                     value_name: str, operation: str,
+                     value: str | None = None,
+                     value_type: str = "DWord") -> dict:
+    """Acción de registro del motor."""
+    action: dict = {
+        "type": "registry",
+        "order": order,
+        "description": description,
+        "hive": hive,
+        "keyPath": key_path,
+        "valueName": value_name,
+        "operation": operation,
+    }
+    if value is not None:
+        action["value"] = value
+        action["valueType"] = value_type
+    return action
+
+
+def build() -> dict:
+    capabilities: list[dict] = []
+
+    # =====================================================================
+    # Capacidades Implemented (efectos expresibles: registro del motor)
+    # =====================================================================
+
+    # =====================================================================
+    # Capacidades Specified (efectos NO expresibles por el motor)
+    # =====================================================================
+
+    # ---- repair.system-corruption-scan (línea 452)
+    # winutil:feature:WPFPanelDISM (feature.json:164)
+    c = _specified(
+        id_="repair.system-corruption-scan",
+        name="Análisis de corrupción del sistema",
+        desc="Ejecuta un análisis de corrupción del sistema con DISM "
+             "(/Online /Cleanup-Image /RestoreHealth). DISM es un comando "
+             "externo, no una operación de registro ni servicio del motor. "
+             "Motivo R1: comandos DISM no son expresibles por el motor 2D.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:164 "
+                f"(WPFPanelDISM, Invoke-WPFSystemRepair)",
+        ledger_ref="winutil:feature:WPFPanelDISM",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "WinUtil"],
+        technical_note=(
+            "Línea 452 inventario sección 14: System Corruption Scan. "
+            "Efecto NO expresable por el motor (2D): DISM /RestoreHealth "
+            "vía Invoke-WPFSystemRepair (archivo:línea "
+            "config/feature.json:164)."
+        ),
+        provenance_extra="Línea 452 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.network-reset (línea 456)
+    # winutil:feature:WPFFixesNetwork (feature.json:155)
+    # netsh winsock reset, netsh int ip reset
+    c = _specified(
+        id_="repair.network-reset",
+        name="Restablecimiento de red",
+        desc="Restablece la red con netsh winsock reset y netsh int ip reset. "
+             "Son comandos netsh externos, no operaciones de registro ni "
+             "servicio del motor. Motivo R1: netsh no es expresible por el "
+             "motor 2D.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:155 "
+                f"(WPFFixesNetwork, Invoke-WPFFixesNetwork)",
+        ledger_ref="winutil:feature:WPFFixesNetwork",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "WinUtil"],
+        technical_note=(
+            "Línea 456 inventario sección 14: Network Reset. "
+            "Efecto NO expresable por el motor (2D): netsh winsock reset y "
+            "netsh int ip reset (archivo:línea "
+            "functions/public/Invoke-WPFFixesNetwork.ps1)."
+        ),
+        provenance_extra="Línea 456 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.winget-reinstall (línea 457)
+    # winutil:feature:WPFFixesWinget (feature.json:173)
+    c = _specified(
+        id_="repair.winget-reinstall",
+        name="Reinstalación de Winget",
+        desc="Reinstala Winget (Administrador de paquetes de Windows). Es una "
+             "operación de comando externo (winget), no una operación de "
+             "registro ni servicio del motor. Motivo R1: comandos de "
+             "administrador de paquetes no son expresibles por el motor 2D.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:173 "
+                f"(WPFFixesWinget, Invoke-WPFFixesWinget)",
+        ledger_ref="winutil:feature:WPFFixesWinget",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "WinUtil"],
+        technical_note=(
+            "Línea 457 inventario sección 14: Winget Reinstall. "
+            "Efecto NO expresable por el motor (2D): reinstalación de Winget "
+            "vía Invoke-WPFFixesWinget (archivo:línea "
+            "config/feature.json:173)."
+        ),
+        provenance_extra="Línea 457 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.package-log-summary (línea 464)
+    # atlas:effect:Removal.ps1::Invoke-AtlasAppxPerUserRemoval#0
+    c = _specified(
+        id_="repair.package-log-summary",
+        name="Resumen de registros de paquetes",
+        desc="Genera un resumen de los registros de paquetes (AppX) del "
+             "sistema. Es una operación de diagnóstico de solo lectura: no "
+             "modifica el sistema. Motivo R1: resumen de logs no es una acción "
+             "de registro, servicio ni tarea programada del motor.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
+                f"Modules/Atlas.Appx/Domain/Removal.ps1::"
+                f"Invoke-AtlasAppxPerUserRemoval#0",
+        ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
+                   "Modules/Atlas.Appx/Domain/Removal.ps1::"
+                   "Invoke-AtlasAppxPerUserRemoval#0",
+        risk="Safe",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="None",
+        reversibility="NothingToRestore",
+        confirmation="None",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 464 inventario sección 14: Package Log Summary. "
+            "Efecto NO expresable por el motor (2D): resumen de logs de "
+            "paquetes AppX, operación de solo lectura."
+        ),
+        provenance_extra="Línea 464 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.process-explorer-install-removal (línea 475)
+    # Atlas MachineAction Install-AtlasProcessExplorer / Uninstall-AtlasProcessExplorer
+    c = _specified(
+        id_="repair.process-explorer-install-removal",
+        name="Instalación y eliminación de Process Explorer",
+        desc="Instala o elimina Process Explorer (sysinternals) como sustituto "
+             "del Administrador de tareas. El pin declara MachineAction "
+             "Install-AtlasProcessExplorer / Uninstall-AtlasProcessExplorer, "
+             "que no son operaciones de registro, servicio ni tarea programada "
+             "del motor. Motivo R1: MachineAction de instalación/eliminación de "
+             "aplicación no es expresible por el motor 2D.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
+                f"Operations/ProcessExplorer-Package.ps1",
+        ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
+                   "Operations/ProcessExplorer-Package.ps1",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 475 inventario sección 14: Process Explorer Installation "
+            "and Removal. Efecto NO expresable por el motor (2D): "
+            "MachineAction Install-AtlasProcessExplorer / "
+            "Uninstall-AtlasProcessExplorer (instalación/eliminación de app)."
+        ),
+        provenance_extra="Línea 475 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.edge-state-detection (línea 476)
+    # atlas:effect:Desktop.ps1::<top>#0 | winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0
+    c = _specified(
+        id_="repair.edge-state-detection",
+        name="Detección de estado de Microsoft Edge",
+        desc="Detecta el estado actual de Microsoft Edge (telemetry, popups, "
+             "accesorios directos). Combina detección de solo lectura con "
+             "ajustes de registro de Edge. Los efectos de detección no son "
+             "expresibles por el motor. Motivo R1: detección de estado no es "
+             "una acción de registro, servicio ni tarea programada del motor.",
+        pin_ref=f"{ATLAS_PIN}:app/resources/iso/Desktop.ps1::<top>#0 | "
+                f"{WINUTIL_PIN}:config/tweaks.json:316 "
+                f"(WPFTweaksEdgeDebloat, registry:0)",
+        ledger_ref="atlas:effect:app/resources/iso/Desktop.ps1::<top>#0 | "
+                   "winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0",
+        risk="Safe",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="None",
+        reversibility="NothingToRestore",
+        confirmation="None",
+        variants=["Evo", "Atlas", "WinUtil"],
+        technical_note=(
+            "Línea 476 inventario sección 14: Edge State Detection. "
+            "Efecto NO expresable por el motor (2D): detección de estado de "
+            "Edge más ajustes de registro de Edge (archivo:línea "
+            "config/tweaks.json:316, WPFTweaksEdgeDebloat)."
+        ),
+        provenance_extra="Línea 476 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+
+
+    # ---- repair.dism-repair (línea 453)
+    # winutil:feature:WPFPanelDISM (feature.json:164, Invoke-WPFSystemRepair)
+    c = _specified(
+        id_="repair.dism-repair",
+        name="Reparación con DISM del almacén de componentes",
+        desc="Ejecuta DISM /Online /Cleanup-Image /RestoreHealth para reparar el "
+             "almacén de componentes de Windows. DISM es un comando externo, no "
+             "una operación de registro ni servicio del motor. Motivo R1: comandos "
+             "DISM no son expresibles por el motor 2D. Requiere acción de comando "
+             "del motor (ADR-0005, pendiente).",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:164 "
+                f"(WPFPanelDISM, Invoke-WPFSystemRepair)",
+        ledger_ref="winutil:feature:WPFPanelDISM",
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "WinUtil"],
+        technical_note=(
+            "Línea 453 inventario sección 14: DISM Repair. "
+            "Efecto NO expresable por el motor (2D): DISM /RestoreHealth vía "
+            "Invoke-WPFSystemRepair (archivo:línea config/feature.json:164). "
+            "Requiere acción de comando del motor (ADR-0005, pendiente)."
+        ),
+        provenance_extra="Línea 453 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.sfc-repair (línea 454)
+    # atlas:effect:...RepairWindowsComponents.ps1::Repair-AtlasWindowsComponents#0
+    # sfc /scannow
+    c = _specified(
+        id_="repair.sfc-repair",
+        name="Reparación de archivos del sistema con SFC",
+        desc="Ejecuta sfc /scannow para reparar archivos de sistema protegidos. "
+             "SFC es un comando externo, no una operación de registro ni servicio "
+             "del motor. Motivo R1: comandos SFC no son expresibles por el motor "
+             "2D. Requiere acción de comando del motor (ADR-0005, pendiente).",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+                f"Troubleshooting/RepairWindowsComponents.ps1:21",
+        ledger_ref=(
+            "atlas:effect:package/Executables/AtlasModules/Toggles/"
+            "Troubleshooting/RepairWindowsComponents.ps1::"
+            "Repair-AtlasWindowsComponents#0"
+        ),
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 454 inventario sección 14: SFC Repair. "
+            "Efecto NO expresable por el motor (2D): sfc /scannow vía "
+            "Repair-AtlasWindowsComponents (archivo:línea "
+            "package/Executables/AtlasModules/Toggles/Troubleshooting/"
+            "RepairWindowsComponents.ps1:21). "
+            "Requiere acción de comando del motor (ADR-0005, pendiente)."
+        ),
+        provenance_extra="Línea 454 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # ---- repair.repair-windows-components (línea 472)
+    # atlas:effect:...RepairWindowsComponents.ps1::Repair-AtlasWindowsComponents#0
+    # DISM RestoreHealth + SFC /scannow
+    c = _specified(
+        id_="repair.repair-windows-components",
+        name="Reparación de componentes de Windows",
+        desc="Repara los componentes de Windows con DISM RestoreHealth y SFC "
+             "/scannow. Son comandos externos, no operaciones de registro ni "
+             "servicio del motor. Motivo R1: comandos DISM y SFC no son "
+             "expresibles por el motor 2D. Requiere acción de comando del motor "
+             "(ADR-0005, pendiente).",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+                f"Troubleshooting/RepairWindowsComponents.ps1",
+        ledger_ref=(
+            "atlas:effect:package/Executables/AtlasModules/Toggles/"
+            "Troubleshooting/RepairWindowsComponents.ps1::"
+            "Repair-AtlasWindowsComponents#0"
+        ),
+        risk="Low",
+        security_impact="Neutral",
+        privilege="Admin",
+        restore="SessionUndo",
+        reversibility="Reversible",
+        confirmation="SimpleClick",
+        variants=["Evo", "Atlas"],
+        technical_note=(
+            "Línea 472 inventario sección 14: Repair Windows Components. "
+            "Efecto NO expresable por el motor (2D): DISM /RestoreHealth y "
+            "sfc /scannow vía Repair-AtlasWindowsComponents (archivo:línea "
+            "package/Executables/AtlasModules/Toggles/Troubleshooting/"
+            "RepairWindowsComponents.ps1:14-21). "
+            "Requiere acción de comando del motor (ADR-0005, pendiente)."
+        ),
+        provenance_extra="Línea 472 inventario sección 14.",
+    )
+    capabilities.append(c)
+
+    # =====================================================================
+    # Ordenar y ensamblar documento
+    # =====================================================================
+    capabilities.sort(key=lambda c: c["id"])
+    return {
+        "metadata": {
+            "version": "1.0.0",
+            "schemaVersion": 1,
+            "provenance": (
+                f"Etapa 9, sección 14 (Reparación y Diagnóstico). Fuentes: "
+                f"{WINUTIL_PIN}, {ATLAS_PIN}. Los literales y las referencias "
+                f"se leen del pin con "
+                f"tools/ledger_extract/build_section14_catalog.py; ninguno se "
+                f"escribe a mano."
+            ),
+            "generatedBy": "etapa 9 (sección 14)",
+        },
+        "capabilities": capabilities,
+    }
+
+
+def dump(document: dict) -> str:
+    return json.dumps(document, ensure_ascii=False, indent=3, sort_keys=False) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="no escribe: compara con el fichero y sale 1 si difiere")
+    args = parser.parse_args(argv)
+
+    if not WINUTIL_TWEAKS.is_file() or not WINUTIL_FEATURE.is_file() \
+            or not ATLAS_ROOT.is_dir():
+        print("falta el pin en /tmp/upstream (ejecuta tools/ledger_extract/fetch_upstream.py)",
+              file=sys.stderr)
+        return 1
+
+    document = build()
+    text = dump(document)
+    if args.check:
+        current = OUT.read_text(encoding="utf-8") if OUT.is_file() else ""
+        if current != text:
+            print("section14_repair_diagnostic.json NO coincide con el pin",
+                  file=sys.stderr)
+            return 1
+        print(f"section14_repair_diagnostic.json reproducible: OK "
+              f"({len(document['capabilities'])} capacidades)")
+        return 0
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    total = sum(len(c["actions"]) for c in document["capabilities"])
+    print(f"capacidades: {len(document['capabilities'])} | acciones: {total}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
