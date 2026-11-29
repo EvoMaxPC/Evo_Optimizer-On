@@ -41,7 +41,8 @@ SECTIONS = ("1", "2", "3")
 # Secciones con catalogo construido y con el mismo criterio estricto (0 huecos).
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "9", "10", "12")
+# La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "9", "10", "12", "14")
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -102,6 +103,21 @@ DECLARED_SOURCES: dict[tuple[str, str], str] = {
     ("12", "421"): "updates.windows-transition",
     ("12", "422"): "updates.cbs-repair-source",
     ("12", "423"): "services.atlas.cbs-repair-source-policy",
+    # Etapa 9: mapeos forzados de sección 14 (Reparacion y Diagnostico).
+    # Cada línea Mapped del ledger se asocia a la capacidad que la cubre.
+    ("14", "452"): "repair.system-corruption-scan",
+    ("14", "455"): "updates.windows-update.reset",
+    ("14", "456"): "repair.network-reset",
+    ("14", "457"): "repair.winget-reinstall",
+    ("14", "459"): "repair.environment-report",
+    ("14", "460"): "repair.environment-report",
+    ("14", "462"): "repair.tweak-state-detection",
+    ("14", "464"): "repair.package-log-summary",
+    ("14", "470"): "repair.fix-explorer-runtime-error",
+    ("14", "475"): "repair.process-explorer-install-removal",
+    ("14", "476"): "repair.edge-state-detection",
+    ("14", "478"): "repair.service-state-backup",
+    ("14", "479"): "repair.service-state-restoration",
 }
 
 
