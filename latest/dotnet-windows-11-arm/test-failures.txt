@@ -1,1 +1,16 @@
-sin tests fallidos
+Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+Expected: [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush"]
+Actual:   [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush", "repair.edge-state-detection", "repair.environment-report", "repair.fix-explorer-runtime-error", ···]
+                                                                              ↑ (pos 39)
+   at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 102
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+Expected: [···, 4, 9, 10, 12]
+Actual:   [···, 4, 9, 10, 12, 14]
+                              ↑ (pos 7)
+   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 328
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
