@@ -333,18 +333,18 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
         [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
          "--json"], capture_output=True, text=True, check=False).stdout)
     # Paso 10 suma la sección 9 y sus 18 capacidades al mismo verificador.
-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12"]
+    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
     assert report["por_seccion"]["10"]["lineas_mapped"] == 29
     assert report["por_seccion"]["10"]["cubiertas"] == 29
     assert report["por_seccion"]["10"]["huecos"] == 0
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
-    # (4 Implemented + 0 Specified en sección 12; se reutiliza system.registry-backup.enable)
-    assert report["capacidades"] == 120
+    # Etapa 9: +11 seccion 14 (1 Implemented + 10 Specified) = 131.
+    assert report["capacidades"] == 131
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing 19).
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 13 + 31 + 29 + 24
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 13 + 31 + 29 + 24 + 13
 
 
 def test_la_seccion_10_del_ledger_tiene_29_mapped_y_ninguna_queda_absente() -> None:
@@ -433,8 +433,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Paso 12h: 88 capacidades (69 Implemented / 19 Specified; ntp-servers a
     # Specified por R1) y 79 + 9 de rango.
-    assert "**120** capacidades, 88 `Implemented` y 32 `Specified`" in text
-    assert "**111**" in text and "**9**" in text
+    assert "**131** capacidades, 89 `Implemented` y 42 `Specified`" in text
+    assert "**122**" in text and "**9**" in text
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",

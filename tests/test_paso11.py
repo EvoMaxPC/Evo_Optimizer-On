@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**120** capacidades, 88 `Implemented` y 32 `Specified`" in text
+    assert "**131** capacidades, 89 `Implemented` y 42 `Specified`" in text
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -180,11 +180,12 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     # 1 `ServiceAction Stop` de WSearch y 1 `registryCreateKey` de
     # `system.network.location-wizard.disable`.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
-    assert total == 120
+    # Etapa 9: sec 14 añade 11 capacidades (1 Implemented + 10 Specified).
+    assert total == 131
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
-    assert actions == 354
+    assert actions == 355
 
 
 def test_la_copia_de_seguridad_lleva_registro_y_tarea() -> None:
@@ -278,7 +279,7 @@ def test_la_auditoria_incluye_el_borrado_de_clave_con_su_fuente() -> None:
     # 194 del paso 10 + la fila del DeleteKey de Inicio (195) + los dos valores
     # de explorer.home.restore (197) + la fila de bateria seccion 9 (198)
     # + 21 acciones de registro de la seccion 12 (etapa 8) = 219.
-    assert report["filas"] == 226
+    assert report["filas"] == 227
     assert report["por_seccion"]["9"] == 34
     assert report["por_seccion"]["10"] == 59
 
@@ -296,17 +297,18 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     report = json.loads(subprocess.run(
         [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
          "--json"], capture_output=True, text=True, check=False).stdout)
-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12"]
+    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing),
     # así que 119 -> 123.
-    assert report["lineas_mapped_1_3"] == 123
-    assert report["cubiertas"] == 123
+    assert report["lineas_mapped_1_3"] == 136
+    assert report["cubiertas"] == 136
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 sec 12 = 120.
-    assert report["capacidades"] == 120
+    # Etapa 9: +11 sec 14 = 131.
+    assert report["capacidades"] == 131
     for section in ("1", "2", "3", "9", "10"):
         assert report["por_seccion"][section]["huecos"] == 0, section
 
@@ -330,7 +332,8 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
     # acción equivalente en el motor).
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 32 Specified.
-    assert "**120** capacidades, 88 `Implemented` y 32 `Specified`" in text
+    # Etapa 9: sec 14 pasa de 0 a 11 capacidades = 131 capacidades, 89 Implemented y 42 Specified.
+    assert "**131** capacidades, 89 `Implemented` y 42 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
@@ -391,7 +394,7 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
     # Hay un barrido de TODO el catálogo que no depende de listas de ids.
     sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
     assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
-    assert "Assert.Equal(120, all.Count)" in sweep
+    assert "Assert.Equal(131, all.Count)" in sweep
 
 
 # --------------------------------------------------------------------- ADR-0005
