@@ -5,7 +5,7 @@
 ........................................................................ [ 62%]
 ........................................................................ [ 75%]
 ....................................................F...F............... [ 87%]
-.............................................................F..F....    [100%]
+...................F.........................................F..F....    [100%]
 =================================== FAILURES ===================================
 ___________________________ test_matriz_md_generada ____________________________
 
@@ -141,10 +141,10 @@ ________ test_la_desviacion_de_settings_page_visibility_esta_declarada _________
 E       AssertionError: assert {'debloat.set...ty.hide', ...} == {'debloat.set...update.reset'}
 E         
 E         Extra items in the left set:
-E         'debloat.start.websearch'
-E         'privacy.activity.history'
-E         'system.menu-delay.disable'
 E         'ui.visual-effects.minimal'
+E         'privacy.activity.history'
+E         'debloat.start.websearch'
+E         'system.menu-delay.disable'
 E         'explorer.home.restore'
 E         Extra items in the right set:
 E         'updates.no-auto-reboot'
@@ -341,8 +341,8 @@ __________________ test_la_auditoria_pasa_sin_filas_inseguras __________________
     def test_la_auditoria_pasa_sin_filas_inseguras() -> None:
 >       assert acv.main([]) == 0
 E       assert 1 == 0
-E        +  where 1 = <function main at 0x7b2f8a4d9d20>([])
-E        +    where <function main at 0x7b2f8a4d9d20> = acv.main
+E        +  where 1 = <function main at 0x7a0a7f869d20>([])
+E        +    where <function main at 0x7a0a7f869d20> = acv.main
 
 tests/test_paso8b.py:48: AssertionError
 ----------------------------- Captured stdout call -----------------------------
@@ -382,6 +382,19 @@ E               AssertionError: desviación sin excepción: ('updates.no-auto-re
 E               assert ('updates.no-auto-reboot', 'HKLM', 'software\\policies\\microsoft\\windows\\windowsupdate\\au', 'NoAutoRebootWithLoggedOnUsers') in {('debloat.settings.home', 'HKCU', 'software\\microsoft\\windows\\currentversion\\policies\\explorer', 'SettingsPageVi...\system', 'EnableActivityFeed'), ('system.menu-delay.disable', 'HKCU', 'control panel\\desktop', 'MenuShowDelay'), ...}
 
 tests/test_paso8b.py:78: AssertionError
+____________ test_la_licencia_esta_confirmada_en_los_tres_ficheros _____________
+
+    def test_la_licencia_esta_confirmada_en_los_tres_ficheros() -> None:
+        for relative in ("README.md", "docs/legal/upstream-licenses.md",
+                         "docs/adr/ADR-0002-datos-de-atlas-y-gpl.md"):
+            text = (ROOT / relative).read_text(encoding="utf-8")
+>           assert "confirmad" in text.lower(), relative
+E           AssertionError: README.md
+E           assert 'confirmad' in '# evo_optimizer-on\n'
+E            +  where '# evo_optimizer-on\n' = <built-in method lower of str object at 0x7a0a7feae330>()
+E            +    where <built-in method lower of str object at 0x7a0a7feae330> = '# Evo_Optimizer-On\n'.lower
+
+tests/test_paso8c.py:229: AssertionError
 __________ test_las_desviaciones_declaradas_siguen_siendo_las_que_hay __________
 
     def test_las_desviaciones_declaradas_siguen_siendo_las_que_hay() -> None:
@@ -545,10 +558,10 @@ FAILED tests/test_paso10.py::test_la_auditoria_de_valores_no_tiene_ninguna_fila_
 FAILED tests/test_paso10.py::test_la_desviacion_de_settings_page_visibility_esta_declarada - AssertionError: assert {'debloat.set...ty.hide', ...} == {'debloat.set...update.reset'}
   
   Extra items in the left set:
-  'debloat.start.websearch'
-  'privacy.activity.history'
-  'system.menu-delay.disable'
   'ui.visual-effects.minimal'
+  'privacy.activity.history'
+  'debloat.start.websearch'
+  'system.menu-delay.disable'
   'explorer.home.restore'
   Extra items in the right set:
   'updates.no-auto-reboot'
@@ -643,10 +656,14 @@ assert 1 == 0
  +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/a...    "12": 22,\n    "2": 80,\n    "3": 22,\n    "9": 34\n  },\n  "seguras": 216,\n  "sin_excepcion": 1\n}\n', stderr='').returncode
 FAILED tests/test_paso12.py::test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion - subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/audit_catalog_values.py', '--json']' returned non-zero exit status 1.
 FAILED tests/test_paso8b.py::test_la_auditoria_pasa_sin_filas_inseguras - assert 1 == 0
- +  where 1 = <function main at 0x7b2f8a4d9d20>([])
- +    where <function main at 0x7b2f8a4d9d20> = acv.main
+ +  where 1 = <function main at 0x7a0a7f869d20>([])
+ +    where <function main at 0x7a0a7f869d20> = acv.main
 FAILED tests/test_paso8b.py::test_toda_fila_equals_original_o_differs_tiene_excepcion - AssertionError: desviación sin excepción: ('updates.no-auto-reboot', 'HKLM', 'software\\policies\\microsoft\\windows\\windowsupdate\\au', 'NoAutoRebootWithLoggedOnUsers')
 assert ('updates.no-auto-reboot', 'HKLM', 'software\\policies\\microsoft\\windows\\windowsupdate\\au', 'NoAutoRebootWithLoggedOnUsers') in {('debloat.settings.home', 'HKCU', 'software\\microsoft\\windows\\currentversion\\policies\\explorer', 'SettingsPageVi...\system', 'EnableActivityFeed'), ('system.menu-delay.disable', 'HKCU', 'control panel\\desktop', 'MenuShowDelay'), ...}
+FAILED tests/test_paso8c.py::test_la_licencia_esta_confirmada_en_los_tres_ficheros - AssertionError: README.md
+assert 'confirmad' in '# evo_optimizer-on\n'
+ +  where '# evo_optimizer-on\n' = <built-in method lower of str object at 0x7a0a7feae330>()
+ +    where <built-in method lower of str object at 0x7a0a7feae330> = '# Evo_Optimizer-On\n'.lower
 FAILED tests/test_paso9.py::test_las_desviaciones_declaradas_siguen_siendo_las_que_hay - AssertionError: assert ['debloat.set...restore', ...] == ['debloat.set...update.reset']
   
   At index 2 diff: 'updates.windows-update.reset' != 'updates.no-auto-reboot'
@@ -690,5 +707,5 @@ FAILED tests/test_paso9.py::test_la_auditoria_de_valores_no_tiene_ni_ambiguous_n
   
 assert 1 == 0
  +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/a...\\microsoft\\\\windows\\\\currentversion\\\\explorer\\\\advanced', 'ListviewShadow')\n\nveredicto: FALLA\n", stderr='').returncode
-10 failed, 563 passed, 2 warnings in 26.32s
+11 failed, 562 passed, 2 warnings in 25.46s
 pytest_exit=1
