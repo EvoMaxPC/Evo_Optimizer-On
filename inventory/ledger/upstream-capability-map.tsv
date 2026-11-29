@@ -168,7 +168,7 @@ atlas:manifest:qol/windows-update/disable-auto-updates-option	atlas-manifest	qol
 atlas:manifest:qol/windows-update/disable-delivery-optimization	atlas-manifest	qol/windows-update/disable-delivery-optimization	12	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/windows-update/disable-feature-updates	atlas-manifest	qol/windows-update/disable-feature-updates	12	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/windows-update/disable-insider	atlas-manifest	qol/windows-update/disable-insider	12	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:qol/windows-update/disable-msrt-telemetry	atlas-manifest	qol/windows-update/disable-msrt-telemetry	12	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:qol/windows-update/disable-msrt-telemetry	atlas-manifest	qol/windows-update/disable-msrt-telemetry	12	category	updates.msrt-telemetry.disable	covered	cubierta por updates.msrt-telemetry.disable (ledger_refs de su provenance)
 atlas:manifest:qol/windows-update/disable-nagging	atlas-manifest	qol/windows-update/disable-nagging	12	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:scripts/backup-services	atlas-manifest	scripts/backup-services	4	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:scripts/disable-core-isolation	atlas-manifest	scripts/disable-core-isolation	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
@@ -233,7 +233,7 @@ atlas:toggle:NetworkDiscovery	atlas-toggle	NetworkDiscovery	4	category	services.
 atlas:toggle:NetworkNavigationPane	atlas-toggle	NetworkNavigationPane	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:NewBootMenu	atlas-toggle	NewBootMenu	8	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:OldContextMenu	atlas-toggle	OldContextMenu	10	category	ui.context-menu.classic	covered	cubierta por ui.context-menu.classic (ledger_refs de su provenance)
-atlas:toggle:PauseUpdates	atlas-toggle	PauseUpdates	12	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:PauseUpdates	atlas-toggle	PauseUpdates	12	item-effect	updates.pause-updates	covered	cubierta por updates.pause-updates (ledger_refs de su provenance)
 atlas:toggle:PhoneLink	atlas-toggle	PhoneLink	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:PowerSaving	atlas-toggle	PowerSaving	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:Printing	atlas-toggle	Printing	4	category	services.atlas.printing	covered	cubierta por services.atlas.printing (ledger_refs de su provenance)
@@ -316,7 +316,7 @@ winutil:dns-provider:Open_DNS	winutil		11	category		pending	ninguna capacidad de
 winutil:dns-provider:Quad9	winutil		11	category		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFeatureDisableLegacyRecovery	winutil	Legacy F8 Boot Recovery - Disable	8	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFeatureEnableLegacyRecovery	winutil	Legacy F8 Boot Recovery - Enable	8	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFFeatureInstall	winutil	Install Features		none		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFFeatureInstall	winutil	Install Features	12	text-rule	updates.feature-install	covered	cubierta por updates.feature-install (ledger_refs de su provenance)
 winutil:feature:WPFFeatureRegBackup	winutil	Registry Backup (Daily Task 12:30am) - Enable	9	item-name-rule	system.registry-backup.enable	covered	cubierta por system.registry-backup.enable (ledger_refs de su provenance)
 winutil:feature:WPFFeaturenfs	winutil	Network File System (NFS) - Enable	11	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFeaturesSandbox	winutil	Windows Sandbox - Enable	16	item-effect		pending	ninguna capacidad del catalogo la cita todavia

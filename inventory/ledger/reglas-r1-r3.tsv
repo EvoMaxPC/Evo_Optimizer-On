@@ -108,8 +108,12 @@ updates.delivery-optimization	12	Implemented	Reversible	Low	Neutral	Admin	Simple
 updates.disable-insider	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registryDeleteKey	si	si	no	-
 updates.disable-nagging	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 updates.exclude-wu-drivers	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+updates.feature-install	12	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+updates.msrt-telemetry.disable	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 updates.no-auto-reboot	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+updates.pause-updates	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 updates.system-restore-point.create	12	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+updates.windows-preparation	12	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 updates.windows-transition	12	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 updates.windows-update.mode	12	Implemented	Reversible	Medium	Reduces	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200	registry,service	si	si	si	no
 updates.windows-update.mode-tasks-and-files	12	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-

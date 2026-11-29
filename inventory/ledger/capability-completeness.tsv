@@ -37,8 +37,12 @@ updates.delivery-optimization	12	Implemented	winutil	config/tweaks.json	1	2	0		0
 updates.disable-insider	12	Implemented	winutil	config/feature.json	0	1	0		0	no	OK
 updates.disable-nagging	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/tweaks.manifest.psd1.	0	1	0		0	no	OK
 updates.exclude-wu-drivers	12	Implemented	winutil	config/tweaks.json	0	1	0		0	no	OK
+updates.feature-install	12	Specified	winutil	config/feature.json	0	0	0		0	si	OK
+updates.msrt-telemetry.disable	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-msrt-telemetry.psd1.	0	3	0		0	no	OK
 updates.no-auto-reboot	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:11.	0	1	0		0	no	OK
+updates.pause-updates	12	Implemented	atlas	package/Executables/AtlasModules/Toggles/catalog.json	0	3	0		0	no	OK
 updates.system-restore-point.create	12	Specified	winutil	config/tweaks.json:914	0	0	0		0	no	OK
+updates.windows-preparation	12	Specified	atlas	package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1.	0	0	0		0	no	OK
 updates.windows-transition	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1.	0	3	0		0	no	OK
 updates.windows-update.mode	12	Implemented	winutil	config/tweaks.json	0	11	0		0	no	OK
 updates.windows-update.mode-tasks-and-files	12	Specified	atlas	package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1.	0	0	0		0	no	OK
