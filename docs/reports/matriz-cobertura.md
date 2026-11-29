@@ -3,7 +3,7 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `913ad3257387e7c58a848765412aa8eb8b978cc5c2465e9d6eb4a276c97a41fc`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `c892ff0c07f719ee51cb6bf13477edd532dbcf884b2adc78ffd95283493723db`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
@@ -45,7 +45,7 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | Conjunto | Total | Mapeados | Cobertura |
 |---|---:|---:|---:|
 | Items de WinUtil | 162 | 54 | 33.3 % |
-| Operaciones de tweak de WinUtil | 179 | 16 | 8.9 % |
+| Operaciones de tweak de WinUtil | 179 | 17 | 9.5 % |
 | Apps de WinUtil | 239 | 5 | 2.1 % |
 
 Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; los items con `winutil:item:*` / `winutil:tweak-op:*` / `winutil:feature:*`.
@@ -65,12 +65,12 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 110 |
+| `mapped_ids` distintos en toda la conciliacion | 111 |
 | De ellos, apps de WinUtil | 5 |
 | De ellos, items de WinUtil | 54 |
 | De ellos, toggles Atlas | 21 |
 | De ellos, entradas de manifiesto Atlas | 3 |
-| De ellos, operaciones de tweak de WinUtil | 16 |
+| De ellos, operaciones de tweak de WinUtil | 17 |
 | De ellos, efectos de script de Atlas | 11 |
 | De ellos, valores `.reg` de Atlas | 0 |
 | De ellos, sin ledger de origen reconocido | 0 |
