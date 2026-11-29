@@ -769,7 +769,7 @@ jobs:
           print("registryCreateKey:", sorted(creates))
           ok = (r1["capacidades"] == 120
                 and r1["violaciones_r1"] == []
-                and r1["implemented"] + r1["specified"] == 116
+                and r1["implemented"] + r1["specified"] == 120
                 and t3["veredicto"] == "CONTRARIOS_DETECTADOS"
                 and t3["contrarios"] == ["explorer.home.hide", "explorer.home.restore", "explorer.removable-drives.sidebar"]
                 and t3["totales"]["CONTRARIO"] == 3
