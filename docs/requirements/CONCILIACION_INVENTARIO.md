@@ -10,10 +10,10 @@ Total: **588** líneas no vacías.
 
 | estado | líneas | qué significa |
 |---|---:|---|
-| `Mapped` | 176 | existe como tweak/toggle/servicio/clave en el pin, con id |
+| `Mapped` | 188 | existe como tweak/toggle/servicio/clave en el pin, con id |
 | `Mapped-To-App` | 5 | entrada de `winutil-apps.tsv` (sección 15) |
 | `EVO-Exclusive` | 37 | requisito propio de EVO |
-| `Absent-At-Pin` | 299 | nombrado en el inventario, no existe en el pin |
+| `Absent-At-Pin` | 287 | nombrado en el inventario, no existe en el pin |
 | `Informative-Header` | 71 | encabezado, nota o cabecera de tabla |
 
 ## Tabla 17 × 5
@@ -23,7 +23,7 @@ Total: **588** líneas no vacías.
 | 1 | LIMPIEZA Y ELIMINACIÓN DE COMPONENTES | 3 | 0 | 1 | 23 | 2 | 29 |
 | 2 | DEBLOAT DE WINDOWS | 17 | 0 | 0 | 23 | 2 | 42 |
 | 3 | TELEMETRÍA Y PRIVACIDAD | 6 | 0 | 0 | 34 | 2 | 42 |
-| 4 | OPTIMIZACIÓN DE SERVICIOS | 13 | 0 | 0 | 10 | 3 | 26 |
+| 4 | OPTIMIZACIÓN DE SERVICIOS | 14 | 0 | 0 | 9 | 3 | 26 |
 | 5 | OPTIMIZACIÓN DE CPU Y RENDIMIENTO | 7 | 0 | 0 | 18 | 3 | 28 |
 | 6 | OPTIMIZACIÓN GAMING | 6 | 0 | 11 | 12 | 3 | 32 |
 | 7 | MEMORIA Y APLICACIONES EN SEGUNDO PLANO | 7 | 0 | 10 | 10 | 2 | 29 |
@@ -33,11 +33,11 @@ Total: **588** líneas no vacías.
 | 11 | RED Y CONECTIVIDAD | 4 | 0 | 0 | 20 | 2 | 26 |
 | 12 | WINDOWS UPDATE Y MANTENIMIENTO | 24 | 0 | 0 | 2 | 2 | 28 |
 | 13 | SEGURIDAD Y PROTECCIÓN | 9 | 0 | 0 | 13 | 3 | 25 |
-| 14 | REPARACIÓN Y DIAGNÓSTICO | 10 | 0 | 0 | 17 | 2 | 29 |
+| 14 | REPARACIÓN Y DIAGNÓSTICO | 21 | 0 | 0 | 6 | 2 | 29 |
 | 15 | ADMINISTRACIÓN DE APLICACIONES | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | FUNCIONES DE INSTALACIÓN Y ADMINISTRACIÓN AV | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | CAPACIDADES ADICIONALES QUE NO DEBEMOS PERDE | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Σ** | | 176 | 5 | 37 | 299 | 71 | **588** |
+| **Σ** | | 188 | 5 | 37 | 287 | 71 | **588** |
 
 ## Reglas aplicadas
 
