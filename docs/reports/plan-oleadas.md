@@ -4,7 +4,7 @@ Generado por `tools/ledger_extract/build_wave_plan.py`. No editar a mano: CI com
 
 ## Tabla por sección
 
-MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/inventory-reconciliation.tsv` (588 líneas); «Mapped cubiertas» cruza esas líneas con `ledger_refs` de las 116 capacidades del catálogo; «pending upstream» cuenta las filas `pending` de `upstream-capability-map.tsv` con `section_guess` igual a esa sección.
+MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/inventory-reconciliation.tsv` (588 líneas); «Mapped cubiertas» cruza esas líneas con `ledger_refs` de las 120 capacidades del catálogo; «pending upstream» cuenta las filas `pending` de `upstream-capability-map.tsv` con `section_guess` igual a esa sección.
 
 | § | Título | Líneas | Mapped | Mapped-To-App | EVO-Exclusive | Absent-At-Pin | Informative | Mapped cubiertas | Mapped sin cubrir | Trabajo (medido) | Pending upstream |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,15 +19,15 @@ MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/invent
 | 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |
 | 10 | Explorador de archivos e interfaz | 48 | 29 | 0 | 0 | 17 | 2 | 29 | 0 | 17 | 98 |
 | 11 | Red y conectividad | 26 | 4 | 0 | 0 | 20 | 2 | 0 | 4 | 24 | 26 |
-| 12 | Windows Update y mantenimiento | 28 | 20 | 0 | 0 | 6 | 2 | 20 | 0 | 6 | 15 |
+| 12 | Windows Update y mantenimiento | 28 | 24 | 0 | 0 | 2 | 2 | 24 | 0 | 2 | 13 |
 | 13 | Seguridad y protección | 25 | 9 | 0 | 0 | 13 | 3 | 4 | 5 | 18 | 16 |
 | 14 | Reparación y diagnóstico | 29 | 13 | 0 | 0 | 14 | 2 | 5 | 8 | 22 | 14 |
 | 15 | Administración de aplicaciones | 32 | 1 | 5 | 0 | 23 | 3 | 0 | 6 | 29 | 44 |
 | 16 | Funciones de instalación y administración avanzada | 44 | 5 | 0 | 0 | 35 | 4 | 2 | 3 | 38 | 7 |
 | 17 | Capacidades adicionales que no debemos perder | 49 | 0 | 0 | 15 | 2 | 32 | 0 | 0 | 17 | 0 |
-| **Σ** | **17 secciones** | **588** | **175** | **5** | **37** | **300** | **71** | **140** | **40** | **377** | **306** |
+| **Σ** | **17 secciones** | **588** | **179** | **5** | **37** | **296** | **71** | **144** | **40** | **373** | **304** |
 
-Pendientes upstream **sin sección**: 18. Desde el paso 8d la sección sale también de `inventory/partition/item-section-map.tsv` (435 filas, regla y evidencia escritas). Lo que queda sin sección no tiene efecto propio: entradas de navegación, presets, paneles heredados y scripts cuyo efecto no está medido en el pin.
+Pendientes upstream **sin sección**: 17. Desde el paso 8d la sección sale también de `inventory/partition/item-section-map.tsv` (435 filas, regla y evidencia escritas). Lo que queda sin sección no tiene efecto propio: entradas de navegación, presets, paneles heredados y scripts cuyo efecto no está medido en el pin.
 
 ## Orden propuesto de oleadas
 
@@ -41,7 +41,7 @@ PROPUESTA (no medida): el orden y los motivos son del agente; las cifras de cada
 | W4 | 9 Registro de Windows y configuración del sistema | 25 | Registro y configuración: oleada 3, cerrada en el catálogo (30 de 30 líneas Mapped cubiertas con 18 capacidades). Quedan 3 ítems de upstream pendientes y ninguno es un valor de registro fijo: la indización se aplica como acción de TrustedInstaller, la página de «workplace» se edita de forma incremental (conservando las demás páginas) y el panel de fecha y hora sólo abre timedate.cpl. |
 | W5 | 3 Telemetría y privacidad | 34 | Telemetría: 6/6 Mapped cubiertas; el resto (34 Absent-At-Pin) son los ajustes de privacidad finos, que necesitan el motor de 2. |
 | W6 | 4 Optimización de servicios | 10 | Servicios: alto riesgo por servicio, 9 Mapped. Después de 3 para no duplicar DiagTrack. |
-| W7 | 12 Windows Update y mantenimiento | 6 | Windows Update: 5 Mapped y 21 Absent-At-Pin; toca el mismo DISM de 1 y 14, así que va después de ellas. |
+| W7 | 12 Windows Update y mantenimiento | 2 | Windows Update: 5 Mapped y 21 Absent-At-Pin; toca el mismo DISM de 1 y 14, así que va después de ellas. |
 | W8 | 14 Reparación y diagnóstico | 22 | Reparación y diagnóstico: 13 Mapped; sus comandos comparten ejecutor con 1. |
 | W9 | 13 Seguridad y protección | 18 | Seguridad: 9 Mapped y riesgo alto; después de 4 y 12, que ya tocan servicios y directivas del sistema. |
 | W10 | 11 Red y conectividad | 24 | Red: 4 Mapped y 20 Absent-At-Pin; aislada, puede ir en cualquier momento. |
