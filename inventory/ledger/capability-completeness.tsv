@@ -48,6 +48,17 @@ updates.windows-update.mode	12	Implemented	winutil	config/tweaks.json	0	11	0		0	
 updates.windows-update.mode-tasks-and-files	12	Specified	atlas	package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1.	0	0	0		0	no	OK
 updates.windows-update.reset	12	Implemented	winutil	config/feature.json	0	14	0		0	no	OK
 updates.windows-update.reset-tasks-and-files	12	Specified	winutil	config/feature.json	0	0	0		0	si	OK
+repair.edge-state-detection	14	Specified	winutil	config/tweaks.json:316	0	0	0		0	no	OK
+repair.environment-report	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/Remove-OneDriveCurrentUserData.ps1::<top>#3.	0	0	0		0	no	OK
+repair.fix-explorer-runtime-error	14	Implemented	winutil	config/tweaks.json:1741	0	1	0		0	no	OK
+repair.network-reset	14	Specified	winutil	config/feature.json:155	0	0	0		0	no	OK
+repair.package-log-summary	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1::Invoke-AtlasAppxPerUserRemoval#0.	0	0	0		0	no	OK
+repair.process-explorer-install-removal	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1.	0	0	0		0	no	OK
+repair.service-state-backup	14	Specified	atlas	app/resources/iso/Desktop.ps1::<top>#0.	0	0	0		0	no	OK
+repair.service-state-restoration	14	Specified	atlas	app/resources/iso/Desktop.ps1::<top>#0.	0	0	0		0	no	OK
+repair.system-corruption-scan	14	Specified	winutil	config/feature.json:164	0	0	0		0	no	OK
+repair.tweak-state-detection	14	Specified	atlas	app/resources/iso/Desktop.ps1::<top>#0	0	0	0		0	no	OK
+repair.winget-reinstall	14	Specified	winutil	config/feature.json:173	0	0	0		0	no	OK
 cleanup.temp.user	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.temp.system	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.delivery.optimization	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeliveryOptimization	0	1	0		0	no	OK

@@ -134,6 +134,7 @@ privacy.location.sensors	HKLM	software\microsoft\windows nt\currentversion\senso
 privacy.location.sensors	HKLM	software\microsoft\windows\currentversion\capabilityaccessmanager\consentstore\location	Value	Deny	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/privacy/config-app-permissions.psd1:6	Deny			equals-apply
 privacy.location.sensors	HKLM	system\maps	AutoUpdateEnabled	0	winutil	winutil:tweak-op:WPFTweaksLocation:registry:2	0	1	none	equals-apply
 privacy.telemetry.dmwappush	HKLM	system\currentcontrolset\services\dmwappushservice	Start	4						no-source
+repair.fix-explorer-runtime-error	HKCU	software\microsoft\windows\currentversion\policies\explorer	SettingsPageVisibility	show:home	winutil	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	show:home	hide:home	Toggle	equals-on
 system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	AutoReboot	0	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/system/crash-control-qol.psd1:5	0			equals-apply
 system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	CrashDumpEnabled	3	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/system/crash-control-qol.psd1:7	3			equals-apply
 system.error-reporting.crash-control	HKLM	system\currentcontrolset\control\crashcontrol	DisplayParameters	1	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/system/crash-control-qol.psd1:10	1			equals-apply
