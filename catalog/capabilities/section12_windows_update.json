@@ -333,6 +333,96 @@
          ]
       },
       {
+         "id": "updates.feature-install",
+         "name": "Instalar características de Windows",
+         "description": "Instala características y componentes opcionales de Windows (DISM / opcionales). El pin usa Invoke-WinUtilFeatureInstall.ps1 y Invoke-WPFFeatureInstall.ps1 (config/feature.json WPFFeatureInstall). Motivo R1: la instalación de características es una operación de comando/DISM no expresable por el motor 2D. Queda especificada.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json (WPFFeatureInstall, Invoke-WinUtilFeatureInstall). ledger_refs: winutil:feature:WPFFeatureInstall. Línea 404 inventario sección 12.",
+         "technicalNote": "Línea 404 inventario sección 12: Feature Installation. Efecto NO expresable por el motor (2D): instalación de características vía DISM/comando (Invoke-WinUtilFeatureInstall.ps1).",
+         "actions": []
+      },
+      {
+         "id": "updates.msrt-telemetry.disable",
+         "name": "Desactivar telemetría de MSRT",
+         "description": "Establece DontReportInfectionInformation=1, HeartbeatTrackingIndex=0 y SpyNetReportingLocation vacío para detener el informe de infección y el latido del MSRT a Microsoft. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-msrt-telemetry.psd1. ledger_refs: atlas:manifest:qol/windows-update/disable-msrt-telemetry. Línea 417 inventario sección 12.",
+         "technicalNote": "Línea 417 inventario sección 12: Disable MSRT Telemetry. Efecto expresible como registro (Set-ItemProperty/DeleteItemValue) vía disable-msrt-telemetry.psd1:6-8.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DontReportInfectionInformation=1",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\MRT",
+               "valueName": "DontReportInfectionInformation",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "HeartbeatTrackingIndex=0",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\RemovalTools\\MpGears",
+               "valueName": "HeartbeatTrackingIndex",
+               "operation": "Set",
+               "value": "0",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "SpyNetReportingLocation vacío (MultiString)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\RemovalTools\\MpGears",
+               "valueName": "SpyNetReportingLocation",
+               "operation": "Set",
+               "value": "",
+               "valueType": "MultiString"
+            }
+         ]
+      },
+      {
          "id": "updates.no-auto-reboot",
          "name": "Desactivar reinicio automático tras actualización",
          "description": "Establece NoAutoRebootWithLoggedOnUsers=1 para evitar reinicios automáticos con sesión iniciada tras actualizaciones de Windows. Reversible.",
@@ -373,6 +463,68 @@
          ]
       },
       {
+         "id": "updates.pause-updates",
+         "name": "Pausar actualizaciones de Windows",
+         "description": "Establece los valores de pausa de Windows Update (PausedFeatureStatus, PauseFeatureUpdatesStartTime/EndTime, PauseQualityUpdatesStartTime/EndTime, PauseUpdatesStartTime/ExpiryTime) para suspender la búsqueda e instalación de actualizaciones. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/catalog.json (PauseUpdates). ledger_refs: atlas:toggle:PauseUpdates. Línea 409 inventario sección 12.",
+         "technicalNote": "Línea 409 inventario sección 12: Pause Updates. Efecto expresible como registro (Set-ItemProperty en pausa.*) vía update_access.rs:64 y WindowsTransition.ps1:66-70.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "PausedFeatureStatus=1",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\WindowsUpdate\\UX\\Settings",
+               "valueName": "PausedFeatureStatus",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "PauseFeatureUpdatesStartTime",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\WindowsUpdate\\UX\\Settings",
+               "valueName": "PauseFeatureUpdatesStartTime",
+               "operation": "Set",
+               "value": "3000-12-31T14:03:37Z",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "PauseQualityUpdatesStartTime",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\WindowsUpdate\\UX\\Settings",
+               "valueName": "PauseQualityUpdatesStartTime",
+               "operation": "Set",
+               "value": "3000-12-31T14:03:37Z",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
          "id": "updates.system-restore-point.create",
          "name": "Crear punto de restauración del sistema",
          "description": "Crea un punto de restauración del sistema antes de aplicar cambios de Windows Update. El pin usa Checkpoint-Computer, que no es una acción expresable por el motor (no es registro, servicio ni tarea programada). Queda especificada hasta que el motor incorpore la acción Checkpoint-Computer (ADR-0004 Propuesto).",
@@ -398,6 +550,34 @@
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:914 (Checkpoint-Computer System Restore Point). ledger_refs: winutil:tweak-op:WPFToggleLoginBlur:registry:0. Línea 406 inventario sección 12.",
          "technicalNote": "Línea 406 inventario sección 12: System Restore Point. DESVIACIÓN: WPFToggleLoginBlur (DisableAcrylicBackgroundOnLogon) no es un punto de restauración real, pero el mapped_id del ledger cita esa operación. Se declara una capacidad propia Specified con motivo Checkpoint-Computer (archivo:línea config/tweaks.json:914).",
+         "actions": []
+      },
+      {
+         "id": "updates.windows-preparation",
+         "name": "Preparación de actualizaciones de Windows",
+         "description": "Prepara el equipo para actualizaciones de Windows: crea la entrada de ejecución AtlasWindowsPreparation y el mutex Global\\AtlasOS.WindowsPreparation. El pin usa preparation.rs:806 y Update-Windows.ps1. Motivo R1: la creación de entradas de ejecución y mutexes no es expresable por el motor 2D. Queda especificada.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0. Línea 420 inventario sección 12.",
+         "technicalNote": "Línea 420 inventario sección 12: Update Windows Preparation. Efecto NO expresable por el motor (2D): entrada de ejecución y mutex vía preparation.rs:806.",
          "actions": []
       },
       {

@@ -44,6 +44,20 @@
       "evidence": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:129 (Invoke-WPFFixesUpdate.ps1:129 quita PreventDeviceMetadataFromNetwork de HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata. El catalogo hace lo mismo (RemoveEntry).",
       "reason": "Ambos (pin y catalogo) quitan PreventDeviceMetadataFromNetwork. Equivalente en efecto.",
       "deviation_kind": "value"
+    },
+    {
+      "capability_id": "updates.msrt-telemetry.disable",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Microsoft\\RemovalTools\\MpGears",
+      "name": "SpyNetReportingLocation",
+      "catalog_value": "",
+      "source": "atlas",
+      "source_apply_value": "@('')",
+      "source_original_value": "",
+      "relation": "differs",
+      "evidence": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-msrt-telemetry.psd1:8 (Data = @('')); inventory/ledger/atlas-manifest.tsv atlas:manifest:qol/windows-update/disable-msrt-telemetry",
+      "reason": "Desviacion de VALOR: el pin declara SpyNetReportingLocation como MultiString vacia @('') (PowerShell). El catalogo escribe el equivalente vacio (''). Ambos representan el mismo estado (sin reporte de telemetria), pero los literales difieren por sintaxis de PowerShell vs cadena vacia. No relaja verificacion: el efecto (sin reporte de infeccion MSRT) se cumple con DontReportInfectionInformation=1 y HeartbeatTrackingIndex=0.",
+      "deviation_kind": "value"
     }
   ]
 }
