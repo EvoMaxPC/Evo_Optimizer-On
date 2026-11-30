@@ -53,6 +53,8 @@ privacy.kms.activation.telemetry	3	Implemented	Reversible	Low	Neutral	Admin	Simp
 privacy.location.sensors	3	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry,service	si	si	si	si
 privacy.telemetry.diagtrack	3	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	service	si	si	si	si
 privacy.telemetry.dmwappush	3	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+privacy.telemetry.no-telemetry-package	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
+repair.atlas-network-defaults	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
 repair.dism-restore-health	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
 repair.dns-benchmark	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
 repair.edge-state-detection	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
@@ -69,8 +71,10 @@ repair.safe-mode	14	Specified	NothingToRestore	Medium	Neutral	Admin	Summary	None
 repair.service-state-backup	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
 repair.service-state-restoration	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
 repair.sfc-scan	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
+repair.system-corruption-scan	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
 repair.system-health-check	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
 repair.tweak-state-detection	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
+repair.windows-components	14	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
 repair.windows-installer-errors	14	Specified	NothingToRestore	Low	Neutral	Admin	SimpleClick	None	19045,22631,26100,26200		si	si	no	-
 repair.winget-reinstall	14	Specified	NothingToRestore	Low	Neutral	Admin	SimpleClick	None	19045,22631,26100,26200		si	si	no	-
 repair.winget-trust-verification	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-

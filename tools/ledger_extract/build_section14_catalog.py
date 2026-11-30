@@ -105,9 +105,33 @@ def build() -> dict:
     capabilities: list[dict] = []
 
     CAPS = [
-        # ---- repair.dism-restore-health (líneas 452, 453, 472)
-        # DISM /Online /Cleanup-Image /RestoreHealth en
-        # Invoke-WPFSystemRepair (winutil) y RepairWindowsComponents.ps1:14 (atlas)
+        # ---- repair.system-corruption-scan (línea 452)
+        # Invoke-WPFSystemRepair ejecuta CHKDSK, SFC y DISM (winutil)
+        dict(
+            id_="repair.system-corruption-scan",
+            name="Diagnóstico y reparación de corrupción del sistema",
+            desc="Ejecuta una secuencia de CHKDSK, SFC y DISM para detectar y reparar errores. "
+                 "El motor no expresa estas operaciones de línea de comandos.",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1",
+            ledger_ref="winutil:feature:WPFPanelDISM",
+            risk="High",
+            security_impact="Neutral",
+            privilege="Admin",
+            restore="None",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
+            variants=["Evo", "WinUtil"],
+            technical_note=(
+                "Línea 452 inventario sección 14: System Corruption Scan. Efecto NO "
+                "expresable por el motor (2D): chkdsk /scan /perf, sfc /scannow y "
+                "dism /online /cleanup-image /restorehealth, en ese orden "
+                "(archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-36). "
+                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+            ),
+            provenance_extra="Línea 452 inventario sección 14.",
+        ),
+        # ---- repair.dism-restore-health (línea 453)
+        # DISM /Online /Cleanup-Image /RestoreHealth en WinUtil
         dict(
             id_="repair.dism-restore-health",
             name="Reparación de imagen de Windows con DISM",
@@ -115,34 +139,25 @@ def build() -> dict:
                  "línea de comandos externa. Es una operación de reparación "
                  "del sistema que no se expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:164 "
-                    f"(WPFPanelDISM → Invoke-WPFSystemRepair) + "
-                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/RepairWindowsComponents.ps1:14",
-            ledger_ref="winutil:feature:WPFPanelDISM | "
-                       "atlas:effect:.../Troubleshooting/RepairWindowsComponents.ps1::"
-                       "Repair-AtlasWindowsComponents#0",
+                    f"(WPFPanelDISM → Invoke-WPFSystemRepair)",
+            ledger_ref="winutil:feature:WPFPanelDISM",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
             reversibility="Irreversible",
             confirmation="SummaryAndRestorePoint",
-            variants=["Evo", "WinUtil", "Atlas"],
+            variants=["Evo", "WinUtil"],
             technical_note=(
-                "Líneas 452, 453 y 472 inventario sección 14: System Corruption "
-                "Scan, DISM Repair y Repair Windows Components. "
-                "Efecto NO expresable por el motor (2D): DISM /Online "
-                "/Cleanup-Image /RestoreHealth (archivo:línea "
-                "winutil/functions/public/Invoke-WPFSystemRepair.ps1:34 y "
-                "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "RepairWindowsComponents.ps1:14). "
+                "Línea 453 inventario sección 14: DISM Repair. Efecto NO expresable "
+                "por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth "
+                "(archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:34). "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
-            provenance_extra="Líneas 452, 453, 472 inventario sección 14.",
+            provenance_extra="Línea 453 inventario sección 14.",
         ),
         # ---- repair.sfc-scan (línea 454)
-        # sfc /scannow en Invoke-WPFSystemRepair.ps1:29 (winutil) y
-        # RepairWindowsComponents.ps1:21 (atlas)
+        # sfc /scannow en Invoke-WPFSystemRepair.ps1:29 (winutil)
         dict(
             id_="repair.sfc-scan",
             name="Análisis de archivos del sistema con SFC",
@@ -151,29 +166,50 @@ def build() -> dict:
                  "operación de reparación del sistema que no se expresa como "
                  "operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:170 "
-                    f"(WPFPanelDISM → Invoke-WPFSystemRepair) + "
-                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/RepairWindowsComponents.ps1:21",
-            ledger_ref="winutil:feature:WPFPanelDISM | "
-                       "atlas:effect:.../Troubleshooting/RepairWindowsComponents.ps1::"
-                       "Repair-AtlasWindowsComponents#0",
+                    f"(WPFPanelDISM → Invoke-WPFSystemRepair)",
+            ledger_ref="winutil:feature:WPFPanelDISM",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
             reversibility="Irreversible",
             confirmation="SummaryAndRestorePoint",
-            variants=["Evo", "WinUtil", "Atlas"],
+            variants=["Evo", "WinUtil"],
             technical_note=(
                 "Línea 454 inventario sección 14: SFC Repair. "
                 "Efecto NO expresable por el motor (2D): sfc /scannow "
                 "(archivo:línea winutil/functions/public/"
-                "Invoke-WPFSystemRepair.ps1:29 y "
-                "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "RepairWindowsComponents.ps1:21). "
+                "Invoke-WPFSystemRepair.ps1:29). "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 454 inventario sección 14.",
+        ),
+        # ---- repair.windows-components (línea 472)
+        # DISM RestoreHealth y SFC en RepairWindowsComponents.ps1 (atlas)
+        dict(
+            id_="repair.windows-components",
+            name="Reparación de componentes de Windows",
+            desc="Repara el almacén de componentes con DISM y los archivos del sistema con SFC. "
+                 "El motor no expresa estas operaciones de línea de comandos.",
+            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+                    f"Troubleshooting/RepairWindowsComponents.ps1",
+            ledger_ref="atlas:toggle:RepairWindowsComponents | "
+                       "atlas:effect:Repair-AtlasWindowsComponents",
+            risk="High",
+            security_impact="Neutral",
+            privilege="Admin",
+            restore="None",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
+            variants=["Evo", "Atlas"],
+            technical_note=(
+                "Línea 472 inventario sección 14: Repair Windows Components. Efecto NO "
+                "expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth "
+                "seguido de sfc /scannow (archivo:línea atlas/package/Executables/"
+                "AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14-21). "
+                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+            ),
+            provenance_extra="Línea 472 inventario sección 14.",
         ),
         # ---- repair.environment-report (líneas 459, 460)
         # 459 Get-WinUtilEnvironmentReport (recolecta datos); 460
@@ -267,22 +303,40 @@ def build() -> dict:
             ),
             provenance_extra="Línea 471 inventario sección 14.",
         ),
-        # ---- repair.network-configuration-reset (líneas 456, 468)
-        # 456 netsh winsock reset / netsh int ip reset en
-        # Invoke-WPFFixesNetwork.ps1 (winutil); 468 Set-AtlasNetworkDefaultState
-        # en DefaultAtlasNetwork.ps1 (atlas)
+        # ---- repair.network-configuration-reset (línea 456)
+        # netsh winsock reset / netsh int ip reset en Invoke-WPFFixesNetwork.ps1
         dict(
             id_="repair.network-configuration-reset",
             name="Restablecimiento de configuración de red",
-            desc="Restablece la pila de red del sistema ejecutando herramientas "
-                 "de línea de comandos externas. Es una operación de configuración "
-                 "de red que no se expresa como operación del sistema.",
-            pin_ref=f"{WINUTIL_PIN}:config/feature.json:155 "
-                    f"(WPFFixesNetwork → Invoke-WPFFixesNetwork) + "
-                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+            desc="Restablece Winsock y la configuración TCP/IP mediante herramientas externas. "
+                 "El motor no expresa estas operaciones de línea de comandos.",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFFixesNetwork.ps1",
+            ledger_ref="winutil:feature:WPFFixesNetwork",
+            risk="High",
+            security_impact="Neutral",
+            privilege="Admin",
+            restore="None",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
+            variants=["Evo", "WinUtil"],
+            technical_note=(
+                "Línea 456 inventario sección 14: Network Reset. Efecto NO expresable "
+                "por el motor (2D): netsh winsock reset y netsh int ip reset "
+                "(archivo:línea winutil/functions/public/Invoke-WPFFixesNetwork.ps1:2-3). "
+                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+            ),
+            provenance_extra="Línea 456 inventario sección 14.",
+        ),
+        # ---- repair.atlas-network-defaults (línea 468)
+        # DefaultAtlasNetwork.ps1: estado Enable aplica valores Atlas a adaptadores
+        dict(
+            id_="repair.atlas-network-defaults",
+            name="Valores predeterminados de red de Atlas",
+            desc="Aplica los valores de red predeterminados de Atlas a las clases de adaptadores. "
+                 "El motor no expresa esta operación de configuración.",
+            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                     f"Troubleshooting/DefaultAtlasNetwork.ps1",
-            ledger_ref="winutil:feature:WPFFixesNetwork | "
-                       "atlas:toggle:DefaultAtlasNetwork | "
+            ledger_ref="atlas:toggle:DefaultAtlasNetwork | "
                        "atlas:effect:Set-AtlasNetworkDefaultState",
             risk="High",
             security_impact="Neutral",
@@ -292,18 +346,16 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Líneas 456 y 468 inventario sección 14: Network Reset y "
-                "Default Atlas Network. Efecto NO expresable por el motor "
-                "(2D): netsh winsock reset y netsh int ip reset (archivo:línea "
-                "winutil/functions/public/Invoke-WPFFixesNetwork.ps1) y "
-                "Set-AtlasNetworkDefaultState que aplica los valores "
-                "predeterminados de red (archivo:línea "
-                "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "DefaultAtlasNetwork.ps1 → Invoke-AtlasWindowsNetworkDefault, "
-                "DefaultAtlasNetwork.ps1:18). "
+                "Línea 468 inventario sección 14: Default Atlas Network. En el estado "
+                "Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, "
+                "que aplica valores de red Atlas a las claves de clase de adaptadores "
+                "(archivo:línea atlas/package/Executables/AtlasModules/Toggles/"
+                "Troubleshooting/DefaultAtlasNetwork.ps1 y "
+                "atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/"
+                "Domain/Defaults.ps1:279). No se equipara con los comandos netsh de Network Reset. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
-            provenance_extra="Líneas 456, 468 inventario sección 14.",
+            provenance_extra="Línea 468 inventario sección 14.",
         ),
         # ---- repair.ntp-fix (línea 458)
         # w32tm /config /update en Invoke-WPFFixesNTPPool.ps1:12 (winutil)
@@ -423,6 +475,39 @@ def build() -> dict:
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 473 inventario sección 14.",
+        ),
+        # ---- privacy.telemetry.no-telemetry-package (línea 474)
+        # Toggle Atlas Add/Remove para el paquete CBS Atlas NoTelemetry
+        dict(
+            id_="privacy.telemetry.no-telemetry-package",
+            name="Paquete Atlas NoTelemetry",
+            desc="Añade o elimina el paquete Atlas NoTelemetry que retira componentes de telemetría de Windows. "
+                 "Es una operación de gestión de paquetes que el motor no expresa.",
+            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+                    f"Troubleshooting/TelemetryComponents.psd1 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+                    f"Troubleshooting/TelemetryComponents.ps1",
+            ledger_ref="atlas:toggle:TelemetryComponents | "
+                       "atlas:effect:Add-AtlasTelemetryPackageToggle | "
+                       "atlas:effect:Remove-AtlasTelemetryPackageToggle",
+            risk="High",
+            security_impact="Neutral",
+            privilege="Admin",
+            restore="None",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
+            variants=["Evo", "Atlas"],
+            technical_note=(
+                "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo "
+                "elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y "
+                "Remove-AtlasTelemetryPackageToggle solicitan instalar o retirar el paquete "
+                "CBS Atlas NoTelemetry, con reinicio ofrecido por el toggle "
+                "(archivo:línea atlas/package/Executables/AtlasModules/Toggles/"
+                "Troubleshooting/TelemetryComponents.psd1 y TelemetryComponents.ps1). "
+                "No detiene DiagTrack, no escribe AllowTelemetry y no registra estado para undo. "
+                "Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente)."
+            ),
+            provenance_extra="Línea 474 inventario sección 14.",
         ),
         # ---- repair.service-state-backup (línea 478)
         # Export-AtlasServicesBackup en Invoke-ServicesPhase.ps1:23 (atlas)

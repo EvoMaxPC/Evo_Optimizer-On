@@ -81,7 +81,7 @@ test; el validador nunca ve el valor por defecto.
   `docs/reports/paso8b.md`, tabla T2. Ningún cambio sube el riesgo sin bajar el
   `Restore` correspondiente.
 
-## Anexo (paso 8c) — las 17 capacidades `Irreversible`, una a una
+## Anexo (paso 8c y actualización etapa 9C v5) — las 21 capacidades `Irreversible`, una a una
 
 Tabla **documental**: no reclasifica nada. «Vía de recuperación» dice qué haría
 falta para volver al estado anterior, no si EVO puede hacerlo (el motor sólo
@@ -118,3 +118,21 @@ revierte lo que tiene en el diario). Cuando el pin no dice nada, la celda dice
   tercera añade contenido a `hosts` que nadie registra. Quedan como **NO
   VERIFICADO** en cuanto a qué haría falta para recuperarlas (el pin no lo dice)
   y son las primeras a revisar cuando se prueben en una VM.
+
+### Actualización ETAPA 9C v5 — cuatro capacidades de reparación y diagnóstico
+
+Estas cuatro capacidades se añaden al anexo porque el motor no expresa sus
+operaciones y no conserva datos de restauración. La acción opuesta del toggle
+Telemetry Components se puede solicitar después, pero el pin marca `NoStateRecord`;
+por ello no equivale a un undo de sesión del motor.
+
+- `repair.system-corruption-scan`: secuencia CHKDSK, SFC y DISM; altera/repara
+  datos del disco e imagen/archivos de Windows y no hay diario de deshacer EVO.
+- `repair.windows-components`: DISM RestoreHealth seguido de SFC; no hay diario
+  de deshacer para la imagen y archivos del sistema.
+- `repair.atlas-network-defaults`: aplica valores predeterminados de Atlas a
+  clases de adaptadores sin guardar los valores personalizados anteriores.
+- `privacy.telemetry.no-telemetry-package`: Add/Remove cambia el estado del
+  paquete CBS y solicita reinicio. El toggle no registra el estado anterior ni
+  ofrece una restauración de sesión; elegir el estado opuesto luego es una nueva
+  operación explícita, no una reversión registrada.

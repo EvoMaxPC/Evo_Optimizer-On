@@ -340,8 +340,8 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
-    # Etapa 9: +21 seccion 14 (0 Implemented + 21 Specified) = 141.
-    assert report["capacidades"] == 141
+    # Etapa 9C v5: cuatro capacidades Specified adicionales = 145.
+    assert report["capacidades"] == 145
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing 19).
     assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 31 + 29 + 24 + 27
@@ -433,8 +433,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Paso 12h: 88 capacidades (69 Implemented / 19 Specified; ntp-servers a
     # Specified por R1) y 79 + 9 de rango.
-    assert "**141** capacidades, 88 `Implemented` y 53 `Specified`" in text
-    assert "**141**" in text and "**9**" in text
+    assert "**145** capacidades, 88 `Implemented` y 57 `Specified`" in text
+    assert "**136**" in text and "**9**" in text
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",

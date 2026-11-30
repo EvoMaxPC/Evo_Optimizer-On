@@ -107,7 +107,7 @@ DECLARED_SOURCES: dict[tuple[str, str], str] = {
     # Etapa 9C: mapeos forzados de sección 14 (Reparacion y Diagnostico).
     # Cada línea Mapped del ledger se asocia a la capacidad que la cubre.
     # Líneas 458 y 474 mapean a capacidades existentes en otras secciones.
-    ("14", "452"): "repair.dism-restore-health",
+    ("14", "452"): "repair.system-corruption-scan",
     ("14", "453"): "repair.dism-restore-health",
     ("14", "454"): "repair.sfc-scan",
     ("14", "455"): "updates.windows-update.reset",
@@ -122,13 +122,13 @@ DECLARED_SOURCES: dict[tuple[str, str], str] = {
     ("14", "464"): "repair.package-log-summary",
     ("14", "465"): "repair.recent-logs",
     ("14", "467"): "repair.system-health-check",
-    ("14", "468"): "repair.network-configuration-reset",
+    ("14", "468"): "repair.atlas-network-defaults",
     ("14", "469"): "repair.windows-installer-errors",
     ("14", "470"): "repair.explorer-restart",
     ("14", "471"): "repair.microsoft-store-reset",
-    ("14", "472"): "repair.dism-restore-health",
+    ("14", "472"): "repair.windows-components",
     ("14", "473"): "repair.safe-mode",
-    ("14", "474"): "privacy.telemetry.diagtrack",
+    ("14", "474"): "privacy.telemetry.no-telemetry-package",
     ("14", "475"): "repair.process-explorer-install-removal",
     ("14", "476"): "repair.edge-state-detection",
     ("14", "477"): "repair.winget-trust-verification",

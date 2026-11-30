@@ -317,10 +317,10 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
 
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas con evidencia real en el pin (medido en Etapa 9C con greps reales):
-    (14, "452"): ("repair.dism-restore-health",
-                  "medido en el paso 9C: WinUtil WPFPanelDISM (config/feature.json:164) "
-                  "llama Invoke-WPFSystemRepair que ejecuta DISM /RestoreHealth; la línea "
-                  "452 anuncia 'System Corruption Scan' y el pin lo implementa."),
+    (14, "452"): ("repair.system-corruption-scan",
+                  "medido en el paso 9C: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, "
+                  "sfc /scannow y dism /online /cleanup-image /restorehealth; la línea 452 "
+                  "'System Corruption Scan' corresponde a esa secuencia completa."),
     (14, "453"): ("repair.dism-restore-health",
                   "medido en el paso 9C: DISM /Online /Cleanup-Image /RestoreHealth en "
                   "RepairWindowsComponents.ps1:14; la línea 453 anuncia 'DISM Repair' y "
@@ -357,14 +357,13 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "de tweaks; la línea 462 anuncia 'Tweak State Detection' y el pin lo "
                   "implementa."),
     (14, "464"): ("repair.package-log-summary",
-                  "medido en el paso 9B: Invoke-AtlasAppxPerUserRemoval#0 genera resumen "
-                  "de logs de paquetes; la línea 464 anuncia 'Package Log Summary' y el "
-                  "pin lo implementa."),
-    (14, "468"): ("repair.network-configuration-reset",
-                  "medido en el paso 9C: DefaultAtlasNetwork toggle en Atlas aplica "
-                  "valores predeterminados de red (DefaultAtlasNetwork.ps1) y WinUtil "
-                  "Invoke-WPFFixesNetwork ejecuta netsh winsock/int ip reset; la línea "
-                  "468 anuncia 'Default Atlas Network' y el pin lo implementa."),
+                  "medido en el paso 9C: Get-WinUtilPackageLogSummary construye el resumen "
+                  "de paquetes al instalar o desinstalar; la línea 464 anuncia 'Package Log "
+                  "Summary' y el pin incluye la función."),
+    (14, "468"): ("repair.atlas-network-defaults",
+                  "medido en el paso 9C: DefaultAtlasNetwork en estado Enable aplica "
+                  "valores predeterminados Atlas a clases de adaptadores; no ejecuta los "
+                  "comandos netsh de la línea 456."),
     (14, "469"): ("repair.windows-installer-errors",
                   "medido en el paso 9C: Invoke-AtlasWindowsTempPermissionsRepair repara "
                   "permisos de TEMP para errores 2502/2503 (Permissions.ps1); la línea 469 "
@@ -377,10 +376,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: wsreset -i en Update-Windows.ps1:1174 repara "
                   "Microsoft Store; la línea 471 anuncia 'Fix Microsoft Store Issues' y el "
                   "pin lo implementa."),
-    (14, "472"): ("repair.dism-restore-health",
-                  "medido en el paso 9C: DISM RestoreHealth + sfc /scannow en "
-                  "RepairWindowsComponents.ps1:14-21; la línea 472 anuncia 'Repair "
-                  "Windows Components' y el pin lo implementa."),
+    (14, "472"): ("repair.windows-components",
+                  "medido en el paso 9C: RepairWindowsComponents ejecuta DISM RestoreHealth "
+                  "seguido de sfc /scannow; la línea 472 se mapea a la secuencia completa."),
     (14, "473"): ("repair.safe-mode",
                   "medido en el paso 9C: Set-AtlasSafeModeBoot en Safe Mode toggle "
                   "(toggles.md:1125); la línea 473 anuncia 'Safe Mode' y el pin lo "
@@ -407,10 +405,11 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: Test-TrustedWinget.ps1 verifica fuente "
                   "confiable de Winget; la línea 477 anuncia 'Winget Trust "
                   "Verification' y el pin lo implementa."),
-    (14, "474"): ("privacy.telemetry.diagtrack",
-                  "medido en el paso 9C: WPFTweaksTelemetry deshabilita DiagTrack y "
-                  "AllowTelemetry (config/tweaks.json:460-536); mapeado a la capacidad "
-                  "existente privacy.telemetry.diagtrack (sección 3)."),
+    (14, "474"): ("privacy.telemetry.no-telemetry-package",
+                  "medido en el paso 9C: el toggle Atlas TelemetryComponents elige Add o Remove "
+                  "para el paquete Atlas NoTelemetry (TelemetryComponents.psd1 y "
+                  "TelemetryComponents.ps1); no opera sobre DiagTrack ni equivale al "
+                  "tweak WPFTweaksTelemetry."),
     (14, "475"): ("atlas:effect:package/Executables/AtlasModules/Scripts/"
                   "Operations/ProcessExplorer-Package.ps1::<top>#0",
                   "medido en el paso 9B: ProcessExplorer-Package.ps1 declara "

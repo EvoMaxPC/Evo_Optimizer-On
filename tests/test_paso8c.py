@@ -115,11 +115,11 @@ def test_windows_ai_se_parte_en_dos_capacidades_con_rangos_propios() -> None:
     assert "RemoveMicrosoftCopilotApp" not in names(recall)
 
 
-def test_el_adr_0003_tiene_el_anexo_de_las_13_irreversibles() -> None:
+def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
     adr = (ROOT / "docs" / "adr" / "ADR-0003-reversibilidad-y-restauracion.md").read_text(
         encoding="utf-8")
     irreversibles = [c for c in capabilities() if c["reversibility"] == "Irreversible"]
-    assert len(irreversibles) == 17
+    assert len(irreversibles) == 21
     for cap in irreversibles:
         assert f"`{cap['id']}`" in adr, f"falta {cap['id']} en el anexo"
     assert "NO VERIFICADO" in adr

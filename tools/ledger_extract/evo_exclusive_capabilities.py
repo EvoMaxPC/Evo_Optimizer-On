@@ -15,7 +15,10 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     # Seccion 14 - Reparacion y Diagnostico (capacidades nuevas, sin equivalente en ledgers fuente)
     "repair.dism-restore-health",
     "repair.sfc-scan",
-    "system.time.ntp-servers",
+    "repair.system-corruption-scan",
+    "repair.windows-components",
+    "repair.atlas-network-defaults",
+    "privacy.telemetry.no-telemetry-package",
     "repair.environment-report",
     "repair.tweak-state-detection",
     "repair.package-log-summary",
