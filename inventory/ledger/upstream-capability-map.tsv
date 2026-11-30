@@ -324,7 +324,7 @@ winutil:feature:WPFFeaturesdotnet	winutil	.NET Framework (Versions 2, 3, 4) - En
 winutil:feature:WPFFeatureshyperv	winutil	Hyper-V - Enable	16	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFeatureslegacymedia	winutil	Legacy Media Components (WMP, DirectPlay) - Enable	15	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFeaturewsl	winutil	Windows Subsystem for Linux (WSL) - Enable	16	item-effect		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFFixesNTPPool	winutil	NTP Server - Enable	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFFixesNTPPool	winutil	NTP Server - Enable	11	item-name-rule	repair.ntp-fix	covered	cubierta por repair.ntp-fix (ledger_refs de su provenance)
 winutil:feature:WPFFixesNetwork	winutil	Network - Reset	11	item-name-rule	repair.network-configuration-reset	covered	cubierta por repair.network-configuration-reset (ledger_refs de su provenance)
 winutil:feature:WPFFixesUpdate	winutil	Windows Update - Reset	12	item-name-rule	updates.disable-insider	covered	cubierta por updates.disable-insider (ledger_refs de su provenance)
 winutil:feature:WPFFixesWinget	winutil	WinGet - Reinstall	16	item-name-rule	repair.winget-reinstall	covered	cubierta por repair.winget-reinstall (ledger_refs de su provenance)

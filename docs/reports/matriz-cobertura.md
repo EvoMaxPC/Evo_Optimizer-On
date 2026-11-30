@@ -3,7 +3,7 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `96f54080ebf15add4a9a1b9cbba260de375ce6884fe6cd25cd714cd9cd81bcda`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `fe52c8116abc5c49aefaa7daec3a7d81665d076dea004af00dbcc8b63d6135a5`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado

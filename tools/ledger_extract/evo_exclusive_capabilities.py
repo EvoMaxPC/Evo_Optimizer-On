@@ -26,9 +26,9 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     "privacy.telemetry.diagtrack",
     "repair.service-state-backup",
     "repair.service-state-restoration",
-    # Nuevas capacidades de la Etapa 9C (lineas 455, 456, 457, 461, 463, 465, 467, 476, 477)
-    "repair.windows-update-reset",
+    # Nuevas capacidades de la Etapa 9C (lineas 455, 456, 457, 458, 461, 463, 465, 467, 476, 477)
     "repair.network-configuration-reset",
+    "repair.ntp-fix",
     "repair.winget-reinstall",
     "repair.installed-appx-detection",
     "repair.dns-benchmark",

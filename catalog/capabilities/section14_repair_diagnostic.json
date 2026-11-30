@@ -9,7 +9,7 @@
       {
          "id": "repair.dism-restore-health",
          "name": "Reparación de imagen de Windows con DISM",
-         "description": "Repara la imagen de Windows ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Repara la imagen de Windows ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -38,7 +38,7 @@
       {
          "id": "repair.dns-benchmark",
          "name": "Benchmark de servidores DNS",
-         "description": "Mide la latencia de proveedores DNS para determinar el más rápido. Es una operación de diagnóstico de red de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Mide la latencia de proveedores DNS para determinar el más rápido. Es una operación de diagnóstico de red de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -65,15 +65,15 @@
       },
       {
          "id": "repair.edge-state-detection",
-         "name": "Detección y eliminación de Edge",
-         "description": "Detecta y elimina Microsoft Edge del sistema ejecutando una herramienta de línea de comandos externa. Es una operación de desinstalación que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "name": "Detección del estado de Edge",
+         "description": "Detecta si Microsoft Edge está instalado y gestiona el tiempo de ejecución WebView2. Es una operación de diagnóstico y configuración que no se expresa como operación del sistema.",
          "sectionId": 14,
-         "risk": "High",
+         "risk": "Safe",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "Irreversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -87,14 +87,14 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/Remove-Edge.ps1. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd | atlas:effect:.../Scripts/Operations/Remove-Edge.ps1. Línea 476 inventario sección 14.",
-         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Efecto NO expresable por el motor (2D): Test-EdgeState.cmd ejecuta Remove-Edge.ps1 que elimina Microsoft Edge (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd y atlas/package/Executables/AtlasModules/Scripts/Operations/Remove-Edge.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
+         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Efecto NO expresable por el motor (2D): Test-EdgeState.cmd detecta si Edge está instalado y, por defecto, actualiza WebView2 o ofrece instalar Edge (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd). La desinstalación (-UninstallEdge) solo ocurre por elección de menú interactivo, no es el efecto por defecto. Detección de estado: NothingToRestore. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
          "id": "repair.environment-report",
          "name": "Informe de entorno",
-         "description": "Obtiene y exporta un informe del entorno del sistema. Es una operación de diagnóstico de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Obtiene y exporta un informe del entorno del sistema. Es una operación de diagnóstico de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -121,15 +121,15 @@
       },
       {
          "id": "repair.explorer-restart",
-         "name": "Reiniciar el Explorador de archivos",
-         "description": "Reinicia el proceso del Explorador de archivos. Es una operación de gestión de procesos que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "name": "Reinicio del Explorador de archivos",
+         "description": "Finaliza y vuelve a iniciar el proceso del Explorador de archivos. Es una operación de gestión de procesos que no modifica el estado persistente del sistema.",
          "sectionId": 14,
-         "risk": "High",
+         "risk": "Low",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "Irreversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -144,13 +144,13 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37. ledger_refs: winutil:feature:WPFToggleHideSettingsHome. Línea 470 inventario sección 14.",
-         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill explorer.exe y Start-Process explorer.exe (archivo:línea winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill explorer.exe y Start-Process explorer.exe (archivo:línea winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37). No cambia estado persistente; el Explorador se reinicia solo. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
          "id": "repair.installed-appx-detection",
          "name": "Detección de paquetes AppX instalados",
-         "description": "Obtiene la lista de paquetes AppX instalados para todos los usuarios. Es una operación de consulta de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Obtiene la lista de paquetes AppX instalados para todos los usuarios. Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -177,15 +177,15 @@
       },
       {
          "id": "repair.microsoft-store-reset",
-         "name": "Restablecer Microsoft Store",
-         "description": "Restablece Microsoft Store ejecutando una herramienta de línea de comandos externa. Es una operación de reparación de aplicaciones que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "name": "Restablecimiento de la tienda Microsoft",
+         "description": "Limpia la caché de la tienda Microsoft. Es una operación de mantenimiento de aplicación que no se expresa como operación del sistema.",
          "sectionId": 14,
-         "risk": "High",
+         "risk": "Low",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "Irreversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -199,14 +199,14 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1566. ledger_refs: atlas:effect:.../Scripts/Preparation/Update-Windows.ps1. Línea 471 inventario sección 14.",
-         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. Efecto NO expresable por el motor (2D): wsreset.exe -i (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1566). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1174. ledger_refs: atlas:effect:.../Scripts/Preparation/Update-Windows.ps1. Línea 471 inventario sección 14.",
+         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. Efecto NO expresable por el motor (2D): wsreset -i (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1174). wsreset solo limpia la caché de la tienda; no elimina aplicaciones ni configuración persistente. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
          "id": "repair.network-configuration-reset",
          "name": "Restablecimiento de configuración de red",
-         "description": "Restablece la configuración de red del sistema ejecutando herramientas de línea de comandos externas. Es una operación de configuración de red que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Restablece la pila de red del sistema ejecutando herramientas de línea de comandos externas. Es una operación de configuración de red que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -228,13 +228,41 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:155 (WPFFixesNetwork → Invoke-WPFFixesNetwork) + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1. ledger_refs: winutil:feature:WPFFixesNetwork | atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Líneas 456, 468 inventario sección 14.",
-         "technicalNote": "Líneas 456 y 468 inventario sección 14: Network Reset y Default Atlas Network. Efecto NO expresable por el motor (2D): netsh winsock reset y netsh int ip reset (archivo:línea winutil/functions/public/Invoke-WPFFixesNetwork.ps1) y Set-AtlasNetworkDefaultState que aplica los valores predeterminados de red (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Líneas 456 y 468 inventario sección 14: Network Reset y Default Atlas Network. Efecto NO expresable por el motor (2D): netsh winsock reset y netsh int ip reset (archivo:línea winutil/functions/public/Invoke-WPFFixesNetwork.ps1) y Set-AtlasNetworkDefaultState que aplica los valores predeterminados de red (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1 → Invoke-AtlasWindowsNetworkDefault, DefaultAtlasNetwork.ps1:18). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "actions": []
+      },
+      {
+         "id": "repair.ntp-fix",
+         "name": "Sincronización horaria con pool.ntp.org",
+         "description": "Configura el servicio de hora de Windows para usar pool.ntp.org. Es una operación de configuración del sistema que no se expresa como operación del sistema.",
+         "sectionId": 14,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNTPPool.ps1:12. ledger_refs: winutil:feature:WPFFixesNTPPool. Línea 458 inventario sección 14.",
+         "technicalNote": "Línea 458 inventario sección 14: NTP Fix. Efecto NO expresable por el motor (2D): Start-Service w32time, w32tm /config /update /manualpeerlist:\"pool.ntp.org,0x8\" /syncfromflags:MANUAL, Restart-Service w32time, w32tm /resync (archivo:línea winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:12). Diferente de system.time.ntp-servers (sección 9), que escribe NtpServer y Type en el registro. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
          "id": "repair.package-log-summary",
          "name": "Resumen de registros de paquetes",
-         "description": "Genera un resumen de los paquetes instalados mostrando el nombre y el identificador de origen (winget o choco). Es una operación de consulta de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Genera un resumen de los paquetes instalados mostrando el nombre y el identificador de origen (winget o choco). Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -262,13 +290,13 @@
       {
          "id": "repair.process-explorer-install-removal",
          "name": "Instalación y eliminación de Process Explorer",
-         "description": "Instala o elimina Process Explorer. Es una operación de gestión de paquetes que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Instala o elimina Process Explorer. Es una operación de gestión de paquetes que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "NothingToRestore",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
          "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
@@ -284,13 +312,13 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. Línea 475 inventario sección 14.",
-         "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): ProcessExplorer-Package.ps1 instala o elimina Process Explorer (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): ProcessExplorer-Package.ps1 instala o elimina Process Explorer (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1). Install-AtlasProcessExplorerPackage escribe IFEO, acceso directo y Pcw; Uninstall-AtlasProcessExplorerPackage más Restore-AtlasProcessExplorerIntegration los deshacen. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
          "id": "repair.recent-logs",
          "name": "Registros recientes",
-         "description": "Concatena los registros de sesión de WinUtil de los últimos días. Es una operación de consulta de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Concatena los registros de sesión de los últimos días. Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -318,7 +346,7 @@
       {
          "id": "repair.safe-mode",
          "name": "Modo seguro",
-         "description": "Activa o desactiva el arranque en modo seguro. Es una operación de configuración de inicio del sistema que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Activa o desactiva el arranque en modo seguro. Es una operación de configuración de inicio del sistema que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Medium",
          "securityImpact": "Neutral",
@@ -346,7 +374,7 @@
       {
          "id": "repair.service-state-backup",
          "name": "Copia de seguridad del estado de servicios",
-         "description": "Exporta una copia de seguridad del estado actual de los servicios de Windows. Es una operación de consulta y copia de seguridad que no modifica el estado del sistema. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Exporta una copia de seguridad del estado actual de los servicios de Windows. Es una operación de consulta y copia de seguridad que no modifica el estado del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -374,7 +402,7 @@
       {
          "id": "repair.service-state-restoration",
          "name": "Restauración del estado de servicios",
-         "description": "Restaura el estado previo de los servicios de Windows desde una copia de seguridad. Es una operación de restauración masiva de estado que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Restaura el estado de los servicios de Windows a sus valores predeterminados. Es una operación de restauración masiva de estado que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -402,7 +430,7 @@
       {
          "id": "repair.sfc-scan",
          "name": "Análisis de archivos del sistema con SFC",
-         "description": "Examina y repara archivos de sistema protegidos ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Examina y repara archivos de sistema protegidos ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -431,7 +459,7 @@
       {
          "id": "repair.system-health-check",
          "name": "Comprobación de estado del sistema",
-         "description": "Informa de lo instalado por el sistema y detecta desviaciones desde el estado documentado. Es una operación de diagnóstico de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Informa de lo instalado por el sistema y detecta desviaciones desde el estado documentado. Es una operación de diagnóstico de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -459,7 +487,7 @@
       {
          "id": "repair.tweak-state-detection",
          "name": "Detección de estado de ajustes",
-         "description": "Obtiene el informe de estado de los ajustes del sistema. Es una operación de consulta de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Obtiene el informe de estado de los ajustes del sistema. Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -487,7 +515,7 @@
       {
          "id": "repair.windows-installer-errors",
          "name": "Reparar errores del instalador de Windows",
-         "description": "Corrige los permisos de la carpeta TEMP de Windows para resolver errores de instalación. Es una operación de permisos del sistema de archivos que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Corrige los permisos de la carpeta TEMP de Windows para resolver errores de instalación. Es una operación de permisos del sistema de archivos que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -513,37 +541,9 @@
          "actions": []
       },
       {
-         "id": "repair.windows-update-reset",
-         "name": "Restablecimiento de componentes de Windows Update",
-         "description": "Restablece los componentes de Windows Update ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
-         "sectionId": 14,
-         "risk": "Low",
-         "securityImpact": "Neutral",
-         "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "NothingToRestore",
-         "confirmation": "SimpleClick",
-         "state": "Specified",
-         "variants": [
-            "Evo",
-            "WinUtil"
-         ],
-         "conflictsWith": [],
-         "dependsOn": [],
-         "supportedBuilds": [
-            19045,
-            22631,
-            26100,
-            26200
-         ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:146 (WPFFixesUpdate → Invoke-WPFFixesUpdate). ledger_refs: winutil:feature:WPFFixesUpdate. Línea 455 inventario sección 14.",
-         "technicalNote": "Línea 455 inventario sección 14: Windows Update Reset. Efecto NO expresable por el motor (2D): Invoke-WPFFixesUpdate restablece los componentes de Windows Update (archivo:línea winutil/functions/public/Invoke-WPFFixesUpdate.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
-      },
-      {
          "id": "repair.winget-reinstall",
          "name": "Reinstalación de Winget",
-         "description": "Reinstala el gestor de paquetes Winget ejecutando una herramienta de línea de comandos externa. Es una operación de gestión de paquetes que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Reinstala el gestor de paquetes Winget ejecutando una herramienta de línea de comandos externa. Es una operación de gestión de paquetes que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -571,7 +571,7 @@
       {
          "id": "repair.winget-trust-verification",
          "name": "Verificación de confianza de Winget",
-         "description": "Verifica que Winget provenga de una fuente confiable antes de usarlo. Es una operación de verificación de solo lectura que no se expresa como registro ni servicio del motor. Motivo R1: requiere acción de comando del motor (ADR-0005, pendiente).",
+         "description": "Verifica que Winget provenga de una fuente confiable antes de usarlo. Es una operación de verificación de solo lectura que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",

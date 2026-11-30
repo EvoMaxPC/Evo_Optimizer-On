@@ -18,14 +18,14 @@ MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/invent
 | 8 | Administración de inicio y apagado | 21 | 4 | 0 | 0 | 15 | 2 | 1 | 3 | 18 | 16 |
 | 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |
 | 10 | Explorador de archivos e interfaz | 48 | 29 | 0 | 0 | 17 | 2 | 29 | 0 | 17 | 98 |
-| 11 | Red y conectividad | 26 | 4 | 0 | 0 | 20 | 2 | 1 | 3 | 23 | 25 |
+| 11 | Red y conectividad | 26 | 4 | 0 | 0 | 20 | 2 | 1 | 3 | 23 | 24 |
 | 12 | Windows Update y mantenimiento | 28 | 24 | 0 | 0 | 2 | 2 | 24 | 0 | 2 | 13 |
 | 13 | Seguridad y protección | 25 | 9 | 0 | 0 | 13 | 3 | 4 | 5 | 18 | 16 |
 | 14 | Reparación y diagnóstico | 29 | 27 | 0 | 0 | 0 | 2 | 27 | 0 | 0 | 10 |
 | 15 | Administración de aplicaciones | 32 | 1 | 5 | 0 | 23 | 3 | 0 | 6 | 29 | 44 |
 | 16 | Funciones de instalación y administración avanzada | 44 | 5 | 0 | 0 | 35 | 4 | 2 | 3 | 38 | 6 |
 | 17 | Capacidades adicionales que no debemos perder | 49 | 0 | 0 | 15 | 2 | 32 | 0 | 0 | 17 | 0 |
-| **Σ** | **17 secciones** | **588** | **194** | **5** | **37** | **281** | **71** | **168** | **31** | **349** | **298** |
+| **Σ** | **17 secciones** | **588** | **194** | **5** | **37** | **281** | **71** | **168** | **31** | **349** | **297** |
 
 Pendientes upstream **sin sección**: 17. Desde el paso 8d la sección sale también de `inventory/partition/item-section-map.tsv` (435 filas, regla y evidencia escritas). Lo que queda sin sección no tiene efecto propio: entradas de navegación, presets, paneles heredados y scripts cuyo efecto no está medido en el pin.
 

@@ -29,6 +29,7 @@ from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "inventory" / "ledger"
+CATALOG = ROOT / "catalog" / "capabilities"
 RECON = LEDGER / "inventory-reconciliation.tsv"
 DEFAULT_OUT = ROOT / "docs" / "reports" / "matriz-cobertura.md"
 STATUSES = ("Mapped", "Mapped-To-App", "EVO-Exclusive", "Absent-At-Pin",
@@ -46,6 +47,15 @@ APP_PREFIX = "winutil:catalog-entry:"
 def read_tsv(path: Path) -> list[dict]:
     with path.open(encoding="utf-8") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def catalog_ids() -> set[str]:
+    """IDs de todas las capacidades declaradas en catalog/capabilities/*.json."""
+    ids: set[str] = set()
+    for p in sorted(CATALOG.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        ids.update(c["id"] for c in d["capabilities"])
+    return ids
 
 
 def load() -> dict:
@@ -92,7 +102,7 @@ def coverage(recon: list[dict], data: dict) -> dict:
     reg_hit = {m for m in mapped_ids if m in reg_entries}
     effects_hit = {m for m in mapped_ids if m in effects}
     op_hit = {m for m in mapped_ids if m in tweak_ops}
-    conocidos = items | apps | toggles | manifest_ids | reg_entries | effects | tweak_ops
+    conocidos = items | apps | toggles | manifest_ids | reg_entries | effects | tweak_ops | catalog_ids()
     otros = [m for m in mapped_ids if m not in conocidos and m not in EVO_EXCLUSIVE_CAPABILITY_IDS]
 
     return {

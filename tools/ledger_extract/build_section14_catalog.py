@@ -9,14 +9,13 @@ falla con un mensaje claro: no se inventa ningún literal.
 
 Sección 14 del inventario: REPARACIÓN Y DIAGNÓSTICO.
 De las 29 líneas del ledger de esta sección (451-479), todas tienen
-evidencia en el pin: 21 Mapped, 0 Absent-At-Pin, 2 Informative-Header.
+evidencia en el pin: 27 Mapped, 0 Absent-At-Pin, 2 Informative-Header.
 
 Capacidades Specified (efectos NO expresibles por el motor): 0 acciones.
 ADR-0003: solo lectura/informe → NothingToRestore (Restore None, Risk ≤
-Medium, Confirmation ≥ SimpleClick); DISM/SFC/Edge-removal → Irreversible
+Medium, Confirmation ≤ SimpleClick); DISM/SFC/netsh → Irreversible
 (Risk ≥ High, Confirmation ≥ SummaryAndRestorePoint, Restore None);
-cambios de estado sin inverso real (wsreset, netsh, servicios) → Irreversible
-o Reversible según exista inverso real.
+cambios con inverso real → Reversible (Restore ≥ SessionUndo).
 
 TechnicalNote con el comando exacto, archivo:línea y el motivo literal
 "requiere acción de comando del motor (ADR-0005, pendiente)".
@@ -114,9 +113,7 @@ def build() -> dict:
             name="Reparación de imagen de Windows con DISM",
             desc="Repara la imagen de Windows ejecutando una herramienta de "
                  "línea de comandos externa. Es una operación de reparación "
-                 "del sistema que no se expresa como registro ni servicio del "
-                 "motor. Motivo R1: requiere acción de comando del motor "
-                 "(ADR-0005, pendiente).",
+                 "del sistema que no se expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:164 "
                     f"(WPFPanelDISM → Invoke-WPFSystemRepair) + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
@@ -152,8 +149,7 @@ def build() -> dict:
             desc="Examina y repara archivos de sistema protegidos ejecutando "
                  "una herramienta de línea de comandos externa. Es una "
                  "operación de reparación del sistema que no se expresa como "
-                 "registro ni servicio del motor. Motivo R1: requiere acción "
-                 "de comando del motor (ADR-0005, pendiente).",
+                 "operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:170 "
                     f"(WPFPanelDISM → Invoke-WPFSystemRepair) + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
@@ -188,8 +184,7 @@ def build() -> dict:
             name="Informe de entorno",
             desc="Obtiene y exporta un informe del entorno del sistema. Es "
                  "una operación de diagnóstico de solo lectura que no se "
-                 "expresa como registro ni servicio del motor. Motivo R1: "
-                 "requiere acción de comando del motor (ADR-0005, pendiente).",
+                 "expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Get-WinUtilEnvironmentReport.ps1 "
                     f"+ {WINUTIL_PIN}:functions/public/Invoke-WPFExportEnvironmentReport.ps1",
             ledger_ref="winutil:feature:Get-WinUtilEnvironmentReport | "
@@ -220,54 +215,54 @@ def build() -> dict:
         # Invoke-WinUtilExplorerUpdate.ps1:37 (winutil)
         dict(
             id_="repair.explorer-restart",
-            name="Reiniciar el Explorador de archivos",
-            desc="Reinicia el proceso del Explorador de archivos. Es una "
-                 "operación de gestión de procesos que no se expresa como "
-                 "registro ni servicio del motor. Motivo R1: requiere acción "
-                 "de comando del motor (ADR-0005, pendiente).",
+            name="Reinicio del Explorador de archivos",
+            desc="Finaliza y vuelve a iniciar el proceso del Explorador de "
+                 "archivos. Es una operación de gestión de procesos que no "
+                 "modifica el estado persistente del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37",
             ledger_ref="winutil:feature:WPFToggleHideSettingsHome",
-            risk="High",
+            risk="Low",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="Irreversible",
-            confirmation="SummaryAndRestorePoint",
+            reversibility="NothingToRestore",
+            confirmation="SimpleClick",
             variants=["Evo", "WinUtil"],
             technical_note=(
                 "Línea 470 inventario sección 14: Fix Explorer Runtime Error. "
                 "Efecto NO expresable por el motor (2D): taskkill explorer.exe y "
                 "Start-Process explorer.exe (archivo:línea "
                 "winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37). "
+                "No cambia estado persistente; el Explorador se reinicia solo. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 470 inventario sección 14.",
         ),
         # ---- repair.microsoft-store-reset (línea 471)
-        # wsreset.exe en Update-Windows.ps1:1566 (atlas)
+        # wsreset.exe en Update-Windows.ps1:1174 (atlas)
         dict(
             id_="repair.microsoft-store-reset",
-            name="Restablecer Microsoft Store",
-            desc="Restablece Microsoft Store ejecutando una herramienta de "
-                 "línea de comandos externa. Es una operación de reparación "
-                 "de aplicaciones que no se expresa como registro ni servicio "
-                 "del motor. Motivo R1: requiere acción de comando del motor "
-                 "(ADR-0005, pendiente).",
+            name="Restablecimiento de la tienda Microsoft",
+            desc="Limpia la caché de la tienda Microsoft. Es una operación de "
+                 "mantenimiento de aplicación que no se expresa como operación "
+                 "del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Preparation/Update-Windows.ps1:1566",
+                    f"Preparation/Update-Windows.ps1:1174",
             ledger_ref="atlas:effect:.../Scripts/Preparation/Update-Windows.ps1",
-            risk="High",
+            risk="Low",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="Irreversible",
-            confirmation="SummaryAndRestorePoint",
+            reversibility="NothingToRestore",
+            confirmation="SimpleClick",
             variants=["Evo", "Atlas"],
             technical_note=(
                 "Línea 471 inventario sección 14: Fix Microsoft Store Issues. "
-                "Efecto NO expresable por el motor (2D): wsreset.exe -i "
+                "Efecto NO expresable por el motor (2D): wsreset -i "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Preparation/Update-Windows.ps1:1566). "
+                "Preparation/Update-Windows.ps1:1174). wsreset solo limpia la "
+                "caché de la tienda; no elimina aplicaciones ni configuración "
+                "persistente. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 471 inventario sección 14.",
@@ -279,11 +274,9 @@ def build() -> dict:
         dict(
             id_="repair.network-configuration-reset",
             name="Restablecimiento de configuración de red",
-            desc="Restablece la configuración de red del sistema ejecutando "
-                 "herramientas de línea de comandos externas. Es una operación "
-                 "de configuración de red que no se expresa como registro ni "
-                 "servicio del motor. Motivo R1: requiere acción de comando "
-                 "del motor (ADR-0005, pendiente).",
+            desc="Restablece la pila de red del sistema ejecutando herramientas "
+                 "de línea de comandos externas. Es una operación de configuración "
+                 "de red que no se expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:155 "
                     f"(WPFFixesNetwork → Invoke-WPFFixesNetwork) + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
@@ -306,10 +299,40 @@ def build() -> dict:
                 "Set-AtlasNetworkDefaultState que aplica los valores "
                 "predeterminados de red (archivo:línea "
                 "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "DefaultAtlasNetwork.ps1). "
+                "DefaultAtlasNetwork.ps1 → Invoke-AtlasWindowsNetworkDefault, "
+                "DefaultAtlasNetwork.ps1:18). "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Líneas 456, 468 inventario sección 14.",
+        ),
+        # ---- repair.ntp-fix (línea 458)
+        # w32tm /config /update en Invoke-WPFFixesNTPPool.ps1:12 (winutil)
+        dict(
+            id_="repair.ntp-fix",
+            name="Sincronización horaria con pool.ntp.org",
+            desc="Configura el servicio de hora de Windows para usar pool.ntp.org. "
+                 "Es una operación de configuración del sistema que no se expresa "
+                 "como operación del sistema.",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFFixesNTPPool.ps1:12",
+            ledger_ref="winutil:feature:WPFFixesNTPPool",
+            risk="Low",
+            security_impact="Neutral",
+            privilege="Admin",
+            restore="None",
+            reversibility="NothingToRestore",
+            confirmation="SimpleClick",
+            variants=["Evo", "WinUtil"],
+            technical_note=(
+                "Línea 458 inventario sección 14: NTP Fix. Efecto NO expresable "
+                "por el motor (2D): Start-Service w32time, w32tm /config /update "
+                "/manualpeerlist:\"pool.ntp.org,0x8\" /syncfromflags:MANUAL, "
+                "Restart-Service w32time, w32tm /resync (archivo:línea "
+                "winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:12). Diferente "
+                "de system.time.ntp-servers (sección 9), que escribe NtpServer y "
+                "Type en el registro. "
+                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+            ),
+            provenance_extra="Línea 458 inventario sección 14.",
         ),
         # ---- repair.package-log-summary (línea 464)
         # Get-WinUtilPackageLogSummary en WinUtil
@@ -319,8 +342,7 @@ def build() -> dict:
             desc="Genera un resumen de los paquetes instalados mostrando el "
                  "nombre y el identificador de origen (winget o choco). Es una "
                  "operación de consulta de solo lectura que no se expresa como "
-                 "registro ni servicio del motor. Motivo R1: requiere acción "
-                 "de comando del motor (ADR-0005, pendiente).",
+                 "operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Get-WinUtilPackageLogSummary.ps1",
             ledger_ref="winutil:feature:Get-WinUtilPackageLogSummary",
             risk="Safe",
@@ -341,14 +363,15 @@ def build() -> dict:
             provenance_extra="Línea 464 inventario sección 14.",
         ),
         # ---- repair.process-explorer-install-removal (línea 475)
-        # ProcessExplorer-Package.ps1 en Atlas
+        # ProcessExplorer-Package.ps1 en Atlas (Install-AtlasProcessExplorerPackage /
+        # Uninstall-AtlasProcessExplorerPackage + Restore-AtlasProcessExplorerIntegration
+        # son inversos reales: IFEO, acceso directo y Pcw se restauran)
         dict(
             id_="repair.process-explorer-install-removal",
             name="Instalación y eliminación de Process Explorer",
             desc="Instala o elimina Process Explorer. Es una operación de "
-                 "gestión de paquetes que no se expresa como registro ni "
-                 "servicio del motor. Motivo R1: requiere acción de comando "
-                 "del motor (ADR-0005, pendiente).",
+                 "gestión de paquetes que no se expresa como operación del "
+                 "sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Operations/ProcessExplorer-Package.ps1",
             ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
@@ -356,8 +379,8 @@ def build() -> dict:
             risk="Low",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="NothingToRestore",
+            restore="SessionUndo",
+            reversibility="Reversible",
             confirmation="SimpleClick",
             variants=["Evo", "Atlas"],
             technical_note=(
@@ -365,7 +388,9 @@ def build() -> dict:
                 "and Removal. Efecto NO expresable por el motor (2D): "
                 "ProcessExplorer-Package.ps1 instala o elimina Process Explorer "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Operations/ProcessExplorer-Package.ps1). "
+                "Operations/ProcessExplorer-Package.ps1). Install-AtlasProcessExplorerPackage "
+                "escribe IFEO, acceso directo y Pcw; Uninstall-AtlasProcessExplorerPackage "
+                "más Restore-AtlasProcessExplorerIntegration los deshacen. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 475 inventario sección 14.",
@@ -377,8 +402,7 @@ def build() -> dict:
             name="Modo seguro",
             desc="Activa o desactiva el arranque en modo seguro. Es una "
                  "operación de configuración de inicio del sistema que no se "
-                 "expresa como registro ni servicio del motor. Motivo R1: "
-                 "requiere acción de comando del motor (ADR-0005, pendiente).",
+                 "expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                     f"Troubleshooting/SafeMode.ps1 + "
                     f"{ATLAS_PIN}:docs/catalog/toggles.md:1125",
@@ -407,9 +431,7 @@ def build() -> dict:
             name="Copia de seguridad del estado de servicios",
             desc="Exporta una copia de seguridad del estado actual de los "
                  "servicios de Windows. Es una operación de consulta y copia "
-                 "de seguridad que no modifica el estado del sistema. Motivo "
-                 "R1: requiere acción de comando del motor (ADR-0005, "
-                 "pendiente).",
+                 "de seguridad que no modifica el estado del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Install/Phases/Invoke-ServicesPhase.ps1:23",
             ledger_ref="atlas:effect:.../Scripts/Install/Phases/"
@@ -436,11 +458,9 @@ def build() -> dict:
         dict(
             id_="repair.service-state-restoration",
             name="Restauración del estado de servicios",
-            desc="Restaura el estado previo de los servicios de Windows desde "
-                 "una copia de seguridad. Es una operación de restauración masiva "
-                 "de estado que no se expresa como registro ni servicio del "
-                 "motor. Motivo R1: requiere acción de comando del motor "
-                 "(ADR-0005, pendiente).",
+            desc="Restaura el estado de los servicios de Windows a sus valores "
+                 "predeterminados. Es una operación de restauración masiva de "
+                 "estado que no se expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Entry/Invoke-AtlasResetServices.ps1:35",
             ledger_ref="atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1",
@@ -468,8 +488,7 @@ def build() -> dict:
             name="Detección de estado de ajustes",
             desc="Obtiene el informe de estado de los ajustes del sistema. Es "
                  "una operación de consulta de solo lectura que no se expresa "
-                 "como registro ni servicio del motor. Motivo R1: requiere "
-                 "acción de comando del motor (ADR-0005, pendiente).",
+                 "como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Get-WinUtilTweaksStateReport.ps1",
             ledger_ref="winutil:feature:Get-WinUtilTweaksStateReport",
             risk="Safe",
@@ -495,9 +514,8 @@ def build() -> dict:
             name="Reparar errores del instalador de Windows",
             desc="Corrige los permisos de la carpeta TEMP de Windows para "
                  "resolver errores de instalación. Es una operación de permisos "
-                 "del sistema de archivos que no se expresa como registro ni "
-                 "servicio del motor. Motivo R1: requiere acción de comando "
-                 "del motor (ADR-0005, pendiente).",
+                 "del sistema de archivos que no se expresa como operación del "
+                 "sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Modules/Atlas.Security/Domain/Permissions.ps1",
             ledger_ref="atlas:effect:.../Modules/Atlas.Security/Domain/"
@@ -519,35 +537,6 @@ def build() -> dict:
             ),
             provenance_extra="Línea 469 inventario sección 14.",
         ),
-        # ---- repair.windows-update-reset (línea 455)
-        # Invoke-WPFFixesUpdate.ps1 en WinUtil (reset de componentes de Windows Update)
-        dict(
-            id_="repair.windows-update-reset",
-            name="Restablecimiento de componentes de Windows Update",
-            desc="Restablece los componentes de Windows Update ejecutando una "
-                 "herramienta de línea de comandos externa. Es una operación de "
-                 "reparación del sistema que no se expresa como registro ni "
-                 "servicio del motor. Motivo R1: requiere acción de comando del "
-                 "motor (ADR-0005, pendiente).",
-            pin_ref=f"{WINUTIL_PIN}:config/feature.json:146 "
-                    f"(WPFFixesUpdate → Invoke-WPFFixesUpdate)",
-            ledger_ref="winutil:feature:WPFFixesUpdate",
-            risk="Low",
-            security_impact="Neutral",
-            privilege="Admin",
-            restore="None",
-            reversibility="NothingToRestore",
-            confirmation="SimpleClick",
-            variants=["Evo", "WinUtil"],
-            technical_note=(
-                "Línea 455 inventario sección 14: Windows Update Reset. "
-                "Efecto NO expresable por el motor (2D): Invoke-WPFFixesUpdate "
-                "restablece los componentes de Windows Update (archivo:línea "
-                "winutil/functions/public/Invoke-WPFFixesUpdate.ps1). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
-            ),
-            provenance_extra="Línea 455 inventario sección 14.",
-        ),
         # ---- repair.winget-reinstall (línea 457)
         # choco install winget en Invoke-WPFFixesWinget.ps1 (winutil)
         dict(
@@ -555,9 +544,8 @@ def build() -> dict:
             name="Reinstalación de Winget",
             desc="Reinstala el gestor de paquetes Winget ejecutando una "
                  "herramienta de línea de comandos externa. Es una operación "
-                 "de gestión de paquetes que no se expresa como registro ni "
-                 "servicio del motor. Motivo R1: requiere acción de comando "
-                 "del motor (ADR-0005, pendiente).",
+                 "de gestión de paquetes que no se expresa como operación del "
+                 "sistema.",
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:173 "
                     f"(WPFFixesWinget → Invoke-WPFFixesWinget)",
             ledger_ref="winutil:feature:WPFFixesWinget",
@@ -583,8 +571,7 @@ def build() -> dict:
             name="Detección de paquetes AppX instalados",
             desc="Obtiene la lista de paquetes AppX instalados para todos los "
                  "usuarios. Es una operación de consulta de solo lectura que no "
-                 "se expresa como registro ni servicio del motor. Motivo R1: "
-                 "requiere acción de comando del motor (ADR-0005, pendiente).",
+                 "se expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Get-WinUtilInstalledAPPX.ps1",
             ledger_ref="winutil:feature:Get-WinUtilInstalledAPPX",
             risk="Safe",
@@ -610,9 +597,7 @@ def build() -> dict:
             name="Benchmark de servidores DNS",
             desc="Mide la latencia de proveedores DNS para determinar el más "
                  "rápido. Es una operación de diagnóstico de red de solo "
-                 "lectura que no se expresa como registro ni servicio del "
-                 "motor. Motivo R1: requiere acción de comando del motor "
-                 "(ADR-0005, pendiente).",
+                 "lectura que no se expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Get-WinUtilDNSBenchmark.ps1",
             ledger_ref="winutil:feature:Get-WinUtilDNSBenchmark",
             risk="Safe",
@@ -636,10 +621,9 @@ def build() -> dict:
         dict(
             id_="repair.recent-logs",
             name="Registros recientes",
-            desc="Concatena los registros de sesión de WinUtil de los últimos "
+            desc="Concatena los registros de sesión de los últimos "
                  "días. Es una operación de consulta de solo lectura que no se "
-                 "expresa como registro ni servicio del motor. Motivo R1: "
-                 "requiere acción de comando del motor (ADR-0005, pendiente).",
+                 "expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/private/Get-WinUtilRecentLogs.ps1",
             ledger_ref="winutil:feature:Get-WinUtilRecentLogs",
             risk="Safe",
@@ -665,9 +649,7 @@ def build() -> dict:
             name="Comprobación de estado del sistema",
             desc="Informa de lo instalado por el sistema y detecta desviaciones "
                  "desde el estado documentado. Es una operación de diagnóstico "
-                 "de solo lectura que no se expresa como registro ni servicio "
-                 "del motor. Motivo R1: requiere acción de comando del motor "
-                 "(ADR-0005, pendiente).",
+                 "de solo lectura que no se expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Entry/Test-AtlasHealth.ps1 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
@@ -693,35 +675,32 @@ def build() -> dict:
             provenance_extra="Línea 467 inventario sección 14.",
         ),
         # ---- repair.edge-state-detection (línea 476)
-        # Test-EdgeState.cmd ejecuta Remove-Edge.ps1 (atlas)
+        # Test-EdgeState.cmd detecta estado de Edge y gestiona WebView2 (atlas)
         dict(
             id_="repair.edge-state-detection",
-            name="Detección y eliminación de Edge",
-            desc="Detecta y elimina Microsoft Edge del sistema ejecutando una "
-                 "herramienta de línea de comandos externa. Es una operación "
-                 "de desinstalación que no se expresa como registro ni servicio "
-                 "del motor. Motivo R1: requiere acción de comando del motor "
-                 "(ADR-0005, pendiente).",
+            name="Detección del estado de Edge",
+            desc="Detecta si Microsoft Edge está instalado y gestiona el "
+                 "tiempo de ejecución WebView2. Es una operación de diagnóstico "
+                 "y configuración que no se expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Entry/Test-EdgeState.cmd + "
-                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Operations/Remove-Edge.ps1",
-            ledger_ref="atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd | "
-                       "atlas:effect:.../Scripts/Operations/Remove-Edge.ps1",
-            risk="High",
+                    f"Entry/Test-EdgeState.cmd",
+            ledger_ref="atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd",
+            risk="Safe",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="Irreversible",
-            confirmation="SummaryAndRestorePoint",
+            reversibility="NothingToRestore",
+            confirmation="None",
             variants=["Evo", "Atlas"],
             technical_note=(
                 "Línea 476 inventario sección 14: Edge State Detection. Efecto "
-                "NO expresable por el motor (2D): Test-EdgeState.cmd ejecuta "
-                "Remove-Edge.ps1 que elimina Microsoft Edge (archivo:línea "
+                "NO expresable por el motor (2D): Test-EdgeState.cmd detecta si "
+                "Edge está instalado y, por defecto, actualiza WebView2 o ofrece "
+                "instalar Edge (archivo:línea "
                 "atlas/package/Executables/AtlasModules/Scripts/Entry/"
-                "Test-EdgeState.cmd y atlas/package/Executables/AtlasModules/"
-                "Scripts/Operations/Remove-Edge.ps1). "
+                "Test-EdgeState.cmd). La desinstalación (-UninstallEdge) solo "
+                "ocurre por elección de menú interactivo, no es el efecto por "
+                "defecto. Detección de estado: NothingToRestore. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 476 inventario sección 14.",
@@ -733,8 +712,7 @@ def build() -> dict:
             name="Verificación de confianza de Winget",
             desc="Verifica que Winget provenga de una fuente confiable antes de "
                  "usarlo. Es una operación de verificación de solo lectura que "
-                 "no se expresa como registro ni servicio del motor. Motivo R1: "
-                 "requiere acción de comando del motor (ADR-0005, pendiente).",
+                 "no se expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Entry/Test-TrustedWinget.ps1",
             ledger_ref="atlas:effect:.../Scripts/Entry/Test-TrustedWinget.ps1",

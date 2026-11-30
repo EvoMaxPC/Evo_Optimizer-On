@@ -32,6 +32,7 @@ from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "inventory" / "ledger"
+CATALOG = ROOT / "catalog" / "capabilities"
 TSV = LEDGER / "inventory-reconciliation.tsv"
 EXPECTED_ROWS = 588
 STATUSES = ("Mapped", "Mapped-To-App", "EVO-Exclusive", "Absent-At-Pin",
@@ -64,9 +65,18 @@ def source_ids() -> dict[str, set[str]]:
     return out
 
 
+def catalog_ids() -> set[str]:
+    """IDs de todas las capacidades declaradas en catalog/capabilities/*.json."""
+    ids: set[str] = set()
+    for p in sorted(CATALOG.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        ids.update(c["id"] for c in d["capabilities"])
+    return ids
+
+
 def check(rows: list[dict], ids: dict[str, set[str]]) -> list[str]:
     errors: list[str] = []
-    all_ids = set().union(*ids.values()) | EVO_EXCLUSIVE_CAPABILITY_IDS
+    all_ids = set().union(*ids.values()) | EVO_EXCLUSIVE_CAPABILITY_IDS | catalog_ids()
 
     if len(rows) != EXPECTED_ROWS:
         errors.append(f"filas: {len(rows)} != {EXPECTED_ROWS}")

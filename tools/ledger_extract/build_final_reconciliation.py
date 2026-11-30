@@ -329,10 +329,11 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: sfc /scannow en Invoke-WPFSystemRepair.ps1:29 "
                   "(winutil) y RepairWindowsComponents.ps1:21 (atlas); la línea 454 "
                   "anuncia 'SFC Repair' y el pin lo implementa."),
-    (14, "455"): ("repair.windows-update-reset",
+    (14, "455"): ("updates.windows-update.reset",
                   "medido en el paso 9C: Invoke-WPFFixesUpdate.ps1 restablece "
-                  "componentes de Windows Update; la línea 455 anuncia 'Windows "
-                  "Update Reset' y el pin lo implementa."),
+                  "componentes de Windows Update (mismo efecto que la capacidad "
+                  "sección 12 updates.windows-update.reset, línea 397); la línea "
+                  "455 anuncia 'Windows Update Reset' y el pin lo implementa."),
     (14, "456"): ("repair.network-configuration-reset",
                   "medido en el paso 9C: Invoke-WPFFixesNetwork.ps1 ejecuta netsh "
                   "winsock reset y netsh int ip reset; la línea 456 anuncia 'Network "
@@ -340,9 +341,10 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
     (14, "457"): ("repair.winget-reinstall",
                   "medido en el paso 9C: Invoke-WPFFixesWinget.ps1 reinstala Winget; "
                   "la línea 457 anuncia 'Winget Reinstall' y el pin lo implementa."),
-    (14, "458"): ("system.time.ntp-servers",
+    (14, "458"): ("repair.ntp-fix",
                   "medido en el paso 9C: w32tm /config /update en Invoke-WPFFixesNTPPool.ps1:12; "
-                  "mapeado a la capacidad existente system.time.ntp-servers (sección 3)."),
+                  "efecto distinto de system.time.ntp-servers (sección 9), capacidad propia "
+                  "repair.ntp-fix; la línea 458 anuncia 'NTP Fix' y el pin lo implementa."),
     (14, "459"): ("repair.environment-report",
                   "medido en el paso 9C: Get-WinUtilEnvironmentReport.ps1 genera informe "
                   "de entorno; la línea 459 anuncia 'Environment Report' y el pin lo implementa."),
