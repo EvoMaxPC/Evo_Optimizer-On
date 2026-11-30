@@ -268,6 +268,8 @@ Evo.Windows.Tests | 14  | 14     | 0
 
 Ambos `meta.json` de runners informan `status=success`, `event=pull_request`, `ref=refs/pull/1/merge`, SHA evaluado `47a0ab924f42fe78d27e5965abcee6d94fbfe9c7`. Ambos archivos `test-failures.txt` contienen `sin tests fallidos`. El validador de estructura .NET informa `ok: true`, 13 proyectos esperados, cero errores.
 
+El commit documental `524bceadc57cca2abe29a796978bf5d8100f3b76` también tuvo checks verdes: `ledger-verify` run `46351706850` evaluó ese SHA, y `dotnet-ci` run `46351713806` tuvo `headSha=524bceadc57cca2abe29a796978bf5d8100f3b76`. Sus runners Windows evaluaron el merge SHA `8bf8997df3cb02ace0b34665752248d2a7720c77`; ambos publicaron `total=335 passed=335 failed=0` en `ci-report`.
+
 `dotnet` no está instalado en el entorno local; los seis proyectos .NET se ejecutaron en los runners Windows publicados en `ci-report`.
 
 ## G — PR, inventario y archivos protegidos
@@ -296,4 +298,4 @@ Ambos `meta.json` de runners informan `status=success`, `event=pull_request`, `r
 
 ## Cierre de cambios
 
-Commit v5 de código y catálogo: `9d2da5b1ff9225f8b03f0f7f41acb79175138654`, pushed a la rama activa. El commit documental de este informe se publicará en la misma rama; no se mergea el PR y no se cambia de Draft a Ready.
+Commit v5 de código y catálogo: `9d2da5b1ff9225f8b03f0f7f41acb79175138654`. Primera publicación documental: `524bceadc57cca2abe29a796978bf5d8100f3b76`; los checks de ese commit documental terminaron verdes según las ejecuciones citadas en F. Esta revisión del informe se publica también en la rama activa. El PR permanece abierto como Draft; no se mergea ni se cambia a Ready.
