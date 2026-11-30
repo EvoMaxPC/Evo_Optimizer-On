@@ -194,15 +194,11 @@ def build() -> dict:
     # Línea 398/399/400 (WinUtil) + 408/410/412 (Atlas)
     c = _implemented(
         id_="updates.windows-update.mode",
-        name="Modo Windows Update (Default / Security / Disable)",
-        desc="Establece el modo de Windows Update: Default (restaura los "
-             "servicios y directivas a valores de fábrica), Security "
-             "(mantiene actualizaciones de seguridad con arranque Manual) o "
-             "Disable (detiene servicios, deshabilita arranque y bloquea "
-             "búsqueda de actualizaciones). Incluye servicios BITS, wuauserv, "
-             "UsoSvc, WaaSMedicSvc y directivas de registro de WindowsUpdate. "
-             "Los efectos de tarea programada y archivo/carpeta del pin quedan "
-             "en la capacidad hermana updates.windows-update.mode-tasks-and-files.",
+        name="Configurar Windows Update",
+        desc="Permite restaurar la configuración de Windows Update, conservar "
+             "las actualizaciones de seguridad con inicio manual o detener sus "
+             "servicios y bloquear la búsqueda de actualizaciones. Las tareas "
+             "programadas y los archivos relacionados se describen por separado.",
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json + {ATLAS_PIN}:"
                 f"package/Executables/AtlasModules/Toggles/Advanced/"
                 f"ToggleWindowsUpdates.ps1",
@@ -355,14 +351,13 @@ def build() -> dict:
     # Línea 411
     c = _implemented(
         id_="updates.no-auto-reboot",
-        name="Desactivar reinicio automático tras actualización",
-        desc="Establece AUPowerManagement=0 (no despertar el PC para instalar) y "
-             "NoAutoRebootWithLoggedOnUsers=1 (no reiniciar con sesión iniciada) "
-             "para evitar reinicios automáticos tras actualizaciones de Windows. "
-             "Reversible.",
+        name="Evitar reinicios automáticos con una sesión abierta",
+        desc="Evita que el equipo se despierte para instalar actualizaciones y "
+             "bloquea los reinicios automáticos mientras haya una sesión iniciada "
+             "cuando la instalación está programada. Reversible.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                f"Tweaks/qol/windows-update/disable-auto-reboot.psd1:3-7",
-        ledger_ref="winutil:tweak:WPFTweaksNoAutoReboot",
+                f"Tweaks/qol/windows-update/disable-auto-reboot.psd1:8,11",
+        ledger_ref="atlas:manifest:qol/windows-update/disable-auto-reboot",
         risk="Low",
         security_impact="Neutral",
         privilege="Admin",
@@ -374,12 +369,14 @@ def build() -> dict:
             "Línea 411 inventario sección 12: Disable Automatic Reboot. "
             "El pin Atlas declara dos valores de registro bajo "
             "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU: "
-            "AUPowerManagement=0 (disable-auto-reboot.psd1:5) y "
-            "NoAutoRebootWithLoggedOnUsers=1 (disable-auto-reboot.psd1:7); el "
-            "catálogo los expresa como Set=0 y Set=1 (no RemoveEntry/Delete)."
+            "AUPowerManagement=0 (disable-auto-reboot.psd1:8) y "
+            "NoAutoRebootWithLoggedOnUsers=1 (disable-auto-reboot.psd1:11); el "
+            "catálogo los expresa como Set=0 y Set=1 (no RemoveEntry/Delete). "
+            "El comentario de origen indica que el segundo valor solo aplica a "
+            "instalaciones automáticas programadas (AUOptions=4)."
         ),
         provenance_extra="Línea 411 inventario sección 12; valores medidos en "
-                         "disable-auto-reboot.psd1:5-7 "
+                         "disable-auto-reboot.psd1:8,11 "
                          "(AUPowerManagement=0; NoAutoRebootWithLoggedOnUsers=1).",
     )
     c["actions"] = [
@@ -690,12 +687,9 @@ def build() -> dict:
     c = _specified(
         id_="updates.windows-update.mode-tasks-and-files",
         name="Modo Windows Update: tareas y archivos",
-        desc="Efectos del modo Windows Update que NO quedan expresados como "
-             "acciones del motor: deshabilitación de tareas programadas "
-             "(UpdateOrchestrator Schedule Scan, USO_UxBroker, Reboot) y "
-             "ocultación de la página de Configuración de Windows Update. "
-             "Motivo R1: el pin declara comandos de tarea y configuración de "
-             "UI que el motor no expresa.",
+        desc="Al desactivar Windows Update, deshabilita algunas tareas "
+             "programadas del sistema y oculta la página de actualizaciones "
+             "en Configuración.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                 f"Advanced/ToggleWindowsUpdates.ps1",
         ledger_ref="atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9",
@@ -707,10 +701,13 @@ def build() -> dict:
         confirmation="SimpleClick",
         variants=["Evo", "Atlas"],
         technical_note=(
-            "Efectos NO expresables por el motor (2D): Disable-ScheduledTask "
-            "en tareas WU/UpdateOrchestrator (archivo:línea "
-            "ToggleWindowsUpdates.ps1:39), Set-AtlasSettingsPageVisibility hide "
-            "(archivo:línea ToggleWindowsUpdates.ps1:63)."
+            "Efectos NO expresables por el motor (2D): las tareas "
+            "UpdateOrchestrator\\Schedule Scan, UpdateOrchestrator\\USO_UxBroker "
+            "y UpdateOrchestrator\\Reboot se deshabilitan con Disable-ScheduledTask "
+            "(ToggleWindowsUpdates.ps1:10-12,39) y se reactivan con "
+            "Enable-ScheduledTask (línea 36). También oculta la página de "
+            "Windows Update en Configuración (línea 63) y la vuelve a mostrar "
+            "al reactivar (línea 78)."
         ),
         provenance_extra="Hermana Specified de updates.windows-update.mode.",
     )
@@ -719,13 +716,10 @@ def build() -> dict:
     # ---- updates.windows-update.reset-tasks-and-files
     c = _specified(
         id_="updates.windows-update.reset-tasks-and-files",
-        name="Restablecer WU: tareas y archivos",
-        desc="Efectos del restablecimiento de Windows Update que NO quedan "
-             "expresados como acciones del motor: renombrar carpetas "
-             "SoftwareDistribution/DataStore y Catroot2, borrar qmgr*.dat y "
-             "WindowsUpdate.log, resetear descriptores de seguridad de "
-             "servicios. Motivo R1: operaciones de archivo/carpeta no "
-             "expresables por el motor.",
+        name="Restablecer componentes de Windows Update",
+        desc="Renombra carpetas usadas por Windows Update, elimina archivos "
+             "temporales y registros, y restablece los permisos del servicio "
+             "de actualización.",
         pin_ref=f"{WINUTIL_PIN}:config/feature.json "
                 f"(WPFFixesUpdate, función Invoke-WPFFixesUpdate)",
         ledger_ref="winutil:feature:WPFFixesUpdate",
@@ -752,11 +746,8 @@ def build() -> dict:
     c = _specified(
         id_="updates.system-restore-point.create",
         name="Crear punto de restauración del sistema",
-        desc="Crea un punto de restauración del sistema antes de aplicar "
-             "cambios de Windows Update. El pin usa Checkpoint-Computer, que "
-             "no es una acción expresable por el motor (no es registro, "
-             "servicio ni tarea programada). Queda especificada hasta que el "
-             "motor incorpore la acción Checkpoint-Computer (ADR-0004 Propuesto).",
+        desc="Crea un punto de restauración antes de aplicar cambios de "
+             "Windows Update.",
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:914 "
                 f"(Checkpoint-Computer System Restore Point)",
         ledger_ref="winutil:tweak-op:WPFToggleLoginBlur:registry:0",
@@ -781,11 +772,9 @@ def build() -> dict:
     # ---- updates.cbs-repair-source (DISM/sfc)
     c = _specified(
         id_="updates.cbs-repair-source",
-        name="Reparar origen de componentes CBS",
-        desc="Repara el almacén de componentes de Windows (CBS) con DISM y "
-             "sfc. Estos comandos no son acciones expresables por el motor. "
-             "Motivo R1: DISM y sfc son comandos externos, no operaciones de "
-             "registro ni servicio.",
+        name="Reparar el almacén de componentes de Windows",
+        desc="Comprueba y repara los componentes de Windows y sus archivos "
+             "del sistema.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                 f"Troubleshooting/RepairWindowsComponents.ps1",
         ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
@@ -810,11 +799,9 @@ def build() -> dict:
     # Kept as-is from previous generation; ensure it's present.
     c = _specified(
         id_="services.atlas.cbs-repair-source-policy",
-        name="Directiva de origen de reparación CBS (Atlas)",
-        desc="Atlas oferta operaciones de servicio de componentes de Windows "
-             "(CBS). La entrada Remove-AtlasCbsRepairSourcePolicy afecta a la "
-             "política de origen de reparación y no se expresa como una acción "
-             "de registro del motor.",
+        name="Configurar el origen de reparación de Windows",
+        desc="Modifica la configuración que Windows usa para localizar archivos "
+             "necesarios al reparar sus componentes.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                 f"Modules/Atlas.Software/Domain/CbsPackages.ps1::"
                 f"Remove-AtlasCbsRepairSourcePolicy#0",
@@ -842,11 +829,7 @@ def build() -> dict:
     c = _specified(
         id_="updates.feature-install",
         name="Instalar características de Windows",
-        desc="Instala características y componentes opcionales de Windows (DISM / "
-             "opcionales). El pin usa Invoke-WinUtilFeatureInstall.ps1 y "
-             "Invoke-WPFFeatureInstall.ps1 (config/feature.json WPFFeatureInstall). "
-             "Motivo R1: la instalación de características es una operación de "
-             "comando/DISM no expresable por el motor 2D. Queda especificada.",
+        desc="Instala características y componentes opcionales de Windows.",
         pin_ref=f"{WINUTIL_PIN}:config/feature.json "
                 f"(WPFFeatureInstall, Invoke-WinUtilFeatureInstall)",
         ledger_ref="winutil:feature:WPFFeatureInstall",
@@ -870,11 +853,10 @@ def build() -> dict:
     c = _specified(
         id_="updates.windows-preparation",
         name="Preparación de actualizaciones de Windows",
-        desc="Prepara el equipo para actualizaciones de Windows: crea la entrada de "
-             "ejecución AtlasWindowsPreparation y el mutex Global\AtlasOS.WindowsPreparation. "
-             "El pin usa preparation.rs:806 y Update-Windows.ps1. Motivo R1: la creación "
-             "de entradas de ejecución y mutexes no es expresable por el motor 2D. "
-             "Queda especificada.",
+        desc="Comprueba e instala actualizaciones de Windows y de las "
+             "aplicaciones de Microsoft Store antes de aplicar cambios de Atlas. "
+             "Puede preparar el paso a una versión más reciente de Windows y "
+             "solicitar un reinicio cuando sea necesario.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Preparation/"
                 f"Update-Windows.ps1",
         ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"

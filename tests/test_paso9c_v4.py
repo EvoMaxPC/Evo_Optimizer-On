@@ -11,6 +11,11 @@ from pathlib import Path
 
 import pytest
 
+from tools.ledger_extract.evo_exclusive_capabilities import (
+    EVO_EXCLUSIVE_CAPABILITY_IDS,
+)
+from tools.ledger_extract.generate_coverage_matrix import load
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG14 = ROOT / "catalog" / "capabilities" / "section14_repair_diagnostic.json"
 CATALOG12 = ROOT / "catalog" / "capabilities" / "section12_windows_update.json"
@@ -55,3 +60,57 @@ def test_explorer_restart_y_microsoft_store_reset_son_nothing_to_restore() -> No
         assert c["reversibility"] == "NothingToRestore", cid
         assert c["risk"] == "Low", cid
         assert c["confirmation"] == "SimpleClick", cid
+
+
+def test_capacidades_evo_exclusivas_no_tienen_id_de_origen() -> None:
+    data = load()
+    source_tables = (
+        "winutil-items",
+        "winutil-apps",
+        "atlas-toggles",
+        "atlas-manifest",
+        "atlas-reg-entries",
+        "atlas-effects",
+        "winutil-tweak-ops",
+    )
+    source_ids = {
+        row["item_id"]
+        for table in source_tables
+        for row in data[table]
+        if row.get("item_id")
+    }
+    assert EVO_EXCLUSIVE_CAPABILITY_IDS.isdisjoint(source_ids)
+
+
+def test_capacidades_evo_exclusivas_existen_en_catalogo_y_lista_actualizada() -> None:
+    catalog_ids = set()
+    for path in sorted((ROOT / "catalog" / "capabilities").glob("*.json")):
+        catalog_ids.update(_caps(path))
+    assert EVO_EXCLUSIVE_CAPABILITY_IDS <= catalog_ids
+    assert "repair.ntp-fix" in EVO_EXCLUSIVE_CAPABILITY_IDS
+    assert "repair.windows-update-reset" not in EVO_EXCLUSIVE_CAPABILITY_IDS
+    assert "updates.windows-update.reset" not in EVO_EXCLUSIVE_CAPABILITY_IDS
+
+
+def test_no_auto_reboot_solo_declara_los_dos_efectos_de_registro_medidos() -> None:
+    caps = _caps(CATALOG12)
+    c = caps["updates.no-auto-reboot"]
+    actions = c["actions"]
+    assert {(a["valueName"], a["operation"], a["value"]) for a in actions} == {
+        ("AUPowerManagement", "Set", "0"),
+        ("NoAutoRebootWithLoggedOnUsers", "Set", "1"),
+    }
+    assert "AUOptions=4" in c["technicalNote"]
+    assert "atlas:manifest:qol/windows-update/disable-auto-reboot" in c["provenance"]
+
+
+def test_update_orchestrator_se_registra_aparte_de_no_auto_reboot() -> None:
+    caps = _caps(CATALOG12)
+    c = caps["updates.windows-update.mode-tasks-and-files"]
+    assert c["state"] == "Specified"
+    assert c["actions"] == []
+    for task in ("Schedule Scan", "USO_UxBroker", "Reboot"):
+        assert task in c["technicalNote"]
+    assert "Disable-ScheduledTask" in c["technicalNote"]
+    assert "Enable-ScheduledTask" in c["technicalNote"]
+    assert len(caps["updates.no-auto-reboot"]["actions"]) == 2

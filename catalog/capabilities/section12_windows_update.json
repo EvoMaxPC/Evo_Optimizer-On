@@ -8,8 +8,8 @@
    "capabilities": [
       {
          "id": "services.atlas.cbs-repair-source-policy",
-         "name": "Directiva de origen de reparación CBS (Atlas)",
-         "description": "Atlas oferta operaciones de servicio de componentes de Windows (CBS). La entrada Remove-AtlasCbsRepairSourcePolicy afecta a la política de origen de reparación y no se expresa como una acción de registro del motor.",
+         "name": "Configurar el origen de reparación de Windows",
+         "description": "Modifica la configuración que Windows usa para localizar archivos necesarios al reparar sus componentes.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -36,8 +36,8 @@
       },
       {
          "id": "updates.cbs-repair-source",
-         "name": "Reparar origen de componentes CBS",
-         "description": "Repara el almacén de componentes de Windows (CBS) con DISM y sfc. Estos comandos no son acciones expresables por el motor. Motivo R1: DISM y sfc son comandos externos, no operaciones de registro ni servicio.",
+         "name": "Reparar el almacén de componentes de Windows",
+         "description": "Comprueba y repara los componentes de Windows y sus archivos del sistema.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -335,7 +335,7 @@
       {
          "id": "updates.feature-install",
          "name": "Instalar características de Windows",
-         "description": "Instala características y componentes opcionales de Windows (DISM / opcionales). El pin usa Invoke-WinUtilFeatureInstall.ps1 y Invoke-WPFFeatureInstall.ps1 (config/feature.json WPFFeatureInstall). Motivo R1: la instalación de características es una operación de comando/DISM no expresable por el motor 2D. Queda especificada.",
+         "description": "Instala características y componentes opcionales de Windows.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -424,8 +424,8 @@
       },
       {
          "id": "updates.no-auto-reboot",
-         "name": "Desactivar reinicio automático tras actualización",
-         "description": "Establece AUPowerManagement=0 (no despertar el PC para instalar) y NoAutoRebootWithLoggedOnUsers=1 (no reiniciar con sesión iniciada) para evitar reinicios automáticos tras actualizaciones de Windows. Reversible.",
+         "name": "Evitar reinicios automáticos con una sesión abierta",
+         "description": "Evita que el equipo se despierte para instalar actualizaciones y bloquea los reinicios automáticos mientras haya una sesión iniciada cuando la instalación está programada. Reversible.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -446,8 +446,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:3-7. ledger_refs: winutil:tweak:WPFTweaksNoAutoReboot. Línea 411 inventario sección 12; valores medidos en disable-auto-reboot.psd1:5-7 (AUPowerManagement=0; NoAutoRebootWithLoggedOnUsers=1).",
-         "technicalNote": "Línea 411 inventario sección 12: Disable Automatic Reboot. El pin Atlas declara dos valores de registro bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU: AUPowerManagement=0 (disable-auto-reboot.psd1:5) y NoAutoRebootWithLoggedOnUsers=1 (disable-auto-reboot.psd1:7); el catálogo los expresa como Set=0 y Set=1 (no RemoveEntry/Delete).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:8,11. ledger_refs: atlas:manifest:qol/windows-update/disable-auto-reboot. Línea 411 inventario sección 12; valores medidos en disable-auto-reboot.psd1:8,11 (AUPowerManagement=0; NoAutoRebootWithLoggedOnUsers=1).",
+         "technicalNote": "Línea 411 inventario sección 12: Disable Automatic Reboot. El pin Atlas declara dos valores de registro bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU: AUPowerManagement=0 (disable-auto-reboot.psd1:8) y NoAutoRebootWithLoggedOnUsers=1 (disable-auto-reboot.psd1:11); el catálogo los expresa como Set=0 y Set=1 (no RemoveEntry/Delete). El comentario de origen indica que el segundo valor solo aplica a instalaciones automáticas programadas (AUOptions=4).",
          "actions": [
             {
                "type": "registry",
@@ -538,7 +538,7 @@
       {
          "id": "updates.system-restore-point.create",
          "name": "Crear punto de restauración del sistema",
-         "description": "Crea un punto de restauración del sistema antes de aplicar cambios de Windows Update. El pin usa Checkpoint-Computer, que no es una acción expresable por el motor (no es registro, servicio ni tarea programada). Queda especificada hasta que el motor incorpore la acción Checkpoint-Computer (ADR-0004 Propuesto).",
+         "description": "Crea un punto de restauración antes de aplicar cambios de Windows Update.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -566,7 +566,7 @@
       {
          "id": "updates.windows-preparation",
          "name": "Preparación de actualizaciones de Windows",
-         "description": "Prepara el equipo para actualizaciones de Windows: crea la entrada de ejecución AtlasWindowsPreparation y el mutex Global\\AtlasOS.WindowsPreparation. El pin usa preparation.rs:806 y Update-Windows.ps1. Motivo R1: la creación de entradas de ejecución y mutexes no es expresable por el motor 2D. Queda especificada.",
+         "description": "Comprueba e instala actualizaciones de Windows y de las aplicaciones de Microsoft Store antes de aplicar cambios de Atlas. Puede preparar el paso a una versión más reciente de Windows y solicitar un reinicio cuando sea necesario.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -655,8 +655,8 @@
       },
       {
          "id": "updates.windows-update.mode",
-         "name": "Modo Windows Update (Default / Security / Disable)",
-         "description": "Establece el modo de Windows Update: Default (restaura los servicios y directivas a valores de fábrica), Security (mantiene actualizaciones de seguridad con arranque Manual) o Disable (detiene servicios, deshabilita arranque y bloquea búsqueda de actualizaciones). Incluye servicios BITS, wuauserv, UsoSvc, WaaSMedicSvc y directivas de registro de WindowsUpdate. Los efectos de tarea programada y archivo/carpeta del pin quedan en la capacidad hermana updates.windows-update.mode-tasks-and-files.",
+         "name": "Configurar Windows Update",
+         "description": "Permite restaurar la configuración de Windows Update, conservar las actualizaciones de seguridad con inicio manual o detener sus servicios y bloquear la búsqueda de actualizaciones. Las tareas programadas y los archivos relacionados se describen por separado.",
          "sectionId": 12,
          "risk": "Medium",
          "securityImpact": "Reduces",
@@ -779,7 +779,7 @@
       {
          "id": "updates.windows-update.mode-tasks-and-files",
          "name": "Modo Windows Update: tareas y archivos",
-         "description": "Efectos del modo Windows Update que NO quedan expresados como acciones del motor: deshabilitación de tareas programadas (UpdateOrchestrator Schedule Scan, USO_UxBroker, Reboot) y ocultación de la página de Configuración de Windows Update. Motivo R1: el pin declara comandos de tarea y configuración de UI que el motor no expresa.",
+         "description": "Al desactivar Windows Update, deshabilita algunas tareas programadas del sistema y oculta la página de actualizaciones en Configuración.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -801,7 +801,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1. ledger_refs: atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9. Hermana Specified de updates.windows-update.mode.",
-         "technicalNote": "Efectos NO expresables por el motor (2D): Disable-ScheduledTask en tareas WU/UpdateOrchestrator (archivo:línea ToggleWindowsUpdates.ps1:39), Set-AtlasSettingsPageVisibility hide (archivo:línea ToggleWindowsUpdates.ps1:63).",
+         "technicalNote": "Efectos NO expresables por el motor (2D): las tareas UpdateOrchestrator\\Schedule Scan, UpdateOrchestrator\\USO_UxBroker y UpdateOrchestrator\\Reboot se deshabilitan con Disable-ScheduledTask (ToggleWindowsUpdates.ps1:10-12,39) y se reactivan con Enable-ScheduledTask (línea 36). También oculta la página de Windows Update en Configuración (línea 63) y la vuelve a mostrar al reactivar (línea 78).",
          "actions": []
       },
       {
@@ -945,8 +945,8 @@
       },
       {
          "id": "updates.windows-update.reset-tasks-and-files",
-         "name": "Restablecer WU: tareas y archivos",
-         "description": "Efectos del restablecimiento de Windows Update que NO quedan expresados como acciones del motor: renombrar carpetas SoftwareDistribution/DataStore y Catroot2, borrar qmgr*.dat y WindowsUpdate.log, resetear descriptores de seguridad de servicios. Motivo R1: operaciones de archivo/carpeta no expresables por el motor.",
+         "name": "Restablecer componentes de Windows Update",
+         "description": "Renombra carpetas usadas por Windows Update, elimina archivos temporales y registros, y restablece los permisos del servicio de actualización.",
          "sectionId": 12,
          "risk": "Low",
          "securityImpact": "Neutral",
