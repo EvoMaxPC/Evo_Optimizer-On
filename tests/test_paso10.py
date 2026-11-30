@@ -265,8 +265,8 @@ def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
-    # Etapa 9: +15 seccion 14 (0 Implemented + 15 Specified) = 135.
-    assert report["capacidades"] == 135
+    # Etapa 9: +21 seccion 14 (0 Implemented + 21 Specified) = 141.
+    assert report["capacidades"] == 141
 
 
 def test_las_correcciones_medidas_del_paso_10_estan_en_el_ledger() -> None:
@@ -326,9 +326,9 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
         # Specified por R1: w32tm sin acción equivalente en el motor).
         # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades,
         # 88 Implemented y 47 Specified.
-        # Etapa 9: sec 14 pasa de 9 a 15 capacidades = 135 capacidades,
+        # Etapa 9: sec 14 pasa de 15 a 21 capacidades = 141 capacidades,
         # 88 Implemented y 47 Specified.
-    assert "**135** capacidades, 88 `Implemented` y 47 `Specified`" in ranges
+    assert "**141** capacidades, 88 `Implemented` y 53 `Specified`" in ranges
     assert "`system.hibernation.hide`" in ranges
 
 

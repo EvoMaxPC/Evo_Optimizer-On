@@ -19,7 +19,6 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     "repair.environment-report",
     "repair.tweak-state-detection",
     "repair.package-log-summary",
-    "repair.atlas-network-defaults",
     "repair.windows-installer-errors",
     "repair.explorer-restart",
     "repair.microsoft-store-reset",
@@ -27,4 +26,14 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     "privacy.telemetry.diagtrack",
     "repair.service-state-backup",
     "repair.service-state-restoration",
+    # Nuevas capacidades de la Etapa 9C (lineas 455, 456, 457, 461, 463, 465, 467, 476, 477)
+    "repair.windows-update-reset",
+    "repair.network-configuration-reset",
+    "repair.winget-reinstall",
+    "repair.installed-appx-detection",
+    "repair.dns-benchmark",
+    "repair.recent-logs",
+    "repair.system-health-check",
+    "repair.edge-state-detection",
+    "repair.winget-trust-verification",
 })

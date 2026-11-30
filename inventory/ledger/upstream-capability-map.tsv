@@ -12,7 +12,7 @@ atlas:manifest:misc/delete-windows-specific-files	atlas-manifest	misc/delete-win
 atlas:manifest:misc/make-measuresleep-admin	atlas-manifest	misc/make-measuresleep-admin		none		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:misc/rebuild-perf-counters	atlas-manifest	misc/rebuild-perf-counters	14	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:misc/register-user-upgrade	atlas-manifest	misc/register-user-upgrade		none		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:networking/atlas-network-settings	atlas-manifest	networking/atlas-network-settings	11	category	repair.atlas-network-defaults	covered	cubierta por repair.atlas-network-defaults (ledger_refs de su provenance)
+atlas:manifest:networking/atlas-network-settings	atlas-manifest	networking/atlas-network-settings	11	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:networking/disable-llmnr	atlas-manifest	networking/disable-llmnr	11	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:networking/shares/disable-smb-bandwidth-throttling	atlas-manifest	networking/shares/disable-smb-bandwidth-throttling	11	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:networking/shares/restrict-anonymous-access	atlas-manifest	networking/shares/restrict-anonymous-access	11	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -185,7 +185,7 @@ atlas:toggle:AdvancedBootOptions	atlas-toggle	AdvancedBootOptions	8	category		pe
 atlas:toggle:Animation	atlas-toggle	Animation	10	category	ui.visual-effects.minimal	covered	cubierta por ui.visual-effects.minimal (ledger_refs de su provenance)
 atlas:toggle:AppIconThumbnail	atlas-toggle	AppIconThumbnail	10	category	explorer.app-icon-thumbnails.hide	covered	cubierta por explorer.app-icon-thumbnails.hide (ledger_refs de su provenance)
 atlas:toggle:AppStoreArchiving	atlas-toggle	AppStoreArchiving	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:AtlasHealth	atlas-toggle	AtlasHealth	14	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:AtlasHealth	atlas-toggle	AtlasHealth	14	category	repair.system-health-check	covered	cubierta por repair.system-health-check (ledger_refs de su provenance)
 atlas:toggle:AutomaticFolderDiscovery	atlas-toggle	AutomaticFolderDiscovery	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:AutomaticRepair	atlas-toggle	AutomaticRepair	8	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:AutomaticUpdates	atlas-toggle	AutomaticUpdates	12	item-effect		pending	ninguna capacidad del catalogo la cita todavia
@@ -199,7 +199,7 @@ atlas:toggle:ContextMenuTerminals	atlas-toggle	ContextMenuTerminals	10	category	
 atlas:toggle:Copilot	atlas-toggle	Copilot	2	item-name-rule	debloat.copilot.remove	covered	cubierta por debloat.copilot.remove (ledger_refs de su provenance)
 atlas:toggle:CpuIdle	atlas-toggle	CpuIdle	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:CpuIdleContextMenu	atlas-toggle	CpuIdleContextMenu	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:DefaultAtlasNetwork	atlas-toggle	DefaultAtlasNetwork	14	category	repair.atlas-network-defaults	covered	cubierta por repair.atlas-network-defaults (ledger_refs de su provenance)
+atlas:toggle:DefaultAtlasNetwork	atlas-toggle	DefaultAtlasNetwork	14	category	repair.network-configuration-reset	covered	cubierta por repair.network-configuration-reset (ledger_refs de su provenance)
 atlas:toggle:DeliveryOptimisation	atlas-toggle	DeliveryOptimisation	12	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:EdgeSwipe	atlas-toggle	EdgeSwipe	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ExtractContextMenu	atlas-toggle	ExtractContextMenu	10	category	explorer.extract-context-menu.add	covered	cubierta por explorer.extract-context-menu.add (ledger_refs de su provenance)
@@ -325,7 +325,7 @@ winutil:feature:WPFFeatureshyperv	winutil	Hyper-V - Enable	16	item-effect		pendi
 winutil:feature:WPFFeatureslegacymedia	winutil	Legacy Media Components (WMP, DirectPlay) - Enable	15	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFeaturewsl	winutil	Windows Subsystem for Linux (WSL) - Enable	16	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFFixesNTPPool	winutil	NTP Server - Enable	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFFixesNetwork	winutil	Network - Reset	11	item-name-rule	repair.network-reset	covered	cubierta por repair.network-reset (ledger_refs de su provenance)
+winutil:feature:WPFFixesNetwork	winutil	Network - Reset	11	item-name-rule	repair.network-configuration-reset	covered	cubierta por repair.network-configuration-reset (ledger_refs de su provenance)
 winutil:feature:WPFFixesUpdate	winutil	Windows Update - Reset	12	item-name-rule	updates.disable-insider	covered	cubierta por updates.disable-insider (ledger_refs de su provenance)
 winutil:feature:WPFFixesWinget	winutil	WinGet - Reinstall	16	item-name-rule	repair.winget-reinstall	covered	cubierta por repair.winget-reinstall (ledger_refs de su provenance)
 winutil:feature:WPFPanelAutologin	winutil	AutoLogon - Run	8	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia

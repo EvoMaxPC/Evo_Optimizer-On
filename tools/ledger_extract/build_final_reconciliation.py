@@ -329,6 +329,17 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: sfc /scannow en Invoke-WPFSystemRepair.ps1:29 "
                   "(winutil) y RepairWindowsComponents.ps1:21 (atlas); la línea 454 "
                   "anuncia 'SFC Repair' y el pin lo implementa."),
+    (14, "455"): ("repair.windows-update-reset",
+                  "medido en el paso 9C: Invoke-WPFFixesUpdate.ps1 restablece "
+                  "componentes de Windows Update; la línea 455 anuncia 'Windows "
+                  "Update Reset' y el pin lo implementa."),
+    (14, "456"): ("repair.network-configuration-reset",
+                  "medido en el paso 9C: Invoke-WPFFixesNetwork.ps1 ejecuta netsh "
+                  "winsock reset y netsh int ip reset; la línea 456 anuncia 'Network "
+                  "Reset' y el pin lo implementa."),
+    (14, "457"): ("repair.winget-reinstall",
+                  "medido en el paso 9C: Invoke-WPFFixesWinget.ps1 reinstala Winget; "
+                  "la línea 457 anuncia 'Winget Reinstall' y el pin lo implementa."),
     (14, "458"): ("system.time.ntp-servers",
                   "medido en el paso 9C: w32tm /config /update en Invoke-WPFFixesNTPPool.ps1:12; "
                   "mapeado a la capacidad existente system.time.ntp-servers (sección 3)."),
@@ -347,9 +358,10 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9B: Invoke-AtlasAppxPerUserRemoval#0 genera resumen "
                   "de logs de paquetes; la línea 464 anuncia 'Package Log Summary' y el "
                   "pin lo implementa."),
-    (14, "468"): ("repair.atlas-network-defaults",
+    (14, "468"): ("repair.network-configuration-reset",
                   "medido en el paso 9C: DefaultAtlasNetwork toggle en Atlas aplica "
-                  "valores predeterminados de red (atlas-network-settings.psd1); la línea "
+                  "valores predeterminados de red (DefaultAtlasNetwork.ps1) y WinUtil "
+                  "Invoke-WPFFixesNetwork ejecuta netsh winsock/int ip reset; la línea "
                   "468 anuncia 'Default Atlas Network' y el pin lo implementa."),
     (14, "469"): ("repair.windows-installer-errors",
                   "medido en el paso 9C: Invoke-AtlasWindowsTempPermissionsRepair repara "
@@ -371,6 +383,28 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: Set-AtlasSafeModeBoot en Safe Mode toggle "
                   "(toggles.md:1125); la línea 473 anuncia 'Safe Mode' y el pin lo "
                   "implementa."),
+    (14, "461"): ("repair.installed-appx-detection",
+                  "medido en el paso 9C: Get-WinUtilInstalledAPPX.ps1 lista paquetes "
+                  "AppX instalados; la línea 461 anuncia 'Installed APPX Detection' y "
+                  "el pin lo implementa."),
+    (14, "463"): ("repair.dns-benchmark",
+                  "medido en el paso 9C: Get-WinUtilDNSBenchmark.ps1 hace benchmark de "
+                  "proveedores DNS; la línea 463 anuncia 'DNS Benchmark' y el pin lo "
+                  "implementa."),
+    (14, "465"): ("repair.recent-logs",
+                  "medido en el paso 9C: Get-WinUtilRecentLogs.ps1 concatena registros "
+                  "de sesión; la línea 465 anuncia 'Recent Logs' y el pin lo implementa."),
+    (14, "467"): ("repair.system-health-check",
+                  "medido en el paso 9C: Test-AtlasHealth.ps1 + AtlasHealth.ps1 "
+                  "reportan estado del sistema; la línea 467 anuncia 'Atlas Health "
+                  "Check' y el pin lo implementa."),
+    (14, "476"): ("repair.edge-state-detection",
+                  "medido en el paso 9C: Test-EdgeState.cmd ejecuta Remove-Edge.ps1; "
+                  "la línea 476 anuncia 'Edge State Detection' y el pin lo implementa."),
+    (14, "477"): ("repair.winget-trust-verification",
+                  "medido en el paso 9C: Test-TrustedWinget.ps1 verifica fuente "
+                  "confiable de Winget; la línea 477 anuncia 'Winget Trust "
+                  "Verification' y el pin lo implementa."),
     (14, "474"): ("privacy.telemetry.diagtrack",
                   "medido en el paso 9C: WPFTweaksTelemetry deshabilita DiagTrack y "
                   "AllowTelemetry (config/tweaks.json:460-536); mapeado a la capacidad "
@@ -402,19 +436,6 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
                  "El mapped_id que puso el paso 4e (regla R3 contra tests de Atlas) no es producto. (REQ-002)"),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
-    (14, "461"): ("medido en el paso 9C: grep Get-AppxPackage.*Register vacío; solo "
-                  "mocks en tests de Atlas, sin implementación real."),
-    (14, "463"): ("medido en el paso 9C: no hay herramienta de benchmark de DNS en "
-                  "los pins; solo menciones de configuración de DNS."),
-    (14, "465"): ("medido en el paso 9C: Get-WinEvent y wevtutil existen para propósitos "
-                  "específicos (eventos de Windows Update, SleepStudy), no como visor "
-                  "general de 'Recent Logs'."),
-    (14, "467"): ("medido en el paso 9C: Test-Atlas* son funciones de validación interna "
-                  "(shell, drivers, red), no una capacidad de 'Atlas Health Check'."),
-    (14, "476"): ("medido en el paso 9C: no hay detección de estado de Edge en los pins; "
-                  "WPFTweaksEdgeDebloat es debloat de Edge (sección 2), no detección."),
-    (14, "477"): ("medido en el paso 9C: no hay verificación de confianza de winget; "
-                  "solo winget install con --source, sin validación de certificados."),
 }
 
 

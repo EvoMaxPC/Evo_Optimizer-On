@@ -3,17 +3,17 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `718bd7f62f9c18cd7a031340d85acd41c6330a694dc3cafc3438d8a30a26dff4`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `96f54080ebf15add4a9a1b9cbba260de375ce6884fe6cd25cd714cd9cd81bcda`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
 
 | Estado | Filas | % |
 |---|---:|---:|
-| `Mapped` | 188 | 32.0 % |
+| `Mapped` | 194 | 33.0 % |
 | `Mapped-To-App` | 5 | 0.9 % |
 | `EVO-Exclusive` | 37 | 6.3 % |
-| `Absent-At-Pin` | 287 | 48.8 % |
+| `Absent-At-Pin` | 281 | 47.8 % |
 | `Informative-Header` | 71 | 12.1 % |
 | **Total** | **588** | 100.0 % |
 
@@ -34,17 +34,17 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 11 | 4 | 0 | 0 | 20 | 2 | 26 |
 | 12 | 24 | 0 | 0 | 2 | 2 | 28 |
 | 13 | 9 | 0 | 0 | 13 | 3 | 25 |
-| 14 | 21 | 0 | 0 | 6 | 2 | 29 |
+| 14 | 27 | 0 | 0 | 0 | 2 | 29 |
 | 15 | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Total** | **188** | **5** | **37** | **287** | **71** | **588** |
+| **Total** | **194** | **5** | **37** | **281** | **71** | **588** |
 
 ## 3. Cobertura WinUtil
 
 | Conjunto | Total | Mapeados | Cobertura |
 |---|---:|---:|---:|
-| Items de WinUtil | 162 | 54 | 33.3 % |
+| Items de WinUtil | 162 | 53 | 32.7 % |
 | Operaciones de tweak de WinUtil | 179 | 17 | 9.5 % |
 | Apps de WinUtil | 239 | 5 | 2.1 % |
 
@@ -65,9 +65,9 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 129 |
+| `mapped_ids` distintos en toda la conciliacion | 136 |
 | De ellos, apps de WinUtil | 5 |
-| De ellos, items de WinUtil | 54 |
+| De ellos, items de WinUtil | 53 |
 | De ellos, toggles Atlas | 21 |
 | De ellos, entradas de manifiesto Atlas | 5 |
 | De ellos, operaciones de tweak de WinUtil | 17 |

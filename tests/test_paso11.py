@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**135** capacidades, 88 `Implemented` y 47 `Specified`" in text
+    assert "**141** capacidades, 88 `Implemented` y 53 `Specified`" in text
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -181,7 +181,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     # `system.network.location-wizard.disable`.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
     # Etapa 9: sec 14 añade 11 capacidades (1 Implemented + 10 Specified).
-    assert total == 135
+    assert total == 141
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
@@ -302,13 +302,13 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing),
     # así que 119 -> 123.
-    assert report["lineas_mapped_1_3"] == 145
-    assert report["cubiertas"] == 145
+    assert report["lineas_mapped_1_3"] == 151
+    assert report["cubiertas"] == 151
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 sec 12 = 120.
-    # Etapa 9: +9 sec 14 = 135.
-    assert report["capacidades"] == 135
+    # Etapa 9: +6 sec 14 = 141.
+    assert report["capacidades"] == 141
     for section in ("1", "2", "3", "9", "10"):
         assert report["por_seccion"][section]["huecos"] == 0, section
 
@@ -332,8 +332,8 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
     # acción equivalente en el motor).
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
-    # Etapa 9B: sec 14 pasa de 9 a 15 capacidades = 135 capacidades, 88 Implemented y 47 Specified.
-    assert "**135** capacidades, 88 `Implemented` y 47 `Specified`" in text
+    # Etapa 9B: sec 14 pasa de 15 a 21 capacidades = 141 capacidades, 88 Implemented y 53 Specified.
+    assert "**141** capacidades, 88 `Implemented` y 53 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
@@ -394,7 +394,7 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
     # Hay un barrido de TODO el catálogo que no depende de listas de ids.
     sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
     assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
-    assert "Assert.Equal(135, all.Count)" in sweep
+    assert "Assert.Equal(141, all.Count)" in sweep
 
 
 # --------------------------------------------------------------------- ADR-0005
