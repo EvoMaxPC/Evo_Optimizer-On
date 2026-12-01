@@ -26,7 +26,10 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
+try:
+    from .evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
+except ImportError:  # direct script invocation keeps the script directory on sys.path
+    from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "inventory" / "ledger"
