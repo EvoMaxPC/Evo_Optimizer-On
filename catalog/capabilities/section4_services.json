@@ -295,12 +295,12 @@
          "name": "Desactivar el servicio de Estación de trabajo",
          "description": "Pasa el servicio de Estación de trabajo y los servicios de red relacionados a Deshabilitado. Desactivarlo puede romper el acceso a recursos de red; el coste se declara en la descripción.",
          "sectionId": 4,
-         "risk": "Medium",
+         "risk": "Low",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "RestorePoint",
+         "restore": "SessionUndo",
          "reversibility": "Reversible",
-         "confirmation": "Summary",
+         "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -314,7 +314,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Services/LanmanWorkstation.psd1:11 (estado 'Disable'). Valores y servicios tomados del bloque Registry y Services del pin: KSecPkg=Stop; LanmanServer=Stop; LanmanWorkstation=Stop; mrxsmb=Stop; mrxsmb20=Stop; rdbss=Stop; srv2=Stop; KSecPkg=Disabled; LanmanServer=Disabled; LanmanWorkstation=Disabled; mrxsmb=Disabled; mrxsmb20=Disabled; rdbss=Manual; srv2=Disabled. Builds: las claves de servicio de LanmanWorkstation existen en 19045 y Windows 11. ledger_refs: atlas:toggle:LanmanWorkstation Inventario sección 4: líneas 131 (131). R1 (paso 12): el pin hace ADEMAS esto, que NO se declara como accion: el pin declara además MachineAction Set-AtlasLanmanWorkstationState que ejecuta el script LanmanWorkstation.ps1 con efectos que no son valor de registro ni tipo de servicio expresables (por ejemplo reglas de firewall o dependencias de red). Esos efectos no se declaran aquí; por eso State=Specified. Como el efecto del pin no queda expresado entero, State=Specified.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Services/LanmanWorkstation.psd1:11 (estado 'Disable'). Valores y servicios tomados del bloque Registry y Services del pin: KSecPkg=Stop; LanmanServer=Stop; LanmanWorkstation=Stop; mrxsmb=Stop; mrxsmb20=Stop; rdbss=Stop; srv2=Stop; KSecPkg=Disabled; LanmanServer=Disabled; LanmanWorkstation=Disabled; mrxsmb=Disabled; mrxsmb20=Disabled; rdbss=Manual; srv2=Disabled. Builds: las claves de servicio de LanmanWorkstation existen en 19045 y Windows 11. ledger_refs: atlas:toggle:LanmanWorkstation Inventario sección 4: líneas 131 (131). R3 (paso 12): Risk=Low y Confirmation=SimpleClick por: es un servicio persistente de alta exigencia bajo Admin; se aplica la regla R3 para la interacción (Low/SimpleClick) y el estado del servicio queda en SessionUndo. R1 (paso 12): el pin hace ADEMAS esto, que NO se declara como accion: el pin declara además MachineAction Set-AtlasLanmanWorkstationState que ejecuta el script LanmanWorkstation.ps1 con efectos que no son valor de registro ni tipo de servicio expresables (por ejemplo reglas de firewall o dependencias de red). Esos efectos no se declaran aquí; por eso State=Specified. Como el efecto del pin no queda expresado entero, State=Specified.",
          "technicalNote": "R1: el pin hace efectos adicionales que no son expresables como acciones del motor: el pin declara además MachineAction Set-AtlasLanmanWorkstationState que ejecuta el script LanmanWorkstation.ps1 con efectos que no son valor de registro ni tipo de servicio expresables (por ejemplo reglas de firewall o dependencias de red). Esos efectos no se declaran aquí; por eso State=Specified. Como el efecto del pin no queda expresado entero, State=Specified.",
          "actions": [
             {

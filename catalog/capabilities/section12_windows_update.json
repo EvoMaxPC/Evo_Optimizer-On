@@ -658,12 +658,12 @@
          "name": "Configurar Windows Update",
          "description": "Permite restaurar la configuración de Windows Update, conservar las actualizaciones de seguridad con inicio manual o detener sus servicios y bloquear la búsqueda de actualizaciones. Las tareas programadas y los archivos relacionados se describen por separado.",
          "sectionId": 12,
-         "risk": "Medium",
+         "risk": "Low",
          "securityImpact": "Reduces",
          "privilege": "Admin",
          "restore": "RestorePoint",
          "reversibility": "Reversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "confirmation": "SimpleClick",
          "state": "Implemented",
          "variants": [
             "Evo",
@@ -679,7 +679,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1. ledger_refs: winutil:feature:WPFFixesUpdate + atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9. Líneas 398-400, 408, 410, 412 inventario sección 12.",
-         "technicalNote": "MultiesEstado: Default/Security/Disable. Seguridad Reduces: desactivar o retrasar actualizaciones deja de recibir parches de seguridad automáticos. ADR-0003: Reversible (diario guarda estado y tipo de arranque), Confirmation=SummaryAndRestorePoint por Reduces+Medium. Línea 136 sección 4 (wuauserv+UsoSvc+UpdateOrchestrator): mapeada vía MAPPED_OVERRIDES en build_final_reconciliation.py.",
+         "technicalNote": "MultiesEstado: Default/Security/Disable. Seguridad Reduces: desactivar o retrasar actualizaciones deja de recibir parches de seguridad automáticos. ADR-0003: Reversible (diario guarda estado y tipo de arranque), Confirmation=SimpleClick por la regla R3 (Admin + servicio persistente: Risk=Low). Línea 136 sección 4 (wuauserv+UsoSvc+UpdateOrchestrator): mapeada vía MAPPED_OVERRIDES en build_final_reconciliation.py.",
          "actions": [
             {
                "type": "service",
@@ -809,12 +809,12 @@
          "name": "Restablecer componentes de Windows Update",
          "description": "Restablece los componentes de Windows Update: detiene los servicios BITS, wuauserv, appidsvc y cryptsvc; restablece el tipo de arranque y vuelve a arrancar los servicios; quita valores de registro de WindowsUpdate (AccountDomainSid, PingID, SusClientId, etc.); restaura claves de directiva. Los efectos de archivo/carpeta (renombrar DataStore/Catroot2/Download, borrar qmgr*.dat, WindowsUpdate.log) quedan en la capacidad hermana updates.windows-update.reset-tasks-and-files.",
          "sectionId": 12,
-         "risk": "Medium",
+         "risk": "Low",
          "securityImpact": "Reduces",
          "privilege": "Admin",
          "restore": "RestorePoint",
          "reversibility": "Reversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "confirmation": "SimpleClick",
          "state": "Implemented",
          "variants": [
             "Evo",

@@ -11,16 +11,18 @@
          "name": "Paquete Atlas NoTelemetry",
          "description": "Añade o elimina el paquete Atlas NoTelemetry que retira componentes de telemetría de Windows. Es una operación de gestión de paquetes que el motor no expresa.",
          "sectionId": 14,
-         "risk": "High",
+         "risk": "Medium",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
          "state": "Specified",
          "variants": [
             "Evo",
-            "Atlas"
+            "Atlas",
+            "Add",
+            "Remove"
          ],
          "conflictsWith": [],
          "dependsOn": [],
@@ -31,24 +33,24 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
-         "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y Remove-AtlasTelemetryPackageToggle solicitan instalar o retirar el paquete CBS Atlas NoTelemetry, con reinicio ofrecido por el toggle (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1 y TelemetryComponents.ps1). No detiene DiagTrack, no escribe AllowTelemetry y no registra estado para undo. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y Remove-AtlasTelemetryPackageToggle solicitan instalar o retirar el paquete CBS Atlas NoTelemetry, con reinicio ofrecido por el toggle (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1 y TelemetryComponents.ps1). No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
-         "id": "repair.atlas-network-defaults",
-         "name": "Valores predeterminados de red de Atlas",
-         "description": "Aplica los valores de red predeterminados de Atlas a las clases de adaptadores. El motor no expresa esta operación de configuración.",
+         "id": "repair.disk-check",
+         "name": "Comprobación en línea del disco",
+         "description": "Examina el disco en línea con CHKDSK sin declarar una reparación de archivos. Es una consulta de diagnóstico que no modifica estado persistente.",
          "sectionId": 14,
-         "risk": "High",
+         "risk": "Safe",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "Irreversible",
-         "confirmation": "SummaryAndRestorePoint",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
          "state": "Specified",
          "variants": [
             "Evo",
-            "Atlas"
+            "WinUtil"
          ],
          "conflictsWith": [],
          "dependsOn": [],
@@ -58,8 +60,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
-         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. En el estado Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, que aplica valores de red Atlas a las claves de clase de adaptadores (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1 y atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:279). No se equipara con los comandos netsh de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:14. ledger_refs: winutil:feature:WPFPanelDISM. Línea 452 inventario sección 14.",
+         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan incluye el paso chkdsk /scan /perf (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-15). La fila también mapea por separado los otros pasos del flujo a repair.sfc-scan y repair.dism-restore-health.",
          "actions": []
       },
       {
@@ -86,8 +88,8 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:164 (WPFPanelDISM → Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Línea 453 inventario sección 14.",
-         "technicalNote": "Línea 453 inventario sección 14: DISM Repair. Efecto NO expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:34). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:164 (WPFPanelDISM → Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Líneas 453 y 472 inventario sección 14.",
+         "technicalNote": "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth en WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). En 472, el flujo continúa con SFC, que se asigna a repair.sfc-scan. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -120,15 +122,15 @@
       },
       {
          "id": "repair.edge-state-detection",
-         "name": "Detección del estado de Edge",
-         "description": "Detecta si Microsoft Edge está instalado y gestiona el tiempo de ejecución WebView2. Es una operación de diagnóstico y configuración que no se expresa como operación del sistema.",
+         "name": "Estado e instalación de Edge y WebView2",
+         "description": "Detecta Edge y, según el estado, instala o actualiza WebView2 y puede instalar Edge. El lanzador modifica paquetes y no conserva su estado anterior.",
          "sectionId": 14,
-         "risk": "Safe",
+         "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "NothingToRestore",
-         "confirmation": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -143,7 +145,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
-         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Efecto NO expresable por el motor (2D): Test-EdgeState.cmd detecta si Edge está instalado y, por defecto, actualiza WebView2 o ofrece instalar Edge (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd). La desinstalación (-UninstallEdge) solo ocurre por elección de menú interactivo, no es el efecto por defecto. Detección de estado: NothingToRestore. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. El lanzador ejecuta Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; actualiza/instala paquetes de forma persistente y no guarda su estado previo (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:77-81 y Remove-Edge.ps1:979-983). La ruta no invoca -UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -259,6 +261,34 @@
          "actions": []
       },
       {
+         "id": "repair.network-adapter-defaults",
+         "name": "Configuración predeterminada de adaptadores de red",
+         "description": "Aplica valores predeterminados de red a las clases de adaptadores. El motor no expresa esta operación de configuración. Los valores personalizados existentes no se respaldan antes de reemplazarlos.",
+         "sectionId": 14,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
+         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. En el estado Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, que aplica valores de red Atlas a las claves de clase de adaptadores (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1 y atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:279). No se equipara con los comandos netsh de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "actions": []
+      },
+      {
          "id": "repair.network-configuration-reset",
          "name": "Restablecimiento de configuración de red",
          "description": "Restablece Winsock y la configuración TCP/IP mediante herramientas externas. El motor no expresa estas operaciones de línea de comandos.",
@@ -291,12 +321,12 @@
          "name": "Sincronización horaria con pool.ntp.org",
          "description": "Configura el servicio de hora de Windows para usar pool.ntp.org. Es una operación de configuración del sistema que no se expresa como operación del sistema.",
          "sectionId": 14,
-         "risk": "Low",
+         "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "NothingToRestore",
-         "confirmation": "SimpleClick",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -406,8 +436,8 @@
          "risk": "Medium",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "NothingToRestore",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "Summary",
          "state": "Specified",
          "variants": [
@@ -423,7 +453,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/catalog/toggles.md:1125. ledger_refs: atlas:toggle:SafeMode | atlas:effect:Set-AtlasSafeModeBoot. Línea 473 inventario sección 14.",
-         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. Efecto NO expresable por el motor (2D): Set-AtlasSafeModeBoot configura el arranque en modo seguro a través de bcdedit (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. Efecto NO expresable por el motor (2D): Set-AtlasSafeModeBoot configura el arranque en modo seguro a través de bcdedit (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125). El mismo toggle declara el estado Exit como operación inversa explícita. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -506,36 +536,8 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:170 (WPFPanelDISM → Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Línea 454 inventario sección 14.",
-         "technicalNote": "Línea 454 inventario sección 14: SFC Repair. Efecto NO expresable por el motor (2D): sfc /scannow (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:29). Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
-      },
-      {
-         "id": "repair.system-corruption-scan",
-         "name": "Diagnóstico y reparación de corrupción del sistema",
-         "description": "Ejecuta una secuencia de CHKDSK, SFC y DISM para detectar y reparar errores. El motor no expresa estas operaciones de línea de comandos.",
-         "sectionId": 14,
-         "risk": "High",
-         "securityImpact": "Neutral",
-         "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
-         "confirmation": "SummaryAndRestorePoint",
-         "state": "Specified",
-         "variants": [
-            "Evo",
-            "WinUtil"
-         ],
-         "conflictsWith": [],
-         "dependsOn": [],
-         "supportedBuilds": [
-            19045,
-            22631,
-            26100,
-            26200
-         ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1. ledger_refs: winutil:feature:WPFPanelDISM. Línea 452 inventario sección 14.",
-         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan. Efecto NO expresable por el motor (2D): chkdsk /scan /perf, sfc /scannow y dism /online /cleanup-image /restorehealth, en ese orden (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-36). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:170 (WPFPanelDISM → Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Líneas 454 y 472 inventario sección 14.",
+         "technicalNote": "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): sfc /scannow en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -595,9 +597,9 @@
          "actions": []
       },
       {
-         "id": "repair.windows-components",
-         "name": "Reparación de componentes de Windows",
-         "description": "Repara el almacén de componentes con DISM y los archivos del sistema con SFC. El motor no expresa estas operaciones de línea de comandos.",
+         "id": "repair.windows-installer-errors",
+         "name": "Reparar errores del instalador de Windows",
+         "description": "Corrige los permisos de la carpeta TEMP de Windows para resolver errores de instalación. Es una operación de permisos del sistema de archivos que no se expresa como operación del sistema.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -605,34 +607,6 @@
          "restore": "None",
          "reversibility": "Irreversible",
          "confirmation": "SummaryAndRestorePoint",
-         "state": "Specified",
-         "variants": [
-            "Evo",
-            "Atlas"
-         ],
-         "conflictsWith": [],
-         "dependsOn": [],
-         "supportedBuilds": [
-            19045,
-            22631,
-            26100,
-            26200
-         ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1. ledger_refs: atlas:toggle:RepairWindowsComponents | atlas:effect:Repair-AtlasWindowsComponents. Línea 472 inventario sección 14.",
-         "technicalNote": "Línea 472 inventario sección 14: Repair Windows Components. Efecto NO expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth seguido de sfc /scannow (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14-21). Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
-      },
-      {
-         "id": "repair.windows-installer-errors",
-         "name": "Reparar errores del instalador de Windows",
-         "description": "Corrige los permisos de la carpeta TEMP de Windows para resolver errores de instalación. Es una operación de permisos del sistema de archivos que no se expresa como operación del sistema.",
-         "sectionId": 14,
-         "risk": "Low",
-         "securityImpact": "Neutral",
-         "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "NothingToRestore",
-         "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
             "Evo",
@@ -655,12 +629,12 @@
          "name": "Reinstalación de Winget",
          "description": "Reinstala el gestor de paquetes Winget ejecutando una herramienta de línea de comandos externa. Es una operación de gestión de paquetes que no se expresa como operación del sistema.",
          "sectionId": 14,
-         "risk": "Low",
+         "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
          "restore": "None",
-         "reversibility": "NothingToRestore",
-         "confirmation": "SimpleClick",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
             "Evo",

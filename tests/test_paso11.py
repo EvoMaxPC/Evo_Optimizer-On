@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**145** capacidades, 88 `Implemented` y 57 `Specified`" in text
+    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in text
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -180,8 +180,8 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     # 1 `ServiceAction Stop` de WSearch y 1 `registryCreateKey` de
     # `system.network.location-wizard.disable`.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
-    # Etapa 9C v5: sec 14 suma cuatro capacidades Specified por efectos compuestos.
-    assert total == 145
+    # Etapa 9C v6: sec 14 contiene 24 capacidades Specified sin IDs compuestos redundantes.
+    assert total == 144
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
@@ -307,8 +307,8 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 sec 12 = 120.
-    # Etapa 9C v5 añade cuatro capacidades Specified = 145.
-    assert report["capacidades"] == 145
+    # Etapa 9C v6 deja 24 capacidades Specified en sección 14 = 144 totales.
+    assert report["capacidades"] == 144
     for section in ("1", "2", "3", "9", "10"):
         assert report["por_seccion"][section]["huecos"] == 0, section
 
@@ -332,8 +332,8 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
     # acción equivalente en el motor).
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
-    # Etapa 9C v5: sec 14 añade cuatro capacidades Specified = 145 capacidades.
-    assert "**145** capacidades, 88 `Implemented` y 57 `Specified`" in text
+    # Etapa 9C v6: sección 14 contiene 24 capacidades Specified = 144 totales.
+    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
@@ -394,7 +394,7 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
     # Hay un barrido de TODO el catálogo que no depende de listas de ids.
     sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
     assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
-    assert "Assert.Equal(145, all.Count)" in sweep
+    assert "Assert.Equal(144, all.Count)" in sweep
 
 
 # --------------------------------------------------------------------- ADR-0005

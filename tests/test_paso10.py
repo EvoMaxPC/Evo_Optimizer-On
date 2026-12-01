@@ -265,8 +265,8 @@ def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
-    # Etapa 9C v5: 25 capacidades en sección 14 (todas Specified) = 145.
-    assert report["capacidades"] == 145
+    # Etapa 9C v6: 24 capacidades en sección 14 (todas Specified) = 144.
+    assert report["capacidades"] == 144
 
 
 def test_las_correcciones_medidas_del_paso_10_estan_en_el_ledger() -> None:
@@ -322,9 +322,9 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     assert "oleada 3, cerrada en el catálogo (30 de 30" in plan
     assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |" in plan   # fila de §9
     ranges = RANGES.read_text(encoding="utf-8")
-    # Etapa 9C v5 incorpora cuatro capacidades Specified para representar los
-    # efectos compuestos observados: total 145, 88 Implemented y 57 Specified.
-    assert "**145** capacidades, 88 `Implemented` y 57 `Specified`" in ranges
+    # Etapa 9C v6 incorpora tres capacidades Specified para representar los
+    # efectos compuestos observados: total 144, 88 Implemented y 57 Specified.
+    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in ranges
     assert "`system.hibernation.hide`" in ranges
 
 

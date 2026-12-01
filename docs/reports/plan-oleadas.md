@@ -4,7 +4,7 @@ Generado por `tools/ledger_extract/build_wave_plan.py`. No editar a mano: CI com
 
 ## Tabla por sección
 
-MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/inventory-reconciliation.tsv` (588 líneas); «Mapped cubiertas» cruza esas líneas con `ledger_refs` de las 145 capacidades del catálogo; «pending upstream» cuenta las filas `pending` de `upstream-capability-map.tsv` con `section_guess` igual a esa sección.
+MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/inventory-reconciliation.tsv` (588 líneas); «Mapped cubiertas» cruza esas líneas con `ledger_refs` de las 144 capacidades del catálogo; «pending upstream» cuenta las filas `pending` de `upstream-capability-map.tsv` con `section_guess` igual a esa sección.
 
 | § | Título | Líneas | Mapped | Mapped-To-App | EVO-Exclusive | Absent-At-Pin | Informative | Mapped cubiertas | Mapped sin cubrir | Trabajo (medido) | Pending upstream |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -21,11 +21,11 @@ MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/invent
 | 11 | Red y conectividad | 26 | 4 | 0 | 0 | 20 | 2 | 1 | 3 | 23 | 24 |
 | 12 | Windows Update y mantenimiento | 28 | 24 | 0 | 0 | 2 | 2 | 24 | 0 | 2 | 13 |
 | 13 | Seguridad y protección | 25 | 9 | 0 | 0 | 13 | 3 | 4 | 5 | 18 | 16 |
-| 14 | Reparación y diagnóstico | 29 | 27 | 0 | 0 | 0 | 2 | 27 | 0 | 0 | 8 |
+| 14 | Reparación y diagnóstico | 29 | 27 | 0 | 0 | 0 | 2 | 27 | 0 | 0 | 9 |
 | 15 | Administración de aplicaciones | 32 | 1 | 5 | 0 | 23 | 3 | 0 | 6 | 29 | 44 |
 | 16 | Funciones de instalación y administración avanzada | 44 | 5 | 0 | 0 | 35 | 4 | 2 | 3 | 38 | 6 |
 | 17 | Capacidades adicionales que no debemos perder | 49 | 0 | 0 | 15 | 2 | 32 | 0 | 0 | 17 | 0 |
-| **Σ** | **17 secciones** | **588** | **194** | **5** | **37** | **281** | **71** | **168** | **31** | **349** | **295** |
+| **Σ** | **17 secciones** | **588** | **194** | **5** | **37** | **281** | **71** | **168** | **31** | **349** | **296** |
 
 Pendientes upstream **sin sección**: 17. Desde el paso 8d la sección sale también de `inventory/partition/item-section-map.tsv` (435 filas, regla y evidencia escritas). Lo que queda sin sección no tiene efecto propio: entradas de navegación, presets, paneles heredados y scripts cuyo efecto no está medido en el pin.
 

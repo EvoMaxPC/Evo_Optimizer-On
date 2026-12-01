@@ -307,20 +307,23 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 12 (2B): preparation.rs:806 crea la entrada de ejecución "
                   "AtlasWindowsPreparation y el mutex Global\\AtlasOS.WindowsPreparation; el pin "
                   "implementa el efecto de 'Update Windows Preparation'."),
-    # Línea 136 sección 4 "Windows Update Services." restaurada en Etapa 9C:
-    # el pin tiene updates.windows-update.mode que cubre este efecto.
+    # Línea 136 sección 4 "Windows Update Services." nombra los servicios que
+    # administra `updates.windows-update.mode`; no es el reset de componentes
+    # `updates.windows-update.reset` ni el toggle independiente no-auto-reboot.
     (4, "136"): ("updates.windows-update.mode",
-                 "medido en el paso 9C: el pin tiene updates.windows-update.mode "
-                 "que gestiona servicios de Windows Update (wuauserv, UsoSvc, "
-                 "BITS, WaaSMedicSvc); la línea 136 del inventario anuncia "
-                 "'Windows Update Services.' y el pin lo implementa."),
+                 "medido en el paso 9C v6: la línea 136 del inventario es el "
+                 "encabezado 'Windows Update Services.' y se asigna a "
+                 "updates.windows-update.mode, que administra wuauserv, UsoSvc, "
+                 "BITS y WaaSMedicSvc con estados Default/Security/Disable. "
+                 "No es el reset de componentes updates.windows-update.reset "
+                 "ni el toggle independiente updates.no-auto-reboot."),
 
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas con evidencia real en el pin (medido en Etapa 9C con greps reales):
-    (14, "452"): ("repair.system-corruption-scan",
-                  "medido en el paso 9C: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, "
-                  "sfc /scannow y dism /online /cleanup-image /restorehealth; la línea 452 "
-                  "'System Corruption Scan' corresponde a esa secuencia completa."),
+    (14, "452"): ("repair.disk-check|repair.sfc-scan|repair.dism-restore-health",
+                  "medido en el paso 9C v6: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, "
+                  "sfc /scannow y dism /online /cleanup-image /restorehealth; cada comando "
+                  "se asigna a su capacidad única."),
     (14, "453"): ("repair.dism-restore-health",
                   "medido en el paso 9C: DISM /Online /Cleanup-Image /RestoreHealth en "
                   "RepairWindowsComponents.ps1:14; la línea 453 anuncia 'DISM Repair' y "
@@ -360,9 +363,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: Get-WinUtilPackageLogSummary construye el resumen "
                   "de paquetes al instalar o desinstalar; la línea 464 anuncia 'Package Log "
                   "Summary' y el pin incluye la función."),
-    (14, "468"): ("repair.atlas-network-defaults",
-                  "medido en el paso 9C: DefaultAtlasNetwork en estado Enable aplica "
-                  "valores predeterminados Atlas a clases de adaptadores; no ejecuta los "
+    (14, "468"): ("repair.network-adapter-defaults",
+                  "medido en el paso 9C v6: DefaultAtlasNetwork en estado Enable aplica "
+                  "valores predeterminados de red a clases de adaptadores; no ejecuta los "
                   "comandos netsh de la línea 456."),
     (14, "469"): ("repair.windows-installer-errors",
                   "medido en el paso 9C: Invoke-AtlasWindowsTempPermissionsRepair repara "
@@ -376,9 +379,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: wsreset -i en Update-Windows.ps1:1174 repara "
                   "Microsoft Store; la línea 471 anuncia 'Fix Microsoft Store Issues' y el "
                   "pin lo implementa."),
-    (14, "472"): ("repair.windows-components",
-                  "medido en el paso 9C: RepairWindowsComponents ejecuta DISM RestoreHealth "
-                  "seguido de sfc /scannow; la línea 472 se mapea a la secuencia completa."),
+    (14, "472"): ("repair.dism-restore-health|repair.sfc-scan",
+                  "medido en el paso 9C v6: RepairWindowsComponents ejecuta DISM RestoreHealth "
+                  "seguido de sfc /scannow; cada comando se asigna a su capacidad única."),
     (14, "473"): ("repair.safe-mode",
                   "medido en el paso 9C: Set-AtlasSafeModeBoot en Safe Mode toggle "
                   "(toggles.md:1125); la línea 473 anuncia 'Safe Mode' y el pin lo "

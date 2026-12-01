@@ -167,7 +167,12 @@ ATLAS_SERVICE_SPECS = [
          desc="Pasa el servicio de Estación de trabajo y los servicios de red relacionados "
               "a Deshabilitado. Desactivarlo puede romper el acceso a recursos de red; "
               "el coste se declara en la descripción.",
-         risk="Medium", security="Neutral",
+         risk="Low", security="Neutral",
+         r3_reason=(
+             "es un servicio persistente de alta exigencia bajo Admin; se aplica "
+             "la regla R3 para la interacción (Low/SimpleClick) y el estado del "
+             "servicio queda en SessionUndo."
+         ),
          r1_gap=(
              "el pin declara además MachineAction Set-AtlasLanmanWorkstationState "
              "que ejecuta el script LanmanWorkstation.ps1 con efectos que no son valor "
@@ -555,6 +560,9 @@ def base(cap_id: str, name: str, desc: str, section_id: int, risk: str,
                 f"{cap_id}: SecurityImpact=Improves exige r2_reason (regla R2)")
         desc = desc.rstrip() + " " + r2_reason
         provenance = provenance.rstrip() + " R2 (paso 12): SecurityImpact=Improves por: " + r2_reason
+    if r3_reason:
+        provenance = provenance.rstrip() + " R3 (paso 12): Risk=Low y " \
+            "Confirmation=SimpleClick por: " + r3_reason
     return {
         "id": cap_id,
         "name": name,
@@ -662,7 +670,8 @@ def build() -> dict:
             spec["risk"], spec["security"], actions, None,
             spec.get("state", "Specified"), ["Evo", "Atlas"], provenance,
             technical_note=spec.get("technical_note", ""),
-            r2_reason=spec.get("r2_reason")))
+            r2_reason=spec.get("r2_reason"),
+            r3_reason=spec.get("r3_reason")))
         apply_r1(capabilities[-1], spec)
 
     # ----------------------------------- WinUtil: Service Host Splitting (línea 127)

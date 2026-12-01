@@ -15,9 +15,8 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     # Seccion 14 - Reparacion y Diagnostico (capacidades nuevas, sin equivalente en ledgers fuente)
     "repair.dism-restore-health",
     "repair.sfc-scan",
-    "repair.system-corruption-scan",
-    "repair.windows-components",
-    "repair.atlas-network-defaults",
+    "repair.disk-check",
+    "repair.network-adapter-defaults",
     "privacy.telemetry.no-telemetry-package",
     "repair.environment-report",
     "repair.tweak-state-detection",
@@ -26,7 +25,6 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     "repair.explorer-restart",
     "repair.microsoft-store-reset",
     "repair.safe-mode",
-    "privacy.telemetry.diagtrack",
     "repair.service-state-backup",
     "repair.service-state-restoration",
     # Nuevas capacidades de la Etapa 9C (lineas 455, 456, 457, 458, 461, 463, 465, 467, 476, 477)

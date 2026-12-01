@@ -76,7 +76,23 @@ def catalog_ids() -> set[str]:
 
 def check(rows: list[dict], ids: dict[str, set[str]]) -> list[str]:
     errors: list[str] = []
-    all_ids = set().union(*ids.values()) | EVO_EXCLUSIVE_CAPABILITY_IDS | catalog_ids()
+    declared_catalog_ids = catalog_ids()
+    source_item_ids = set().union(*ids.values())
+    all_ids = source_item_ids | declared_catalog_ids | EVO_EXCLUSIVE_CAPABILITY_IDS
+
+    missing_catalog = sorted(EVO_EXCLUSIVE_CAPABILITY_IDS - declared_catalog_ids)
+    if missing_catalog:
+        errors.append(f"EVO-exclusivas sin capacidad en catalogo: {missing_catalog}")
+    used_mapped_ids = {
+        mapped_id
+        for row in rows
+        if row["status"] in ("Mapped", "Mapped-To-App")
+        for mapped_id in (row["mapped_ids"] or "").split("|")
+        if mapped_id
+    }
+    unused_evo_exclusive = sorted(EVO_EXCLUSIVE_CAPABILITY_IDS - used_mapped_ids)
+    if unused_evo_exclusive:
+        errors.append(f"EVO-exclusivas sin uso en reconciliacion: {unused_evo_exclusive}")
 
     if len(rows) != EXPECTED_ROWS:
         errors.append(f"filas: {len(rows)} != {EXPECTED_ROWS}")

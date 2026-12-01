@@ -105,28 +105,28 @@ def build() -> dict:
     capabilities: list[dict] = []
 
     CAPS = [
-        # ---- repair.system-corruption-scan (línea 452)
-        # Invoke-WPFSystemRepair ejecuta CHKDSK, SFC y DISM (winutil)
+        # ---- repair.disk-check (línea 452)
+        # chkdsk /scan /perf en Invoke-WPFSystemRepair.ps1 (winutil)
         dict(
-            id_="repair.system-corruption-scan",
-            name="Diagnóstico y reparación de corrupción del sistema",
-            desc="Ejecuta una secuencia de CHKDSK, SFC y DISM para detectar y reparar errores. "
-                 "El motor no expresa estas operaciones de línea de comandos.",
-            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1",
+            id_="repair.disk-check",
+            name="Comprobación en línea del disco",
+            desc="Examina el disco en línea con CHKDSK sin declarar una reparación de archivos. "
+                 "Es una consulta de diagnóstico que no modifica estado persistente.",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:14",
             ledger_ref="winutil:feature:WPFPanelDISM",
-            risk="High",
+            risk="Safe",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="Irreversible",
-            confirmation="SummaryAndRestorePoint",
+            reversibility="NothingToRestore",
+            confirmation="None",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 452 inventario sección 14: System Corruption Scan. Efecto NO "
-                "expresable por el motor (2D): chkdsk /scan /perf, sfc /scannow y "
-                "dism /online /cleanup-image /restorehealth, en ese orden "
-                "(archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-36). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Línea 452 inventario sección 14: System Corruption Scan incluye el paso "
+                "chkdsk /scan /perf (archivo:línea "
+                "winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-15). La fila también "
+                "mapea por separado los otros pasos del flujo a repair.sfc-scan y "
+                "repair.dism-restore-health."
             ),
             provenance_extra="Línea 452 inventario sección 14.",
         ),
@@ -149,12 +149,14 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 453 inventario sección 14: DISM Repair. Efecto NO expresable "
-                "por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth "
-                "(archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:34). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows "
+                "Components. Efecto NO expresable por el motor (2D): DISM /Online "
+                "/Cleanup-Image /RestoreHealth en WinUtil (Invoke-WPFSystemRepair.ps1:34) "
+                "y Atlas (RepairWindowsComponents.ps1:14). En 472, el flujo continúa "
+                "con SFC, que se asigna a repair.sfc-scan. Requiere acción de comando "
+                "del motor (ADR-0005, pendiente)."
             ),
-            provenance_extra="Línea 453 inventario sección 14.",
+            provenance_extra="Líneas 453 y 472 inventario sección 14.",
         ),
         # ---- repair.sfc-scan (línea 454)
         # sfc /scannow en Invoke-WPFSystemRepair.ps1:29 (winutil)
@@ -176,40 +178,14 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 454 inventario sección 14: SFC Repair. "
-                "Efecto NO expresable por el motor (2D): sfc /scannow "
-                "(archivo:línea winutil/functions/public/"
-                "Invoke-WPFSystemRepair.ps1:29). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows "
+                "Components. Efecto NO expresable por el motor (2D): sfc /scannow "
+                "en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas "
+                "(RepairWindowsComponents.ps1:21). La línea 472 también ejecuta DISM, "
+                "cubierto por repair.dism-restore-health. Requiere acción de comando "
+                "del motor (ADR-0005, pendiente)."
             ),
-            provenance_extra="Línea 454 inventario sección 14.",
-        ),
-        # ---- repair.windows-components (línea 472)
-        # DISM RestoreHealth y SFC en RepairWindowsComponents.ps1 (atlas)
-        dict(
-            id_="repair.windows-components",
-            name="Reparación de componentes de Windows",
-            desc="Repara el almacén de componentes con DISM y los archivos del sistema con SFC. "
-                 "El motor no expresa estas operaciones de línea de comandos.",
-            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/RepairWindowsComponents.ps1",
-            ledger_ref="atlas:toggle:RepairWindowsComponents | "
-                       "atlas:effect:Repair-AtlasWindowsComponents",
-            risk="High",
-            security_impact="Neutral",
-            privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
-            confirmation="SummaryAndRestorePoint",
-            variants=["Evo", "Atlas"],
-            technical_note=(
-                "Línea 472 inventario sección 14: Repair Windows Components. Efecto NO "
-                "expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth "
-                "seguido de sfc /scannow (archivo:línea atlas/package/Executables/"
-                "AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14-21). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
-            ),
-            provenance_extra="Línea 472 inventario sección 14.",
+            provenance_extra="Líneas 454 y 472 inventario sección 14.",
         ),
         # ---- repair.environment-report (líneas 459, 460)
         # 459 Get-WinUtilEnvironmentReport (recolecta datos); 460
@@ -327,13 +303,14 @@ def build() -> dict:
             ),
             provenance_extra="Línea 456 inventario sección 14.",
         ),
-        # ---- repair.atlas-network-defaults (línea 468)
-        # DefaultAtlasNetwork.ps1: estado Enable aplica valores Atlas a adaptadores
+        # ---- repair.network-adapter-defaults (línea 468)
+        # DefaultAtlasNetwork.ps1: estado Enable aplica valores predeterminados a adaptadores
         dict(
-            id_="repair.atlas-network-defaults",
-            name="Valores predeterminados de red de Atlas",
-            desc="Aplica los valores de red predeterminados de Atlas a las clases de adaptadores. "
-                 "El motor no expresa esta operación de configuración.",
+            id_="repair.network-adapter-defaults",
+            name="Configuración predeterminada de adaptadores de red",
+            desc="Aplica valores predeterminados de red a las clases de adaptadores. "
+                 "El motor no expresa esta operación de configuración. Los valores "
+                 "personalizados existentes no se respaldan antes de reemplazarlos.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                     f"Troubleshooting/DefaultAtlasNetwork.ps1",
             ledger_ref="atlas:toggle:DefaultAtlasNetwork | "
@@ -367,12 +344,12 @@ def build() -> dict:
                  "como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFFixesNTPPool.ps1:12",
             ledger_ref="winutil:feature:WPFFixesNTPPool",
-            risk="Low",
+            risk="High",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="NothingToRestore",
-            confirmation="SimpleClick",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
                 "Línea 458 inventario sección 14: NTP Fix. Efecto NO expresable "
@@ -462,8 +439,8 @@ def build() -> dict:
             risk="Medium",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="NothingToRestore",
+            restore="RestorePoint",
+            reversibility="Reversible",
             confirmation="Summary",
             variants=["Evo", "Atlas"],
             technical_note=(
@@ -471,8 +448,9 @@ def build() -> dict:
                 "expresable por el motor (2D): Set-AtlasSafeModeBoot configura "
                 "el arranque en modo seguro a través de bcdedit (archivo:línea "
                 "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125). El mismo toggle declara "
+                "el estado Exit como operación inversa explícita. Requiere acción de comando "
+                "del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 473 inventario sección 14.",
         ),
@@ -490,13 +468,13 @@ def build() -> dict:
             ledger_ref="atlas:toggle:TelemetryComponents | "
                        "atlas:effect:Add-AtlasTelemetryPackageToggle | "
                        "atlas:effect:Remove-AtlasTelemetryPackageToggle",
-            risk="High",
+            risk="Medium",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
-            confirmation="SummaryAndRestorePoint",
-            variants=["Evo", "Atlas"],
+            restore="RestorePoint",
+            reversibility="Reversible",
+            confirmation="Summary",
+            variants=["Evo", "Atlas", "Add", "Remove"],
             technical_note=(
                 "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo "
                 "elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y "
@@ -504,8 +482,10 @@ def build() -> dict:
                 "CBS Atlas NoTelemetry, con reinicio ofrecido por el toggle "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Toggles/"
                 "Troubleshooting/TelemetryComponents.psd1 y TelemetryComponents.ps1). "
-                "No detiene DiagTrack, no escribe AllowTelemetry y no registra estado para undo. "
-                "Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente)."
+                "No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir "
+                "el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no "
+                "genera un diario automático de sesión. Requiere acción de gestión de "
+                "paquetes del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 474 inventario sección 14.",
         ),
@@ -605,12 +585,12 @@ def build() -> dict:
                     f"Modules/Atlas.Security/Domain/Permissions.ps1",
             ledger_ref="atlas:effect:.../Modules/Atlas.Security/Domain/"
                        "Permissions.ps1",
-            risk="Low",
+            risk="High",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="NothingToRestore",
-            confirmation="SimpleClick",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
                 "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. "
@@ -634,12 +614,12 @@ def build() -> dict:
             pin_ref=f"{WINUTIL_PIN}:config/feature.json:173 "
                     f"(WPFFixesWinget → Invoke-WPFFixesWinget)",
             ledger_ref="winutil:feature:WPFFixesWinget",
-            risk="Low",
+            risk="High",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="NothingToRestore",
-            confirmation="SimpleClick",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
                 "Línea 457 inventario sección 14: Winget Reinstall. "
@@ -763,30 +743,26 @@ def build() -> dict:
         # Test-EdgeState.cmd detecta estado de Edge y gestiona WebView2 (atlas)
         dict(
             id_="repair.edge-state-detection",
-            name="Detección del estado de Edge",
-            desc="Detecta si Microsoft Edge está instalado y gestiona el "
-                 "tiempo de ejecución WebView2. Es una operación de diagnóstico "
-                 "y configuración que no se expresa como operación del sistema.",
+            name="Estado e instalación de Edge y WebView2",
+            desc="Detecta Edge y, según el estado, instala o actualiza WebView2 y puede instalar Edge. "
+                 "El lanzador modifica paquetes y no conserva su estado anterior.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Entry/Test-EdgeState.cmd",
             ledger_ref="atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd",
-            risk="Safe",
+            risk="High",
             security_impact="Neutral",
             privilege="Admin",
             restore="None",
-            reversibility="NothingToRestore",
-            confirmation="None",
+            reversibility="Irreversible",
+            confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 476 inventario sección 14: Edge State Detection. Efecto "
-                "NO expresable por el motor (2D): Test-EdgeState.cmd detecta si "
-                "Edge está instalado y, por defecto, actualiza WebView2 o ofrece "
-                "instalar Edge (archivo:línea "
-                "atlas/package/Executables/AtlasModules/Scripts/Entry/"
-                "Test-EdgeState.cmd). La desinstalación (-UninstallEdge) solo "
-                "ocurre por elección de menú interactivo, no es el efecto por "
-                "defecto. Detección de estado: NothingToRestore. "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Línea 476 inventario sección 14: Edge State Detection. El lanzador ejecuta "
+                "Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; "
+                "actualiza/instala paquetes de forma persistente y no guarda su estado previo "
+                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/"
+                "Test-EdgeState.cmd:77-81 y Remove-Edge.ps1:979-983). La ruta no invoca "
+                "-UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 476 inventario sección 14.",
         ),

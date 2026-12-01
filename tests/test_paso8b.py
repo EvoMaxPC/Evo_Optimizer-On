@@ -213,8 +213,8 @@ def test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada() -
     # resto de la comprobación no cambia: toda capacidad está en Implemented o en
     # Specified, y ninguna en otro estado.
     # Etapa 8 Parte B: +4 seccion 12 (2 Implemented + 2 Specified) = 120.
-    # Etapa 9C v5: cuatro capacidades Specified adicionales = 145.
-    assert len(implemented) + len(specified) == len(caps) == 145
+    # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
+    assert len(implemented) + len(specified) == len(caps) == 144
 
 
 def test_winsxs_resetbase_es_irreversible_y_conflicta_con_la_variante_sin_resetbase() -> None:
