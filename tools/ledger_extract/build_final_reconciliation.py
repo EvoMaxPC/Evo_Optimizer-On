@@ -378,9 +378,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "Invoke-WinUtilExplorerUpdate.ps1:37; la línea 470 anuncia 'Fix Explorer "
                   "Runtime Error' y el pin lo implementa."),
     (14, "471"): ("repair.microsoft-store-reset",
-                  "medido en el paso 9C: wsreset -i en Update-Windows.ps1:1174 repara "
-                  "Microsoft Store; la línea 471 anuncia 'Fix Microsoft Store Issues' y el "
-                  "pin lo implementa."),
+                  "medido en el paso 9C: wsreset -i en Update-Windows.ps1:1601 vuelve a registrar "
+                  "frameworks de Store y actualiza la app de compras; la línea 471 anuncia "
+                  "'Fix Microsoft Store Issues' y el pin lo implementa."),
     (14, "472"): ("repair.dism-restore-health|repair.sfc-scan",
                   "medido en el paso 9C v6: RepairWindowsComponents ejecuta DISM RestoreHealth "
                   "seguido de sfc /scannow; cada comando se asigna a su capacidad única."),

@@ -944,6 +944,23 @@ jobs:
           python3 tools/dotnet_tools/validate_dotnet_structure.py --json \
             > ci-out/dotnet-structure.json 2>/dev/null || true
 
+      - name: Paso 9C (catálogo sección 14 y descripciones apoyadas en pin)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ledger_extract/build_section14_catalog.py
+          sha256sum catalog/capabilities/section14_repair_diagnostic.json > ci-out/paso9c-catalog-sha-1.txt
+          python3 tools/ledger_extract/build_section14_catalog.py
+          sha256sum catalog/capabilities/section14_repair_diagnostic.json > ci-out/paso9c-catalog-sha-2.txt
+          diff -u ci-out/paso9c-catalog-sha-1.txt ci-out/paso9c-catalog-sha-2.txt
+          python3 tools/ledger_extract/build_section14_catalog.py --check
+          python3 tools/ledger_extract/build_final_reconciliation.py
+          python3 tools/ledger_extract/build_final_reconciliation.py --check
+          cp catalog/capabilities/section14_repair_diagnostic.json ci-out/
+          cp inventory/ledger/inventory-reconciliation.tsv ci-out/
+          cp docs/requirements/CONCILIACION_INVENTARIO.md ci-out/
+          echo "catálogo sección 14 determinista y conciliación reproducible: OK" | tee ci-out/paso9c-check.txt
+
       - name: Paso 5 (conciliacion definitiva + matriz de cobertura)
         shell: bash
         run: |

@@ -254,8 +254,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1174. ledger_refs: atlas:effect:.../Scripts/Preparation/Update-Windows.ps1. Línea 471 inventario sección 14.",
-         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. Efecto NO expresable por el motor (2D): wsreset -i (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1174). wsreset solo limpia la caché de la tienda; no elimina aplicaciones ni configuración persistente. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601. ledger_refs: atlas:effect:.../Scripts/Preparation/Update-Windows.ps1. Línea 471 inventario sección 14.",
+         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. Efecto NO expresable por el motor (2D): wsreset -i (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601). wsreset -i vuelve a registrar frameworks de Store y actualiza la app de compras en segundo plano (Update-Windows.ps1:1588-1605); no restaura versiones ni registra una Store ausente para el usuario. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {

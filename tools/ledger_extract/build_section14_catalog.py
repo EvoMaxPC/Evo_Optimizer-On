@@ -279,7 +279,7 @@ def build() -> dict:
             provenance_extra="Línea 470 inventario sección 14.",
         ),
         # ---- repair.microsoft-store-reset (línea 471)
-        # wsreset.exe en Update-Windows.ps1:1174 (atlas)
+        # wsreset -i en Update-Windows.ps1:1601 (atlas)
         dict(
             id_="repair.microsoft-store-reset",
             name="Restablecimiento de la tienda Microsoft",
@@ -287,7 +287,7 @@ def build() -> dict:
                  "mantenimiento de aplicación que no se expresa como operación "
                  "del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Preparation/Update-Windows.ps1:1174",
+                    f"Preparation/Update-Windows.ps1:1601",
             ledger_ref="atlas:effect:.../Scripts/Preparation/Update-Windows.ps1",
             risk="Low",
             security_impact="Neutral",
@@ -300,9 +300,10 @@ def build() -> dict:
                 "Línea 471 inventario sección 14: Fix Microsoft Store Issues. "
                 "Efecto NO expresable por el motor (2D): wsreset -i "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Preparation/Update-Windows.ps1:1174). wsreset solo limpia la "
-                "caché de la tienda; no elimina aplicaciones ni configuración "
-                "persistente. "
+                "Preparation/Update-Windows.ps1:1601). wsreset -i vuelve a registrar "
+                "frameworks de Store y actualiza la app de compras en segundo plano "
+                "(Update-Windows.ps1:1588-1605); no restaura versiones ni registra "
+                "una Store ausente para el usuario. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 471 inventario sección 14.",
