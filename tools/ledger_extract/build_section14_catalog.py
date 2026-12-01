@@ -474,7 +474,7 @@ def build() -> dict:
             restore="RestorePoint",
             reversibility="Reversible",
             confirmation="Summary",
-            variants=["Evo", "Atlas", "Add", "Remove"],
+            variants=["Evo", "Atlas"],
             technical_note=(
                 "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo "
                 "elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y "

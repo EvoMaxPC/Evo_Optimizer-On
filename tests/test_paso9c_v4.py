@@ -58,7 +58,8 @@ def test_no_telemetry_es_reversible_por_estados_add_remove_del_pin() -> None:
     cap = _caps(CATALOG14)["privacy.telemetry.no-telemetry-package"]
     assert cap["reversibility"] == "Reversible"
     assert cap["restore"] == "RestorePoint"
-    assert {"Add", "Remove"} <= set(cap["variants"])
+    assert set(cap["variants"]) == {"Evo", "Atlas"}
+    assert "Add o Remove" in cap["technicalNote"]
     assert "NoStateRecord" in cap["technicalNote"]
     assert "estado opuesto Add/Remove" in cap["technicalNote"]
 
