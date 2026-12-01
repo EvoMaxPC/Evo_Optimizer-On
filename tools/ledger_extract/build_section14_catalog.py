@@ -787,7 +787,7 @@ def build() -> dict:
             technical_note=(
                 "Línea 476 inventario sección 14: Edge State Detection. El lanzador ejecuta "
                 "Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; "
-                "actualiza/instala paquetes de forma persistente y no guarda su estado previo "
+                "actualiza/instala paquetes de forma persistente y no guarda el estado que tenía antes "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/"
                 "Test-EdgeState.cmd:77-81 y Remove-Edge.ps1:979-983). La ruta no invoca "
                 "-UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente)."
