@@ -66,6 +66,34 @@ public sealed class Wave1CatalogTests
         "privacy.kms.activation.telemetry",
     ];
 
+    private static readonly string[] Section14 =
+    [
+        "privacy.telemetry.no-telemetry-package",
+        "repair.disk-check",
+        "repair.dism-restore-health",
+        "repair.dns-benchmark",
+        "repair.edge-state-detection",
+        "repair.environment-report",
+        "repair.explorer-restart",
+        "repair.installed-appx-detection",
+        "repair.microsoft-store-reset",
+        "repair.network-adapter-defaults",
+        "repair.network-configuration-reset",
+        "repair.ntp-fix",
+        "repair.package-log-summary",
+        "repair.process-explorer-install-removal",
+        "repair.recent-logs",
+        "repair.safe-mode",
+        "repair.service-state-backup",
+        "repair.service-state-restoration",
+        "repair.sfc-scan",
+        "repair.system-health-check",
+        "repair.tweak-state-detection",
+        "repair.windows-installer-errors",
+        "repair.winget-reinstall",
+        "repair.winget-trust-verification",
+    ];
+
     private static readonly int[] KnownBuilds = [19045, 22631, 26100, 26200];
 
     private static string CapabilitiesDirectory()
@@ -184,6 +212,7 @@ public sealed class Wave1CatalogTests
         Assert.All(Section1, id => Assert.Equal(1, catalog[id].SectionId));
         Assert.All(Section2, id => Assert.Equal(2, catalog[id].SectionId));
         Assert.All(Section3, id => Assert.Equal(3, catalog[id].SectionId));
+        Assert.All(Section14, id => Assert.Equal(14, catalog[id].SectionId));
 
         // Y ningún ciclo de dependencias: el grafo es un DAG (DFS con coloración).
         Assert.Empty(FindCycle(catalog));

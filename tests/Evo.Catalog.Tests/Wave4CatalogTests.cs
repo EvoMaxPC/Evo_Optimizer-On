@@ -311,11 +311,53 @@ public sealed class Wave4CatalogTests
         Assert.IsType<RegistryDeleteKeyAction>(again.Capabilities.Single().Actions[0]);
     }
 
+    private static readonly string[] Section14RepairIds =
+    [
+        "privacy.telemetry.no-telemetry-package",
+        "repair.disk-check",
+        "repair.dism-restore-health",
+        "repair.dns-benchmark",
+        "repair.edge-state-detection",
+        "repair.environment-report",
+        "repair.explorer-restart",
+        "repair.installed-appx-detection",
+        "repair.microsoft-store-reset",
+        "repair.network-adapter-defaults",
+        "repair.network-configuration-reset",
+        "repair.ntp-fix",
+        "repair.package-log-summary",
+        "repair.process-explorer-install-removal",
+        "repair.recent-logs",
+        "repair.safe-mode",
+        "repair.service-state-backup",
+        "repair.service-state-restoration",
+        "repair.sfc-scan",
+        "repair.system-health-check",
+        "repair.tweak-state-detection",
+        "repair.windows-installer-errors",
+        "repair.winget-reinstall",
+        "repair.winget-trust-verification",
+    ];
+
+    [Fact]
+    public void TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless()
+    {
+        var all = LoadAll().ToDictionary(d => d.Id, StringComparer.Ordinal);
+        Assert.Equal(24, Section14RepairIds.Length);
+        Assert.Equal(24, all.Values.Count(d => d.SectionId == 14));
+        foreach (var id in Section14RepairIds)
+        {
+            Assert.Equal(14, all[id].SectionId);
+            Assert.Equal(CapabilityState.Specified, all[id].State);
+            Assert.Empty(all[id].Actions);
+        }
+    }
+
     /// <summary>
-    /// Barrido de TODO el catálogo (88). Existe porque cada oleada enumera sólo
+    /// Barrido de TODO el catálogo (144). Existe porque cada oleada enumera sólo
     /// sus ids: si una capacidad se colara fuera de las listas (o una oleada
     /// dejara de enumerar la suya), ningún test se enteraría. Aquí se exige que
-    /// las 131 cumplan lo mismo, sin listas de ids de por medio.
+    /// las 144 cumplan lo mismo, sin listas de ids de por medio.
     /// </summary>
     [Fact]
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
