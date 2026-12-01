@@ -38,6 +38,7 @@ Ninguna linea puede quedar sin estado; lo comprueba `validate_reconciliation.py`
 
 Uso:
     python3 tools/ledger_extract/build_final_reconciliation.py [--json]
+    python3 tools/ledger_extract/build_final_reconciliation.py --check
 """
 from __future__ import annotations
 
@@ -49,6 +50,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -575,6 +577,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--md", type=Path, default=ci.DEFAULT_MD)
     ap.add_argument("--tsv", type=Path, default=OUT_TSV)
     ap.add_argument("--report", type=Path, default=OUT_MD)
+    ap.add_argument("--check", action="store_true",
+                    help="compara TSV e informe generados con los archivos existentes")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
@@ -805,8 +809,22 @@ def main(argv: list[str] | None = None) -> int:
         })
 
     rows.sort(key=lambda r: r["linea"])
-    write_tsv(args.tsv, rows)
     meta = summarise(rows)
+    if args.check:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            expected_tsv = Path(temp_dir) / "inventory-reconciliation.tsv"
+            expected_report = Path(temp_dir) / "CONCILIACION_INVENTARIO.md"
+            write_tsv(expected_tsv, rows)
+            write_report(expected_report, rows, meta)
+            matches = (
+                args.tsv.is_file() and args.tsv.read_bytes() == expected_tsv.read_bytes()
+                and args.report.is_file()
+                and args.report.read_bytes() == expected_report.read_bytes()
+            )
+        print("reconciliación e informe reproducibles: "
+              + ("OK" if matches else "NO COINCIDEN"))
+        return 0 if matches else 1
+    write_tsv(args.tsv, rows)
     write_report(args.report, rows, meta)
     summary = {**meta, "sha256": hashlib.sha256(args.tsv.read_bytes()).hexdigest()}
 

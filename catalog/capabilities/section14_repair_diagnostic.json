@@ -9,7 +9,7 @@
       {
          "id": "privacy.telemetry.no-telemetry-package",
          "name": "Paquete Atlas NoTelemetry",
-         "description": "Añade o elimina el paquete Atlas NoTelemetry que retira componentes de telemetría de Windows. Es una operación de gestión de paquetes que el motor no expresa.",
+         "description": "Añade o elimina el paquete Atlas NoTelemetry, que retira componentes de telemetría de Windows.",
          "sectionId": 14,
          "risk": "Medium",
          "securityImpact": "Neutral",
@@ -37,7 +37,7 @@
       {
          "id": "repair.disk-check",
          "name": "Comprobación en línea del disco",
-         "description": "Examina el disco en línea con CHKDSK sin declarar una reparación de archivos. Es una consulta de diagnóstico que no modifica estado persistente.",
+         "description": "Analiza el disco en busca de errores sin modificar archivos ni realizar reparaciones.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -65,7 +65,7 @@
       {
          "id": "repair.dism-restore-health",
          "name": "Reparación de imagen de Windows con DISM",
-         "description": "Repara la imagen de Windows ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como operación del sistema.",
+         "description": "Repara la imagen de Windows con DISM. No conserva el estado anterior para restaurarlo automáticamente.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -93,7 +93,7 @@
       {
          "id": "repair.dns-benchmark",
          "name": "Benchmark de servidores DNS",
-         "description": "Mide la latencia de proveedores DNS para determinar el más rápido. Es una operación de diagnóstico de red de solo lectura que no se expresa como operación del sistema.",
+         "description": "Compara la velocidad de varios proveedores DNS sin cambiar la configuración de red.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -121,7 +121,7 @@
       {
          "id": "repair.edge-state-detection",
          "name": "Estado e instalación de Edge y WebView2",
-         "description": "Detecta Edge y, según el estado, instala o actualiza WebView2 y puede instalar Edge. El lanzador modifica paquetes y no conserva su estado anterior.",
+         "description": "Comprueba si Edge está instalado y, según el resultado, instala o actualiza WebView2 o Edge.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -149,7 +149,7 @@
       {
          "id": "repair.environment-report",
          "name": "Informe de entorno",
-         "description": "Obtiene y exporta un informe del entorno del sistema. Es una operación de diagnóstico de solo lectura que no se expresa como operación del sistema.",
+         "description": "Recopila y exporta información sobre el entorno del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -177,7 +177,7 @@
       {
          "id": "repair.explorer-restart",
          "name": "Reinicio del Explorador de archivos",
-         "description": "Finaliza y vuelve a iniciar el proceso del Explorador de archivos. Es una operación de gestión de procesos que no modifica el estado persistente del sistema.",
+         "description": "Cierra y vuelve a abrir el Explorador de archivos; no cambia la configuración guardada.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -205,7 +205,7 @@
       {
          "id": "repair.installed-appx-detection",
          "name": "Detección de paquetes AppX instalados",
-         "description": "Obtiene la lista de paquetes AppX instalados para todos los usuarios. Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
+         "description": "Muestra las aplicaciones AppX instaladas para todos los usuarios.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -233,7 +233,7 @@
       {
          "id": "repair.microsoft-store-reset",
          "name": "Restablecimiento de la tienda Microsoft",
-         "description": "Limpia la caché de la tienda Microsoft. Es una operación de mantenimiento de aplicación que no se expresa como operación del sistema.",
+         "description": "Limpia la caché de Microsoft Store para ayudar a resolver problemas de la aplicación.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -261,7 +261,7 @@
       {
          "id": "repair.network-adapter-defaults",
          "name": "Configuración predeterminada de adaptadores de red",
-         "description": "Aplica valores predeterminados de red a las clases de adaptadores. El motor no expresa esta operación de configuración. Los valores personalizados existentes no se respaldan antes de reemplazarlos.",
+         "description": "Aplica valores predeterminados a los adaptadores de red y reemplaza la configuración personalizada sin guardarla.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -289,7 +289,7 @@
       {
          "id": "repair.network-configuration-reset",
          "name": "Restablecimiento de configuración de red",
-         "description": "Restablece Winsock y la configuración TCP/IP mediante herramientas externas. El motor no expresa estas operaciones de línea de comandos.",
+         "description": "Restablece Winsock y TCP/IP; esto puede interrumpir o cambiar la conectividad de red.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -317,7 +317,7 @@
       {
          "id": "repair.ntp-fix",
          "name": "Sincronización horaria con pool.ntp.org",
-         "description": "Configura el servicio de hora de Windows para usar pool.ntp.org. Es una operación de configuración del sistema que no se expresa como operación del sistema.",
+         "description": "Configura el servicio de hora de Windows para sincronizarse con pool.ntp.org.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -345,7 +345,7 @@
       {
          "id": "repair.package-log-summary",
          "name": "Resumen de registros de paquetes",
-         "description": "Genera un resumen de los paquetes instalados mostrando el nombre y el identificador de origen (winget o choco). Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
+         "description": "Muestra un resumen de los paquetes instalados y de su fuente de instalación.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -373,7 +373,7 @@
       {
          "id": "repair.process-explorer-install-removal",
          "name": "Instalación y eliminación de Process Explorer",
-         "description": "Instala o elimina Process Explorer. Es una operación de gestión de paquetes que no se expresa como operación del sistema.",
+         "description": "Instala o elimina Process Explorer; la operación inversa restaura su integración.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -401,7 +401,7 @@
       {
          "id": "repair.recent-logs",
          "name": "Registros recientes",
-         "description": "Concatena los registros de sesión de los últimos días. Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
+         "description": "Reúne los registros recientes de la sesión para que puedan revisarse.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -429,7 +429,7 @@
       {
          "id": "repair.safe-mode",
          "name": "Modo seguro",
-         "description": "Activa o desactiva el arranque en modo seguro. Es una operación de configuración de inicio del sistema que no se expresa como operación del sistema.",
+         "description": "Activa o desactiva el inicio de Windows en modo seguro.",
          "sectionId": 14,
          "risk": "Medium",
          "securityImpact": "Neutral",
@@ -457,7 +457,7 @@
       {
          "id": "repair.service-state-backup",
          "name": "Copia de seguridad del estado de servicios",
-         "description": "Exporta una copia de seguridad del estado actual de los servicios de Windows. Es una operación de consulta y copia de seguridad que no modifica el estado del sistema.",
+         "description": "Guarda en un archivo el estado actual de los servicios de Windows.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -485,7 +485,7 @@
       {
          "id": "repair.service-state-restoration",
          "name": "Restauración del estado de servicios",
-         "description": "Restaura el estado de los servicios de Windows a sus valores predeterminados. Es una operación de restauración masiva de estado que no se expresa como operación del sistema.",
+         "description": "Restaura los servicios de Windows a sus valores predeterminados sin conservar la configuración anterior.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -513,7 +513,7 @@
       {
          "id": "repair.sfc-scan",
          "name": "Análisis de archivos del sistema con SFC",
-         "description": "Examina y repara archivos de sistema protegidos ejecutando una herramienta de línea de comandos externa. Es una operación de reparación del sistema que no se expresa como operación del sistema.",
+         "description": "Examina y repara archivos protegidos de Windows con SFC; no conserva el estado anterior para restaurarlo.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -541,7 +541,7 @@
       {
          "id": "repair.system-health-check",
          "name": "Comprobación de estado del sistema",
-         "description": "Informa de lo instalado por el sistema y detecta desviaciones desde el estado documentado. Es una operación de diagnóstico de solo lectura que no se expresa como operación del sistema.",
+         "description": "Genera un informe sobre la instalación y detecta diferencias respecto del estado documentado.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -569,7 +569,7 @@
       {
          "id": "repair.tweak-state-detection",
          "name": "Detección de estado de ajustes",
-         "description": "Obtiene el informe de estado de los ajustes del sistema. Es una operación de consulta de solo lectura que no se expresa como operación del sistema.",
+         "description": "Muestra el estado detectado de los ajustes del sistema.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -597,7 +597,7 @@
       {
          "id": "repair.windows-installer-errors",
          "name": "Reparar errores del instalador de Windows",
-         "description": "Corrige los permisos de la carpeta TEMP de Windows para resolver errores de instalación. Es una operación de permisos del sistema de archivos que no se expresa como operación del sistema.",
+         "description": "Corrige los permisos de la carpeta temporal de Windows para resolver los errores 2502 y 2503.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -625,7 +625,7 @@
       {
          "id": "repair.winget-reinstall",
          "name": "Reinstalación de Winget",
-         "description": "Reinstala el gestor de paquetes Winget ejecutando una herramienta de línea de comandos externa. Es una operación de gestión de paquetes que no se expresa como operación del sistema.",
+         "description": "Reinstala el Administrador de paquetes de Windows (winget).",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -653,7 +653,7 @@
       {
          "id": "repair.winget-trust-verification",
          "name": "Verificación de confianza de Winget",
-         "description": "Verifica que Winget provenga de una fuente confiable antes de usarlo. Es una operación de verificación de solo lectura que no se expresa como operación del sistema.",
+         "description": "Comprueba que la fuente de winget sea confiable antes de utilizarla.",
          "sectionId": 14,
          "risk": "Safe",
          "securityImpact": "Neutral",

@@ -101,6 +101,34 @@ def _specified(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
                  variants, technical_note, provenance_extra)
 
 
+PLAIN_DESCRIPTIONS = {
+    "privacy.telemetry.no-telemetry-package": "Añade o elimina el paquete Atlas NoTelemetry, que retira componentes de telemetría de Windows.",
+    "repair.disk-check": "Analiza el disco en busca de errores sin modificar archivos ni realizar reparaciones.",
+    "repair.dism-restore-health": "Repara la imagen de Windows con DISM. No conserva el estado anterior para restaurarlo automáticamente.",
+    "repair.dns-benchmark": "Compara la velocidad de varios proveedores DNS sin cambiar la configuración de red.",
+    "repair.edge-state-detection": "Comprueba si Edge está instalado y, según el resultado, instala o actualiza WebView2 o Edge.",
+    "repair.environment-report": "Recopila y exporta información sobre el entorno del sistema.",
+    "repair.explorer-restart": "Cierra y vuelve a abrir el Explorador de archivos; no cambia la configuración guardada.",
+    "repair.installed-appx-detection": "Muestra las aplicaciones AppX instaladas para todos los usuarios.",
+    "repair.microsoft-store-reset": "Limpia la caché de Microsoft Store para ayudar a resolver problemas de la aplicación.",
+    "repair.network-adapter-defaults": "Aplica valores predeterminados a los adaptadores de red y reemplaza la configuración personalizada sin guardarla.",
+    "repair.network-configuration-reset": "Restablece Winsock y TCP/IP; esto puede interrumpir o cambiar la conectividad de red.",
+    "repair.ntp-fix": "Configura el servicio de hora de Windows para sincronizarse con pool.ntp.org.",
+    "repair.package-log-summary": "Muestra un resumen de los paquetes instalados y de su fuente de instalación.",
+    "repair.process-explorer-install-removal": "Instala o elimina Process Explorer; la operación inversa restaura su integración.",
+    "repair.recent-logs": "Reúne los registros recientes de la sesión para que puedan revisarse.",
+    "repair.safe-mode": "Activa o desactiva el inicio de Windows en modo seguro.",
+    "repair.service-state-backup": "Guarda en un archivo el estado actual de los servicios de Windows.",
+    "repair.service-state-restoration": "Restaura los servicios de Windows a sus valores predeterminados sin conservar la configuración anterior.",
+    "repair.sfc-scan": "Examina y repara archivos protegidos de Windows con SFC; no conserva el estado anterior para restaurarlo.",
+    "repair.system-health-check": "Genera un informe sobre la instalación y detecta diferencias respecto del estado documentado.",
+    "repair.tweak-state-detection": "Muestra el estado detectado de los ajustes del sistema.",
+    "repair.windows-installer-errors": "Corrige los permisos de la carpeta temporal de Windows para resolver los errores 2502 y 2503.",
+    "repair.winget-reinstall": "Reinstala el Administrador de paquetes de Windows (winget).",
+    "repair.winget-trust-verification": "Comprueba que la fuente de winget sea confiable antes de utilizarla.",
+}
+
+
 def build() -> dict:
     capabilities: list[dict] = []
 
@@ -798,6 +826,7 @@ def build() -> dict:
     ]
 
     for c in CAPS:
+        c["desc"] = PLAIN_DESCRIPTIONS[c["id_"]]
         capabilities.append(_specified(**c))
 
     capabilities.sort(key=lambda c: c["id"])

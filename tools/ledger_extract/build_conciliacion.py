@@ -27,6 +27,7 @@ El invariante esta comprobado en los tests: ninguna celda vale exactamente
 
 Uso:
     python3 tools/ledger_extract/build_conciliacion.py [--json]
+    python3 tools/ledger_extract/build_conciliacion.py --check
 """
 from __future__ import annotations
 
@@ -37,6 +38,7 @@ import html
 import json
 import re
 import sys
+import tempfile
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -316,10 +318,19 @@ def main(argv: list[str] | None = None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--md", type=Path, default=ci.DEFAULT_MD)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--check", action="store_true",
+                    help="compara el TSV generado con el archivo existente")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
     rows, meta = build(args.md)
+    if args.check:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            expected = Path(temp_dir) / "conciliacion-borrador.tsv"
+            write_tsv(expected, rows)
+            matches = args.out.is_file() and args.out.read_bytes() == expected.read_bytes()
+        print(f"{args.out} reproducible: " + ("OK" if matches else "NO COINCIDE"))
+        return 0 if matches else 1
     write_tsv(args.out, rows)
     summary = {**meta, "sha256": hashlib.sha256(args.out.read_bytes()).hexdigest()}
     if args.json:

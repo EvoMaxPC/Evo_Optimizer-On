@@ -54,6 +54,24 @@ def test_windows_update_reset_no_esta_en_catalogo_seccion14() -> None:
     )
 
 
+def test_descriptions_seccion14_no_exponen_jerga_interna() -> None:
+    for capability in _caps(CATALOG14).values():
+        description = capability["description"].lower()
+        for jargon in ("motor", "pin", "adr-", "2d", "no se expresa", "ledger"):
+            assert jargon not in description, (capability["id"], jargon)
+
+
+def test_diagnosticos_de_solo_lectura_son_nothing_to_restore() -> None:
+    caps = _caps(CATALOG14)
+    for capability_id in (
+        "repair.disk-check", "repair.dns-benchmark", "repair.environment-report",
+        "repair.installed-appx-detection", "repair.package-log-summary",
+        "repair.recent-logs", "repair.system-health-check",
+        "repair.tweak-state-detection", "repair.winget-trust-verification",
+    ):
+        assert caps[capability_id]["reversibility"] == "NothingToRestore"
+
+
 def test_no_telemetry_es_reversible_por_estados_add_remove_del_pin() -> None:
     cap = _caps(CATALOG14)["privacy.telemetry.no-telemetry-package"]
     assert cap["reversibility"] == "Reversible"

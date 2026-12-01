@@ -14,6 +14,7 @@ Contenido:
 Uso:
     python3 tools/ledger_extract/generate_coverage_matrix.py
     python3 tools/ledger_extract/generate_coverage_matrix.py --report docs/reports/matriz-cobertura.md
+    python3 tools/ledger_extract/generate_coverage_matrix.py --check
 """
 from __future__ import annotations
 
@@ -214,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--report", default=str(DEFAULT_OUT))
+    ap.add_argument("--check", action="store_true",
+                    help="compara el informe generado con el archivo existente")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
@@ -224,6 +227,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     md = render(data)
     out = Path(args.report)
+    if args.check:
+        matches = out.is_file() and out.read_text(encoding="utf-8") == md
+        print(f"{out} reproducible: " + ("OK" if matches else "NO COINCIDE"))
+        return 0 if matches else 1
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(md, encoding="utf-8", newline="\n")
 
