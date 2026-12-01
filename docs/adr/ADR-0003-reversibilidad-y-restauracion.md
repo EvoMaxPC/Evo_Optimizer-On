@@ -89,19 +89,19 @@ Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **22 capacidade
 
 | ID | Razón de irreversibilidad basada en el pin |
 | --- | --- |
-| `cleanup.recycle.bin` | El pin vacía la Papelera (`StateFlags0064=2`); los archivos borrados no están en una ubicación de restauración declarada. |
-| `cleanup.winsxs.component` | `dism /StartComponentCleanup` elimina versiones sustituidas de componentes; no hay diario de undo del motor para recrear la copia local. |
-| `cleanup.winsxs.resetbase` | DISM `/ResetBase` elimina componentes sustituidos y hace que las actualizaciones instaladas dejen de poder desinstalarse. |
-| `debloat.appx.consumer` | El pin desinstala paquetes AppX provisionados/de usuario y elimina datos locales; no declara copia/restauración de esos datos. |
-| `debloat.cortana.remove` | El pin desinstala el paquete Cortana; no incluye la operación de reinstalación y disponibilidad depende de build. |
-| `debloat.onedrive.uninstall` | El pin desinstala OneDrive y aplica `icacls /deny`; no incluye en la misma operación un deshacer para el ACL ni copia de estado. |
-| `debloat.copilot.remove` | El pin ejecuta `Remove-AppxPackage -AllUsers`; no declara una operación inversa de reinstalación en la capacidad. |
-| `debloat.telemetry.appx` | El pin desinstala paquetes AppX; no registra los paquetes/datos anteriores ni declara operación inversa. |
-| `debloat.edge.remove` | El pin elimina Edge; no registra el estado anterior ni declara restauración dentro de esta capacidad. |
-| `debloat.explorer.auto-folder-discovery` | El pin borra `Shell\Bags` y `BagMRU`; Windows puede regenerarlos, pero no restaura los valores previos borrados. |
-| `debloat.drivers.razer` | Además de escribir políticas, el pin elimina `%SystemRoot%\Installer\Razer\*`; los instaladores borrados no se restauran desde el diario. |
-| `debloat.drivers.logitech` | El pin detiene el asistente y elimina su directorio bajo `Program Files`; no guarda una copia para restaurar los binarios. |
-| `debloat.network.adobe-blocklist` | El pin añade contenido remoto a `hosts`; no guarda las líneas exactas que añadió para deshacerlas después. |
+| `cleanup.recycle.bin` | El pin vacía la Papelera (`StateFlags0064=2`); los archivos borrados no están en una ubicación de restauración declarada. Evidencia del pin: `atlas/package/Executables/AtlasModules/Scripts/Install/Tasks/Invoke-DiskCleanup.ps1`. |
+| `cleanup.winsxs.component` | `dism /StartComponentCleanup` elimina versiones sustituidas de componentes; no hay diario de undo del motor para recrear la copia local. Evidencia del pin: `atlas/package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-FeaturesPhase.ps1:128; winutil/config/tweaks.json#WPFTweaksDiskCleanup`. |
+| `cleanup.winsxs.resetbase` | DISM `/ResetBase` elimina componentes sustituidos y hace que las actualizaciones instaladas dejen de poder desinstalarse. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksDiskCleanup:1188`. |
+| `debloat.appx.consumer` | El pin desinstala paquetes AppX provisionados/de usuario y elimina datos locales; no declara copia/restauración de esos datos. Evidencia del pin: `atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1; winutil/config/appx.json`. |
+| `debloat.cortana.remove` | El pin desinstala el paquete Cortana; no incluye la operación de reinstalación y disponibilidad depende de build. Evidencia del pin: `atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1 (Microsoft.549981C3F5F10*)`. |
+| `debloat.onedrive.uninstall` | El pin desinstala OneDrive y aplica `icacls /deny`; no incluye en la misma operación un deshacer para el ACL ni copia de estado. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksRemoveOneDrive`. |
+| `debloat.copilot.remove` | El pin ejecuta `Remove-AppxPackage -AllUsers`; no declara una operación inversa de reinstalación en la capacidad. Evidencia del pin: `atlas/Tweaks/qol/taskbar/disable-copilot.psd1:6-9; atlas/Toggles/General/Copilot.ps1:18,42,52,59,71`. |
+| `debloat.telemetry.appx` | El pin desinstala paquetes AppX; no registra los paquetes/datos anteriores ni declara operación inversa. Evidencia del pin: `winutil/config/appx.json; atlas/Atlas.Appx/Domain/Removal.ps1`. |
+| `debloat.edge.remove` | El pin elimina Edge; no registra el estado anterior ni declara restauración dentro de esta capacidad. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksRemoveEdge`. |
+| `debloat.explorer.auto-folder-discovery` | El pin borra `Shell\Bags` y `BagMRU`; Windows puede regenerarlos, pero no restaura los valores previos borrados. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksDisableExplorerAutoDiscovery`. |
+| `debloat.drivers.razer` | Además de escribir políticas, el pin elimina `%SystemRoot%\Installer\Razer\*`; los instaladores borrados no se restauran desde el diario. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksRazerBlock`. |
+| `debloat.drivers.logitech` | El pin detiene el asistente y elimina su directorio bajo `Program Files`; no guarda una copia para restaurar los binarios. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksLogiBlock`. |
+| `debloat.network.adobe-blocklist` | El pin añade contenido remoto a `hosts`; no guarda las líneas exactas que añadió para deshacerlas después. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksBlockAdobeNet`. |
 
 ### Las 24 capacidades de sección 14: clasificación y evidencia del pin
 

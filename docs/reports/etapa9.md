@@ -1,301 +1,335 @@
-# ETAPA 9C v5 — SOLO EVIDENCIA FALTANTE + CIERRE
+# ETAPA 9C v6 — auditoría y evidencia de cierre
 
-## Estado y alcance
+## Registro de la entrega
 
-- Rama: `arena/ab2d6de7-evo-optimizer-on`.
-- Base indicada: `402af190e10a120dc893fa74f0a1d7b7d55b0c75`.
-- Commit de código y catálogos v5: `9d2da5b1ff9225f8b03f0f7f41acb79175138654`.
-- Commit de entrada v4: `df890aefe98f565f59ad2345c89e795496030918`.
-- PR #1: abierto, Draft, base `main`; no se mergeó ni se marcó Ready.
-- Pins auditados: WinUtil `70c23c80641d7370532af2f619b2842658600842`; Atlas `ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f`.
-- No se modificaron `src/`, `README.md` ni `docs/requirements/INVENTARIO_USUARIO.md`.
+- Repositorio: `EvoMaxPC/Evo_Optimizer-On`.
+- Rama: `arena/ab2d6de7-evo-optimizer-on` (PR #1 abierto; no se cambió su estado).
+- SHA de 40 caracteres del árbol de código auditado: `2a2f1627170c918bf86dc59d9fa25591edf135ba`.
+- Pins: WinUtil `70c23c80641d7370532af2f619b2842658600842`; Atlas `ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f`.
+- Ámbitos protegidos sin modificaciones: `src/`, `README.md`, `docs/requirements/INVENTARIO_USUARIO.md`.
+- No se añadieron acciones al motor. La sección 14 contiene 24 capacidades; catálogo completo: 144 (88 `Implemented`, 56 `Specified`, 0 `Stub`).
+- SHA-256 de `inventory/ledger/inventory-reconciliation.tsv`: `13a17d059c68e644a01ec9f91b2d6ba9c6e71b0f967ad4710f890831039524af`.
+- Conciliación: 588 filas — `Mapped=194`, `Mapped-To-App=5`, `EVO-Exclusive=37`, `Absent-At-Pin=281`, `Informative-Header=71`.
 
-Los cuatro IDs añadidos a sección 14 son capacidades descriptivas `Specified`, con `actions: []`; no agregan operaciones al motor. Los cambios de catálogo fueron generados con `tools/ledger_extract/build_section14_catalog.py`.
+## Bloques B1–B14 — comando íntegro y salida literal
 
-## A — Pytest baseline y final
+Las salidas siguientes se capturaron en el árbol auditado. Los bloques son comandos ejecutados, no salidas previstas.
 
-Baseline en el commit de entrada v4:
+### B1 · Suite completa de pytest
 
-```text
-$ python3 -m pytest -q
-581 passed in 40.73s
+**Comando completo** (`exit=0`):
+
+```sh
+python3 -m pytest tools/ledger_extract/tests/ tests/ -q
 ```
 
-Final local sobre el commit v5 de código:
+**Salida literal:**
 
 ```text
-$ python3 -m pytest -q
 ........................................................................ [ 12%]
 ........................................................................ [ 24%]
-........................................................................ [ 37%]
-........................................................................ [ 49%]
-........................................................................ [ 61%]
-........................................................................ [ 74%]
-........................................................................ [ 86%]
-........................................................................ [ 98%]
-.......                                                                  [100%]
-583 passed in 41.12s
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 85%]
+........................................................................ [ 97%]
+................                                                         [100%]
+592 passed in 42.20s
 ```
 
-La suite final supera el baseline por dos pruebas. Añadí pruebas directas para las asignaciones de 452, 468, 472 y 474 y para distinguir `repair.ntp-fix` de `system.time.ntp-servers`.
+### B2 · Catálogo sección 14 reproducible
 
-## B — Overrides y línea 136
+**Comando completo** (`exit=0`):
 
-La línea 136 conserva el mapeo `updates.windows-update.mode`, verificado contra el registro generado:
-
-```text
-COMANDO: grep -nP '^4\t136\t' inventory/ledger/inventory-reconciliation.tsv
-TOTAL: 1
-PRIMERAS 5 LINEAS REALES:
-131:4	136	atlas	Windows Update Services.	Mapped	updates.windows-update.mode	alta	medido en el paso 9C: el pin tiene updates.windows-update.mode que gestiona servicios de Windows Update (wuauserv, UsoSvc, BITS, WaaSMedicSvc); la línea 136 del inventario anuncia 'Windows Update Services.' y el pin lo implementa.
+```sh
+python3 tools/ledger_extract/build_section14_catalog.py --check
 ```
 
-El extractor conserva el bloque `ABSENT_OVERRIDES`; las comprobaciones negativas y positivas se realizan por `validate_reconciliation.py` y `verify_catalog_coverage.py`. Evidencia literal de las ubicaciones de la línea 136 y los mapeos nuevos:
+**Salida literal:**
 
 ```text
-COMANDO: grep -nE 'ABSENT_OVERRIDES|\(4, "136"\)|repair.atlas-network-defaults|privacy.telemetry.no-telemetry-package' tools/ledger_extract/build_final_reconciliation.py tools/ledger_extract/verify_catalog_coverage.py tools/ledger_extract/build_section14_catalog.py tools/ledger_extract/evo_exclusive_capabilities.py
-TOTAL: 13
-PRIMERAS 5 LINEAS REALES:
-tools/ledger_extract/build_final_reconciliation.py:312:    (4, "136"): ("updates.windows-update.mode",
-tools/ledger_extract/build_final_reconciliation.py:363:    (14, "468"): ("repair.atlas-network-defaults",
-tools/ledger_extract/build_final_reconciliation.py:408:    (14, "474"): ("privacy.telemetry.no-telemetry-package",
-tools/ledger_extract/build_final_reconciliation.py:432:ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
-tools/ledger_extract/build_final_reconciliation.py:706:        rejected = ABSENT_OVERRIDES.get((cur_sec, str(idx)))
+section14_repair_diagnostic.json reproducible: OK (24 capacidades)
 ```
 
-## C — Efectos medidos de sección 14 y tabla de 29 filas
+### B3 · Conciliación final reproducible
 
-Tabla completa extraída del ledger regenerado; separador literal ` | `. `∅` representa `mapped_ids` vacío en las dos cabeceras:
+**Comando completo** (`exit=0`):
 
-```text
-COMANDO: awk -F "\t" '$1 == 14 && $2 >= 451 && $2 <= 479 { print $2 " | " $3 " | " $4 " | " $5 " | " $6 }' inventory/ledger/inventory-reconciliation.tsv
-451 | winutil | WinUtil | Informative-Header | ∅
-452 | winutil | System Corruption Scan. | Mapped | repair.system-corruption-scan
-453 | winutil | DISM Repair. | Mapped | repair.dism-restore-health
-454 | winutil | SFC Repair. | Mapped | repair.sfc-scan
-455 | winutil | Windows Update Reset. | Mapped | updates.windows-update.reset
-456 | winutil | Network Reset. | Mapped | repair.network-configuration-reset
-457 | winutil | Winget Reinstall. | Mapped | repair.winget-reinstall
-458 | winutil | NTP Fix. | Mapped | repair.ntp-fix
-459 | winutil | Environment Report. | Mapped | repair.environment-report
-460 | winutil | Export Environment Report. | Mapped | repair.environment-report
-461 | winutil | Installed APPX Detection. | Mapped | repair.installed-appx-detection
-462 | winutil | Tweak State Detection. | Mapped | repair.tweak-state-detection
-463 | winutil | DNS Benchmark. | Mapped | repair.dns-benchmark
-464 | winutil | Package Log Summary. | Mapped | repair.package-log-summary
-465 | winutil | Recent Logs. | Mapped | repair.recent-logs
-466 | atlas | AtlasOS | Informative-Header | ∅
-467 | atlas | Atlas Health Check. | Mapped | repair.system-health-check
-468 | atlas | Default Atlas Network. | Mapped | repair.atlas-network-defaults
-469 | atlas | Fix Errors 2502 and 2503. | Mapped | repair.windows-installer-errors
-470 | atlas | Fix Explorer Runtime Error. | Mapped | repair.explorer-restart
-471 | atlas | Fix Microsoft Store Issues. | Mapped | repair.microsoft-store-reset
-472 | atlas | Repair Windows Components. | Mapped | repair.windows-components
-473 | atlas | Safe Mode. | Mapped | repair.safe-mode
-474 | atlas | Telemetry Components. | Mapped | privacy.telemetry.no-telemetry-package
-475 | atlas | Process Explorer Installation and Removal. | Mapped | atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1::<top>#0
-476 | atlas | Edge State Detection. | Mapped | repair.edge-state-detection
-477 | atlas | Winget Trust Verification. | Mapped | repair.winget-trust-verification
-478 | atlas | Service State Backup. | Mapped | repair.service-state-backup
-479 | atlas | Service State Restoration. | Mapped | repair.service-state-restoration
+```sh
+python3 tools/ledger_extract/build_final_reconciliation.py --check
 ```
 
-Captura grep de todas las 29 filas, con total y primeras cinco líneas reales:
+**Salida literal:**
 
 ```text
-COMANDO: grep -nP '^14\t' inventory/ledger/inventory-reconciliation.tsv
-TOTAL: 29
-PRIMERAS 5 LINEAS REALES:
-436:14	451	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
-437:14	452	winutil	System Corruption Scan.	Mapped	repair.system-corruption-scan	alta	medido en el paso 9C: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, sfc /scannow y dism /online /cleanup-image /restorehealth; la línea 452 'System Corruption Scan' corresponde a esa secuencia completa.
+reconciliación e informe reproducibles: OK
+```
+
+### B4 · Matriz de cobertura reproducible
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/generate_coverage_matrix.py --check
+```
+
+**Salida literal:**
+
+```text
+/tmp/fresh9c/docs/reports/matriz-cobertura.md reproducible: OK
+```
+
+### B5 · Plan de oleadas reproducible
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/build_wave_plan.py --check
+```
+
+**Salida literal:**
+
+```text
+plan-oleadas.md reproducible: OK
+```
+
+### B6 · Reglas R1–R3 reproducibles
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/report_rules_state.py --check
+```
+
+**Salida literal:**
+
+```text
+capacidades evaluadas: 144
+  Implemented=88  Specified=56  Stub=0  (suma 144)
+  securityImpact=Improves: 8
+  R3 aplica: 17, R3_ok: 17
+TSV: /tmp/fresh9c/inventory/ledger/reglas-r1-r3.tsv
+MD:  /tmp/fresh9c/docs/reports/reglas-r1-r3.md
+```
+
+### B7 · Conciliación borrador reproducible
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/build_conciliacion.py --check
+```
+
+**Salida literal:**
+
+```text
+/tmp/fresh9c/inventory/ledger/conciliacion-borrador.tsv reproducible: OK
+```
+
+### B8 · Medición de completitud reproducible
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/measure_capability_completeness.py --check
+```
+
+**Salida literal:**
+
+```text
+capacidades medidas        : 144
+  Implemented              : 88
+  Specified                : 56
+  con efectos fuera del pin : 19
+violaciones de R1          : 0
+Specified que expresan todo el pin (su motivo no es R1): 37
+  INFORMATIVO services.atlas.cbs-repair-source-policy
+  INFORMATIVO updates.cbs-repair-source
+  INFORMATIVO updates.feature-install
+  INFORMATIVO updates.system-restore-point.create
+  INFORMATIVO updates.windows-preparation
+  INFORMATIVO updates.windows-update.mode-tasks-and-files
+  INFORMATIVO updates.windows-update.reset-tasks-and-files
+  INFORMATIVO repair.disk-check
+  INFORMATIVO repair.dism-restore-health
+  INFORMATIVO repair.dns-benchmark
+  INFORMATIVO repair.edge-state-detection
+  INFORMATIVO repair.environment-report
+  INFORMATIVO repair.explorer-restart
+  INFORMATIVO repair.installed-appx-detection
+  INFORMATIVO repair.microsoft-store-reset
+  INFORMATIVO repair.network-adapter-defaults
+  INFORMATIVO repair.network-configuration-reset
+  INFORMATIVO repair.ntp-fix
+  INFORMATIVO repair.package-log-summary
+  INFORMATIVO repair.process-explorer-install-removal
+  INFORMATIVO repair.recent-logs
+  INFORMATIVO repair.safe-mode
+  INFORMATIVO repair.service-state-backup
+  INFORMATIVO repair.service-state-restoration
+  INFORMATIVO repair.sfc-scan
+  INFORMATIVO repair.system-health-check
+  INFORMATIVO repair.tweak-state-detection
+  INFORMATIVO repair.windows-installer-errors
+  INFORMATIVO repair.winget-reinstall
+  INFORMATIVO repair.winget-trust-verification
+  INFORMATIVO debloat.network.adobe-blocklist
+  INFORMATIVO debloat.start.layout
+  INFORMATIVO privacy.telemetry.dmwappush
+  INFORMATIVO services.winutil.svchostsplit
+  INFORMATIVO system.oem-information.identify
+  INFORMATIVO system.registry-backup.enable
+  INFORMATIVO system.time.ntp-servers
+```
+
+### B9 · Cobertura estricta de catálogo
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/verify_catalog_coverage.py --strict | grep -E 'capacidades del catalogo|lineas Mapped|cubiertas|huecos declarados|seccion 14:|veredicto:'
+```
+
+**Salida literal:**
+
+```text
+capacidades del catalogo : 144
+lineas Mapped 1+2+3+4+9+10+12+14   : 151
+  cubiertas             : 151
+  huecos declarados     : 0 (de 0 declarados)
+  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
+  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
+  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
+  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
+  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
+  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
+  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
+  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
+veredicto: OK
+```
+
+### B10 · Auditoría de valores, resumen JSON
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/audit_catalog_values.py --json | python3 -c "import json,sys; d=json.load(sys.stdin); print('ok:', d['ok']); print('filas:', d['filas']); print('seguras:', d['seguras']); print('sin_excepcion:', d['sin_excepcion']); print('excepciones_obsoletas:', d['excepciones_obsoletas']); print('distribucion:', d['distribucion'])"
+```
+
+**Salida literal:**
+
+```text
+ok: True
+filas: 227
+seguras: 223
+sin_excepcion: 0
+excepciones_obsoletas: []
+distribucion: {'differs': 2, 'equals-apply': 178, 'equals-off': 1, 'equals-on': 20, 'equals-original': 1, 'no-source': 25}
+```
+
+### B11 · Partición íntegra de fuentes
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 tools/ledger_extract/partition_check.py | grep -E '^=== |^ficheros|^sin clasificar|^reglas muertas|^exclude sobre|^VEREDICTO'
+```
+
+**Salida literal:**
+
+```text
+=== winutil ===
+ficheros      : 704  (asignados 704)
+sin clasificar: 0
+reglas muertas: 0
+exclude sobre comportamiento: 0
+VEREDICTO    : OK
+=== atlas ===
+ficheros      : 1550  (asignados 1550)
+sin clasificar: 0
+reglas muertas: 0
+exclude sobre comportamiento: 0
+VEREDICTO    : OK
+```
+
+### B12 · Medición independiente de irreversibles y R3
+
+**Comando completo** (`exit=0`):
+
+```sh
+python3 -c 'import glob,json; c=[x for p in glob.glob("catalog/capabilities/*.json") for x in json.load(open(p,encoding="utf-8"))["capabilities"]]; ir=[x for x in c if x["reversibility"]=="Irreversible"]; ro={"repair.disk-check","repair.dns-benchmark","repair.environment-report","repair.explorer-restart","repair.installed-appx-detection","repair.package-log-summary","repair.recent-logs","repair.system-health-check","repair.tweak-state-detection","repair.winget-trust-verification"}; print("capacidades:",len(c)); print("Irreversible:",len(ir)); print("Irreversible con High/None/SummaryAndRestorePoint:",all(x["risk"]=="High" and x["restore"]=="None" and x["confirmation"]=="SummaryAndRestorePoint" for x in ir)); print("diagnosticos de solo lectura Irreversible:",sorted(x["id"] for x in ir if x["id"] in ro))'
+```
+
+**Salida literal:**
+
+```text
+capacidades: 144
+Irreversible: 22
+Irreversible con High/None/SummaryAndRestorePoint: True
+diagnosticos de solo lectura Irreversible: []
+```
+
+### B13 · Filas reconciliadas que cubren acciones y separaciones
+
+**Comando completo** (`exit=0`):
+
+```sh
+grep -nP '^14\t(452|453|454|468|472|474)\t' inventory/ledger/inventory-reconciliation.tsv
+```
+
+**Salida literal:**
+
+```text
+437:14	452	winutil	System Corruption Scan.	Mapped	repair.disk-check|repair.sfc-scan|repair.dism-restore-health	alta	medido en el paso 9C v6: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, sfc /scannow y dism /online /cleanup-image /restorehealth; cada comando se asigna a su capacidad única.
 438:14	453	winutil	DISM Repair.	Mapped	repair.dism-restore-health	alta	medido en el paso 9C: DISM /Online /Cleanup-Image /RestoreHealth en RepairWindowsComponents.ps1:14; la línea 453 anuncia 'DISM Repair' y el pin lo implementa.
 439:14	454	winutil	SFC Repair.	Mapped	repair.sfc-scan	alta	medido en el paso 9C: sfc /scannow en Invoke-WPFSystemRepair.ps1:29 (winutil) y RepairWindowsComponents.ps1:21 (atlas); la línea 454 anuncia 'SFC Repair' y el pin lo implementa.
-440:14	455	winutil	Windows Update Reset.	Mapped	updates.windows-update.reset	alta	medido en el paso 9C: Invoke-WPFFixesUpdate.ps1 restablece componentes de Windows Update (mismo efecto que la capacidad sección 12 updates.windows-update.reset, línea 397); la línea 455 anuncia 'Windows Update Reset' y el pin lo implementa.
-```
-
-La búsqueda de filas sección 14 marcadas `Absent-At-Pin` produjo:
-
-```text
-COMANDO: grep -nP '^14\t[0-9]+\t[^\n]*\tAbsent-At-Pin\t' inventory/ledger/inventory-reconciliation.tsv
-TOTAL: 0
-PRIMERAS 5 LINEAS REALES:
-```
-
-Cambios de asignación acreditados por el pin:
-
-- Línea 452: `Invoke-WPFSystemRepair` ejecuta `chkdsk /scan /perf`, `sfc /scannow` y `dism /online /cleanup-image /restorehealth`, en ese orden. Se añadió `repair.system-corruption-scan`; el ID DISM se mantiene separado en la línea 453.
-- Línea 468: `DefaultAtlasNetwork` en estado `Enable` aplica valores Atlas a las clases de adaptadores (`Set-AtlasNetworkDefaultState` → `Set-AtlasNetworkDefaults -Mode Atlas`, `Atlas.Network/Domain/Defaults.ps1:279`). No es `netsh winsock reset` ni `netsh int ip reset` de la línea 456.
-- Línea 472: `RepairWindowsComponents` ejecuta DISM RestoreHealth y después SFC; se añadió la capacidad compuesta `repair.windows-components` en vez de atribuir una sola mitad.
-- Línea 474: `TelemetryComponents.psd1` ofrece estados internos Add/Remove y marca `NoStateRecord`; `TelemetryComponents.ps1` llama a las operaciones de instalar o quitar Atlas NoTelemetry. No detiene DiagTrack ni escribe AllowTelemetry. La limpieza de archivos `DiagTrack*` está en `Clear-AtlasTelemetryLogFiles`, invocada por el tweak de instalación `disallow-data-collection`; esa evidencia no acredita la línea 474.
-- Línea 458: `Invoke-WPFFixesNTPPool.ps1:11-15` inicia `w32time`, configura `pool.ntp.org,0x8` con `w32tm /config /update /manualpeerlist:"pool.ntp.org,0x8" /syncfromflags:MANUAL`, reinicia el servicio y llama a `w32tm /resync`. `repair.ntp-fix` es `Specified` con `actions: []`. `system.time.ntp-servers` de sección 9 declara `NtpServer`, `Type` y arranque de `w32time`; son efectos distintos.
-
-Captura literal de las cuatro filas modificadas:
-
-```text
-COMANDO: grep -nP '^14\t(452|468|472|474)\t' inventory/ledger/inventory-reconciliation.tsv
-TOTAL: 4
-PRIMERAS 5 LINEAS REALES:
-437:14	452	winutil	System Corruption Scan.	Mapped	repair.system-corruption-scan	alta	medido en el paso 9C: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, sfc /scannow y dism /online /cleanup-image /restorehealth; la línea 452 'System Corruption Scan' corresponde a esa secuencia completa.
-453:14	468	atlas	Default Atlas Network.	Mapped	repair.atlas-network-defaults	alta	medido en el paso 9C: DefaultAtlasNetwork en estado Enable aplica valores predeterminados Atlas a clases de adaptadores; no ejecuta los comandos netsh de la línea 456.
-457:14	472	atlas	Repair Windows Components.	Mapped	repair.windows-components	alta	medido en el paso 9C: RepairWindowsComponents ejecuta DISM RestoreHealth seguido de sfc /scannow; la línea 472 se mapea a la secuencia completa.
+453:14	468	atlas	Default Atlas Network.	Mapped	repair.network-adapter-defaults	alta	medido en el paso 9C v6: DefaultAtlasNetwork en estado Enable aplica valores predeterminados de red a clases de adaptadores; no ejecuta los comandos netsh de la línea 456.
+457:14	472	atlas	Repair Windows Components.	Mapped	repair.dism-restore-health|repair.sfc-scan	alta	medido en el paso 9C v6: RepairWindowsComponents ejecuta DISM RestoreHealth seguido de sfc /scannow; cada comando se asigna a su capacidad única.
 459:14	474	atlas	Telemetry Components.	Mapped	privacy.telemetry.no-telemetry-package	alta	medido en el paso 9C: el toggle Atlas TelemetryComponents elige Add o Remove para el paquete Atlas NoTelemetry (TelemetryComponents.psd1 y TelemetryComponents.ps1); no opera sobre DiagTrack ni equivale al tweak WPFTweaksTelemetry.
 ```
 
-## D — Reversibilidad, R3, ADR-0003 y lista EVO
+### B14 · Workflows GitHub del SHA auditado
 
-Recuento del catálogo final: 145 capacidades; 88 `Implemented`, 57 `Specified`, cero `Stub`. Sección 14 tiene 25 capacidades, todas `Specified` y sin acciones nuevas. Hay 21 capacidades `Irreversible`; ADR-0003 anota las 4 incorporadas para diagnóstico/reparación y el test del anexo exige 21 IDs presentes. La nueva capacidad de paquete reconoce que el toggle permite elegir el estado opuesto posteriormente, pero no registra estado para undo; el ADR documenta que no es restauración de sesión.
+**Comando completo** (`exit=0`):
 
-Informe literal de las reglas R1/R2/R3:
-
-```text
-capacidades evaluadas: 145
-  Implemented=88  Specified=57  Stub=0  (suma 145)
-  securityImpact=Improves: 8
-  R3 aplica: 17, R3_ok: 14
-  R3 sin cumplir: ['services.atlas.lanmanworkstation', 'updates.windows-update.mode', 'updates.windows-update.reset']
+```sh
+gh api 'repos/EvoMaxPC/Evo_Optimizer-On/actions/runs?branch=arena%2Fab2d6de7-evo-optimizer-on&per_page=20' --jq '.workflow_runs[] | select(.head_sha=="2a2f1627170c918bf86dc59d9fa25591edf135ba") | [.id,.name,.event,.status,.conclusion] | @tsv'
 ```
 
-Los tres casos R3 no conformes se conservan tal como los mide `report_rules_state.py`; no se rebajaron riesgo ni confirmación. La conclusión literal es 14 conformes de 17 aplicables; R3 no queda totalmente conforme.
-
-Lista EVO-exclusiva del código tras la auditoría (26 IDs):
+**Salida literal:**
 
 ```text
-privacy.telemetry.diagtrack
-privacy.telemetry.no-telemetry-package
-repair.atlas-network-defaults
-repair.dism-restore-health
-repair.dns-benchmark
-repair.edge-state-detection
-repair.environment-report
-repair.explorer-restart
-repair.installed-appx-detection
-repair.microsoft-store-reset
-repair.network-configuration-reset
-repair.ntp-fix
-repair.package-log-summary
-repair.recent-logs
-repair.safe-mode
-repair.service-state-backup
-repair.service-state-restoration
-repair.sfc-scan
-repair.system-corruption-scan
-repair.system-health-check
-repair.tweak-state-detection
-repair.windows-components
-repair.windows-installer-errors
-repair.winget-reinstall
-repair.winget-trust-verification
-updates.windows-update.mode
+46761003772	dotnet-ci	pull_request	completed	success
+46760992846	ledger-verify	push	completed	success
 ```
 
-Prueba negativa ejecutada por `tests/test_paso9c_v4.py`: los IDs EVO-exclusivos no se encuentran como `item_id` en los ledgers fuente; todos existen en el catálogo; `repair.ntp-fix` permanece en la lista, y `updates.windows-update.reset` no está en ella.
 
-## E — Cobertura estricta y auditoría de valores
+## Auditoría de criterios K1–K6
 
-Resumen literal de cobertura estricta:
+- **K1 — múltiples IDs por fila y no duplicación de acciones:** CUMPLIDO. La fila 452 asigna `repair.disk-check|repair.sfc-scan|repair.dism-restore-health`; la 472 asigna `repair.dism-restore-health|repair.sfc-scan`. `chkdsk /scan /perf`, `sfc /scannow` y DISM RestoreHealth están separados por efecto y conservan IDs propios; SFC/DISM no se duplican como capacidades compuestas. La fila 468 (valores predeterminados para adaptadores) queda diferenciada de la fila 456 (`netsh winsock reset` y `netsh int ip reset`). Evidencia: `inventory/ledger/inventory-reconciliation.tsv:437-457`, `tools/ledger_extract/build_final_reconciliation.py` overrides de 452/468/472 y `tests/test_paso9c_v4.py` pruebas de mapeo de líneas.
+- **K2 — retirar marca de proveedor de red:** CUMPLIDO. ID `repair.network-adapter-defaults`; nombre `Configuración predeterminada de adaptadores de red`; descripción sin marca de proveedor. El título fuente “Default Atlas Network” solo se conserva como evidencia literal del pin/inventario, no como ID o nombre de la capacidad. Evidencia: `catalog/capabilities/section14_repair_diagnostic.json` entrada 468, `tools/ledger_extract/build_section14_catalog.py`, `docs/adr/ADR-0003-reversibilidad-y-restauracion.md` y `docs/reports/reglas-r1-r3.md`.
+- **K3 — umbrales R3 y ámbito:** CUMPLIDO. Comparación ordinal con `Safe < Low < Medium < High < Critical` y `None < SimpleClick < Summary < SummaryAndRestorePoint`; no se reducen Risk ni Confirmation de los casos evaluados. La regla aplica solo con privilegio Admin y acción `taskCreate` o `service`; `registry` no activa R3. Evidencia: `tests/test_paso9c_v4.py::test_r3_valores_persisten_sin_regresion_respecto_a_v8`, `::test_r3_compara_minimos_por_orden_sin_ampliar_el_ambito` y `tools/ledger_extract/report_rules_state.py`; conteo `R3 aplica=17, R3_ok=17` en B6.
+- **K4 — IDs EVO exclusivos:** CUMPLIDO. Los IDs de `EVO_EXCLUSIVE_CAPABILITY_IDS` son disjuntos de `winutil-items`, `winutil-apps`, `atlas-toggles`, `atlas-manifest`, `atlas-reg-entries`, `atlas-effects` y `winutil-tweak-ops`; todos existen en catálogo y se utilizan en `inventory-reconciliation.tsv`. La validación falla ante IDs exclusivos no respaldados. Evidencia: `tests/test_paso9c_v4.py::test_capacidades_evo_exclusivas_no_tienen_id_de_origen`, `::test_capacidades_evo_exclusivas_existen_en_catalogo_y_se_usan_en_reconciliacion` y `tools/ledger_extract/verify_catalog_coverage.py`.
+- **K5 — irreversibilidad y solo lectura:** CUMPLIDO. Medición independiente: 22 `Irreversible`; todos tienen `Risk=High`, `Restore=None`, `Confirmation=SummaryAndRestorePoint`. El anexo de ADR-0003 documenta cada irreversibilidad y las 24 filas de sección 14 con evidencia del pin. Los diagnósticos de solo lectura/transitorios usan `NothingToRestore`; `repair.disk-check` y `repair.microsoft-store-reset` no son `Irreversible`. NoTelemetry se clasifica `Reversible` según los estados opuestos Add/Remove declarados por el pin, distinguiendo `NoStateRecord` de undo automático. Evidencia: B12, `docs/adr/ADR-0003-reversibilidad-y-restauracion.md:84-143`, `tests/test_paso8c.py::test_el_adr_0003_tiene_el_anexo_de_las_irreversibles` y `tests/test_paso9c_v4.py`.
+- **K6 — regeneración, checks y cifras:** CUMPLIDO. Se ejecutaron los generadores oficiales y sus `--check`; B2–B9 y la suite completa pasan. Cifras actualizadas: 144 capacidades, 88/56/0; 588 filas y estados indicados en cabecera; 151/151 líneas Mapped cubiertas, cero huecos; irreversibles 22; R3 aplicables 17 y conformes 17. B14 muestra CI verde para el SHA auditado. Se inspeccionó `ci-report` del run ledger-verify `46760992846`; summary de pytest `592 passed, 0 failures`, y verificación nueva de paso 9C con checksum del catálogo idéntico en dos generaciones.
 
-```text
-ok: True
-capabilities: 145
-mapped_lines: 151
-covered: 151
-gaps: 0
-declared_gaps: 0
-undeclared_gaps: 0
-completed_sections: 1,2,3,4,9,10,12,14
-section14: {'cubiertas': 27, 'huecos': 0, 'lineas_mapped': 27}
-```
+## Criterios de entrega A–G
 
-La sección 14 tiene 27 líneas `Mapped`, las 27 cubiertas, y cero huecos. Conteo general de conciliación: 588 filas; 194 `Mapped`, 5 `Mapped-To-App`, 37 `EVO-Exclusive`, 281 `Absent-At-Pin`, 71 `Informative-Header`; determinismo OK; SHA-256 de `inventory-reconciliation.tsv`: `7444585c084cb7072ecbb8a1f5f8168ca29ac2b4ce07322eefcf52ba3c327f5a`.
-
-La auditoría de valores termina en `ok: True`, 227 filas, cero filas sin excepción y cero excepciones obsoletas:
-
-```text
-ok: True
-rows: 227
-exceptions: 4
-obsolete_exceptions: []
-without_exception: 0
-distribution: {'differs': 2, 'equals-apply': 178, 'equals-off': 1, 'equals-on': 20, 'equals-original': 1, 'no-source': 25}
-sections: {'1': 3, '10': 59, '12': 29, '2': 80, '3': 22, '9': 34}
-```
-
-Métrica distinta, universo upstream total: `build_upstream_capability_map.py` genera 435 filas; 112 cubiertas y cobertura real 112/435 (25.7%). Las 312 filas `pending` y 11 `not-a-capability` siguen visibles en ese mapa. No se cuentan como huecos en el conjunto de 151 líneas `Mapped` de las secciones terminadas; ese veredicto de cobertura es independiente y se informa sin sustituir una cifra por otra.
-
-Reproducibilidad comprobada:
-
-```text
-section14_repair_diagnostic.json reproducible: OK (25 capacidades)
-plan-oleadas.md reproducible: OK
-rangos-build.md reproducible: OK
-matriz-cobertura.md reproducible: OK
-```
-
-## F — CI y pruebas por runner en `ci-report`
-
-Los checks del commit de código `9d2da5b1ff9225f8b03f0f7f41acb79175138654` terminaron verdes:
-
-```text
-Publish exe win-x64                                  pass  run 46351044401
- dotnet (windows-11-arm)                            pass  run 46351049699
- dotnet (windows-2025)                              pass  run 46351049699
-ledger-verify (ubuntu-latest)                       pass  run 46351044496
-paso 12g (reconciliacion verificable de 12c)        pass  run 46351044496
-```
-
-Resumen de pytest publicado por `ledger-verify`:
-
-```text
-583 passed, 2 warnings in 25.99s
-pytest_exit=0
-```
-
-Resumen de `ci-report` para cada runner Windows, run `46351049699`, artifacts `runs/46351049699-dotnet-windows-2025/` y `runs/46351049699-dotnet-windows-11-arm/`:
-
-```text
-runner          | total | passed | failed
-windows-2025    | 335   | 335    | 0
-windows-11-arm  | 335   | 335    | 0
-
-proyecto        | total | passed | failed
-Evo.App.Tests   | 30    | 30     | 0
-Evo.Catalog.Tests | 80  | 80     | 0
-Evo.Core.Tests  | 34    | 34     | 0
-Evo.Detection.Tests | 35 | 35    | 0
-Evo.Engine.Tests | 142  | 142    | 0
-Evo.Windows.Tests | 14  | 14     | 0
-```
-
-Ambos `meta.json` de runners informan `status=success`, `event=pull_request`, `ref=refs/pull/1/merge`, SHA evaluado `47a0ab924f42fe78d27e5965abcee6d94fbfe9c7`. Ambos archivos `test-failures.txt` contienen `sin tests fallidos`. El validador de estructura .NET informa `ok: true`, 13 proyectos esperados, cero errores.
-
-El commit documental `524bceadc57cca2abe29a796978bf5d8100f3b76` también tuvo checks verdes: `ledger-verify` run `46351706850` evaluó ese SHA, y `dotnet-ci` run `46351713806` tuvo `headSha=524bceadc57cca2abe29a796978bf5d8100f3b76`. Sus runners Windows evaluaron el merge SHA `8bf8997df3cb02ace0b34665752248d2a7720c77`; ambos publicaron `total=335 passed=335 failed=0` en `ci-report`.
-
-`dotnet` no está instalado en el entorno local; los seis proyectos .NET se ejecutaron en los runners Windows publicados en `ci-report`.
-
-## G — PR, inventario y archivos protegidos
-
-- PR #1 sigue `OPEN` y `isDraft=true`, branch `arena/ab2d6de7-evo-optimizer-on` contra `main`.
-- `docs/requirements/INVENTARIO_USUARIO.md`, comparado con `cf9de2c7b9e0bd854ef962f46ea1aa2168f95135`:
-
-```text
-0b6aeaef0aa2142bce342f0cbed6bcd2c19030555ff3a38c3699c8d1dad2f709  docs/requirements/INVENTARIO_USUARIO.md
-```
-
-- `git diff --quiet cf9de2c7b9e0bd854ef962f46ea1aa2168f95135 -- README.md` devuelve 0.
-- `git diff --quiet cf9de2c7b9e0bd854ef962f46ea1aa2168f95135 -- src` devuelve 0.
-- `git diff --check` no reporta errores.
+- **A — suite final:** CUMPLIDO. Evidencia literal B1: `592 passed in 42.20s`; CI `ci-report` run `46760992846`: `592 passed, 2 warnings in 30.28s` (dos advertencias `SyntaxWarning`, sin fallos).
+- **B — evidencia por comandos y salidas:** CUMPLIDO. Bloques B1–B14 incluyen título, comando completo, código de salida y salida literal. La misma evidencia está registrada en este informe.
+- **C — trazabilidad de sección 14:** CUMPLIDO. Reconciliación por fila y multi-ID demostrada en B13; propiedades del pin y separación por efecto documentadas en K1.
+- **D — reglas, reversibilidad y R3:** CUMPLIDO. Cifras y comprobaciones literales en B6/B8/B12; ADR-0003 y tests citados en K3/K5.
+- **E — reconciliación/cobertura/valores/particiones:** CUMPLIDO. Checks y salida literal B3/B4/B9/B10/B11; cobertura 151/151, sin huecos; auditoría y particiones `OK`.
+- **F — CI remoto y artifacts:** CUMPLIDO para los workflows aplicables al SHA auditado `2a2f1627170c918bf86dc59d9fa25591edf135ba`: `ledger-verify` run `46760992846` (push) y `dotnet-ci` run `46761003772` (pull request), ambos `success` (B14). `release-exe` run `46760499105` terminó `success` para el commit anterior `4cd279172579c7b0bd16ddc1218da14fec9fc521`, que actualizó catálogo; no se reactivó con `2a2f1627170c918bf86dc59d9fa25591edf135ba` porque solo cambió el ledger y el workflow filtra por `src/**`, `catalog/**` y su propio YAML. El check de catálogo/paso 9C está en `ci-report/runs/46760992846-ledger-verify/paso9c-check.txt`; checksum de doble corrida `4b5edcb4e995ecb760c72a22170932fcd663a3a623d78036ad1285d20b5d2e9c`.
+- **G — higiene de entrega:** CUMPLIDO. Diff revisado y `git diff --check` limpio; protegidos sin cambios; archivos de catálogo generados por scripts oficiales. Push autorizado a la rama actual; PR #1 permanece abierto, sin merge y sin cambio de estado.
 
 ## DESVIACIONES
 
-1. R3 no alcanza conformidad completa: 17 capacidades aplicables, 14 conformes y tres explícitamente enumeradas en D no conformes. La clasificación de riesgo y confirmación no se cambió para cumplir la regla artificialmente.
-2. El universo upstream general registra 112 de 435 filas cubiertas. La verificación estricta de las secciones terminadas sí registra 151 de 151 líneas `Mapped`, cero huecos; son métricas con universos distintos.
-3. El catálogo declara `privacy.telemetry.no-telemetry-package` como `Irreversible` con `Restore=None`: la operación alternativa Add/Remove existe en Atlas, pero `NoStateRecord` impide una restauración de sesión del motor. El ADR explica esta diferencia semántica.
+Ninguna respecto de K1–K6 ni de los criterios A–G.
 
 ## SUPUESTOS
 
-- «Cobertura estricta, cero huecos» se interpreta como el universo explícito de líneas `Mapped` en las secciones cerradas que enumera `verify_catalog_coverage.py`; no como cobertura total de los 435 items upstream.
-- El valor `Irreversible` describe la ausencia de restauración automatizada de EVO para la selección realizada, no la imposibilidad de solicitar manualmente el estado opuesto del paquete Atlas.
+Ninguno para la implementación. El resultado de los checks remotos queda sujeto únicamente a la plataforma externa GitHub Actions; runs consultados y artefactos citados en este informe.
 
-## Cierre de cambios
-
-Commit v5 de código y catálogo: `9d2da5b1ff9225f8b03f0f7f41acb79175138654`. Primera publicación documental: `524bceadc57cca2abe29a796978bf5d8100f3b76`; los checks de ese commit documental terminaron verdes según las ejecuciones citadas en F. Esta revisión del informe se publica también en la rama activa. El PR permanece abierto como Draft; no se mergea ni se cambia a Ready.
+FIN ETAPA 9C
