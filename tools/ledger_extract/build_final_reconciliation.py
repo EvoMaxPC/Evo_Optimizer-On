@@ -413,13 +413,12 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "para el paquete Atlas NoTelemetry (TelemetryComponents.psd1 y "
                   "TelemetryComponents.ps1); no opera sobre DiagTrack ni equivale al "
                   "tweak WPFTweaksTelemetry."),
-    (14, "475"): ("atlas:effect:package/Executables/AtlasModules/Scripts/"
+    (14, "475"): ("repair.process-explorer-install-removal|atlas:effect:package/Executables/AtlasModules/Scripts/"
                   "Operations/ProcessExplorer-Package.ps1::<top>#0",
-                  "medido en el paso 9B: ProcessExplorer-Package.ps1 declara "
-                  "MachineAction Install-AtlasProcessExplorer / "
-                  "Uninstall-AtlasProcessExplorer; la línea 475 del inventario "
-                  "anuncia 'Process Explorer Installation and Removal' y el pin "
-                  "lo implementa."),
+                  "medido en el paso 9C v6: repair.process-explorer-install-removal identifica la "
+                  "capacidad atómica; atlas:effect conserva la referencia exacta del pin. "
+                  "ProcessExplorer-Package.ps1 declara instalación, desinstalación y restauración "
+                  "de integración, por lo que la línea 475 queda cubierta sin descartar el ID fuente."),
     (14, "478"): ("repair.service-state-backup",
                   "medido en el paso 9C: Export-AtlasServicesBackup en "
                   "Invoke-ServicesPhase.ps1:23; la línea 478 anuncia 'Service State "

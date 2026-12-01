@@ -86,7 +86,7 @@ repair.winget-reinstall | 14 | Specified | Irreversible | High | Neutral | Admin
 repair.winget-trust-verification | 14 | Specified | NothingToRestore | Safe | Neutral | Admin | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 services.atlas.bluetooth | 4 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | service | si | si | si | si
 services.atlas.cbs-repair-source-policy | 12 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
-services.atlas.lanmanworkstation | 4 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 | service | si | si | si | no
+services.atlas.lanmanworkstation | 4 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 | service | si | si | si | si
 services.atlas.networkdiscovery | 4 | Implemented | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | service | si | si | si | si
 services.atlas.nvidiadisplaycontainer | 4 | Specified | Reversible | Low | Neutral | User | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 services.atlas.printing | 4 | Specified | Reversible | Low | Neutral | User | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
@@ -146,16 +146,16 @@ updates.pause-updates | 12 | Implemented | Reversible | Low | Neutral | Admin | 
 updates.system-restore-point.create | 12 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 updates.windows-preparation | 12 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 updates.windows-transition | 12 | Implemented | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
-updates.windows-update.mode | 12 | Implemented | Reversible | Medium | Reduces | Admin | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 | registry,service | si | si | si | no
+updates.windows-update.mode | 12 | Implemented | Reversible | Medium | Reduces | Admin | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 | registry,service | si | si | si | si
 updates.windows-update.mode-tasks-and-files | 12 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
-updates.windows-update.reset | 12 | Implemented | Reversible | Medium | Reduces | Admin | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 | registry,registryDeleteKey,service | si | si | si | no
+updates.windows-update.reset | 12 | Implemented | Reversible | Medium | Reduces | Admin | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 | registry,registryDeleteKey,service | si | si | si | si
 updates.windows-update.reset-tasks-and-files | 12 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 ```
 
 ### Totales
 - Capacidades totales: 144  (Implemented=88, Specified=56, Stub=0)
 - securityImpact=Improves: 8
-- R3 aplica (Admin + tarea/servicio): 17, de las cuales R3_ok=14
+- R3 aplica (Admin + tarea/servicio): 17, de las cuales R3_ok=17
 
 ### Capacidades `Specified` con motivo literal
 - `cleanup.winsxs.resetbase`: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json#WPFTweaksDiskCleanup (linea 1188: 'Dism.exe /online /Cleanup-Image /StartComponentCleanup /ResetBase') + inventory/ledger/winutil-tweak-ops.tsv (winutil:tweak:WPFTweaksDiskCleanup). No estructurado en el pin (solo InvokeScript): State=Specified.
@@ -218,4 +218,4 @@ updates.windows-update.reset-tasks-and-files | 12 | Specified | Reversible | Low
 ### Reglas aplicadas
 - R1: `Implemented` exige que la capacidad exprese TODO el efecto del pin; omisiones pasan a `Specified`.
 - R2: `securityImpact=Improves` exige justificacion escrita en la `description`; sin ella, `Neutral`.
-- R3: aplica a `Admin` con `taskCreate` o `service`; exige `Risk=Low` y `Confirmation=SimpleClick`. No se amplía a escrituras de registro con Admin.
+- R3: aplica a `Admin` con `taskCreate` o `service`; exige como mínimo `Risk=Low` y `Confirmation=SimpleClick` (comparación por orden). No se amplía a escrituras de registro con Admin.

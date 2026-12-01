@@ -10,8 +10,6 @@ aparezcan en los TSVs de origen, porque son capacidades atomicas del catalogo EV
 """
 
 EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
-    # Seccion 4 - Windows Update (linea 136)
-    "updates.windows-update.mode",
     # Seccion 14 - Reparacion y Diagnostico (capacidades nuevas, sin equivalente en ledgers fuente)
     "repair.dism-restore-health",
     "repair.sfc-scan",
@@ -27,6 +25,7 @@ EVO_EXCLUSIVE_CAPABILITY_IDS = frozenset({
     "repair.safe-mode",
     "repair.service-state-backup",
     "repair.service-state-restoration",
+    "repair.process-explorer-install-removal",
     # Nuevas capacidades de la Etapa 9C (lineas 455, 456, 457, 458, 461, 463, 465, 467, 476, 477)
     "repair.network-configuration-reset",
     "repair.ntp-fix",

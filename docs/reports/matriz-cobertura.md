@@ -3,7 +3,7 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `3c9cd19c14cc2e5ee181d32e60b8bf1a3c282528bef1f575a4cc2769314dfb10`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `eca3ba416d7c89529b6f3ca84903b0355f56e12aaf6c8521019156f5c1e25405`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
@@ -65,7 +65,7 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 138 |
+| `mapped_ids` distintos en toda la conciliacion | 139 |
 | De ellos, apps de WinUtil | 5 |
 | De ellos, items de WinUtil | 53 |
 | De ellos, toggles Atlas | 21 |

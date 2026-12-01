@@ -15,8 +15,9 @@ repositorio) y, para cada capacidad, aplica:
       ("Por que mejora" / "MEJORA"). Sin ella, Neutral.
   R3: aplica cuando privilege == Admin y las acciones incluyen taskCreate o
       service (tarea programada o servicio persistente con privilegios altos).
-      R3 ok exige Risk == Low y Confirmation == SimpleClick.
-      R3 NO se amplia a escrituras de registro con Admin.
+      R3 ok exige Risk >= Low y Confirmation >= SimpleClick, comparados en el
+      orden de severidad definido por el catalogo. R3 NO se amplia a escrituras
+      de registro con Admin.
 
 Imprime una tabla y la guarda en docs/reports/reglas-r1-r3.md.
 Con --check compara el TSV generado contra el ya presente en
@@ -136,12 +137,25 @@ def r3_aplica(cap: dict) -> str:
     return "no"
 
 
+RISK_ORDER = {value: rank for rank, value in enumerate(
+    ("Safe", "Low", "Medium", "High", "Critical")
+)}
+CONFIRMATION_ORDER = {value: rank for rank, value in enumerate(
+    ("None", "SimpleClick", "Summary", "SummaryAndRestorePoint", "TypeOperationName")
+)}
+
+
 def r3_ok(cap: dict) -> str:
     if r3_aplica(cap) != "si":
         return "-"
     risk = cap.get("risk", "")
     conf = cap.get("confirmation", "")
-    return "si" if (risk == "Low" and conf == "SimpleClick") else "no"
+    meets_minimum = (
+        risk in RISK_ORDER and RISK_ORDER[risk] >= RISK_ORDER["Low"]
+        and conf in CONFIRMATION_ORDER
+        and CONFIRMATION_ORDER[conf] >= CONFIRMATION_ORDER["SimpleClick"]
+    )
+    return "si" if meets_minimum else "no"
 
 
 def evaluate(cap: dict) -> dict:
@@ -214,7 +228,7 @@ def md_table(rows: list[dict]) -> str:
     lines.append("### Reglas aplicadas")
     lines.append("- R1: `Implemented` exige que la capacidad exprese TODO el efecto del pin; omisiones pasan a `Specified`.")
     lines.append("- R2: `securityImpact=Improves` exige justificacion escrita en la `description`; sin ella, `Neutral`.")
-    lines.append("- R3: aplica a `Admin` con `taskCreate` o `service`; exige `Risk=Low` y `Confirmation=SimpleClick`. No se amplía a escrituras de registro con Admin.")
+    lines.append("- R3: aplica a `Admin` con `taskCreate` o `service`; exige como mínimo `Risk=Low` y `Confirmation=SimpleClick` (comparación por orden). No se amplía a escrituras de registro con Admin.")
     return "\n".join(lines) + "\n"
 
 

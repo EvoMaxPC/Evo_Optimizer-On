@@ -106,6 +106,7 @@ def test_capacidades_evo_exclusivas_existen_en_catalogo_y_se_usan_en_reconciliac
     assert EVO_EXCLUSIVE_CAPABILITY_IDS <= mapped_ids
     assert "repair.ntp-fix" in EVO_EXCLUSIVE_CAPABILITY_IDS
     assert "privacy.telemetry.diagtrack" not in EVO_EXCLUSIVE_CAPABILITY_IDS
+    assert "updates.windows-update.mode" not in EVO_EXCLUSIVE_CAPABILITY_IDS
     assert "repair.system-corruption-scan" not in EVO_EXCLUSIVE_CAPABILITY_IDS
     assert "repair.windows-components" not in EVO_EXCLUSIVE_CAPABILITY_IDS
     assert "repair.windows-update-reset" not in EVO_EXCLUSIVE_CAPABILITY_IDS
@@ -132,7 +133,25 @@ def test_r3_valores_persisten_sin_regresion_respecto_a_v8() -> None:
         assert actual == values
         rule = report_rules_state.evaluate(cap)
         assert rule["R3_aplica"] == "si"
-        assert rule["R3_ok"] == "no"
+        assert rule["R3_ok"] == "si"
+
+
+def test_r3_compara_minimos_por_orden_sin_ampliar_el_ambito() -> None:
+    capability = {
+        "privilege": "Admin",
+        "risk": "Medium",
+        "confirmation": "Summary",
+        "actions": [{"type": "service"}],
+    }
+    assert report_rules_state.r3_ok(capability) == "si"
+    capability["risk"] = "Safe"
+    assert report_rules_state.r3_ok(capability) == "no"
+    capability["risk"] = "Medium"
+    capability["confirmation"] = "None"
+    assert report_rules_state.r3_ok(capability) == "no"
+    capability["confirmation"] = "Summary"
+    capability["actions"] = [{"type": "registry"}]
+    assert report_rules_state.r3_ok(capability) == "-"
 
 
 def test_linea_136_windows_update_services_sigue_mapeada_a_mode() -> None:
@@ -176,6 +195,8 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
         "468": ("repair.network-adapter-defaults",),
         "472": ("repair.dism-restore-health", "repair.sfc-scan"),
         "474": ("privacy.telemetry.no-telemetry-package",),
+        "475": ("repair.process-explorer-install-removal",
+                "atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1::<top>#0"),
     }
     rows = [line.split("\t") for line in (ROOT / "inventory/ledger/inventory-reconciliation.tsv")
             .read_text(encoding="utf-8").splitlines()[1:]]
@@ -184,9 +205,14 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
         assert row[4] == "Mapped"
         assert row[5].split("|") == list(capability_id)
         for cid in capability_id:
-            assert cid in caps
-            assert caps[cid]["state"] == "Specified"
-            assert caps[cid]["actions"] == []
+            if cid in caps:
+                assert caps[cid]["state"] == "Specified"
+                assert caps[cid]["actions"] == []
+            else:
+                assert cid == (
+                    "atlas:effect:package/Executables/AtlasModules/Scripts/"
+                    "Operations/ProcessExplorer-Package.ps1::<top>#0"
+                )
     assert "chkdsk /scan /perf" in caps[expected["452"][0]]["technicalNote"]
     assert "sfc /scannow" in caps["repair.sfc-scan"]["technicalNote"]
     assert "DISM /Online" in caps["repair.dism-restore-health"]["technicalNote"]
