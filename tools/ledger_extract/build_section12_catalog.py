@@ -204,19 +204,19 @@ def build() -> dict:
                 f"ToggleWindowsUpdates.ps1",
         ledger_ref="winutil:feature:WPFFixesUpdate + "
                    "atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9",
-        risk="Low",
+        risk="Medium",
         security_impact="Reduces",
         privilege="Admin",
         restore="RestorePoint",
         reversibility="Reversible",
-        confirmation="SimpleClick",
+        confirmation="SummaryAndRestorePoint",
         variants=["Evo", "WinUtil", "Atlas"],
         technical_note=(
             "MultiesEstado: Default/Security/Disable. Seguridad Reduces: "
             "desactivar o retrasar actualizaciones deja de recibir parches de "
             "seguridad automáticos. ADR-0003: Reversible (diario guarda "
-            "estado y tipo de arranque), Confirmation=SimpleClick por la regla "
-            "R3 (Admin + servicio persistente: Risk=Low). Línea 136 sección 4 "
+            "estado y tipo de arranque), Confirmation=SummaryAndRestorePoint "
+            "por Reduces+Medium. Línea 136 sección 4 "
             "(wuauserv+UsoSvc+"
             "UpdateOrchestrator): mapeada vía MAPPED_OVERRIDES en "
             "build_final_reconciliation.py."
@@ -263,12 +263,12 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/feature.json "
                 f"(WPFFixesUpdate, función Invoke-WPFFixesUpdate)",
         ledger_ref="winutil:feature:WPFFixesUpdate",
-        risk="Low",
+        risk="Medium",
         security_impact="Reduces",
         privilege="Admin",
         restore="RestorePoint",
         reversibility="Reversible",
-        confirmation="SimpleClick",
+        confirmation="SummaryAndRestorePoint",
         variants=["Evo", "WinUtil"],
         technical_note=(
             "Línea 397 inventario sección 12 (regla R1 del paso 4e): coincide "

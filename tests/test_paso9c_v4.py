@@ -112,19 +112,19 @@ def test_capacidades_evo_exclusivas_existen_en_catalogo_y_se_usan_en_reconciliac
     assert "updates.windows-update.reset" not in EVO_EXCLUSIVE_CAPABILITY_IDS
 
 
-def test_r3_riesgo_y_confirmacion_de_los_tres_servicios_persistentes() -> None:
+def test_r3_valores_persisten_sin_regresion_respecto_a_v8() -> None:
     capabilities = {}
     for path in sorted((ROOT / "catalog" / "capabilities").glob("*.json")):
         capabilities.update(_caps(path))
-    expected = {
-        "services.atlas.lanmanworkstation": ("Low", "Neutral", "Admin", "SimpleClick",
-                                               "SessionUndo", "Reversible"),
-        "updates.windows-update.mode": ("Low", "Reduces", "Admin", "SimpleClick",
+    expected_v8 = {
+        "services.atlas.lanmanworkstation": ("Medium", "Neutral", "Admin", "Summary",
+                                               "RestorePoint", "Reversible"),
+        "updates.windows-update.mode": ("Medium", "Reduces", "Admin", "SummaryAndRestorePoint",
                                           "RestorePoint", "Reversible"),
-        "updates.windows-update.reset": ("Low", "Reduces", "Admin", "SimpleClick",
+        "updates.windows-update.reset": ("Medium", "Reduces", "Admin", "SummaryAndRestorePoint",
                                            "RestorePoint", "Reversible"),
     }
-    for capability_id, values in expected.items():
+    for capability_id, values in expected_v8.items():
         cap = capabilities[capability_id]
         actual = tuple(cap[key] for key in
                        ("risk", "securityImpact", "privilege", "confirmation",
@@ -132,7 +132,7 @@ def test_r3_riesgo_y_confirmacion_de_los_tres_servicios_persistentes() -> None:
         assert actual == values
         rule = report_rules_state.evaluate(cap)
         assert rule["R3_aplica"] == "si"
-        assert rule["R3_ok"] == "si"
+        assert rule["R3_ok"] == "no"
 
 
 def test_linea_136_windows_update_services_sigue_mapeada_a_mode() -> None:
