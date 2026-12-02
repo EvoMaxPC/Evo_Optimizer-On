@@ -559,7 +559,11 @@ def build() -> dict:
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Entry/"
                     f"Restore-AtlasServiceDefaults.ps1:72-84 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/"
-                    f"Atlas.Services/Domain/Backup.ps1:115-147,150-203",
+                    f"Atlas.Services/Domain/Backup.ps1:115-147,150-203 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/scripts/"
+                    f"backup-services.ps1:4-5 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Install/Phases/"
+                    f"Invoke-ServicesPhase.ps1:21-23",
             ledger_ref="atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1",
             risk="High",
             security_impact="Neutral",
@@ -572,10 +576,11 @@ def build() -> dict:
                 "Línea 479 inventario sección 14: Invoke-AtlasResetServices envía ResetServices "
                 "al broker (Invoke-AtlasResetServices.ps1:112-114). Restore-AtlasServiceDefaults "
                 "acepta WindowsBackup o AtlasBackup y llama Restore-AtlasServicesBackup sobre la "
-                "copia seleccionada (Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services puede "
-                "leer y exportar los DWORD Start de los servicios a una copia .reg (Backup.ps1:18-60,"
-                "150-203), y restaurarlos desde esa copia (Backup.ps1:115-147); se puede capturar "
-                "y reponer la configuración Start medida antes del reset. Se clasifica Reversible; "
+                "copia seleccionada (Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services lee y "
+                "exporta los DWORD Start a una copia .reg (Backup.ps1:18-60,150-203); "
+                "backup-services.ps1:4-5 guarda el snapshot Atlas e Invoke-ServicesPhase.ps1:21-23 "
+                "guarda winServices.reg. Los valores Start de esos snapshots se restauran con "
+                "Backup.ps1:115-147. Se clasifica Reversible; "
                 "por el Risk High se conserva RestorePoint y SummaryAndRestorePoint. Requiere acción "
                 "de comando del motor (ADR-0005, pendiente)."
             ),
