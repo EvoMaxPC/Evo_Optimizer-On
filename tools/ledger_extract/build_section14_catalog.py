@@ -352,14 +352,12 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 468 inventario sección 14: Default Atlas Network. En el estado "
-                "Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, "
-                "que aplica valores de red Atlas a las claves de clase de adaptadores "
-                "(archivo:línea atlas/package/Executables/AtlasModules/Toggles/"
-                "Troubleshooting/DefaultAtlasNetwork.ps1:18 y "
-                "atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/"
-                "Domain/Defaults.ps1:163-186). La función escribe valores de red Atlas en "
-                "las claves de clase de adaptadores. No se equipara con los comandos netsh de Network Reset. "
+                "Línea 468 inventario sección 14: Default Atlas Network. El estado Enable "
+                "despacha la operación de aplicar valores predeterminados. La operación escribe "
+                "'0' en las propiedades de ahorro de energía gestionadas de las claves de clase "
+                "de adaptadores mediante SetValue; no guarda los valores anteriores para reponerlos "
+                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/"
+                "Domain/Defaults.ps1:163-186). No se equipara con los comandos netsh de Network Reset. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 468 inventario sección 14.",
@@ -382,13 +380,12 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 458 inventario sección 14: NTP Fix. Efecto NO expresable "
-                "por el motor (2D): Start-Service w32time, w32tm /config /update "
-                "/manualpeerlist:\"pool.ntp.org,0x8\" /syncfromflags:MANUAL, "
-                "Restart-Service w32time, w32tm /resync (archivo:línea "
-                "winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:12). Diferente "
-                "de system.time.ntp-servers (sección 9), que escribe NtpServer y "
-                "Type en el registro. "
+                "Línea 458 inventario sección 14: NTP Fix. El pin documenta que reemplaza "
+                "time.windows.com por pool.ntp.org mediante manualpeerlist:\"pool.ntp.org,0x8\" "
+                "y syncfromflags:MANUAL, y después resincroniza w32time. El flujo no declara una operación que restaure el "
+                "servidor NTP anterior ni registra su valor para reponerlo (archivo:línea "
+                "winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:7-15). Diferente de "
+                "system.time.ntp-servers (sección 9), que escribe NtpServer y Type en el registro. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 458 inventario sección 14.",
@@ -474,15 +471,12 @@ def build() -> dict:
             confirmation="Summary",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 473 inventario sección 14: Safe Mode. Efecto NO "
-                "expresable por el motor (2D): Set-AtlasSafeModeBoot configura "
-                "el arranque en modo seguro a través de bcdedit (archivo:línea "
-                "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125; la operación "
-                "atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6 "
-                "confirma que usa bcdedit). El mismo toggle declara "
-                "el estado Exit como operación inversa explícita. Requiere acción de comando "
-                "del motor (ADR-0005, pendiente)."
+                "Línea 473 inventario sección 14: Safe Mode. El toggle en "
+                "Toggles/Troubleshooting/SafeMode.ps1 selecciona el estado y despacha la "
+                "operación; Scripts/Operations/SafeMode.ps1 cambia los valores de arranque "
+                "con bcdedit. El mismo toggle declara Exit como estado inverso explícito "
+                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/"
+                "SafeMode.ps1:3-6). Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 473 inventario sección 14.",
         ),
@@ -570,13 +564,11 @@ def build() -> dict:
             variants=["Evo", "Atlas"],
             technical_note=(
                 "Línea 479 inventario sección 14: Service State Restoration. "
-                "Efecto NO expresable por el motor (2D): Invoke-AtlasResetServices "
-                "restaura los servicios a sus valores predeterminados "
+                "Invoke-AtlasResetServices envía la operación ResetServices al broker "
+                "TrustedInstaller para restablecer los servicios a sus valores predeterminados "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Entry/Invoke-AtlasResetServices.ps1:112 y "
-                "atlas/package/Executables/AtlasModules/Scripts/Entry/"
-                "Restore-AtlasServiceDefaults.ps1:80). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Entry/Invoke-AtlasResetServices.ps1:112). Requiere acción de comando del "
+                "motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 479 inventario sección 14.",
         ),
@@ -627,12 +619,11 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. "
-                "Efecto NO expresable por el motor (2D): Permissions.ps1 repara "
-                "el DACL de la carpeta TEMP para corregir errores 2502 y 2503 "
-                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Modules/Atlas.Security/Domain/Permissions.ps1). "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. El pin obtiene el "
+                "DACL actual en memoria, elimina sus reglas y escribe el conjunto predeterminado; "
+                "no exporta el DACL original ni declara una operación que lo reponga (archivo:línea "
+                "atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/"
+                "Permissions.ps1:63-84). Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 469 inventario sección 14.",
         ),
@@ -656,9 +647,10 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 457 inventario sección 14: Winget Reinstall. "
-                "Efecto NO expresable por el motor (2D): choco install winget "
-                "(archivo:línea winutil/functions/public/Invoke-WPFFixesWinget.ps1). "
+                "Línea 457 inventario sección 14: Winget Reinstall. El pin fuerza la reparación "
+                "e instalación para todos los usuarios con Repair-WinGetPackageManager -AllUsers; "
+                "el flujo no declara una operación inversa ni guarda el estado de la instalación "
+                "que reemplaza (archivo:línea winutil/functions/private/Install-WinUtilWinget.ps1:20-28). "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 457 inventario sección 14.",
@@ -791,12 +783,11 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 476 inventario sección 14: Edge State Detection. El lanzador ejecuta "
-                "Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; "
-                "actualiza/instala paquetes de forma persistente y no guarda el estado que tenía antes "
-                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/"
-                "Test-EdgeState.cmd:82-84 y Remove-Edge.ps1:979-983). La ruta no invoca "
-                "-UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Línea 476 inventario sección 14: Edge State Detection. El lanzador invoca "
+                "Remove-Edge.ps1 con -InstallWebView y, si Edge falta, con -InstallEdge; la ruta "
+                "instala/actualiza paquetes y no invoca -UninstallEdge (archivo:línea "
+                "atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84). "
+                "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 476 inventario sección 14.",
         ),

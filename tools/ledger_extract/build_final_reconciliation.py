@@ -366,9 +366,10 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "de paquetes al instalar o desinstalar; la línea 464 anuncia 'Package Log "
                   "Summary' y el pin incluye la función."),
     (14, "468"): ("repair.network-adapter-defaults",
-                  "medido en el paso 9C v6: DefaultAtlasNetwork en estado Enable aplica "
-                  "valores predeterminados de red a clases de adaptadores; no ejecuta los "
-                  "comandos netsh de la línea 456."),
+                  "medido en el paso 9C: Defaults.ps1 escribe '0' en propiedades de ahorro "
+                  "de energía gestionadas de las claves de clase de adaptadores; no ejecuta "
+                  "los comandos netsh de la línea 456 (atlas/package/Executables/AtlasModules/"
+                  "Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:163-186)."),
     (14, "469"): ("repair.windows-installer-errors",
                   "medido en el paso 9C: Invoke-AtlasWindowsTempPermissionsRepair repara "
                   "permisos de TEMP para errores 2502/2503 (Permissions.ps1); la línea 469 "
@@ -385,9 +386,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C v6: RepairWindowsComponents ejecuta DISM RestoreHealth "
                   "seguido de sfc /scannow; cada comando se asigna a su capacidad única."),
     (14, "473"): ("repair.safe-mode",
-                  "medido en el paso 9C: Set-AtlasSafeModeBoot en Safe Mode toggle "
-                  "(toggles.md:1125); la línea 473 anuncia 'Safe Mode' y el pin lo "
-                  "implementa."),
+                  "medido en el paso 9C: la operación SafeMode.ps1 cambia los valores de "
+                  "arranque con bcdedit; el toggle despacha esa operación (atlas/package/"
+                  "Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6)."),
     (14, "461"): ("repair.installed-appx-detection",
                   "medido en el paso 9C: Get-WinUtilInstalledAPPX.ps1 lista paquetes "
                   "AppX instalados; la línea 461 anuncia 'Installed APPX Detection' y "
@@ -404,8 +405,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "reportan estado del sistema; la línea 467 anuncia 'Atlas Health "
                   "Check' y el pin lo implementa."),
     (14, "476"): ("repair.edge-state-detection",
-                  "medido en el paso 9C: Test-EdgeState.cmd ejecuta Remove-Edge.ps1; "
-                  "la línea 476 anuncia 'Edge State Detection' y el pin lo implementa."),
+                  "medido en el paso 9C: Test-EdgeState.cmd invoca Remove-Edge.ps1 con "
+                  "InstallWebView e InstallEdge según el estado detectado (atlas/package/"
+                  "Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84)."),
     (14, "477"): ("repair.winget-trust-verification",
                   "medido en el paso 9C: Test-TrustedWinget.ps1 verifica fuente "
                   "confiable de Winget; la línea 477 anuncia 'Winget Trust "
@@ -426,9 +428,9 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "Invoke-ServicesPhase.ps1:23; la línea 478 anuncia 'Service State "
                   "Backup' y el pin lo implementa."),
     (14, "479"): ("repair.service-state-restoration",
-                  "medido en el paso 9C: Invoke-AtlasResetServices restaura servicios "
-                  "(Entry/Invoke-AtlasResetServices.ps1:35); la línea 479 anuncia "
-                  "'Service State Restoration' y el pin lo implementa."),
+                  "medido en el paso 9C: Invoke-AtlasResetServices envía la operación "
+                  "ResetServices al broker TrustedInstaller (atlas/package/Executables/"
+                  "AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112)."),
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
