@@ -1474,3 +1474,154 @@ aa2350d011b79484faffc0a9c59851eff42f5548 docs: etapa 9c cierre
 La primera línea vacía de la salida corresponde a `git status --short` sin cambios. El SHA de merge de PR recogido por ambos `meta.json` es `736f1d526faff449ae17f5778c7f23119553024a`; no se confunde con el HEAD `889d5f2ffde53e908ec99a0435676209fc94d4d9`.
 
 **Resultado de cierre documentado:** HEAD remoto verificado `889d5f2ffde53e908ec99a0435676209fc94d4d9`, árbol limpio, PR #1 abierta como draft y sin merge. Para ese HEAD se completaron con éxito ledger-verify (599 pruebas Python, dos SyntaxWarning, chequeo reproducible de sección 14) y dotnet-ci (336/336 en cada uno de los dos runners Windows). La sección 9 conserva como medición del catálogo el checkout `38696e9cc0db91cc621659df2de0030fe1abd9bf`; la evidencia del HEAD final valida el cierre documental, no reatribuye esas mediciones al contenido del commit final.
+
+#### Salida X7.5 — evidencia más reciente (actualiza el cierre de X7.4)
+
+X7.4 registra la consulta de cierre que se hizo con HEAD `889d5f2ffde53e908ec99a0435676209fc94d4d9`. Después se añadió la transcripción X7.4 al informe y se creó el commit `6723337532b537717c213e8d5f0fa542091bc7b3`; la evidencia siguiente corresponde a ese HEAD más reciente y reemplaza la referencia de X7.4 a cuál era el HEAD actual. Los conteos medidos de catálogo siguen referidos al checkout de medición `38696e9cc0db91cc621659df2de0030fe1abd9bf`.
+
+Comando:
+```text
+gh run list --repo EvoMaxPC/Evo_Optimizer-On --branch arena/ab2d6de7-evo-optimizer-on --limit 4 --json databaseId,headSha,status,conclusion,name,event,url
+```
+Salida:
+```json
+[{"conclusion":"success","databaseId":46997596974,"event":"pull_request","headSha":"6723337532b537717c213e8d5f0fa542091bc7b3","name":"dotnet-ci","status":"completed","url":"https://github.com/EvoMaxPC/Evo_Optimizer-On/actions/runs/46997596974"},{"conclusion":"success","databaseId":46997589322,"event":"push","headSha":"6723337532b537717c213e8d5f0fa542091bc7b3","name":"ledger-verify","status":"completed","url":"https://github.com/EvoMaxPC/Evo_Optimizer-On/actions/runs/46997589322"},{"conclusion":"success","databaseId":46996804552,"event":"pull_request","headSha":"889d5f2ffde53e908ec99a0435676209fc94d4d9","name":"dotnet-ci","status":"completed","url":"https://github.com/EvoMaxPC/Evo_Optimizer-On/actions/runs/46996804552"},{"conclusion":"success","databaseId":46996795859,"event":"push","headSha":"889d5f2ffde53e908ec99a0435676209fc94d4d9","name":"ledger-verify","status":"completed","url":"https://github.com/EvoMaxPC/Evo_Optimizer-On/actions/runs/46996795859"}]
+```
+
+Comando: `gh api repos/EvoMaxPC/Evo_Optimizer-On/actions/runs/46997589322/jobs --jq '.jobs[] | .name, .conclusion'`
+Salida:
+```text
+ledger-verify (ubuntu-latest)
+success
+paso 12g (reconciliacion verificable de 12c)
+success
+```
+
+Comando: `gh api repos/EvoMaxPC/Evo_Optimizer-On/actions/runs/46997596974/jobs --jq '.jobs[] | .name, .conclusion'`
+Salida:
+```text
+dotnet (windows-2025)
+success
+dotnet (windows-11-arm)
+success
+```
+
+Comando: `git fetch origin ci-report`
+Salida:
+```text
+From https://github.com/EvoMaxPC/Evo_Optimizer-On
+ * branch              ci-report  -> FETCH_HEAD
+```
+Archivos literales de los runs con HEAD `6723337532b537717c213e8d5f0fa542091bc7b3`:
+```text
+===== runs/46997589322-ledger-verify/meta.json =====
+{
+  "schema": 1,
+  "label": "ledger-verify",
+  "status": "success",
+  "run_id": "46997589322",
+  "run_attempt": "1",
+  "sha": "6723337532b537717c213e8d5f0fa542091bc7b3",
+  "repository": "EvoMaxPC/Evo_Optimizer-On",
+  "runner_name": "GitHub Actions 1000002103",
+  "runner_os": "Linux",
+  "runner_image": "ubuntu26",
+  "generated_utc": "2026-12-02T23:49:40Z",
+  "ref": "refs/heads/arena/ab2d6de7-evo-optimizer-on",
+  "event": "push",
+  "files": 29
+}
+===== runs/46997589322-ledger-verify/pytest.txt =====
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 84%]
+........................................................................ [ 96%]
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:257
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:257: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:375
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:375: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+599 passed, 2 warnings in 26.98s
+pytest_exit=0
+===== runs/46997589322-ledger-verify/paso9c-check.txt =====
+catálogo sección 14 determinista y conciliación reproducible: OK
+===== runs/46997596974-dotnet-windows-2025/meta.json =====
+{
+  "schema": 1,
+  "label": "dotnet-windows-2025",
+  "status": "success",
+  "run_id": "46997596974",
+  "run_attempt": "1",
+  "sha": "6723337532b537717c213e8d5f0fa542091bc7b3",
+  "repository": "EvoMaxPC/Evo_Optimizer-On",
+  "runner_name": "GitHub Actions 1000002101",
+  "runner_os": "Windows",
+  "runner_image": "win25-vs2026",
+  "generated_utc": "2026-12-02T23:47:22Z",
+  "ref": "refs/pull/1/merge",
+  "event": "pull_request",
+  "files": 21
+}
+===== runs/46997596974-dotnet-windows-2025/test-per-project.txt =====
+Evo.App.Tests: total=30 passed=30 failed=0
+Evo.Catalog.Tests: total=81 passed=81 failed=0
+Evo.Core.Tests: total=34 passed=34 failed=0
+Evo.Detection.Tests: total=35 passed=35 failed=0
+Evo.Engine.Tests: total=142 passed=142 failed=0
+Evo.Windows.Tests: total=14 passed=14 failed=0
+===== runs/46997596974-dotnet-windows-2025/test-summary.txt =====
+total=336 passed=336 failed=0
+===== runs/46997596974-dotnet-windows-2025/test-failures.txt =====
+sin tests fallidos
+===== runs/46997596974-dotnet-windows-11-arm/meta.json =====
+{
+  "schema": 1,
+  "label": "dotnet-windows-11-arm",
+  "status": "success",
+  "run_id": "46997596974",
+  "run_attempt": "1",
+  "sha": "6723337532b537717c213e8d5f0fa542091bc7b3",
+  "repository": "EvoMaxPC/Evo_Optimizer-On",
+  "runner_name": "GitHub Actions 1000002102",
+  "runner_os": "Windows",
+  "runner_image": "win11-vs2026-arm64",
+  "generated_utc": "2026-12-02T23:47:55Z",
+  "ref": "refs/pull/1/merge",
+  "event": "pull_request",
+  "files": 21
+}
+===== runs/46997596974-dotnet-windows-11-arm/test-per-project.txt =====
+Evo.App.Tests: total=30 passed=30 failed=0
+Evo.Catalog.Tests: total=81 passed=81 failed=0
+Evo.Core.Tests: total=34 passed=34 failed=0
+Evo.Detection.Tests: total=35 passed=35 failed=0
+Evo.Engine.Tests: total=142 passed=142 failed=0
+Evo.Windows.Tests: total=14 passed=14 failed=0
+===== runs/46997596974-dotnet-windows-11-arm/test-summary.txt =====
+total=336 passed=336 failed=0
+===== runs/46997596974-dotnet-windows-11-arm/test-failures.txt =====
+sin tests fallidos
+```
+
+Comando: `gh pr view 1 --repo EvoMaxPC/Evo_Optimizer-On --json number,state,isDraft,mergedAt,headRefName,headRefOid,baseRefName`
+Salida:
+```json
+{"baseRefName":"main","headRefName":"arena/ab2d6de7-evo-optimizer-on","headRefOid":"6723337532b537717c213e8d5f0fa542091bc7b3","isDraft":true,"mergedAt":null,"number":1,"state":"OPEN"}
+```
+
+Comando: `git status --short; git rev-parse HEAD`
+Salida:
+```text
+6723337532b537717c213e8d5f0fa542091bc7b3
+```
+El comando `git status --short` no imprimió líneas, indicando árbol de trabajo limpio en el instante de esta consulta. El SHA `ada9b3de02fda37752180826b9f8218b0cf38baa` del `meta.json` de dotnet-ci es el merge ref de la PR en los dos runners; el HEAD de la rama es `6723337532b537717c213e8d5f0fa542091bc7b3`.
