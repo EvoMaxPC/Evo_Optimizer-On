@@ -11,13 +11,13 @@ Medición directa de `catalog/capabilities/*.json`, conciliación versionada, pr
 | Specified | 56 |
 | Stub | 0 |
 | Acciones de catálogo | 355 |
-| Capacidades Irreversible | 18 |
+| Capacidades Irreversible | 17 |
 | Filas de conciliación | 588 |
-| Pytest | 593 passed |
+| Pytest | 599 passed |
 
-### IDs Irreversible — conteo medido 18
+### IDs Irreversible — conteo medido 17
 
-`cleanup.recycle.bin`, `cleanup.winsxs.component`, `cleanup.winsxs.resetbase`, `debloat.appx.consumer`, `debloat.copilot.remove`, `debloat.cortana.remove`, `debloat.drivers.logitech`, `debloat.drivers.razer`, `debloat.edge.remove`, `debloat.explorer.auto-folder-discovery`, `debloat.network.adobe-blocklist`, `debloat.onedrive.uninstall`, `debloat.telemetry.appx`, `repair.dism-restore-health`, `repair.network-configuration-reset`, `repair.service-state-restoration`, `repair.sfc-scan`, `repair.winget-reinstall`
+`cleanup.recycle.bin`, `cleanup.winsxs.component`, `cleanup.winsxs.resetbase`, `debloat.appx.consumer`, `debloat.copilot.remove`, `debloat.cortana.remove`, `debloat.drivers.logitech`, `debloat.drivers.razer`, `debloat.edge.remove`, `debloat.explorer.auto-folder-discovery`, `debloat.network.adobe-blocklist`, `debloat.onedrive.uninstall`, `debloat.telemetry.appx`, `repair.dism-restore-health`, `repair.network-configuration-reset`, `repair.sfc-scan`, `repair.winget-reinstall`
 
 ### Conciliación por status
 
@@ -58,11 +58,16 @@ Sección 14: 29 registros entre 451 y 479; 29 filas totales, con 27 Mapped y 2 I
 Comando medido: `pytest tools/ledger_extract/tests/ tests/ -q 2>&1 | tail -5` (con `PYTHONPATH=.:/tmp/pylibs` y `PATH=/tmp/pylibs/bin:$PATH` para resolver imports y pytest en este entorno).
 
 ```text
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
 ........................................................................ [ 72%]
 ........................................................................ [ 84%]
-........................................................................ [ 97%]
-.................                                                        [100%]
-593 passed in 41.67s
+........................................................................ [ 96%]
+.......................                                                  [100%]
+599 passed in 41.94s
 ```
 
 ### .NET por runner — run de ENTREGA 3
@@ -184,7 +189,7 @@ La decisión y las capacidades salen de `inventory/ledger/inventory-reconciliati
 | `repair.recent-logs` | Safe | None | NothingToRestore | None | Línea 465 inventario sección 14: Recent Logs. Efecto NO expresable por el motor (2D): Get-WinUtilRecentLogs concatena los registros de sesión (archivo:línea winutil/functions/private/Get-WinUtilRecentLogs.ps1). Requiere acción de comando del motor (ADR-0005, pendiente). |
 | `repair.safe-mode` | Medium | Summary | Reversible | RestorePoint | Línea 473 inventario sección 14: Safe Mode. El toggle en Toggles/Troubleshooting/SafeMode.ps1 selecciona el estado y despacha la operación; Scripts/Operations/SafeMode.ps1 cambia los valores de arranque con bcdedit. El mismo toggle declara Exit como estado inverso explícito (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6). Requiere acción de comando del motor (ADR-0005, pendiente). |
 | `repair.service-state-backup` | Safe | None | NothingToRestore | None | Línea 478 inventario sección 14: Service State Backup. Efecto NO expresable por el motor (2D): Export-AtlasServicesBackup exporta el estado de servicios (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23). Requiere acción de comando del motor (ADR-0005, pendiente). |
-| `repair.service-state-restoration` | High | SummaryAndRestorePoint | Irreversible | None | Línea 479 inventario sección 14: Service State Restoration. Invoke-AtlasResetServices envía la operación ResetServices al broker TrustedInstaller para restablecer los servicios a sus valores predeterminados (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112). Requiere acción de comando del motor (ADR-0005, pendiente). |
+| `repair.service-state-restoration` | High | SummaryAndRestorePoint | Reversible | RestorePoint | Línea 479 inventario sección 14: ResetServices permite WindowsBackup o AtlasBackup (Invoke-AtlasResetServices.ps1:112-114; Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services exporta valores DWORD `Start` y los restaura desde una copia .reg (Backup.ps1:18-60,115-147,150-203). Risk High mantiene SummaryAndRestorePoint. |
 | `repair.sfc-scan` | High | SummaryAndRestorePoint | Irreversible | None | Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. sfc /scannow se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado anterior útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Requiere acción de comando del motor (ADR-0005, pendiente). |
 | `repair.system-health-check` | Safe | None | NothingToRestore | None | Línea 467 inventario sección 14: Atlas Health Check. Efecto NO expresable por el motor (2D): Test-AtlasHealth.ps1 genera el informe de salud del sistema y AtlasHealth.ps1 lo ejecuta (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1 y atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/AtlasHealth.ps1). Requiere acción de comando del motor (ADR-0005, pendiente). |
 | `repair.tweak-state-detection` | Safe | None | NothingToRestore | None | Línea 462 inventario sección 14: Tweak State Detection. Efecto NO expresable por el motor (2D): Get-WinUtilTweaksStateReport detecta el estado de los ajustes (archivo:línea winutil/functions/private/Get-WinUtilTweaksStateReport.ps1). Requiere acción de comando del motor (ADR-0005, pendiente). |
@@ -201,6 +206,8 @@ La decisión y las capacidades salen de `inventory/ledger/inventory-reconciliati
 **Winget:** `repair.winget-reinstall` queda `Irreversible / None`, Risk `High`, Confirmation `SummaryAndRestorePoint`. `Invoke-WPFFixesWinget.ps1:12` llama `Install-WinUtilWinget -Force`; `Install-WinUtilWinget.ps1:26-28` instala proveedor/módulo y ejecuta `Repair-WinGetPackageManager -AllUsers`. El pin instala la versión vigente y no declara operación para reponer otra versión.
 
 **NTP:** `system.time.ntp-servers` (sección 9) y `repair.ntp-fix` (sección 14) son `Reversible`; usan mecanismos Restore diferentes (`SessionUndo` y `RestorePoint`) porque expresan efectos distintos. El primero declara registro/servicio; el segundo, el arreglo WinUtil `Invoke-WPFFixesNTPPool.ps1:7-15`.
+
+**Servicios:** `repair.service-state-restoration` es `Reversible / RestorePoint`, Risk `High`, Confirmation `SummaryAndRestorePoint`. Atlas restaura WindowsBackup o AtlasBackup (`Restore-AtlasServiceDefaults.ps1:72-84`); Atlas.Services exporta y restaura DWORD `Start` desde una copia `.reg` (`Backup.ps1:18-60,115-147,150-203`). El conteo actual de `Irreversible` es 17; `repair.network-configuration-reset` permanece `Irreversible / None` porque el pin de WinUtil no declara captura/reposición del estado Winsock/IP previo.
 
 ## 6. Regla R3 y sus 17 casos medidos
 
@@ -266,8 +273,8 @@ Total enumerado por `EVO_EXCLUSIVE_CAPABILITY_IDS`: 24 IDs.
 
 | Archivo:línea | Antes | Después | Contexto medido |
 |---|---:|---:|---|
-| `tests/test_paso8c.py:122` | 13 en la base `28315b0`; 19 antes del último ajuste | 18 | Conteo de capacidades Irreversible; se mantiene la iteración por ID y el assert `NO VERIFICADO`. |
-| `docs/adr/ADR-0003-reversibilidad-y-restauracion.md:87` | 19 en el anexo de ENTREGA 3 | 18 | Conteo dinámico de irreversibles. |
+| `tests/test_paso8c.py:122` | 13 en la base `28315b0`; 19 antes de la medición v6 | 17 | Conteo de capacidades Irreversible tras aplicar la evidencia de snapshots de servicios; se mantiene la iteración por ID y el assert `NO VERIFICADO`. |
+| `docs/adr/ADR-0003-reversibilidad-y-restauracion.md:87` | 19 en el anexo de ENTREGA 3; 18 en la medición v6 | 17 | Conteo dinámico: `repair.service-state-restoration` pasa a Reversible / RestorePoint con evidencia en el pin Atlas. |
 | `tests/test_paso10.py:269`; `tests/test_paso11.py:310`; `tests/test_paso12.py:333` | 129 | 144 | Cantidad total de capacidades medida en catálogo. |
 | `tests/test_paso12.py:169` | 129 | 144 | Filas del TSV de completitud. |
 | `tests/test_paso8c.py:215,220`; `tests/test_paso11.py:305-306`; `tests/test_paso12.py:339` | 133 | 151 | Líneas Mapped y cubiertas, tras añadir mapeos de secciones 4/14 y capacidades atómicas. |
