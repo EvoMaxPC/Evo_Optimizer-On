@@ -112,7 +112,7 @@ PLAIN_DESCRIPTIONS = {
     "repair.installed-appx-detection": "Muestra las aplicaciones AppX instaladas para todos los usuarios.",
     "repair.microsoft-store-reset": "Limpia la caché de Microsoft Store para ayudar a resolver problemas de la aplicación.",
     "repair.network-adapter-defaults": "Aplica valores predeterminados a los adaptadores de red y reemplaza la configuración personalizada sin guardarla.",
-    "repair.network-configuration-reset": "Restablece Winsock y TCP/IP; esto puede interrumpir o cambiar la conectividad de red.",
+    "repair.network-configuration-reset": "Restablece Winsock y TCP/IP; el estado se puede consultar antes del cambio, aunque no incluye una operación propia para reponerlo.",
     "repair.ntp-fix": "Configura el servicio de hora de Windows para sincronizarse con pool.ntp.org.",
     "repair.package-log-summary": "Muestra un resumen de los paquetes instalados y de su fuente de instalación.",
     "repair.process-explorer-install-removal": "Instala o elimina Process Explorer; la operación inversa restaura su integración.",
@@ -319,19 +319,22 @@ def build() -> dict:
             name="Restablecimiento de configuración de red",
             desc="Restablece Winsock y la configuración TCP/IP mediante herramientas externas. "
                  "El motor no expresa estas operaciones de línea de comandos.",
-            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFFixesNetwork.ps1",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFFixesNetwork.ps1:2-3",
             ledger_ref="winutil:feature:WPFFixesNetwork",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
+            restore="RestorePoint",
+            reversibility="Reversible",
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 456 inventario sección 14: Network Reset. Efecto NO expresable "
-                "por el motor (2D): netsh winsock reset y netsh int ip reset "
-                "(archivo:línea winutil/functions/public/Invoke-WPFFixesNetwork.ps1:2-3). "
+                "Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta "
+                "`netsh winsock reset` y `netsh int ip reset`. El estado anterior es legible "
+                "con `netsh int ip show config`, `netsh winsock show catalog` y `netsh dump`; "
+                "son comandos de Windows y NO VERIFICADO en este entorno porque no hay Windows. "
+                "El pin no ofrece una operación propia para reponer el estado anterior. Se clasifica "
+                "Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 456 inventario sección 14.",

@@ -119,7 +119,7 @@ def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
     adr = (ROOT / "docs" / "adr" / "ADR-0003-reversibilidad-y-restauracion.md").read_text(
         encoding="utf-8")
     irreversibles = [c for c in capabilities() if c["reversibility"] == "Irreversible"]
-    assert len(irreversibles) == 17
+    assert len(irreversibles) == 16
     for cap in irreversibles:
         assert f"`{cap['id']}`" in adr, f"falta {cap['id']} en el anexo"
     assert "NO VERIFICADO" in adr
@@ -151,6 +151,16 @@ def test_reparaciones_seccion_14_coinciden_con_evidencia_y_adr() -> None:
     assert "Backup.ps1:115-147,150-203" in service_restore["provenance"]
     assert "backup-services.ps1:4-5" in service_restore["provenance"]
     assert "Invoke-ServicesPhase.ps1:21-23" in service_restore["provenance"]
+
+    network_reset = caps["repair.network-configuration-reset"]
+    assert (network_reset["reversibility"], network_reset["restore"],
+            network_reset["risk"], network_reset["confirmation"]) == (
+        "Reversible", "RestorePoint", "High", "SummaryAndRestorePoint")
+    for command in ("netsh winsock reset", "netsh int ip reset",
+                    "netsh int ip show config", "netsh winsock show catalog", "netsh dump"):
+        assert command in network_reset["technicalNote"]
+    assert "NO VERIFICADO en este entorno porque no hay Windows" in network_reset["technicalNote"]
+    assert "no ofrece una operación propia para reponer" in network_reset["technicalNote"]
 
 
 def test_procedencia_de_telemetria_y_process_explorer_cita_lineas_del_pin() -> None:

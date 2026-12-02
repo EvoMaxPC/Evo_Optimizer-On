@@ -289,13 +289,13 @@
       {
          "id": "repair.network-configuration-reset",
          "name": "Restablecimiento de configuración de red",
-         "description": "Restablece Winsock y TCP/IP; esto puede interrumpir o cambiar la conectividad de red.",
+         "description": "Restablece Winsock y TCP/IP; el estado se puede consultar antes del cambio, aunque no incluye una operación propia para reponerlo.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
@@ -310,8 +310,8 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNetwork.ps1. ledger_refs: winutil:feature:WPFFixesNetwork. Línea 456 inventario sección 14.",
-         "technicalNote": "Línea 456 inventario sección 14: Network Reset. Efecto NO expresable por el motor (2D): netsh winsock reset y netsh int ip reset (archivo:línea winutil/functions/public/Invoke-WPFFixesNetwork.ps1:2-3). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNetwork.ps1:2-3. ledger_refs: winutil:feature:WPFFixesNetwork. Línea 456 inventario sección 14.",
+         "technicalNote": "Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta `netsh winsock reset` y `netsh int ip reset`. El estado anterior es legible con `netsh int ip show config`, `netsh winsock show catalog` y `netsh dump`; son comandos de Windows y NO VERIFICADO en este entorno porque no hay Windows. El pin no ofrece una operación propia para reponer el estado anterior. Se clasifica Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {

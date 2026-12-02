@@ -319,7 +319,7 @@ def test_las_listas_de_ids_de_los_xunit_incluyen_las_dos_capacidades_nuevas() ->
 
 # ------------------------------------------------------------------- cifras
 def test_las_cifras_del_ledger_son_las_medidas() -> None:
-    """129 capacidades, 355 acciones; §9 19/47 y §10 30/60. Ninguna cifra del
+    """144 capacidades, 355 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
     paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
     caps = all_capabilities()
     assert len(caps) == 144

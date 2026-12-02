@@ -441,6 +441,13 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
                  "(Invoke-AtlasWindowsNetworkDefault) pero es un script de restablecimiento de red, "
                  "no un toggle de servicios con el efecto que anuncia la linea. "
                  "El mapped_id que puso el paso 4e (regla R3 contra tests de Atlas) no es producto. (REQ-002)"),
+    # Sección 12, líneas sin evidencia en los pins WinUtil ni Atlas.
+    (12, "401"): ("medido en el paso 12 (2B): grep vacío para 'Windows Update "
+                  "Configuration' en los pins WinUtil y Atlas; sin candidato en los ledgers "
+                  "y no es requisito EVO."),
+    (12, "403"): ("medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' "
+                  "en los pins WinUtil y Atlas; sin candidato en los ledgers "
+                  "y no es requisito EVO."),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }
