@@ -119,7 +119,7 @@ def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
     adr = (ROOT / "docs" / "adr" / "ADR-0003-reversibilidad-y-restauracion.md").read_text(
         encoding="utf-8")
     irreversibles = [c for c in capabilities() if c["reversibility"] == "Irreversible"]
-    assert len(irreversibles) == 18
+    assert len(irreversibles) == 17
     for cap in irreversibles:
         assert f"`{cap['id']}`" in adr, f"falta {cap['id']} en el anexo"
     assert "NO VERIFICADO" in adr
@@ -143,6 +143,12 @@ def test_reparaciones_seccion_14_coinciden_con_evidencia_y_adr() -> None:
     assert ntp_repair["reversibility"] == ntp_servers["reversibility"] == "Reversible"
     assert ntp_repair["restore"] == "RestorePoint"
     assert ntp_servers["restore"] == "SessionUndo"
+
+    service_restore = caps["repair.service-state-restoration"]
+    assert (service_restore["reversibility"], service_restore["restore"],
+            service_restore["risk"], service_restore["confirmation"]) == (
+        "Reversible", "RestorePoint", "High", "SummaryAndRestorePoint")
+    assert "Backup.ps1:115-147,150-203" in service_restore["provenance"]
 
 
 def test_procedencia_de_telemetria_y_process_explorer_cita_lineas_del_pin() -> None:
