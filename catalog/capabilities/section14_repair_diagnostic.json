@@ -31,7 +31,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
-         "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y Remove-AtlasTelemetryPackageToggle solicitan instalar o retirar el paquete CBS Atlas NoTelemetry, con reinicio ofrecido por el toggle (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1 y TelemetryComponents.ps1). No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; Add-AtlasTelemetryPackageToggle instala y Remove-AtlasTelemetryPackageToggle retira el paquete CBS de telemetría (package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36; package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28). No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -87,7 +87,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:34 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. ledger_refs: winutil:feature:WPFPanelDISM. Líneas 453 y 472 inventario sección 14.",
-         "technicalNote": "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth en WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). En 472, el flujo continúa con SFC, que se asigna a repair.sfc-scan. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows Components. DISM /Online /Cleanup-Image /RestoreHealth se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). En 472, el flujo continúa con SFC, que se asigna a repair.sfc-scan. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -126,8 +126,8 @@
          "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
@@ -143,7 +143,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
-         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. El lanzador invoca Remove-Edge.ps1 con -InstallWebView y, si Edge falta, con -InstallEdge; la ruta instala/actualiza paquetes y no invoca -UninstallEdge (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Test-EdgeState.cmd:82-84 invoca Remove-Edge.ps1 con -InstallWebView y -InstallEdge (o solo -InstallWebView). Remove-Edge.ps1 también implementa -UninstallEdge, que ejecuta la eliminación de Edge (Remove-Edge.ps1:55,915-925), mientras -InstallEdge instala Edge (Remove-Edge.ps1:979-981). La operación inversa está explícita en el script; se conserva Risk High y Confirmation SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -395,7 +395,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. Línea 475 inventario sección 14.",
-         "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): ProcessExplorer-Package.ps1 instala o elimina Process Explorer (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1). Install-AtlasProcessExplorerPackage escribe IFEO, acceso directo y Pcw; Uninstall-AtlasProcessExplorerPackage más Restore-AtlasProcessExplorerIntegration los deshacen. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): Install-AtlasProcessExplorerPackage instala el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-665); Restore-AtlasProcessExplorerIntegration repone la integración (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:668-699) y Uninstall-AtlasProcessExplorerPackage retira el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:737-743). Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -535,7 +535,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:29 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. ledger_refs: winutil:feature:WPFPanelDISM. Líneas 454 y 472 inventario sección 14.",
-         "technicalNote": "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): sfc /scannow en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. sfc /scannow se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -646,8 +646,8 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilWinget.ps1:20-28. ledger_refs: winutil:feature:WPFFixesWinget. Línea 457 inventario sección 14.",
-         "technicalNote": "Línea 457 inventario sección 14: Winget Reinstall. El pin fuerza la reparación e instalación para todos los usuarios con Repair-WinGetPackageManager -AllUsers; el flujo no declara una operación inversa ni guarda el estado de la instalación que reemplaza (archivo:línea winutil/functions/private/Install-WinUtilWinget.ps1:20-28). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesWinget.ps1:12 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilWinget.ps1:26-28. ledger_refs: winutil:feature:WPFFixesWinget. Línea 457 inventario sección 14.",
+         "technicalNote": "Línea 457 inventario sección 14: Winget Reinstall. WPFFixesWinget llama a Install-WinUtilWinget -Force (Invoke-WPFFixesWinget.ps1:12), que instala el proveedor y el módulo y ejecuta Repair-WinGetPackageManager -AllUsers (Install-WinUtilWinget.ps1:26-28). El estado anterior se puede consultar pero el pin solo instala la versión vigente; no existe operación que reponga la anterior. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {

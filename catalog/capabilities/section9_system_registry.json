@@ -181,7 +181,7 @@
       {
          "id": "system.hibernation.hide",
          "name": "Ocultar la opción Hibernar del menú de energía",
-         "description": "Pone ShowHibernateOption=0 en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings: la entrada «Hibernar» deja de aparecer en el menú de energía. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Set-HibernationPowerState (General/Hibernation.psd1:15 y :25), que ejecuta `powercfg /h off` y `powercfg /h on` (Hibernation.ps1): apaga o enciende la HIBERNACION de verdad, no solo la entrada del menu. Es un cambio que PERSISTE (hiberfil.sys desaparece o vuelve) y el motor no tiene accion de energia, asi que no se declara. Ocultar la opcion del menu y desactivar la hibernacion son dos efectos distintos: por eso State=Specified.",
+         "description": "Pone ShowHibernateOption=0 en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings: la entrada «Hibernar» deja de aparecer en el menú de energía. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Set-AtlasHibernationPowerState (General/Hibernation.psd1:15 y :25), que ejecuta `powercfg /h off` y `powercfg /h on` (Hibernation.ps1): apaga o enciende la HIBERNACION de verdad, no solo la entrada del menu. Es un cambio que PERSISTE (hiberfil.sys desaparece o vuelve) y el motor no tiene accion de energia, asi que no se declara. Ocultar la opcion del menu y desactivar la hibernacion son dos efectos distintos: por eso State=Specified.",
          "sectionId": 9,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -219,7 +219,7 @@
       {
          "id": "system.keyboard-shortcuts.disable",
          "name": "Desactivar los atajos de cambio de idioma del teclado",
-         "description": "Pone Hotkey='3', 'Language Hotkey'='3' y 'Layout Hotkey'='3' en HKCU\\Keyboard Layout\\Toggle. Desactiva Alt+Shift y Ctrl+Shift para cambiar de idioma o de distribución; Win+Space y el resto de métodos de entrada siguen funcionando. la implementación de referencia requiere cerrar sesión para que el cambio se note; el motor no puede forzarlo.",
+         "description": "Pone Hotkey='3', 'Language Hotkey'='3' y 'Layout Hotkey'='3' en HKCU\\Keyboard Layout\\Toggle. Desactiva Alt+Shift y Ctrl+Shift para cambiar de idioma o de distribución; Win+Space y el resto de métodos de entrada siguen funcionando. Atlas requiere cerrar sesión para que el cambio se note; el motor no puede forzarlo.",
          "sectionId": 9,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -280,7 +280,7 @@
       {
          "id": "system.location.consent-deny",
          "name": "Denegar el acceso a la ubicación",
-         "description": "Pone Value='Deny' en el ConsentStore de ubicación (HKLM) y ShowGlobalPrompts=0 en el mismo ConsentStore del usuario, y APAGA los dos servicios de ubicación: lfsvc y MapsBroker pasan a Desactivado y se detienen (paso 11). Quita el permiso global de ubicación: las aplicaciones dejan de poder pedirla. Deshacer: valores previos y, para cada servicio, tipo de inicio y estado de ejecución anteriores. Por que mejora la seguridad: MEJORA la privacidad: sin el consentimiento global ninguna aplicacion puede pedir la ubicacion, y los dos servicios que la sirven quedan desactivados y detenidos. No reduce ninguna proteccion de seguridad: quita una capacidad del sistema, no una defensa. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Disable-Location (General/Location.psd1:6) y ese script, ADEMAS de los dos servicios ya declarados, escribe la politica de Buscar mi dispositivo: AllowFindMyDevice=0 y LocationSyncEnabled=0 bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\FindMyDevice (módulo Privacy/Domain/Location.ps1:8, :116-119) y oculta las paginas privacy-location y findmydevice (:122-123). Son valores que PERSISTEN y no se declaran: la politica de Find My Device no es 'denegar la ubicacion' y ocultar paginas de Configuracion es otro efecto. Por eso State=Specified.",
+         "description": "Pone Value='Deny' en el ConsentStore de ubicación (HKLM) y ShowGlobalPrompts=0 en el mismo ConsentStore del usuario, y APAGA los dos servicios de ubicación: lfsvc y MapsBroker pasan a Desactivado y se detienen (paso 11). Quita el permiso global de ubicación: las aplicaciones dejan de poder pedirla. Deshacer: valores previos y, para cada servicio, tipo de inicio y estado de ejecución anteriores. Por que mejora la seguridad: MEJORA la privacidad: sin el consentimiento global ninguna aplicacion puede pedir la ubicacion, y los dos servicios que la sirven quedan desactivados y detenidos. No reduce ninguna proteccion de seguridad: quita una capacidad del sistema, no una defensa. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Disable-AtlasLocation (General/Location.psd1:6) y ese script, ADEMAS de los dos servicios ya declarados, escribe la politica de Buscar mi dispositivo: AllowFindMyDevice=0 y LocationSyncEnabled=0 bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\FindMyDevice (Atlas.Privacy/Domain/Location.ps1:8, :116-119) y oculta las paginas privacy-location y findmydevice (:122-123). Son valores que PERSISTEN y no se declaran: la politica de Find My Device no es 'denegar la ubicacion' y ocultar paginas de Configuracion es otro efecto. Por eso State=Specified.",
          "sectionId": 9,
          "risk": "Low",
          "securityImpact": "Improves",
@@ -399,7 +399,7 @@
       {
          "id": "system.mitigations.disable",
          "name": "Desactivar las mitigaciones del kernel",
-         "description": "Escribe FeatureSettingsOverride=3, FeatureSettingsOverrideMask=3, DisableExceptionChainValidation=1 y ProtectionMode=0 bajo HKLM\\SYSTEM: desactiva mitigaciones del kernel (SEHOP, validación del árbol de excepciones) para ganar rendimiento. REDUCE de forma real la protección frente a exploits y exige reinicio; por eso el riesgo es High y la confirmación pide resumen y punto de restauración. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Disable-Mitigations (Security/Mitigations.psd1:21), que hace tres cosas que no son valores de registro y no se declaran: `Set-ProcessMitigation -System -Disable CFG` sobre la proteccion de flujo de control del sistema y `-Enable CFG` sobre valorant, valorant-win64-shipping, vgtray y vgc (Mitigations.ps1:48-53), y `bcdedit /set nx OptIn`, que cambia el arranque (Mitigations.ps1:54-56). Las dos ultimas escriben el binario MitigationOptions/MitigationAuditOptions con un relleno 0x22 (Mitigations.ps1:57), que si esta declarado si el pin lo escribiera en el .psd1, pero aqui lo escribe el script, con un tamano que depende de lo que haya. Por eso State=Specified.",
+         "description": "Escribe FeatureSettingsOverride=3, FeatureSettingsOverrideMask=3, DisableExceptionChainValidation=1 y ProtectionMode=0 bajo HKLM\\SYSTEM: desactiva mitigaciones del kernel (SEHOP, validación del árbol de excepciones) para ganar rendimiento. REDUCE de forma real la protección frente a exploits y exige reinicio; por eso el riesgo es High y la confirmación pide resumen y punto de restauración. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Disable-AtlasMitigations (Security/Mitigations.psd1:21), que hace tres cosas que no son valores de registro y no se declaran: `Set-ProcessMitigation -System -Disable CFG` sobre la proteccion de flujo de control del sistema y `-Enable CFG` sobre valorant, valorant-win64-shipping, vgtray y vgc (Mitigations.ps1:48-53), y `bcdedit /set nx OptIn`, que cambia el arranque (Mitigations.ps1:54-56). Las dos ultimas escriben el binario MitigationOptions/MitigationAuditOptions con un relleno 0x22 (Mitigations.ps1:57), que si esta declarado si el pin lo escribiera en el .psd1, pero aqui lo escribe el script, con un tamano que depende de lo que haya. Por eso State=Specified.",
          "sectionId": 9,
          "risk": "High",
          "securityImpact": "Reduces",
@@ -567,7 +567,7 @@
       {
          "id": "system.oem-information.identify",
          "name": "Escribir la información OEM del sistema",
-         "description": "Escribe Manufacturer, SupportURL y SupportPhone en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\OEMInformation, los tres valores que Windows muestra en Información del sistema. Los literales son los del pin (atribución de la implementación de referencia), no una identidad inventada para EVO. FUERA DE ESTA CAPACIDAD (R1): ejecuta `config-oem-information.ps1` (config-oem-information.psd1, bloque `Script`) que rellena valores dinámicos (versión/modelo de la implementación de referencia) no expresados como acción",
+         "description": "Escribe Manufacturer, SupportURL y SupportPhone en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\OEMInformation, los tres valores que Windows muestra en Información del sistema. Los literales son los del pin (atribución de Atlas), no una identidad inventada para EVO. FUERA DE ESTA CAPACIDAD (R1): ejecuta `config-oem-information.ps1` (config-oem-information.psd1, bloque `Script`) que rellena valores dinámicos (versión/modelo de Atlas) no expresados como acción",
          "sectionId": 9,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -735,7 +735,7 @@
       },
       {
          "id": "system.services.manual-profile",
-         "name": "Pasar a manual o desactivar los servicios del perfil de la implementación alternativa",
+         "name": "Pasar a manual o desactivar los servicios del perfil de WinUtil",
          "description": "Ajusta el tipo de inicio de cinco servicios: CscService (Desactivado), DiagTrack (Desactivado), MapsBroker (Manual), StorSvc (Manual) y SharedAccess (Manual). Desactivar DiagTrack reduce la telemetría; desactivar CscService quita el cliente de archivos sin conexión y SharedAccess en Manual puede impedir compartir la conexión a Internet. Se puede deshacer porque el motor guarda el tipo de inicio previo. Por que mejora la seguridad: MEJORA la privacidad y la superficie de ataque: desactivar DiagTrack corta la telemetria de diagnostico y deja tres servicios que no se pueden arrancar por si solos (CscService y SharedAccess en Desactivado). El coste se declara en la descripcion: se pierde el cliente de archivos sin conexion y puede romperse el uso compartido de conexion.",
          "sectionId": 9,
          "risk": "Low",
@@ -803,8 +803,8 @@
       },
       {
          "id": "system.settings-page-visibility.hide",
-         "name": "Ocultar las páginas de Configuración que la implementación de referencia considera rotas",
-         "description": "Escribe SettingsPageVisibility='hide:recovery;maps;maps-downloadmaps;privacy;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;family-group;deviceusage;home' en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer. Muchas de esas páginas son las que usan los ajustes de privacidad: ocultarlas también las hace más difíciles de encontrar. El valor del pin es una lista COMPLETA: sobrescribe la que el usuario tuviera, no la amplía (a diferencia de la ayuda incremental de la implementación de referencia, que edita una página por vez). Se puede deshacer porque el motor guarda el valor previo.",
+         "name": "Ocultar las páginas de Configuración que Atlas considera rotas",
+         "description": "Escribe SettingsPageVisibility='hide:recovery;maps;maps-downloadmaps;privacy;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;family-group;deviceusage;home' en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer. Muchas de esas páginas son las que usan los ajustes de privacidad: ocultarlas también las hace más difíciles de encontrar. El valor del pin es una lista COMPLETA: sobrescribe la que el usuario tuviera, no la amplía (a diferencia de la ayuda incremental de Atlas, que edita una página por vez). Se puede deshacer porque el motor guarda el valor previo.",
          "sectionId": 9,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -1017,7 +1017,7 @@
       {
          "id": "system.tray.battery-percentage",
          "name": "Mostrar el porcentaje de bateria en la bandeja del sistema",
-         "description": "Pone IsBatteryPercentageEnabled=1 en HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced (DWord), como el tweak WPFToggleBatteryPercentage de la implementación alternativa. Muestra el porcentaje numerico de bateria junto al icono de bateria en la bandeja del sistema. Reversible.",
+         "description": "Pone IsBatteryPercentageEnabled=1 en HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced (DWord), como el tweak WPFToggleBatteryPercentage de WinUtil. Muestra el porcentaje numerico de bateria junto al icono de bateria en la bandeja del sistema. Reversible.",
          "sectionId": 9,
          "risk": "Safe",
          "securityImpact": "Neutral",

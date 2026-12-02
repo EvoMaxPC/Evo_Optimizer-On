@@ -947,10 +947,6 @@ def build() -> dict:
         if gap:
             b10.apply_r1(capability, {"r1_gap": gap})
 
-    for capability in capabilities:
-        capability["name"] = b10._neutralize_branding(capability["name"])
-        capability["description"] = b10._neutralize_branding(capability["description"])
-
     return {
         "metadata": {
             "version": "1.0.0",

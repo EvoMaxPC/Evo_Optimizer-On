@@ -48,7 +48,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -182,25 +181,6 @@ def _registry_delete_key_action(order: int, description: str, hive: str,
         "hive": hive,
         "keyPath": key_path,
     }
-
-
-def _neutralize_branding(text: str) -> str:
-    replacements = {
-        "atlasos": "la distribución",
-        "atlas-os": "la distribución",
-        "atlas": "la implementación de referencia",
-        "winutil": "la implementación alternativa",
-        "chris titus": "la fuente original",
-    }
-    text = re.sub(r"\bAtlas\.([A-Z])", r"módulo \1", text, flags=re.IGNORECASE)
-    text = re.sub(
-        r"\b(?:atlas-?os|atlas|winutil|chris titus)\b",
-        lambda match: replacements[match.group(0).casefold()],
-        text,
-        flags=re.IGNORECASE,
-    )
-    text = re.sub(r"atlas|winutil", "", text, flags=re.IGNORECASE)
-    return re.sub(r"--+", "-", text)
 
 
 def build() -> dict:
@@ -874,10 +854,8 @@ def build() -> dict:
     c = _specified(
         id_="updates.windows-preparation",
         name="Preparación de actualizaciones de Windows",
-        desc="Comprueba e instala actualizaciones de Windows y de las "
-             "aplicaciones de Microsoft Store antes de aplicar cambios de Atlas. "
-             "Puede preparar el paso a una versión más reciente de Windows y "
-             "solicitar un reinicio cuando sea necesario.",
+        desc="Comprueba e instala actualizaciones de Windows y de las aplicaciones de Microsoft Store antes de aplicar otros cambios. "
+             "Puede preparar el paso a una versión más reciente de Windows y solicitar un reinicio cuando sea necesario.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Preparation/"
                 f"Update-Windows.ps1",
         ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
@@ -901,9 +879,6 @@ def build() -> dict:
     # =====================================================================
     # Ordenar y ensamblar documento
     # =====================================================================
-    for capability in capabilities:
-        capability["name"] = _neutralize_branding(capability["name"])
-        capability["description"] = _neutralize_branding(capability["description"])
     capabilities.sort(key=lambda c: c["id"])
     return {
         "metadata": {
