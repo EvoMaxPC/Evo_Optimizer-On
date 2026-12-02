@@ -70,7 +70,7 @@ repair.sfc-scan	14	Specified	winutil	functions/public/Invoke-WPFSystemRepair.ps1
 repair.system-health-check	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1	0	0	0		0	no	OK
 repair.tweak-state-detection	14	Specified	winutil	functions/private/Get-WinUtilTweaksStateReport.ps1.	0	0	0		0	no	OK
 repair.windows-installer-errors	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1.	0	0	0		0	no	OK
-repair.winget-reinstall	14	Specified	winutil	functions/private/Install-WinUtilWinget.ps1:20-28.	0	0	0		0	no	OK
+repair.winget-reinstall	14	Specified	winutil	functions/public/Invoke-WPFFixesWinget.ps1:12	0	0	0		0	no	OK
 repair.winget-trust-verification	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1.	0	0	0		0	no	OK
 cleanup.temp.user	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.temp.system	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
