@@ -42,17 +42,17 @@ updates.msrt-telemetry.disable	12	Implemented	atlas	package/Executables/AtlasMod
 updates.no-auto-reboot	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:8,11.	0	2	0		0	no	OK
 updates.pause-updates	12	Implemented	atlas	package/Executables/AtlasModules/Toggles/catalog.json	0	3	0		0	no	OK
 updates.system-restore-point.create	12	Specified	winutil	config/tweaks.json:914	0	0	0		0	no	OK
-updates.windows-preparation	12	Specified	atlas	package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1.	0	0	0		0	no	OK
+updates.windows-preparation	12	Specified	atlas	package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:3-10,16-17,21-28.	0	0	0		0	no	OK
 updates.windows-transition	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1.	0	3	0		0	no	OK
 updates.windows-update.mode	12	Implemented	winutil	config/tweaks.json	0	11	0		0	no	OK
 updates.windows-update.mode-tasks-and-files	12	Specified	atlas	package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1.	0	0	0		0	no	OK
 updates.windows-update.reset	12	Implemented	winutil	config/feature.json	0	14	0		0	no	OK
 updates.windows-update.reset-tasks-and-files	12	Specified	winutil	config/feature.json	0	0	0		0	no	OK
-privacy.telemetry.no-telemetry-package	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1	0	0	4	command,machine-action	0	no	OK
+privacy.telemetry.no-telemetry-package	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36	0	0	4	command,machine-action	0	no	OK
 repair.disk-check	14	Specified	winutil	functions/public/Invoke-WPFSystemRepair.ps1:19.	0	0	0		0	no	OK
 repair.dism-restore-health	14	Specified	winutil	functions/public/Invoke-WPFSystemRepair.ps1:34	0	0	0		0	no	OK
 repair.dns-benchmark	14	Specified	winutil	functions/private/Get-WinUtilDNSBenchmark.ps1.	0	0	0		0	no	OK
-repair.edge-state-detection	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd.	0	0	0		0	no	OK
+repair.edge-state-detection	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84	0	0	0		0	no	OK
 repair.environment-report	14	Specified	winutil	functions/private/Get-WinUtilEnvironmentReport.ps1	0	0	0		0	no	OK
 repair.explorer-restart	14	Specified	winutil	functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38.	0	0	0		0	no	OK
 repair.installed-appx-detection	14	Specified	winutil	functions/private/Get-WinUtilInstalledAPPX.ps1.	0	0	0		0	no	OK
@@ -61,7 +61,7 @@ repair.network-adapter-defaults	14	Specified	atlas	package/Executables/AtlasModu
 repair.network-configuration-reset	14	Specified	winutil	functions/public/Invoke-WPFFixesNetwork.ps1.	0	0	0		0	no	OK
 repair.ntp-fix	14	Specified	winutil	functions/public/Invoke-WPFFixesNTPPool.ps1:12.	0	0	0		0	no	OK
 repair.package-log-summary	14	Specified	winutil	functions/private/Get-WinUtilPackageLogSummary.ps1.	0	0	0		0	no	OK
-repair.process-explorer-install-removal	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1.	0	0	0		0	no	OK
+repair.process-explorer-install-removal	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-699,737-743.	0	0	0		0	no	OK
 repair.recent-logs	14	Specified	winutil	functions/private/Get-WinUtilRecentLogs.ps1.	0	0	0		0	no	OK
 repair.safe-mode	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1	0	0	0		0	no	OK
 repair.service-state-backup	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23.	0	0	0		0	no	OK
