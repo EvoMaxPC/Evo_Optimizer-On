@@ -323,6 +323,7 @@ X7 contiene los listados y las salidas exactas de jobs. Para el push dotnet-ci: 
 ### DESVIACIONES
 - La invocación directa F1 `pytest ...` sin `PYTHONPATH=.` no importó el paquete `tools` durante colección. Repetida con `PYTHONPATH=.` produjo 599 aprobadas. Los reportes de CI en `ci-report` muestran también pytest 599 aprobadas.
 - `git fetch --unshallow -q` imprimió que `--unshallow` no aplica porque el clon ya es completo (`git rev-parse --is-shallow-repository` dio `false`). El clon y `fetch_upstream.py` finalizaron correctamente.
+- La versión de `gh run list` instalada no admite el flag `--status`; el listado de releases success se obtuvo filtrando `conclusion == "success"` con `jq`.
 - Los comandos `netsh` citados en la nota de reset de red no se ejecutaron aquí: entorno sin Windows; su estado es `NO VERIFICADO`.
 
 ### SUPUESTOS
