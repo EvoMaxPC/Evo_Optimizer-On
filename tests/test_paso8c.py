@@ -149,6 +149,8 @@ def test_reparaciones_seccion_14_coinciden_con_evidencia_y_adr() -> None:
             service_restore["risk"], service_restore["confirmation"]) == (
         "Reversible", "RestorePoint", "High", "SummaryAndRestorePoint")
     assert "Backup.ps1:115-147,150-203" in service_restore["provenance"]
+    assert "backup-services.ps1:4-5" in service_restore["provenance"]
+    assert "Invoke-ServicesPhase.ps1:21-23" in service_restore["provenance"]
 
 
 def test_procedencia_de_telemetria_y_process_explorer_cita_lineas_del_pin() -> None:
