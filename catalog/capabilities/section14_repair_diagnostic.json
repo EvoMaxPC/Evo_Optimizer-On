@@ -485,13 +485,13 @@
       {
          "id": "repair.service-state-restoration",
          "name": "Restauración del estado de servicios",
-         "description": "Restaura los servicios de Windows a sus valores predeterminados sin conservar la configuración anterior.",
+         "description": "Restaura los valores predeterminados de los servicios de Atlas y permite aplicar copias de configuración de Windows o Atlas.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
@@ -506,8 +506,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112. ledger_refs: atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1. Línea 479 inventario sección 14.",
-         "technicalNote": "Línea 479 inventario sección 14: Service State Restoration. Invoke-AtlasResetServices envía la operación ResetServices al broker TrustedInstaller para restablecer los servicios a sus valores predeterminados (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112-114 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Restore-AtlasServiceDefaults.ps1:72-84 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Services/Domain/Backup.ps1:115-147,150-203. ledger_refs: atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1. Línea 479 inventario sección 14.",
+         "technicalNote": "Línea 479 inventario sección 14: Invoke-AtlasResetServices envía ResetServices al broker (Invoke-AtlasResetServices.ps1:112-114). Restore-AtlasServiceDefaults acepta WindowsBackup o AtlasBackup y llama Restore-AtlasServicesBackup sobre la copia seleccionada (Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services puede leer y exportar los DWORD Start de los servicios a una copia .reg (Backup.ps1:18-60,150-203), y restaurarlos desde esa copia (Backup.ps1:115-147); se puede capturar y reponer la configuración Start medida antes del reset. Se clasifica Reversible; por el Risk High se conserva RestorePoint y SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
