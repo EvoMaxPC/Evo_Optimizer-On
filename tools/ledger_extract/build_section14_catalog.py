@@ -119,7 +119,7 @@ PLAIN_DESCRIPTIONS = {
     "repair.recent-logs": "Reúne los registros recientes de la sesión para que puedan revisarse.",
     "repair.safe-mode": "Activa o desactiva el inicio de Windows en modo seguro.",
     "repair.service-state-backup": "Guarda en un archivo el estado actual de los servicios de Windows.",
-    "repair.service-state-restoration": "Restaura los servicios de Windows a sus valores predeterminados sin conservar la configuración anterior.",
+    "repair.service-state-restoration": "Restaura los valores predeterminados de los servicios de Atlas y permite aplicar copias de configuración de Windows o Atlas.",
     "repair.sfc-scan": "Examina y repara archivos protegidos de Windows con SFC; no conserva el estado anterior para restaurarlo.",
     "repair.system-health-check": "Genera un informe sobre la instalación y detecta diferencias respecto del estado documentado.",
     "repair.tweak-state-detection": "Muestra el estado detectado de los ajustes del sistema.",
@@ -553,26 +553,31 @@ def build() -> dict:
         dict(
             id_="repair.service-state-restoration",
             name="Restauración del estado de servicios",
-            desc="Restaura el estado de los servicios de Windows a sus valores "
-                 "predeterminados. Es una operación de restauración masiva de "
-                 "estado que no se expresa como operación del sistema.",
-            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Entry/Invoke-AtlasResetServices.ps1:112",
+            desc="Restaura los valores predeterminados de los servicios de Atlas o aplica una copia fija de Windows o Atlas.",
+            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Entry/"
+                    f"Invoke-AtlasResetServices.ps1:112-114 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Entry/"
+                    f"Restore-AtlasServiceDefaults.ps1:72-84 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/"
+                    f"Atlas.Services/Domain/Backup.ps1:115-147,150-203",
             ledger_ref="atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
+            restore="RestorePoint",
+            reversibility="Reversible",
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 479 inventario sección 14: Service State Restoration. "
-                "Invoke-AtlasResetServices envía la operación ResetServices al broker "
-                "TrustedInstaller para restablecer los servicios a sus valores predeterminados "
-                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Entry/Invoke-AtlasResetServices.ps1:112). Requiere acción de comando del "
-                "motor (ADR-0005, pendiente)."
+                "Línea 479 inventario sección 14: Invoke-AtlasResetServices envía ResetServices "
+                "al broker (Invoke-AtlasResetServices.ps1:112-114). Restore-AtlasServiceDefaults "
+                "acepta WindowsBackup o AtlasBackup y llama Restore-AtlasServicesBackup sobre la "
+                "copia seleccionada (Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services puede "
+                "leer y exportar los DWORD Start de los servicios a una copia .reg (Backup.ps1:18-60,"
+                "150-203), y restaurarlos desde esa copia (Backup.ps1:115-147); se puede capturar "
+                "y reponer la configuración Start medida antes del reset. Se clasifica Reversible; "
+                "por el Risk High se conserva RestorePoint y SummaryAndRestorePoint. Requiere acción "
+                "de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 479 inventario sección 14.",
         ),
