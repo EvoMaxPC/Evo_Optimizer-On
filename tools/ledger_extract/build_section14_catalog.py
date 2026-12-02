@@ -102,7 +102,7 @@ def _specified(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
 
 
 PLAIN_DESCRIPTIONS = {
-    "privacy.telemetry.no-telemetry-package": "Añade o elimina el paquete Atlas NoTelemetry, que retira componentes de telemetría de Windows.",
+    "privacy.telemetry.no-telemetry-package": "Añade o elimina un paquete que retira componentes de telemetría de Windows.",
     "repair.disk-check": "Analiza el disco en busca de errores sin modificar archivos ni realizar reparaciones.",
     "repair.dism-restore-health": "Repara la imagen de Windows con DISM. No conserva el estado anterior para restaurarlo automáticamente.",
     "repair.dns-benchmark": "Compara la velocidad de varios proveedores DNS sin cambiar la configuración de red.",
@@ -140,7 +140,7 @@ def build() -> dict:
             name="Comprobación en línea del disco",
             desc="Examina el disco en línea con CHKDSK sin declarar una reparación de archivos. "
                  "Es una consulta de diagnóstico que no modifica estado persistente.",
-            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:14",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:19",
             ledger_ref="winutil:feature:WPFPanelDISM",
             risk="Safe",
             security_impact="Neutral",
@@ -152,7 +152,7 @@ def build() -> dict:
             technical_note=(
                 "Línea 452 inventario sección 14: System Corruption Scan incluye el paso "
                 "chkdsk /scan /perf (archivo:línea "
-                "winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-15). La fila también "
+                "winutil/functions/public/Invoke-WPFSystemRepair.ps1:19). La fila también "
                 "mapea por separado los otros pasos del flujo a repair.sfc-scan y "
                 "repair.dism-restore-health."
             ),
@@ -259,7 +259,7 @@ def build() -> dict:
             desc="Finaliza y vuelve a iniciar el proceso del Explorador de "
                  "archivos. Es una operación de gestión de procesos que no "
                  "modifica el estado persistente del sistema.",
-            pin_ref=f"{WINUTIL_PIN}:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37",
+            pin_ref=f"{WINUTIL_PIN}:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38",
             ledger_ref="winutil:feature:WPFToggleHideSettingsHome",
             risk="Low",
             security_impact="Neutral",
@@ -272,7 +272,7 @@ def build() -> dict:
                 "Línea 470 inventario sección 14: Fix Explorer Runtime Error. "
                 "Efecto NO expresable por el motor (2D): taskkill explorer.exe y "
                 "Start-Process explorer.exe (archivo:línea "
-                "winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37). "
+                "winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38). "
                 "No cambia estado persistente; el Explorador se reinicia solo. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
@@ -356,9 +356,10 @@ def build() -> dict:
                 "Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, "
                 "que aplica valores de red Atlas a las claves de clase de adaptadores "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Toggles/"
-                "Troubleshooting/DefaultAtlasNetwork.ps1 y "
+                "Troubleshooting/DefaultAtlasNetwork.ps1:18 y "
                 "atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/"
-                "Domain/Defaults.ps1:279). No se equipara con los comandos netsh de Network Reset. "
+                "Domain/Defaults.ps1:163-186). La función escribe valores de red Atlas en "
+                "las claves de clase de adaptadores. No se equipara con los comandos netsh de Network Reset. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 468 inventario sección 14.",
@@ -477,7 +478,9 @@ def build() -> dict:
                 "expresable por el motor (2D): Set-AtlasSafeModeBoot configura "
                 "el arranque en modo seguro a través de bcdedit (archivo:línea "
                 "atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/"
-                "SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125). El mismo toggle declara "
+                "SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125; la operación "
+                "atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6 "
+                "confirma que usa bcdedit). El mismo toggle declara "
                 "el estado Exit como operación inversa explícita. Requiere acción de comando "
                 "del motor (ADR-0005, pendiente)."
             ),
@@ -487,8 +490,8 @@ def build() -> dict:
         # Toggle Atlas Add/Remove para el paquete CBS Atlas NoTelemetry
         dict(
             id_="privacy.telemetry.no-telemetry-package",
-            name="Paquete Atlas NoTelemetry",
-            desc="Añade o elimina el paquete Atlas NoTelemetry que retira componentes de telemetría de Windows. "
+            name="Paquete de eliminación de telemetría",
+            desc="Añade o elimina un paquete que retira componentes de telemetría de Windows. "
                  "Es una operación de gestión de paquetes que el motor no expresa.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                     f"Troubleshooting/TelemetryComponents.psd1 + "
@@ -548,7 +551,7 @@ def build() -> dict:
             provenance_extra="Línea 478 inventario sección 14.",
         ),
         # ---- repair.service-state-restoration (línea 479)
-        # Invoke-AtlasResetServices.ps1:35 (atlas)
+        # Invoke-AtlasResetServices.ps1:112, Restore-AtlasServiceDefaults.ps1:80 (atlas)
         dict(
             id_="repair.service-state-restoration",
             name="Restauración del estado de servicios",
@@ -556,7 +559,7 @@ def build() -> dict:
                  "predeterminados. Es una operación de restauración masiva de "
                  "estado que no se expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Entry/Invoke-AtlasResetServices.ps1:35",
+                    f"Entry/Invoke-AtlasResetServices.ps1:112",
             ledger_ref="atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1",
             risk="High",
             security_impact="Neutral",
@@ -570,7 +573,9 @@ def build() -> dict:
                 "Efecto NO expresable por el motor (2D): Invoke-AtlasResetServices "
                 "restaura los servicios a sus valores predeterminados "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/"
-                "Entry/Invoke-AtlasResetServices.ps1:35). "
+                "Entry/Invoke-AtlasResetServices.ps1:112 y "
+                "atlas/package/Executables/AtlasModules/Scripts/Entry/"
+                "Restore-AtlasServiceDefaults.ps1:80). "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 479 inventario sección 14.",
@@ -790,7 +795,7 @@ def build() -> dict:
                 "Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; "
                 "actualiza/instala paquetes de forma persistente y no guarda el estado que tenía antes "
                 "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/"
-                "Test-EdgeState.cmd:77-81 y Remove-Edge.ps1:979-983). La ruta no invoca "
+                "Test-EdgeState.cmd:82-84 y Remove-Edge.ps1:979-983). La ruta no invoca "
                 "-UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 476 inventario sección 14.",

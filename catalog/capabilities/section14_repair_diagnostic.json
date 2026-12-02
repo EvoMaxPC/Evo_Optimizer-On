@@ -8,8 +8,8 @@
    "capabilities": [
       {
          "id": "privacy.telemetry.no-telemetry-package",
-         "name": "Paquete Atlas NoTelemetry",
-         "description": "Añade o elimina el paquete Atlas NoTelemetry, que retira componentes de telemetría de Windows.",
+         "name": "Paquete de eliminación de telemetría",
+         "description": "Añade o elimina un paquete que retira componentes de telemetría de Windows.",
          "sectionId": 14,
          "risk": "Medium",
          "securityImpact": "Neutral",
@@ -58,8 +58,8 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:14. ledger_refs: winutil:feature:WPFPanelDISM. Línea 452 inventario sección 14.",
-         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan incluye el paso chkdsk /scan /perf (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:14-15). La fila también mapea por separado los otros pasos del flujo a repair.sfc-scan y repair.dism-restore-health.",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:19. ledger_refs: winutil:feature:WPFPanelDISM. Línea 452 inventario sección 14.",
+         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan incluye el paso chkdsk /scan /perf (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:19). La fila también mapea por separado los otros pasos del flujo a repair.sfc-scan y repair.dism-restore-health.",
          "actions": []
       },
       {
@@ -143,7 +143,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
-         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. El lanzador ejecuta Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; actualiza/instala paquetes de forma persistente y no guarda el estado que tenía antes (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:77-81 y Remove-Edge.ps1:979-983). La ruta no invoca -UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. El lanzador ejecuta Remove-Edge.ps1 con -InstallWebView y, si Edge falta, -InstallEdge; actualiza/instala paquetes de forma persistente y no guarda el estado que tenía antes (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84 y Remove-Edge.ps1:979-983). La ruta no invoca -UninstallEdge. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -198,8 +198,8 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37. ledger_refs: winutil:feature:WPFToggleHideSettingsHome. Línea 470 inventario sección 14.",
-         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill explorer.exe y Start-Process explorer.exe (archivo:línea winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37). No cambia estado persistente; el Explorador se reinicia solo. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38. ledger_refs: winutil:feature:WPFToggleHideSettingsHome. Línea 470 inventario sección 14.",
+         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill explorer.exe y Start-Process explorer.exe (archivo:línea winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38). No cambia estado persistente; el Explorador se reinicia solo. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -283,7 +283,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
-         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. En el estado Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, que aplica valores de red Atlas a las claves de clase de adaptadores (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1 y atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:279). No se equipara con los comandos netsh de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. En el estado Enable, Set-AtlasNetworkDefaultState llama Set-AtlasNetworkDefaults -Mode Atlas, que aplica valores de red Atlas a las claves de clase de adaptadores (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:18 y atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:163-186). La función escribe valores de red Atlas en las claves de clase de adaptadores. No se equipara con los comandos netsh de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -451,7 +451,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/catalog/toggles.md:1125. ledger_refs: atlas:toggle:SafeMode | atlas:effect:Set-AtlasSafeModeBoot. Línea 473 inventario sección 14.",
-         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. Efecto NO expresable por el motor (2D): Set-AtlasSafeModeBoot configura el arranque en modo seguro a través de bcdedit (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125). El mismo toggle declara el estado Exit como operación inversa explícita. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. Efecto NO expresable por el motor (2D): Set-AtlasSafeModeBoot configura el arranque en modo seguro a través de bcdedit (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 y atlas/docs/catalog/toggles.md:1125; la operación atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6 confirma que usa bcdedit). El mismo toggle declara el estado Exit como operación inversa explícita. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -506,8 +506,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:35. ledger_refs: atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1. Línea 479 inventario sección 14.",
-         "technicalNote": "Línea 479 inventario sección 14: Service State Restoration. Efecto NO expresable por el motor (2D): Invoke-AtlasResetServices restaura los servicios a sus valores predeterminados (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:35). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112. ledger_refs: atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1. Línea 479 inventario sección 14.",
+         "technicalNote": "Línea 479 inventario sección 14: Service State Restoration. Efecto NO expresable por el motor (2D): Invoke-AtlasResetServices restaura los servicios a sus valores predeterminados (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112 y atlas/package/Executables/AtlasModules/Scripts/Entry/Restore-AtlasServiceDefaults.ps1:80). Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
