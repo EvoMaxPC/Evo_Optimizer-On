@@ -148,7 +148,7 @@ Evo.Windows.Tests: total=14 passed=14 failed=0
 ===== runs/46973267822-dotnet-windows-11-arm/test-summary.txt =====
 total=336 passed=336 failed=0
 ```
-La misma salida de proyectos y total de pruebas aparece para el run pull_request `46973267822`; ese evento reporta SHA merge `6b79d3be38a76549528942d38d501802a3f5f925`.
+La misma salida de proyectos y total de pruebas aparece para el run pull_request `46973267822`; la API del run lista `head_sha=38696e9cc0db91cc621659df2de0030fe1abd9bf`; los metadatos de `ci-report` de ese run identifican el SHA de merge `6b79d3be38a76549528942d38d501802a3f5f925`.
 ## 2. Cadena de commits
 La salida íntegra de la cadena y de los archivos tocados está reproducida en el anexo X1. La secuencia muestra un commit independiente por corrección documental/evidencia, además de los commits de catálogo y cierre. Resumen por SHA:
 - `a2e7ff5c4aa8d804fa4571c4f97c65ee4631c609` — Ajustó descripciones orientadas a usuario y generadores de secciones 9, 10, 12 y 14; documentó reversibilidad, Winget y Edge.
@@ -176,34 +176,34 @@ Por archivo: `docs/reports/etapa9.md` fue creado/modificado por `3ee3b69ad249ff6
 | Línea | Texto | Decisión / estado | Capacidad | Archivo:línea del pin |
 |---:|---|---|---|---|
 | 451 | WinUtil | Informative-Header | — | — |
-| 452 | System Corruption Scan. | Mapped | repair.disk-check; repair.sfc-scan; repair.dism-restore-health | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:19.; winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:29 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21.; winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:34 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. |
-| 453 | DISM Repair. | Mapped | repair.dism-restore-health | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:34 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. |
-| 454 | SFC Repair. | Mapped | repair.sfc-scan | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:29 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. |
-| 455 | Windows Update Reset. | Mapped | updates.windows-update.reset | winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json (WPFFixesUpdate, función Invoke-WPFFixesUpdate). |
-| 456 | Network Reset. | Mapped | repair.network-configuration-reset | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNetwork.ps1:2-3. |
-| 457 | Winget Reinstall. | Mapped | repair.winget-reinstall | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesWinget.ps1:12 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilWinget.ps1:26-28. |
-| 458 | NTP Fix. | Mapped | repair.ntp-fix | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNTPPool.ps1:12. |
-| 459 | Environment Report. | Mapped | repair.environment-report | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilEnvironmentReport.ps1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFExportEnvironmentReport.ps1. |
-| 460 | Export Environment Report. | Mapped | repair.environment-report | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilEnvironmentReport.ps1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFExportEnvironmentReport.ps1. |
-| 461 | Installed APPX Detection. | Mapped | repair.installed-appx-detection | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilInstalledAPPX.ps1. |
-| 462 | Tweak State Detection. | Mapped | repair.tweak-state-detection | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilTweaksStateReport.ps1. |
-| 463 | DNS Benchmark. | Mapped | repair.dns-benchmark | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilDNSBenchmark.ps1. |
-| 464 | Package Log Summary. | Mapped | repair.package-log-summary | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilPackageLogSummary.ps1. |
-| 465 | Recent Logs. | Mapped | repair.recent-logs | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilRecentLogs.ps1. |
+| 452 | System Corruption Scan. | Mapped | repair.disk-check; repair.sfc-scan; repair.dism-restore-health | winutil/functions/public/Invoke-WPFSystemRepair.ps1:19.; winutil/functions/public/Invoke-WPFSystemRepair.ps1:29; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21.; winutil/functions/public/Invoke-WPFSystemRepair.ps1:34; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. |
+| 453 | DISM Repair. | Mapped | repair.dism-restore-health | winutil/functions/public/Invoke-WPFSystemRepair.ps1:34; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. |
+| 454 | SFC Repair. | Mapped | repair.sfc-scan | winutil/functions/public/Invoke-WPFSystemRepair.ps1:29; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. |
+| 455 | Windows Update Reset. | Mapped | updates.windows-update.reset | winutil/config/feature.json:146-152; winutil/functions/public/Invoke-WPFFixesUpdate.ps1:1 |
+| 456 | Network Reset. | Mapped | repair.network-configuration-reset | winutil/functions/public/Invoke-WPFFixesNetwork.ps1:2-3. |
+| 457 | Winget Reinstall. | Mapped | repair.winget-reinstall | winutil/functions/public/Invoke-WPFFixesWinget.ps1:12; winutil/functions/private/Install-WinUtilWinget.ps1:26-28. |
+| 458 | NTP Fix. | Mapped | repair.ntp-fix | winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:12. |
+| 459 | Environment Report. | Mapped | repair.environment-report | winutil/functions/private/Get-WinUtilEnvironmentReport.ps1:1 |
+| 460 | Export Environment Report. | Mapped | repair.environment-report | winutil/functions/public/Invoke-WPFExportEnvironmentReport.ps1:56 |
+| 461 | Installed APPX Detection. | Mapped | repair.installed-appx-detection | winutil/functions/private/Get-WinUtilInstalledAPPX.ps1:1 |
+| 462 | Tweak State Detection. | Mapped | repair.tweak-state-detection | winutil/functions/private/Get-WinUtilTweaksStateReport.ps1:1 |
+| 463 | DNS Benchmark. | Mapped | repair.dns-benchmark | winutil/functions/private/Get-WinUtilDNSBenchmark.ps1:1 |
+| 464 | Package Log Summary. | Mapped | repair.package-log-summary | winutil/functions/private/Get-WinUtilPackageLogSummary.ps1:1 |
+| 465 | Recent Logs. | Mapped | repair.recent-logs | winutil/functions/private/Get-WinUtilRecentLogs.ps1:1 |
 | 466 | AtlasOS | Informative-Header | — | — |
-| 467 | Atlas Health Check. | Mapped | repair.system-health-check | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/AtlasHealth.ps1. |
-| 468 | Default Atlas Network. | Mapped | repair.network-adapter-defaults | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:1-18. |
-| 469 | Fix Errors 2502 and 2503. | Mapped | repair.windows-installer-errors | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1. |
-| 470 | Fix Explorer Runtime Error. | Mapped | repair.explorer-restart | winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38. |
-| 471 | Fix Microsoft Store Issues. | Mapped | repair.microsoft-store-reset | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601. |
-| 472 | Repair Windows Components. | Mapped | repair.dism-restore-health; repair.sfc-scan | winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:34 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14.; winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:29 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. |
-| 473 | Safe Mode. | Mapped | repair.safe-mode | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/catalog/toggles.md:1125. |
-| 474 | Telemetry Components. | Mapped | privacy.telemetry.no-telemetry-package | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28. |
-| 475 | Process Explorer Installation and Removal. | Mapped | repair.process-explorer-install-removal | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-699,737-743. |
-| 476 | Edge State Detection. | Mapped | repair.edge-state-detection | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/Remove-Edge.ps1:55-57,915-925,979-983. |
-| 477 | Winget Trust Verification. | Mapped | repair.winget-trust-verification | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1. |
-| 478 | Service State Backup. | Mapped | repair.service-state-backup | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23. |
-| 479 | Service State Restoration. | Mapped | repair.service-state-restoration | atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112-114 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Restore-AtlasServiceDefaults.ps1:72-84 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Services/Domain/Backup.ps1:115-147,150-203 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/scripts/backup-services.ps1:4-5 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:21-23. |
+| 467 | Atlas Health Check. | Mapped | repair.system-health-check | atlas/package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1:33,155-163; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/AtlasHealth.ps1:4-7 |
+| 468 | Default Atlas Network. | Mapped | repair.network-adapter-defaults | atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:1-18. |
+| 469 | Fix Errors 2502 and 2503. | Mapped | repair.windows-installer-errors | atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1:63-84 |
+| 470 | Fix Explorer Runtime Error. | Mapped | repair.explorer-restart | winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38. |
+| 471 | Fix Microsoft Store Issues. | Mapped | repair.microsoft-store-reset | atlas/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601. |
+| 472 | Repair Windows Components. | Mapped | repair.dism-restore-health; repair.sfc-scan | winutil/functions/public/Invoke-WPFSystemRepair.ps1:34; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14.; winutil/functions/public/Invoke-WPFSystemRepair.ps1:29; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. |
+| 473 | Safe Mode. | Mapped | repair.safe-mode | atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1; atlas/docs/catalog/toggles.md:1125. |
+| 474 | Telemetry Components. | Mapped | privacy.telemetry.no-telemetry-package | atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36; atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28. |
+| 475 | Process Explorer Installation and Removal. | Mapped | repair.process-explorer-install-removal | atlas/package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-699,737-743. |
+| 476 | Edge State Detection. | Mapped | repair.edge-state-detection | atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84; atlas/package/Executables/AtlasModules/Scripts/Operations/Remove-Edge.ps1:55-57,915-925,979-983. |
+| 477 | Winget Trust Verification. | Mapped | repair.winget-trust-verification | atlas/package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1:20 |
+| 478 | Service State Backup. | Mapped | repair.service-state-backup | atlas/package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23. |
+| 479 | Service State Restoration. | Mapped | repair.service-state-restoration | atlas/package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112-114; atlas/package/Executables/AtlasModules/Scripts/Entry/Restore-AtlasServiceDefaults.ps1:72-84; atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Services/Domain/Backup.ps1:115-147,150-203; atlas/package/Executables/AtlasModules/Scripts/Tweaks/scripts/backup-services.ps1:4-5; atlas/package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:21-23. |
 ## 4. Capacidades de sección 14 y fundamento
 | ID | Risk | Confirmation | Reversibility | Restore | State | Motivo y referencia de pin |
 |---|---|---|---|---|---|
@@ -316,8 +316,8 @@ La comparación de referencia es el diff X6. Los números actuales se verifican 
 | 46972930461 | ledger-verify | push | ledger-verify (ubuntu-latest); paso 12g (reconciliacion verificable de 12c) | 38696e9cc0db91cc621659df2de0030fe1abd9bf | success |
 | 46972930303 | dotnet-ci | push | dotnet (windows-11-arm); dotnet (windows-2025) | 38696e9cc0db91cc621659df2de0030fe1abd9bf | success |
 | 46972930449 | release-exe | push | Publish exe win-x64 | 38696e9cc0db91cc621659df2de0030fe1abd9bf | success |
-| 46973267822 | dotnet-ci | pull_request | dotnet (windows-11-arm); dotnet (windows-2025) | 6b79d3be38a76549528942d38d501802a3f5f925 | success |
-X7 contiene los listados y las salidas exactas de jobs. Para el push dotnet-ci: cada runner registró 336/336 pruebas aprobadas; ledger-verify reportó 599 pruebas Python aprobadas. El evento PR corresponde a SHA de merge; el SHA de HEAD de la rama se conserva separado en la fila del push.
+| 46973267822 | dotnet-ci | pull_request | dotnet (windows-11-arm); dotnet (windows-2025) | 38696e9cc0db91cc621659df2de0030fe1abd9bf | success |
+X7 contiene los listados y las salidas exactas de jobs. Para el push dotnet-ci: cada runner registró 336/336 pruebas aprobadas; ledger-verify reportó 599 pruebas Python aprobadas. Para el run PR, la API lista `head_sha=38696e9cc0db91cc621659df2de0030fe1abd9bf`; el `meta.json` del reporte CI registra además el SHA de merge `6b79d3be38a76549528942d38d501802a3f5f925`.
 ## 10. DESVIACIONES Y SUPUESTOS
 
 ### DESVIACIONES
