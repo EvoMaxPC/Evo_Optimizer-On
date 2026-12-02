@@ -30,7 +30,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
          "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; las funciones Add-AtlasTelemetryPackageToggle y Remove-AtlasTelemetryPackageToggle solicitan instalar o retirar el paquete CBS Atlas NoTelemetry, con reinicio ofrecido por el toggle (archivo:línea atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1 y TelemetryComponents.ps1). No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
          "actions": []
       },
@@ -86,7 +86,7 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:164 (WPFPanelDISM → Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Líneas 453 y 472 inventario sección 14.",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:34 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. ledger_refs: winutil:feature:WPFPanelDISM. Líneas 453 y 472 inventario sección 14.",
          "technicalNote": "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): DISM /Online /Cleanup-Image /RestoreHealth en WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). En 472, el flujo continúa con SFC, que se asigna a repair.sfc-scan. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
@@ -266,8 +266,8 @@
          "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
@@ -282,8 +282,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
-         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. El estado Enable despacha la operación de aplicar valores predeterminados. La operación escribe '0' en las propiedades de ahorro de energía gestionadas de las claves de clase de adaptadores mediante SetValue; no guarda los valores anteriores para reponerlos (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:163-186). No se equipara con los comandos netsh de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:1-18. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
+         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. El toggle selecciona el modo Atlas o el modo Windows; Set-AtlasNetworkDefaults acepta ambos modos y el modo Windows restablece pilas y dispositivos a valores predeterminados, por lo que es el inverso explícito del modo Atlas (DefaultAtlasNetwork.ps1:1-18; Defaults.ps1:279-307). El modo Atlas escribe '0' en las propiedades de ahorro de energía gestionadas (Defaults.ps1:106-115,163-186). La operación de reversión declarada es volver al modo Windows; no se modifica la clasificación de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -322,8 +322,8 @@
          "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
@@ -339,7 +339,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNTPPool.ps1:12. ledger_refs: winutil:feature:WPFFixesNTPPool. Línea 458 inventario sección 14.",
-         "technicalNote": "Línea 458 inventario sección 14: NTP Fix. El pin documenta que reemplaza time.windows.com por pool.ntp.org mediante manualpeerlist:\"pool.ntp.org,0x8\" y syncfromflags:MANUAL, y después resincroniza w32time. El flujo no declara una operación que restaure el servidor NTP anterior ni registra su valor para reponerlo (archivo:línea winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:7-15). Diferente de system.time.ntp-servers (sección 9), que escribe NtpServer y Type en el registro. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 458 inventario sección 14: NTP Fix. El pin reemplaza time.windows.com por pool.ntp.org mediante manualpeerlist:\"pool.ntp.org,0x8\" y syncfromflags:MANUAL, y después resincroniza w32time (Invoke-WPFFixesNTPPool.ps1:7-15). El servidor actual se puede consultar antes del cambio y capturar para reponerlo; conforme a ADR-0003 se clasifica Reversible con RestorePoint y Confirmation sin cambios. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -534,7 +534,7 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:170 (WPFPanelDISM → Invoke-WPFSystemRepair). ledger_refs: winutil:feature:WPFPanelDISM. Líneas 454 y 472 inventario sección 14.",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:29 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. ledger_refs: winutil:feature:WPFPanelDISM. Líneas 454 y 472 inventario sección 14.",
          "technicalNote": "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. Efecto NO expresable por el motor (2D): sfc /scannow en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
@@ -602,8 +602,8 @@
          "risk": "High",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "None",
-         "reversibility": "Irreversible",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
          "state": "Specified",
          "variants": [
@@ -619,7 +619,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1. ledger_refs: atlas:effect:.../Modules/Atlas.Security/Domain/Permissions.ps1. Línea 469 inventario sección 14.",
-         "technicalNote": "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. El pin obtiene el DACL actual en memoria, elimina sus reglas y escribe el conjunto predeterminado; no exporta el DACL original ni declara una operación que lo reponga (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1:63-84). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. Permissions.ps1:65 obtiene el ACL con Get-Acl antes de cambiarlo; el estado anterior es capturable y permite reponer la DACL protegida después de escribir el conjunto predeterminado (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1:63-84). Se declara Reversible conforme a ADR-0003, con RestorePoint para Risk High. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
       {
@@ -646,7 +646,7 @@
             26100,
             26200
          ],
-         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:173 (WPFFixesWinget → Invoke-WPFFixesWinget). ledger_refs: winutil:feature:WPFFixesWinget. Línea 457 inventario sección 14.",
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilWinget.ps1:20-28. ledger_refs: winutil:feature:WPFFixesWinget. Línea 457 inventario sección 14.",
          "technicalNote": "Línea 457 inventario sección 14: Winget Reinstall. El pin fuerza la reparación e instalación para todos los usuarios con Repair-WinGetPackageManager -AllUsers; el flujo no declara una operación inversa ni guarda el estado de la instalación que reemplaza (archivo:línea winutil/functions/private/Install-WinUtilWinget.ps1:20-28). Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },

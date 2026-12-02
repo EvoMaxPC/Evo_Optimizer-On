@@ -119,7 +119,7 @@ def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
     adr = (ROOT / "docs" / "adr" / "ADR-0003-reversibilidad-y-restauracion.md").read_text(
         encoding="utf-8")
     irreversibles = [c for c in capabilities() if c["reversibility"] == "Irreversible"]
-    assert len(irreversibles) == 22
+    assert len(irreversibles) == 19
     for cap in irreversibles:
         assert f"`{cap['id']}`" in adr, f"falta {cap['id']} en el anexo"
     assert "NO VERIFICADO" in adr

@@ -32,9 +32,24 @@ def test_ntp_fix_esta_en_catalogo_seccion14_con_clasificacion_correcta() -> None
     caps = _caps(CATALOG14)
     assert "repair.ntp-fix" in caps, "repair.ntp-fix debe existir en seccion 14"
     c = caps["repair.ntp-fix"]
-    assert c["reversibility"] == "Irreversible", c["id"]
+    assert c["reversibility"] == "Reversible", c["id"]
+    assert c["restore"] == "RestorePoint", c["id"]
     assert c["risk"] == "High", c["id"]
     assert c["confirmation"] == "SummaryAndRestorePoint", c["id"]
+
+
+def test_reversibilidad_de_red_acl_y_ntp_respeta_estado_capturable() -> None:
+    caps = _caps(CATALOG14)
+    for capability_id in (
+        "repair.network-adapter-defaults",
+        "repair.windows-installer-errors",
+        "repair.ntp-fix",
+    ):
+        capability = caps[capability_id]
+        assert capability["reversibility"] == "Reversible", capability_id
+        assert capability["restore"] == "RestorePoint", capability_id
+        assert capability["risk"] == "High", capability_id
+        assert capability["confirmation"] == "SummaryAndRestorePoint", capability_id
 
 
 def test_windows_update_reset_esta_en_catalogo_seccion12() -> None:

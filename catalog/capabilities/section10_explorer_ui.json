@@ -509,7 +509,7 @@
       {
          "id": "explorer.recent-items.disable",
          "name": "Quitar los elementos recientes del Explorador y del menú Inicio",
-         "description": "Escribe nueve valores de directiva y de usuario para que no se guarden ni se muestren los documentos y programas usados recientemente (Start_TrackDocs, Start_TrackProgs, NoRecentDocsHistory, ClearRecentDocsOnExit y compañía). El pin añade una acción de máquina para la página de Configuración que no es de registro y aquí no se declara. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Set-AtlasRecentItemsSettingsPage (Interface/RecentItems.psd1:18), que OCULTA la pagina privacy-general de Configuracion escribiendo la directiva SettingsPageVisibility (Atlas.Shell/Domain/SettingsPages.ps1:66-96; RecentItems.ps1:12-20), y UserAction Show-AtlasRecentItemsMessage (:19), que solo muestra un aviso. La directiva es un cambio que PERSISTE y el motor no la declara aqui: ocultar una pagina de Configuracion no es 'quitar los elementos recientes' y ademas comparte clave con system.settings-page-visibility.hide, que escribiria un valor distinto sobre la MISMA SettingsPageVisibility. Por que mejora la seguridad: MEJORA la privacidad: sin historial de documentos y programas recientes, quien use el equipo despues no ve que ficheros y aplicaciones se abrieron. No reduce ninguna proteccion de seguridad; el efecto es sobre el rastro de uso local, y por eso el impacto es `Improves` y no `Neutral`.",
+         "description": "Escribe nueve valores de directiva y de usuario para que no se guarden ni se muestren los documentos y programas usados recientemente (Start_TrackDocs, Start_TrackProgs, NoRecentDocsHistory, ClearRecentDocsOnExit y compañía). El pin añade una acción de máquina para la página de Configuración que no es de registro y aquí no se declara. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Set-RecentItemsSettingsPage (Interface/RecentItems.psd1:18), que OCULTA la pagina privacy-general de Configuracion escribiendo la directiva SettingsPageVisibility (módulo Shell/Domain/SettingsPages.ps1:66-96; RecentItems.ps1:12-20), y UserAction Show-RecentItemsMessage (:19), que solo muestra un aviso. La directiva es un cambio que PERSISTE y el motor no la declara aqui: ocultar una pagina de Configuracion no es 'quitar los elementos recientes' y ademas comparte clave con system.settings-page-visibility.hide, que escribiria un valor distinto sobre la MISMA SettingsPageVisibility. Por que mejora la seguridad: MEJORA la privacidad: sin historial de documentos y programas recientes, quien use el equipo despues no ve que ficheros y aplicaciones se abrieron. No reduce ninguna proteccion de seguridad; el efecto es sobre el rastro de uso local, y por eso el impacto es `Improves` y no `Neutral`.",
          "sectionId": 10,
          "risk": "Low",
          "securityImpact": "Improves",
@@ -686,7 +686,7 @@
       {
          "id": "explorer.shortcut-icon.classic",
          "name": "Usar la flecha clásica en los accesos directos",
-         "description": "Escribe Shell Icons\u00029 con la flecha clásica de Atlas (ExpandString a un .ico del paquete). El estado «None» del pin usa la flecha en blanco y «Default» borra el valor.",
+         "description": "Escribe Shell Icons\u00029 con la flecha clásica de la implementación de referencia (ExpandString a un .ico del paquete). El estado «None» del pin usa la flecha en blanco y «Default» borra el valor.",
          "sectionId": 10,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -764,7 +764,7 @@
       {
          "id": "ui.context-menu.classic",
          "name": "Restaurar el menú contextual clásico de Windows 11",
-         "description": "Escribe la cadena vacía en el valor predeterminado de InprocServer32 del CLSID {86ca1aa0-34aa-4e8b-a509-50c905bae2a2}. El menú antiguo sólo se activa cuando ese valor existe y está vacío: con la clave desnuda Windows sigue mostrando el menú compacto. Es exclusivo de Windows 11: en Windows 10 ese CLSID no interviene y por eso no se declara 19045. FUERA DE ESTA CAPACIDAD (R1): en la variante WinUtil el pin hace dos cosas MAS que no se declaran: crea la clave de workaround HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1} con el valor WinUtilClassicContextMenu=1 como marca de propiedad y le anade InprocServer32 con la cadena vacia (functions/private/Set-WinUtilClassicContextMenu.ps1:6-8, 53-72). La accion declarada es la de Atlas (OldContextMenu.psd1:9-13), que escribe el MISMO efecto por la via del CLSID {86ca1aa0-...} y no crea el workaround. El motor ya sabe crear claves (registryCreateKey, paso 12) pero no se declara aqui porque el workaround es especifico de WinUtil y su marca de propiedad existe para que SU deshacer sepa que la creo el.",
+         "description": "Escribe la cadena vacía en el valor predeterminado de InprocServer32 del CLSID {86ca1aa0-34aa-4e8b-a509-50c905bae2a2}. El menú antiguo sólo se activa cuando ese valor existe y está vacío: con la clave desnuda Windows sigue mostrando el menú compacto. Es exclusivo de Windows 11: en Windows 10 ese CLSID no interviene y por eso no se declara 19045. FUERA DE ESTA CAPACIDAD (R1): en la variante la implementación alternativa el pin hace dos cosas MAS que no se declaran: crea la clave de workaround HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1} con el valor ClassicContextMenu=1 como marca de propiedad y le anade InprocServer32 con la cadena vacia (functions/private/Set-ClassicContextMenu.ps1:6-8, 53-72). La accion declarada es la de la implementación de referencia (OldContextMenu.psd1:9-13), que escribe el MISMO efecto por la via del CLSID {86ca1aa0-...} y no crea el workaround. El motor ya sabe crear claves (registryCreateKey, paso 12) pero no se declara aqui porque el workaround es especifico de la implementación alternativa y su marca de propiedad existe para que SU deshacer sepa que la creo el.",
          "sectionId": 10,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -842,7 +842,7 @@
       {
          "id": "ui.logon.acrylic-blur",
          "name": "Quitar el desenfoque acrílico de la pantalla de inicio de sesión",
-         "description": "Pone DisableAcrylicBackgroundOnLogon=0 en HKLM, que es el estado que mantiene el desenfoque acrílico del fondo de la pantalla de inicio de sesión. La casilla de WinUtil se llama 'Logon Screen Acrylic Blur' y su eje es el contrario: barra apagada = 0 = desenfoque activo.",
+         "description": "Pone DisableAcrylicBackgroundOnLogon=0 en HKLM, que es el estado que mantiene el desenfoque acrílico del fondo de la pantalla de inicio de sesión. La casilla de la implementación alternativa se llama 'Logon Screen Acrylic Blur' y su eje es el contrario: barra apagada = 0 = desenfoque activo.",
          "sectionId": 10,
          "risk": "Safe",
          "securityImpact": "Neutral",
@@ -1352,7 +1352,7 @@
       {
          "id": "ui.visual-effects.minimal",
          "name": "Reducir las animaciones de la interfaz",
-         "description": "Aplica el conjunto de efectos visuales de Atlas: menos animaciones en la barra de tareas, menús y vistas en miniatura, y Desenfoque/Peek apagados. Incluye UserPreferencesMask, un binario de 8 bytes que se escribe tal cual viene del pin (base64 en el catálogo). El pin pide cerrar sesión para que surta efecto completo; el motor no puede hacerlo por ti.",
+         "description": "Aplica el conjunto de efectos visuales de la implementación de referencia: menos animaciones en la barra de tareas, menús y vistas en miniatura, y Desenfoque/Peek apagados. Incluye UserPreferencesMask, un binario de 8 bytes que se escribe tal cual viene del pin (base64 en el catálogo). El pin pide cerrar sesión para que surta efecto completo; el motor no puede hacerlo por ti.",
          "sectionId": 10,
          "risk": "Low",
          "securityImpact": "Neutral",

@@ -764,6 +764,25 @@ def atlas_line(relative: str, name: str) -> int:
     return rel_line(path, name)
 
 
+def _neutralize_branding(text: str) -> str:
+    replacements = {
+        "atlasos": "la distribución",
+        "atlas-os": "la distribución",
+        "atlas": "la implementación de referencia",
+        "winutil": "la implementación alternativa",
+        "chris titus": "la fuente original",
+    }
+    text = re.sub(r"\bAtlas\.([A-Z])", r"módulo \1", text, flags=re.IGNORECASE)
+    text = re.sub(
+        r"\b(?:atlas-?os|atlas|winutil|chris titus)\b",
+        lambda match: replacements[match.group(0).casefold()],
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(r"atlas|winutil", "", text, flags=re.IGNORECASE)
+    return re.sub(r"--+", "-", text)
+
+
 def build() -> dict:
     capabilities = []
     for spec in WINUTIL_SPECS:
@@ -882,6 +901,9 @@ def build() -> dict:
         apply_r1(capabilities[-1], spec)
         apply_r2_r3(capabilities[-1], spec)
 
+    for capability in capabilities:
+        capability["name"] = _neutralize_branding(capability["name"])
+        capability["description"] = _neutralize_branding(capability["description"])
     capabilities.sort(key=lambda c: c["id"])
     return {
         "metadata": {

@@ -166,8 +166,8 @@ def build() -> dict:
             desc="Repara la imagen de Windows ejecutando una herramienta de "
                  "línea de comandos externa. Es una operación de reparación "
                  "del sistema que no se expresa como operación del sistema.",
-            pin_ref=f"{WINUTIL_PIN}:config/feature.json:164 "
-                    f"(WPFPanelDISM → Invoke-WPFSystemRepair)",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:34 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14",
             ledger_ref="winutil:feature:WPFPanelDISM",
             risk="High",
             security_impact="Neutral",
@@ -195,8 +195,8 @@ def build() -> dict:
                  "una herramienta de línea de comandos externa. Es una "
                  "operación de reparación del sistema que no se expresa como "
                  "operación del sistema.",
-            pin_ref=f"{WINUTIL_PIN}:config/feature.json:170 "
-                    f"(WPFPanelDISM → Invoke-WPFSystemRepair)",
+            pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:29 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21",
             ledger_ref="winutil:feature:WPFPanelDISM",
             risk="High",
             security_impact="Neutral",
@@ -337,28 +337,29 @@ def build() -> dict:
         dict(
             id_="repair.network-adapter-defaults",
             name="Configuración predeterminada de adaptadores de red",
-            desc="Aplica valores predeterminados de red a las clases de adaptadores. "
-                 "El motor no expresa esta operación de configuración. Los valores "
-                 "personalizados existentes no se respaldan antes de reemplazarlos.",
-            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/DefaultAtlasNetwork.ps1",
+            desc="Aplica valores predeterminados de red a las clases de adaptadores o las restablece al modo Windows.",
+            pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/"
+                    f"Atlas.Network/Domain/Defaults.ps1:106-115,163-186 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
+                    f"Troubleshooting/DefaultAtlasNetwork.ps1:1-18",
             ledger_ref="atlas:toggle:DefaultAtlasNetwork | "
                        "atlas:effect:Set-AtlasNetworkDefaultState",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
+            restore="RestorePoint",
+            reversibility="Reversible",
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 468 inventario sección 14: Default Atlas Network. El estado Enable "
-                "despacha la operación de aplicar valores predeterminados. La operación escribe "
-                "'0' en las propiedades de ahorro de energía gestionadas de las claves de clase "
-                "de adaptadores mediante SetValue; no guarda los valores anteriores para reponerlos "
-                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/"
-                "Domain/Defaults.ps1:163-186). No se equipara con los comandos netsh de Network Reset. "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Línea 468 inventario sección 14: Default Atlas Network. El toggle selecciona el modo Atlas "
+                "o el modo Windows; Set-AtlasNetworkDefaults acepta ambos modos y el modo Windows "
+                "restablece pilas y dispositivos a valores predeterminados, por lo que es el inverso "
+                "explícito del modo Atlas (DefaultAtlasNetwork.ps1:1-18; Defaults.ps1:279-307). El "
+                "modo Atlas escribe '0' en las propiedades de ahorro de energía gestionadas "
+                "(Defaults.ps1:106-115,163-186). La operación de reversión declarada es volver al modo "
+                "Windows; no se modifica la clasificación de Network Reset. Requiere acción de comando "
+                "del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 468 inventario sección 14.",
         ),
@@ -368,24 +369,23 @@ def build() -> dict:
             id_="repair.ntp-fix",
             name="Sincronización horaria con pool.ntp.org",
             desc="Configura el servicio de hora de Windows para usar pool.ntp.org. "
-                 "Es una operación de configuración del sistema que no se expresa "
-                 "como operación del sistema.",
+                 "El servidor NTP configurado antes del cambio se puede consultar y capturar "
+                 "para restaurarlo.",
             pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFFixesNTPPool.ps1:12",
             ledger_ref="winutil:feature:WPFFixesNTPPool",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
+            restore="RestorePoint",
+            reversibility="Reversible",
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 458 inventario sección 14: NTP Fix. El pin documenta que reemplaza "
-                "time.windows.com por pool.ntp.org mediante manualpeerlist:\"pool.ntp.org,0x8\" "
-                "y syncfromflags:MANUAL, y después resincroniza w32time. El flujo no declara una operación que restaure el "
-                "servidor NTP anterior ni registra su valor para reponerlo (archivo:línea "
-                "winutil/functions/public/Invoke-WPFFixesNTPPool.ps1:7-15). Diferente de "
-                "system.time.ntp-servers (sección 9), que escribe NtpServer y Type en el registro. "
+                "Línea 458 inventario sección 14: NTP Fix. El pin reemplaza time.windows.com por "
+                "pool.ntp.org mediante manualpeerlist:\"pool.ntp.org,0x8\" y syncfromflags:MANUAL, "
+                "y después resincroniza w32time (Invoke-WPFFixesNTPPool.ps1:7-15). El servidor "
+                "actual se puede consultar antes del cambio y capturar para reponerlo; conforme a "
+                "ADR-0003 se clasifica Reversible con RestorePoint y Confirmation sin cambios. "
                 "Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 458 inventario sección 14.",
@@ -488,9 +488,9 @@ def build() -> dict:
             desc="Añade o elimina un paquete que retira componentes de telemetría de Windows. "
                  "Es una operación de gestión de paquetes que el motor no expresa.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/TelemetryComponents.psd1 + "
+                    f"Troubleshooting/TelemetryComponents.ps1 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/TelemetryComponents.ps1",
+                    f"Troubleshooting/TelemetryComponents.psd1",
             ledger_ref="atlas:toggle:TelemetryComponents | "
                        "atlas:effect:Add-AtlasTelemetryPackageToggle | "
                        "atlas:effect:Remove-AtlasTelemetryPackageToggle",
@@ -614,16 +614,17 @@ def build() -> dict:
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
-            restore="None",
-            reversibility="Irreversible",
+            restore="RestorePoint",
+            reversibility="Reversible",
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. El pin obtiene el "
-                "DACL actual en memoria, elimina sus reglas y escribe el conjunto predeterminado; "
-                "no exporta el DACL original ni declara una operación que lo reponga (archivo:línea "
-                "atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/"
-                "Permissions.ps1:63-84). Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. Permissions.ps1:65 "
+                "obtiene el ACL con Get-Acl antes de cambiarlo; el estado anterior es capturable y "
+                "permite reponer la DACL protegida después de escribir el conjunto predeterminado "
+                "(archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/"
+                "Domain/Permissions.ps1:63-84). Se declara Reversible conforme a ADR-0003, con "
+                "RestorePoint para Risk High. Requiere acción de comando del motor (ADR-0005, pendiente)."
             ),
             provenance_extra="Línea 469 inventario sección 14.",
         ),
@@ -636,8 +637,7 @@ def build() -> dict:
                  "herramienta de línea de comandos externa. Es una operación "
                  "de gestión de paquetes que no se expresa como operación del "
                  "sistema.",
-            pin_ref=f"{WINUTIL_PIN}:config/feature.json:173 "
-                    f"(WPFFixesWinget → Invoke-WPFFixesWinget)",
+            pin_ref=f"{WINUTIL_PIN}:functions/private/Install-WinUtilWinget.ps1:20-28",
             ledger_ref="winutil:feature:WPFFixesWinget",
             risk="High",
             security_impact="Neutral",
