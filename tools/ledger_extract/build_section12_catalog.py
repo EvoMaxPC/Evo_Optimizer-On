@@ -857,7 +857,7 @@ def build() -> dict:
         desc="Comprueba e instala actualizaciones de Windows y de las aplicaciones de Microsoft Store antes de aplicar otros cambios. "
              "Puede preparar el paso a una versión más reciente de Windows y solicitar un reinicio cuando sea necesario.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Preparation/"
-                f"Update-Windows.ps1",
+                f"Update-Windows.ps1:3-10,16-17,21-28",
         ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
                    f"Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0",
         risk="Low",
@@ -868,9 +868,12 @@ def build() -> dict:
         confirmation="SimpleClick",
         variants=["Evo", "Atlas"],
         technical_note=(
-            "Línea 420 inventario sección 12: Update Windows Preparation. "
-            "Efecto NO expresable por el motor (2D): entrada de ejecución y mutex "
-            "vía preparation.rs:806."
+            "Línea 420 inventario sección 12: Update Windows Preparation. El pin describe que prepara "
+            "Windows y las aplicaciones de Store antes de cambios de Atlas y que puede mover Windows "
+            "a una versión nueva (Update-Windows.ps1:3-10); VerifyOnly solo comprueba actualizaciones "
+            "pendientes y no cambia nada (líneas 16-17). La versión destino y el commit de la feature "
+            "update son parámetros/decisiones explícitos (líneas 21-28). Efecto de orquestación no "
+            "expresable por el motor (preparation.rs:806)."
         ),
         provenance_extra="Línea 420 inventario sección 12.",
     )

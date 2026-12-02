@@ -106,7 +106,7 @@ PLAIN_DESCRIPTIONS = {
     "repair.disk-check": "Analiza el disco en busca de errores sin modificar archivos ni realizar reparaciones.",
     "repair.dism-restore-health": "Repara la imagen de Windows con DISM. No conserva el estado anterior para restaurarlo automáticamente.",
     "repair.dns-benchmark": "Compara la velocidad de varios proveedores DNS sin cambiar la configuración de red.",
-    "repair.edge-state-detection": "Comprueba si Edge está instalado y, según el resultado, instala o actualiza WebView2 o Edge.",
+    "repair.edge-state-detection": "Comprueba si Edge está instalado; instala WebView2 y, si falta Edge, también lo instala. Remove-Edge.ps1 ofrece -UninstallEdge como operación inversa de la instalación de Edge; no registra ni repone versiones anteriores.",
     "repair.environment-report": "Recopila y exporta información sobre el entorno del sistema.",
     "repair.explorer-restart": "Cierra y vuelve a abrir el Explorador de archivos; no cambia la configuración guardada.",
     "repair.installed-appx-detection": "Muestra las aplicaciones AppX instaladas para todos los usuarios.",
@@ -433,7 +433,7 @@ def build() -> dict:
                  "gestión de paquetes que no se expresa como operación del "
                  "sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Operations/ProcessExplorer-Package.ps1",
+                    f"Operations/ProcessExplorer-Package.ps1:659-699,737-743",
             ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
                        "Operations/ProcessExplorer-Package.ps1",
             risk="Low",
@@ -493,9 +493,9 @@ def build() -> dict:
             desc="Añade o elimina un paquete que retira componentes de telemetría de Windows. "
                  "Es una operación de gestión de paquetes que el motor no expresa.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/TelemetryComponents.ps1 + "
+                    f"Troubleshooting/TelemetryComponents.ps1:25-36 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
-                    f"Troubleshooting/TelemetryComponents.psd1",
+                    f"Troubleshooting/TelemetryComponents.psd1:19-28",
             ledger_ref="atlas:toggle:TelemetryComponents | "
                        "atlas:effect:Add-AtlasTelemetryPackageToggle | "
                        "atlas:effect:Remove-AtlasTelemetryPackageToggle",
@@ -633,7 +633,7 @@ def build() -> dict:
             provenance_extra="Línea 469 inventario sección 14.",
         ),
         # ---- repair.winget-reinstall (línea 457)
-        # choco install winget en Invoke-WPFFixesWinget.ps1 (winutil)
+        # WPFFixesWinget fuerza Install-WinUtilWinget y ejecuta la reparación del gestor (winutil)
         dict(
             id_="repair.winget-reinstall",
             name="Reinstalación de Winget",
@@ -776,10 +776,13 @@ def build() -> dict:
         dict(
             id_="repair.edge-state-detection",
             name="Estado e instalación de Edge y WebView2",
-            desc="Detecta Edge y, según el estado, instala o actualiza WebView2 y puede instalar Edge. "
-                 "El lanzador modifica paquetes y no conserva su estado anterior.",
+            desc="Comprueba si Edge está instalado; instala WebView2 y, si falta Edge, también lo instala. "
+                 "Remove-Edge.ps1 ofrece -UninstallEdge como operación inversa de la instalación de Edge; "
+                 "no registra ni repone versiones anteriores.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
-                    f"Entry/Test-EdgeState.cmd",
+                    f"Entry/Test-EdgeState.cmd:82-84 + "
+                    f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
+                    f"Operations/Remove-Edge.ps1:55-57,915-925,979-983",
             ledger_ref="atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd",
             risk="High",
             security_impact="Neutral",

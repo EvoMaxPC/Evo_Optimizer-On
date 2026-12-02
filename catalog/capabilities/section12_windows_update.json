@@ -587,8 +587,8 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0. Línea 420 inventario sección 12.",
-         "technicalNote": "Línea 420 inventario sección 12: Update Windows Preparation. Efecto NO expresable por el motor (2D): entrada de ejecución y mutex vía preparation.rs:806.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:3-10,16-17,21-28. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0. Línea 420 inventario sección 12.",
+         "technicalNote": "Línea 420 inventario sección 12: Update Windows Preparation. El pin describe que prepara Windows y las aplicaciones de Store antes de cambios de Atlas y que puede mover Windows a una versión nueva (Update-Windows.ps1:3-10); VerifyOnly solo comprueba actualizaciones pendientes y no cambia nada (líneas 16-17). La versión destino y el commit de la feature update son parámetros/decisiones explícitos (líneas 21-28). Efecto de orquestación no expresable por el motor (preparation.rs:806).",
          "actions": []
       },
       {

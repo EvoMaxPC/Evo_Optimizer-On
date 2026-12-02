@@ -30,7 +30,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
          "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; Add-AtlasTelemetryPackageToggle instala y Remove-AtlasTelemetryPackageToggle retira el paquete CBS de telemetría (package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36; package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28). No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
          "actions": []
       },
@@ -121,7 +121,7 @@
       {
          "id": "repair.edge-state-detection",
          "name": "Estado e instalación de Edge y WebView2",
-         "description": "Comprueba si Edge está instalado y, según el resultado, instala o actualiza WebView2 o Edge.",
+         "description": "Comprueba si Edge está instalado; instala WebView2 y, si falta Edge, también lo instala. Remove-Edge.ps1 ofrece -UninstallEdge como operación inversa de la instalación de Edge; no registra ni repone versiones anteriores.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -142,7 +142,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/Remove-Edge.ps1:55-57,915-925,979-983. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
          "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Test-EdgeState.cmd:82-84 invoca Remove-Edge.ps1 con -InstallWebView y -InstallEdge (o solo -InstallWebView). Remove-Edge.ps1 también implementa -UninstallEdge, que ejecuta la eliminación de Edge (Remove-Edge.ps1:55,915-925), mientras -InstallEdge instala Edge (Remove-Edge.ps1:979-981). La operación inversa está explícita en el script; se conserva Risk High y Confirmation SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },
@@ -394,7 +394,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. Línea 475 inventario sección 14.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-699,737-743. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. Línea 475 inventario sección 14.",
          "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): Install-AtlasProcessExplorerPackage instala el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-665); Restore-AtlasProcessExplorerIntegration repone la integración (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:668-699) y Uninstall-AtlasProcessExplorerPackage retira el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:737-743). Requiere acción de comando del motor (ADR-0005, pendiente).",
          "actions": []
       },

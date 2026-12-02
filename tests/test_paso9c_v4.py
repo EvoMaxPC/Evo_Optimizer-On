@@ -196,6 +196,16 @@ def test_linea_136_windows_update_services_sigue_mapeada_a_mode() -> None:
     assert row[4] == "Mapped"
     assert row[5] == "updates.windows-update.mode"
 
+def test_lineas_401_y_403_update_troubleshooting_siguen_ausentes_en_el_pin() -> None:
+    rows = [line.split("\t") for line in
+            (ROOT / "inventory/ledger/inventory-reconciliation.tsv").read_text(
+                encoding="utf-8").splitlines()[1:]]
+    for line_number in ("401", "403"):
+        row = next(row for row in rows if row[0] == "12" and row[1] == line_number)
+        assert row[4] == "Absent-At-Pin", row
+        assert row[5] == "", row
+        assert "sin candidato en los ledgers y no es requisito EVO" in row[7], row
+
 
 def test_no_auto_reboot_solo_declara_los_dos_efectos_de_registro_medidos() -> None:
     caps = _caps(CATALOG12)

@@ -124,6 +124,64 @@ def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
         assert f"`{cap['id']}`" in adr, f"falta {cap['id']} en el anexo"
     assert "NO VERIFICADO" in adr
 
+def test_reparaciones_seccion_14_coinciden_con_evidencia_y_adr() -> None:
+    caps = {cap["id"]: cap for cap in capabilities()}
+    for capability_id in ("repair.dism-restore-health", "repair.sfc-scan",
+                          "repair.winget-reinstall"):
+        cap = caps[capability_id]
+        assert (cap["reversibility"], cap["restore"], cap["risk"], cap["confirmation"]) == (
+            "Irreversible", "None", "High", "SummaryAndRestorePoint")
+
+    edge = caps["repair.edge-state-detection"]
+    assert (edge["reversibility"], edge["restore"], edge["risk"], edge["confirmation"]) == (
+        "Reversible", "RestorePoint", "High", "SummaryAndRestorePoint")
+    assert "-UninstallEdge" in edge["description"]
+    assert "Remove-Edge.ps1:55-57,915-925,979-983" in edge["provenance"]
+
+    ntp_repair = caps["repair.ntp-fix"]
+    ntp_servers = caps["system.time.ntp-servers"]
+    assert ntp_repair["reversibility"] == ntp_servers["reversibility"] == "Reversible"
+    assert ntp_repair["restore"] == "RestorePoint"
+    assert ntp_servers["restore"] == "SessionUndo"
+
+
+def test_procedencia_de_telemetria_y_process_explorer_cita_lineas_del_pin() -> None:
+    caps = {cap["id"]: cap for cap in capabilities()}
+    telemetry = caps["privacy.telemetry.no-telemetry-package"]["provenance"]
+    assert "TelemetryComponents.ps1:25-36" in telemetry
+    assert "TelemetryComponents.psd1:19-28" in telemetry
+    process_explorer = caps["repair.process-explorer-install-removal"]["provenance"]
+    for cited in ("ProcessExplorer-Package.ps1:659-699,737-743",
+                  "ProcessExplorer-Package.ps1:659-665",
+                  "ProcessExplorer-Package.ps1:668-699",
+                  "ProcessExplorer-Package.ps1:737-743"):
+        assert cited in process_explorer or cited in caps[
+            "repair.process-explorer-install-removal"]["technicalNote"]
+
+
+def test_generadores_9_10_12_no_reescriben_marcas_de_texto() -> None:
+    for name in ("build_section9_catalog.py", "build_section10_catalog.py",
+                 "build_section12_catalog.py"):
+        source = (ROOT / "tools" / "ledger_extract" / name).read_text(encoding="utf-8")
+        assert "_neutralize_branding" not in source, name
+
+def test_updates_windows_preparation_expone_fuente_y_limites_del_pin() -> None:
+    caps = {cap["id"]: cap for cap in capabilities()}
+    preparation = caps["updates.windows-preparation"]
+    assert "Update-Windows.ps1:3-10,16-17,21-28" in preparation["provenance"]
+    assert "VerifyOnly" in preparation["technicalNote"]
+    assert "no cambia nada" in preparation["technicalNote"]
+    assert "actualizaciones de Windows y de las aplicaciones de Microsoft Store" in preparation[
+        "description"]
+
+def test_descripcion_kms_concuerda_con_el_pin_atlas() -> None:
+    kms = next(cap for cap in capabilities() if cap["id"] == "privacy.kms.activation.telemetry")
+    assert "NoGenTicket=1" in kms["description"]
+    assert "validación de activación en línea" in kms["description"]
+    assert "datos de activación por KMS a Microsoft" in kms["description"]
+    assert "disable-activation-telemetry.psd1" in kms["provenance"]
+    assert "NoAcquireGT" in kms["provenance"]
+
 
 # ------------------------------------------------- T3: categoría -> sección
 def test_el_mapa_de_categorias_es_determinista_y_sin_duplicados() -> None:
