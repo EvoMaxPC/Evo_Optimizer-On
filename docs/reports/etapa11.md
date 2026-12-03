@@ -19,10 +19,10 @@ Estado: completado. Se implementó el backend WMI `SystemRestore` en `root\defau
 
 ## 3. EVIDENCIA DE CI
 
-- SHA código: `78f4144203ad51af1d524c08e86f01f565330f6f` (`git log -1 --format=%H -- src tests`).
-- `dotnet-ci` push 47155341051 success, `dotnet-ci` pull_request 47155352985 success (ambos para 78f41442), `ledger-verify` push 47155341043 success, `Publish exe` push 47155341064 success.
-- Runners Windows: `windows-2025` y `windows-11-arm` con `total=403 passed=403 failed=0` en cada uno (medido en `ci-report` `runs/<id>-dotnet-<runner>/test-summary.txt`).
-- Pytest: `599 passed, 2 warnings` en local y en `ci-report` `ci-out/pytest.txt` del run 47155341043.
+- SHA código: `78f4144203ad51af1d524c08e86f01f565330f6f` (`git log -1 --format=%H -- src tests`), HEAD `48440243c9fa60d8ada6d3fb43b7ee5f8b752d0d`.
+- `dotnet-ci` pull_request 47156223335 success para 48440243c9fa60d8ada6d3fb43b7ee5f8b752d0d y 47155341051 success para 78f41442, `ledger-verify` push 47156203679 success para 48440243c9fa60d8ada6d3fb43b7ee5f8b752d0d.
+- Runners Windows: `windows-2025` y `windows-11-arm` con `total=403 passed=403 failed=0` en cada uno (medido en `ci-report` `runs/47156223335-dotnet-<runner>/test-summary.txt` y `runs/47155341051-dotnet-<runner>/test-summary.txt` con 388 antes y 403 después).
+- Pytest: `599 passed, 2 warnings` en local y en `ci-report` `ci-out/pytest.txt` del run 47156203679 y 47155341043.
 
 ## 4. CIFRAS (antes/después)
 
