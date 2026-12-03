@@ -13,11 +13,11 @@
 | BuildNumber(OS) | 26100 |
 | PROCESSOR_ARCHITECTURE | AMD64 |
 | PROCESSOR_ARCHITEW6432 |  |
-| RUNNER_NAME | GitHub Actions 1000000793 |
+| RUNNER_NAME | GitHub Actions 1000002115 |
 | RUNNER_OS | Windows |
 | RUNNER_ARCH | X64 |
 | ImageOS | win25-vs2026 |
-| ImageVersion | 20261116.315.1 |
+| ImageVersion | 20261123.321.1 |
 
 **Clasificacion: SERVER (no objetivo EVO)**
 
@@ -41,15 +41,15 @@
   - `10.0.303 [C:\Program Files\dotnet\sdk]`
   - `10.0.404 [C:\Program Files\dotnet\sdk]`
   - `11.0.100 [C:\Program Files\dotnet\sdk]`
-- winget: v1.29.380
+- winget: v1.11.510
 - choco: 2.7.5
 - git: git version 2.56.1.windows.1
 
 ## Shell de usuario y AppX
 
-- explorer.exe: CORRIENDO (1 proceso/s, pid 1324)
-- procesos fuera de sesion 0: 31
-- AppX instalados (Get-AppxPackage): 57
+- explorer.exe: CORRIENDO (1 proceso/s, pid 916)
+- procesos fuera de sesion 0: 32
+- AppX instalados (Get-AppxPackage): 46
 - Microsoft.WindowsStore: AUSENTE
 
 ## Servicios
@@ -120,4 +120,4 @@ ems                     Yes
 - Estado Ready: 121
 
 ---
-generado: 2026-11-23T21:11:25Z sha=49bfc3fd4747492d5f5eb686fa8ac3939b90b26b run=45267030334
+generado: 2026-12-03T03:22:56Z sha=f650b42997ffb7d9978fc2f6dbd1314bcf4ddf3f run=47027163023
