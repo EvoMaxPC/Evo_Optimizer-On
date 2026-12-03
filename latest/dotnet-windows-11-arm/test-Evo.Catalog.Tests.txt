@@ -1,46 +1,18 @@
-Build started 12/3/2026 12:24:35 AM.
+Build started 12/3/2026 12:29:08 AM.
 Test run for D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\bin\Release\net10.0-windows\Evo.Catalog.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)
-[xUnit.net 00:00:00.09]   Discovering: Evo.Catalog.Tests
-[xUnit.net 00:00:00.16]   Discovered:  Evo.Catalog.Tests
-[xUnit.net 00:00:00.16]   Starting:    Evo.Catalog.Tests
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.dism-restore-health", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [174 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.ContractProjectionKeepsEveryField [175 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.UnknownEnumValueThrows [7 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingSecurityImpactThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [186 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingIdThrows [1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsAllActionTypesAndMetadata [1 ms]
-[xUnit.net 00:00:00.50]     Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/restorehealth") [FAIL]
-[xUnit.net 00:00:00.50]       Assert.Contains() Failure: Filter not matched in collection
-[xUnit.net 00:00:00.50]       Collection: []
-[xUnit.net 00:00:00.50]       Stack Trace:
-[xUnit.net 00:00:00.50]         /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs(60,0): at Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(String id, String fileName, String arg1, String arg2, String arg3)
-[xUnit.net 00:00:00.50]            at InvokeStub_StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(Object, Span`1)
-[xUnit.net 00:00:00.50]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.InvalidJsonThrows [< 1 ms]
-  Failed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/restorehealth") [2 ms]
-  Error Message:
-   Assert.Contains() Failure: Filter not matched in collection
-Collection: []
-  Stack Trace:
-     at Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(String id, String fileName, String arg1, String arg2, String arg3) in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 60
-   at InvokeStub_StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(Object, Span`1)
-   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.sfc-scan", fileName: "cmd.exe", arg1: "/c", arg2: "whoami", arg3: "") [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithOutOfRangeTimeoutIsRejected [1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsFromStreamAndFile [12 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingNameThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingDirectoryThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithEmptyExitCodeListIsRejected [1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.sfc-scan", fileName: "sfc.exe", argumentText: "/scannow", successExitCodes: "0", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.disk-check", fileName: "chkdsk.exe", argumentText: "/scan /perf", successExitCodes: "0,1,2", state: Implemented, risk: Safe, confirmation: None) [1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.dism-restore-health", fileName: "dism.exe", argumentText: "/online /cleanup-image /restorehealth", successExitCodes: "0,3010", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities [1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.DanglingDependencyFailsValidation [1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy..telemetry") [< 1 ms]
+[xUnit.net 00:00:00.18]   Discovering: Evo.Catalog.Tests
+[xUnit.net 00:00:00.28]   Discovered:  Evo.Catalog.Tests
+[xUnit.net 00:00:00.29]   Starting:    Evo.Catalog.Tests
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [160 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [199 ms]
+  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [203 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [18 ms]
+  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_IdsAreUniqueAndActionsAreSupported [28 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.DanglingDependencyFailsValidation [6 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy..telemetry") [2 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [35 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry.") [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry/DiagTrack") [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: ".privacy.telemetry") [< 1 ms]
@@ -53,94 +25,87 @@ Collection: []
   Passed Evo.Catalog.Tests.CatalogValidatorTests.ThrowIfInvalidLanzaConDetalle [1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.SelfDependencyIsACycle [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.DuplicateIdsFailValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_LoadsAndIndexes [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [31 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.InsufficientRestoreForReversibleRiskFails [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_LoadsAndIndexes [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.InsufficientRestoreForReversibleRiskFails [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.ValidIdWithDashesPassesThePattern [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.IrreversibleHighWithNoneIsValidUnderAdr0003 [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.UnknownBuildIsAWarningNotAnError [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.IrreversibleHighWithNoneIsValidUnderAdr0003 [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.UnknownBuildIsAWarningNotAnError [1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.CriticalRiskWithTypeOperationNamePasses [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_PassesValidation [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.AcyclicDependencyChainPassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCriticalRiskWithoutTypeConfirmation_FailsValidation [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCriticalRiskWithoutTypeConfirmation_FailsValidation [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.TestAsymmetricConflict_FailsValidation [< 1 ms]
   Passed Evo.Catalog.Tests.CatalogValidatorTests.MissingReversibilityFailsValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [13 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [28 ms]
-[xUnit.net 00:00:00.51]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless [FAIL]
-[xUnit.net 00:00:00.51]       Assert.Equal() Failure: Values differ
-[xUnit.net 00:00:00.51]       Expected: Specified
-[xUnit.net 00:00:00.51]       Actual:   Implemented
-[xUnit.net 00:00:00.51]       Stack Trace:
-[xUnit.net 00:00:00.51]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(351,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless()
-[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless [16 ms]
-  Error Message:
-   Assert.Equal() Failure: Values differ
-Expected: Specified
-Actual:   Implemented
-  Stack Trace:
-     at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 351
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EveryActionTouchesExactlyOneValue [25 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [22 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ClassicContextMenuIsWindows11Only [19 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EngineContractIsClean [5 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [25 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [93 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NewActionTypesRoundTripThroughTheLoader [28 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "execute") [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EveryActionTouchesExactlyOneValue [15 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [133 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [39 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [11 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [9 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NewActionTypesRoundTripThroughTheLoader [8 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ClassicContextMenuIsWindows11Only [111 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EngineContractIsClean [13 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands [56 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "execute") [5 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "trigger") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "runLevel") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "userId") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "taskName") [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_IdsFollowTheContract [48 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_TimeServersStartTheServiceAndSayWhatIsLeftOut [6 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_TimeServersStartTheServiceAndSayWhatIsLeftOut [14 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_IdsFollowTheContract [32 ms]
   Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_AtlasCapabilitiesQuoteTheirState [7 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_BatteryPercentageImplemented [6 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_BatteryPercentageImplemented [26 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsBadTriggersAndTimes [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ValueDeviationsAreDeclared [5 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorKeepsServiceOperationsSeparate [2 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyDeletions [23 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_UndoRestoresPreviousValuesExactly [39 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NetworkLocationWizardCoversItsManifestLine [6 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_RegistryBackupDeclaresItsTaskAndStaysSpecified [7 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LoaderReadsKeyCreationActions [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [97 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_HomeRestoreIsTheExactInverseOfHomeHide [26 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SupportedBuildsAreExplicitAndJustified [53 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ValuesAreCopiedFromThePinLiterally [31 ms]
-  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [13 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [6 ms]
-  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_IdsAreUniqueAndActionsAreSupported [8 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_UndoRestoresPreviousValuesExactly [7 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ProvenanceQuotesPinAndToggleState [9 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EveryRegistryActionTouchesExactlyOneValue [4 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EngineContractIsClean [6 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SecurityReductionIsDeclaredAndBounded [13 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceActionsCarryTheStartupType [31 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_PrivilegeMatchesWhatItTouches [13 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceUndoRestoresTheStartupType [9 ms]
-[xUnit.net 00:00:00.80]   Finished:    Evo.Catalog.Tests
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ValuesAreCopiedFromThePinLiterally [153 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorKeepsServiceOperationsSeparate [6 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [17 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ValueDeviationsAreDeclared [30 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_UndoRestoresPreviousValuesExactly [16 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyDeletions [43 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ProvenanceQuotesPinAndToggleState [17 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_UndoRestoresPreviousValuesExactly [43 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NetworkLocationWizardCoversItsManifestLine [20 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_RegistryBackupDeclaresItsTaskAndStaysSpecified [9 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LoaderReadsKeyCreationActions [2 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EveryRegistryActionTouchesExactlyOneValue [29 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EngineContractIsClean [16 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_HomeRestoreIsTheExactInverseOfHomeHide [32 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [9 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SecurityReductionIsDeclaredAndBounded [35 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.dism-restore-health", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [13 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.sfc-scan", fileName: "cmd.exe", arg1: "/c", arg2: "whoami", arg3: "") [6 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithOutOfRangeTimeoutIsRejected [6 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithEmptyExitCodeListIsRejected [4 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.sfc-scan", fileName: "sfc.exe", argumentText: "/scannow", successExitCodes: "0", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [4 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.disk-check", fileName: "chkdsk.exe", argumentText: "/scan /perf", successExitCodes: "0,1,2", state: Implemented, risk: Safe, confirmation: None) [1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.dism-restore-health", fileName: "dism.exe", argumentText: "/online /cleanup-image /restorehealth", successExitCodes: "0,3010", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SupportedBuildsAreExplicitAndJustified [107 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities [7 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.ContractProjectionKeepsEveryField [9 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceActionsCarryTheStartupType [53 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.UnknownEnumValueThrows [9 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingSecurityImpactThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingIdThrows [1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsAllActionTypesAndMetadata [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.InvalidJsonThrows [2 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsFromStreamAndFile [8 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingNameThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingDirectoryThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_PrivilegeMatchesWhatItTouches [33 ms]
+[xUnit.net 00:00:01.08]   Finished:    Evo.Catalog.Tests
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceUndoRestoresTheStartupType [14 ms]
   Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SettingsPageVisibilityIsTheWholePinList [4 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SupportedBuildsAreExplicitAndJustified [21 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SupportedBuildsAreExplicitAndJustified [32 ms]
   Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_IdsFollowTheContract [9 ms]
 Results File: D:\a\Evo_Optimizer-On\Evo_Optimizer-On\ci-out\test-results\Evo.Catalog.Tests\Evo.Catalog.Tests.trx
 
-Test Run Failed.
+Test Run Successful.
 Total tests: 91
-     Passed: 89
-     Failed: 2
- Total time: 1.3683 Seconds
-     1>Project "D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\Evo.Catalog.Tests.csproj" on node 1 (VSTest target(s)).
-     1>_VSTestConsole:
-         MSB4181: The "VSTestTask" task returned false but did not log an error.
-     1>Done Building Project "D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\Evo.Catalog.Tests.csproj" (VSTest target(s)) -- FAILED.
+     Passed: 91
+ Total time: 1.7567 Seconds
 
-Build FAILED.
+Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.17
+Time Elapsed 00:00:02.60
