@@ -12,6 +12,7 @@ public sealed class CommandAllowlistAndDecoderTests
         { "chkdsk.exe", ["/scan", "/perf"] },
         { "sfc.exe", ["/scannow"] },
         { "dism.exe", ["/online", "/cleanup-image", "/restorehealth"] },
+        { "dism.exe", ["/online", "/cleanup-image", "/restorehealth", "/NoRestart"] },
     };
 
     [Theory]

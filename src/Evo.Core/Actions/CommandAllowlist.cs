@@ -49,6 +49,8 @@ public sealed class CommandAllowlist
         new("taskkill.exe", ["/f", "/im", "explorer.exe"]),
         new("sfc.exe", ["/scannow"]),
         new("dism.exe", ["/online", "/cleanup-image", "/restorehealth"]),
+        // Atlas pinned variant: suppress an automatic restart. Kept as its own exact pair.
+        new("dism.exe", ["/online", "/cleanup-image", "/restorehealth", "/NoRestart"]),
         new("chkdsk.exe", ["/scan", "/perf"]),
     ]);
 
