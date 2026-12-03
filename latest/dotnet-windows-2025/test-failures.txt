@@ -23,15 +23,15 @@ Actual:   Implemented
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
-Evo.Engine.Tests.CommandActionPolicyTests.TimeoutFailureRollsBackEarlierReversibleActions (Evo.Engine.Tests): Assert.Equal() Failure: Values differ
-Expected: 1
-Actual:   0
-   at Evo.Engine.Tests.CommandActionPolicyTests.TimeoutFailureRollsBackEarlierReversibleActions() in /_/tests/Evo.Engine.Tests/CommandActionPolicyTests.cs:line 100
---- End of stack trace from previous location ---
-
 Evo.Engine.Tests.Wave1EngineTests.TestWave1Catalog_CommandCapability_UsesInjectedRunnerOnly (Evo.Engine.Tests): Assert.Equal() Failure: Values differ
 Expected: 1
 Actual:   0
    at Evo.Engine.Tests.Wave1EngineTests.TestWave1Catalog_CommandCapability_UsesInjectedRunnerOnly() in /_/tests/Evo.Engine.Tests/Wave1EngineTests.cs:line 236
+--- End of stack trace from previous location ---
+
+Evo.Engine.Tests.CommandActionPolicyTests.TimeoutFailureRollsBackEarlierReversibleActions (Evo.Engine.Tests): Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0
+   at Evo.Engine.Tests.CommandActionPolicyTests.TimeoutFailureRollsBackEarlierReversibleActions() in /_/tests/Evo.Engine.Tests/CommandActionPolicyTests.cs:line 100
 --- End of stack trace from previous location ---
 
