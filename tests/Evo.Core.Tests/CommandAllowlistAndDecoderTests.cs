@@ -12,7 +12,6 @@ public sealed class CommandAllowlistAndDecoderTests
         { "chkdsk.exe", ["/scan", "/perf"] },
         { "sfc.exe", ["/scannow"] },
         { "dism.exe", ["/online", "/cleanup-image", "/restorehealth"] },
-        { "dism.exe", ["/online", "/cleanup-image", "/restorehealth", "/NoRestart"] },
     };
 
     [Theory]
@@ -24,6 +23,7 @@ public sealed class CommandAllowlistAndDecoderTests
     [InlineData("sfc.exe", "/verifyonly")]
     [InlineData("sfc.exe", "/scannow /quiet")]
     [InlineData("dism.exe", "/online /cleanup-image /scanhealth")]
+    [InlineData("dism.exe", "/online /cleanup-image /restorehealth /NoRestart")]
     [InlineData("chkdsk.exe", "/f")]
     [InlineData("powershell.exe", "-Command Remove-Item C:\\")]
     [InlineData("cmd.exe", "/c whoami")]

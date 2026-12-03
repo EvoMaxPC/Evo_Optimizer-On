@@ -170,12 +170,11 @@ La validación del catálogo aplica la allowlist a todas las acciones de
 capacidades `Implemented`; el ejecutor y el runner vuelven a verificarla para
 cerrar el paso de ejecución.
 
-Se registran dos pares DISM aprobados de forma independiente: el usado por
-WinUtil (`/online /cleanup-image /restorehealth`) y la variante exacta observada
-en el pin de Atlas, que agrega `/NoRestart`. El catálogo conserva como acción
-canónica el par de WinUtil; Atlas no habilita argumentos abiertos ni variantes
-con diferencias de orden/capitalización, y su opción `/NoRestart` queda limitada
-a ese vector completo exacto.
+La capacidad `repair.dism-restore-health` ejecuta el vector de WinUtil
+(`/online /cleanup-image /restorehealth`). La variante de Atlas
+`RepairWindowsComponents.ps1:14` agrega `/NoRestart`; esa variante no se expresa
+en el catálogo ni se incluye en la allowlist. Es un límite conocido de la
+expresión del catálogo: no se permite sustituir ni ampliar el vector aprobado.
 
 El runner Windows resuelve el binario desde `System32` (o `Sysnative` cuando
 corresponde), construye `ProcessStartInfo.ArgumentList`, fija

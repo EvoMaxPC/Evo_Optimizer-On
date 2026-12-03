@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Evo.Catalog;
 using Evo.Catalog.Model;
 using Evo.Core.Actions;
@@ -17,6 +18,33 @@ public sealed class StageTenCommandCatalogTests
         var report = new CatalogValidator().Validate(ReadSection14().ToCatalog());
         Assert.True(report.IsValid, report.ErrorSummary);
     }
+
+    [Fact]
+    public void DefaultAllowlistEqualsImplementedCatalogCommands()
+    {
+        var catalogDirectory = Path.Combine(AppContext.BaseDirectory, "capabilities");
+        var implementedCommands = new CatalogLoader()
+            .LoadDirectory(catalogDirectory)
+            .SelectMany(document => document.Capabilities)
+            .Where(capability => capability.State == CapabilityState.Implemented)
+            .SelectMany(capability => capability.Actions.OfType<CommandAction>())
+            .Select(action => Pair(action.FileName, action.Arguments))
+            .ToHashSet(StringComparer.Ordinal);
+        var allowlistCommands = CommandAllowlist.Default.Commands
+            .Select(command => Pair(command.FileName, command.Arguments))
+            .ToHashSet(StringComparer.Ordinal);
+
+        var extras = allowlistCommands.Except(implementedCommands, StringComparer.Ordinal)
+            .OrderBy(pair => pair, StringComparer.Ordinal).ToArray();
+        var missing = implementedCommands.Except(allowlistCommands, StringComparer.Ordinal)
+            .OrderBy(pair => pair, StringComparer.Ordinal).ToArray();
+        Assert.True(extras.Length == 0 && missing.Length == 0,
+            $"La allowlist y el catálogo Implemented difieren. Sobran: [{string.Join(", ", extras)}]. " +
+            $"Faltan: [{string.Join(", ", missing)}].");
+    }
+
+    private static string Pair(string fileName, IReadOnlyList<string> arguments) =>
+        JsonSerializer.Serialize(new { fileName = fileName.ToLowerInvariant(), arguments });
 
     [Theory]
     [InlineData("repair.disk-check", "chkdsk.exe", "/scan /perf", "0,1,2", CapabilityState.Implemented, RiskLevel.Safe, ConfirmationType.None)]

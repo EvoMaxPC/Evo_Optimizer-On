@@ -23,6 +23,20 @@ public sealed class CommandActionPolicyTests
         Assert.Empty(harness.Commands.Executed);
     }
 
+    [Fact]
+    public async Task ExecutorRejectsUnlistedCommandInDryRunBeforeInvokingRunner()
+    {
+        var harness = TestHarness.Create();
+        var result = await new CommandActionExecutor().ExecuteAsync(new CommandAction
+        {
+            Order = 1, Description = "unlisted dry-run", FileName = "whoami.exe", Arguments = [],
+        }, harness.Context(ExecutionMode.DryRun));
+
+        Assert.Equal(ActionStatus.Failed, result.Status);
+        Assert.Contains("bloqueado", result.ErrorMessage, StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(harness.Commands.Executed);
+    }
+
     [Theory]
     [InlineData("chkdsk.exe", "/scan /perf")]
     [InlineData("sfc.exe", "/scannow")]

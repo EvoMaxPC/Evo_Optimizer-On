@@ -180,8 +180,9 @@ def build() -> dict:
             variants=["Evo", "WinUtil"],
             technical_note=(
                 "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows "
-                "Components. DISM /Online /Cleanup-Image /RestoreHealth se ejecuta en "
-                "WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). "
+                "Components. WinUtil ejecuta DISM /Online /Cleanup-Image /RestoreHealth "
+                "(Invoke-WPFSystemRepair.ps1:34); Atlas agrega /NoRestart "
+                "(RepairWindowsComponents.ps1:14), vector que no se expresa en el catálogo ni en la allowlist. "
                 "Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es "
                 "el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara "
                 "que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). "
