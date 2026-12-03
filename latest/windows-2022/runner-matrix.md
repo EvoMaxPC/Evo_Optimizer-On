@@ -13,11 +13,11 @@
 | BuildNumber(OS) | 20348 |
 | PROCESSOR_ARCHITECTURE | AMD64 |
 | PROCESSOR_ARCHITEW6432 |  |
-| RUNNER_NAME | GitHub Actions 1000000792 |
+| RUNNER_NAME | GitHub Actions 1000002114 |
 | RUNNER_OS | Windows |
 | RUNNER_ARCH | X64 |
 | ImageOS | win22 |
-| ImageVersion | 20261116.370.1 |
+| ImageVersion | 20261123.376.1 |
 
 **Clasificacion: SERVER (no objetivo EVO)**
 
@@ -43,8 +43,8 @@
   - `11.0.100 [C:\Program Files\dotnet\sdk]`
 ## Shell de usuario y AppX
 
-- explorer.exe: CORRIENDO (1 proceso/s, pid 4344)
-- procesos fuera de sesion 0: 30
+- explorer.exe: CORRIENDO (1 proceso/s, pid 6480)
+- procesos fuera de sesion 0: 32
 - AppX instalados (Get-AppxPackage): 32
 - Microsoft.WindowsStore: AUSENTE
 
@@ -111,7 +111,7 @@ ems                     Yes
 ```
 
 - Tareas programadas: 163
-- Estado Ready: 77
+- Estado Ready: 76
 
 ---
-generado: 2026-11-23T21:11:25Z sha=49bfc3fd4747492d5f5eb686fa8ac3939b90b26b run=45267030334
+generado: 2026-12-03T03:22:56Z sha=f650b42997ffb7d9978fc2f6dbd1314bcf4ddf3f run=47027163023
