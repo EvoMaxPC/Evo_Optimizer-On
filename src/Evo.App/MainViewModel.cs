@@ -375,7 +375,7 @@ public sealed class MainViewModel
         {
             if (accion is TaskAction)
             {
-                AppendResult($"{capability.Name}: tareas programadas no disponibles todavía.");
+                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
                 return;
             }
         }

@@ -340,16 +340,28 @@ public sealed class Wave4CatalogTests
     ];
 
     [Fact]
-    public void TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless()
+    public void TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands()
     {
         var all = LoadAll().ToDictionary(d => d.Id, StringComparer.Ordinal);
+        var implementedCommands = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan",
+        };
         Assert.Equal(24, Section14RepairIds.Length);
         Assert.Equal(24, all.Values.Count(d => d.SectionId == 14));
         foreach (var id in Section14RepairIds)
         {
             Assert.Equal(14, all[id].SectionId);
-            Assert.Equal(CapabilityState.Specified, all[id].State);
-            Assert.Empty(all[id].Actions);
+            if (implementedCommands.Contains(id))
+            {
+                Assert.Equal(CapabilityState.Implemented, all[id].State);
+                Assert.IsType<CommandAction>(Assert.Single(all[id].Actions));
+            }
+            else
+            {
+                Assert.Equal(CapabilityState.Specified, all[id].State);
+                Assert.Empty(all[id].Actions);
+            }
         }
     }
 

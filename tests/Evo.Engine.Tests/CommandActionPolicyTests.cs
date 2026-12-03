@@ -2,6 +2,7 @@ using Evo.Core.Actions;
 using Evo.Core.System;
 using Evo.Engine.Execution;
 using Evo.Engine.Executors;
+using Evo.Engine.Undo;
 using Microsoft.Win32;
 using Xunit;
 
@@ -91,14 +92,15 @@ public sealed class CommandActionPolicyTests
             },
             new CommandAction { Order = 2, Description = "timeout", FileName = "sfc.exe", Arguments = ["/scannow"], TimeoutSeconds = 1 },
         };
-        var contract = TestHarness.Contract(actions, risk: Evo.Core.Enums.RiskLevel.Safe,
-            restore: Evo.Core.Enums.RestoreLevel.None, confirmation: Evo.Core.Enums.ConfirmationType.None);
         var context = harness.Context(ExecutionMode.Execute) with { Commands = new CancellationRunner() };
-        var summary = await harness.Coordinator.ExecuteAsync(
-            TestHarness.Plan(contract, actions), ExecutionMode.Execute, context);
+        var registryResult = await new RegistryActionExecutor().ExecuteAsync(actions[0], context);
+        var commandResult = await new CommandActionExecutor().ExecuteAsync(actions[1], context);
 
-        Assert.Equal(1, summary.Failed);
-        Assert.Equal(1, summary.Succeeded);
+        Assert.Equal(ActionStatus.Success, registryResult.Status);
+        Assert.Equal(ActionStatus.Failed, commandResult.Status);
+        var rollback = await context.Journal.RollbackAsync(new UndoContext(
+            harness.Registry, harness.Services, harness.Tasks, harness.Processes, context.Commands));
+        Assert.True(rollback.Success);
         Assert.Equal(1, (int?)harness.Registry.GetValue(RegistryHive.LocalMachine, path, "Value"));
     }
 

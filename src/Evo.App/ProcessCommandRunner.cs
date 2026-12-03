@@ -74,6 +74,7 @@ public sealed class ProcessCommandRunner : ICommandRunner
         try
         {
             await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
             return new CommandResult
             {
                 ExitCode = process.ExitCode,

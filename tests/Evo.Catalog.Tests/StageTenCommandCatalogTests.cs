@@ -39,7 +39,7 @@ public sealed class StageTenCommandCatalogTests
     }
 
     [Theory]
-    [InlineData("repair.disk-check", "dism.exe", "/online", "/cleanup-image", "/restorehealth")]
+    [InlineData("repair.disk-check", "dism.exe", "/online", "/cleanup-image", "/scanhealth")]
     [InlineData("repair.sfc-scan", "cmd.exe", "/c", "whoami", "")]
     [InlineData("repair.dism-restore-health", "dism.exe", "/online", "/cleanup-image", "/scanhealth")]
     public void ImplementedCommandOutsideAllowlistIsRejected(
