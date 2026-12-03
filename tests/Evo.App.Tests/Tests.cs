@@ -421,7 +421,25 @@ public class Tests
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
         var result = vm.Apply(cap);
 
-        Assert.Contains("Requiere punto de restauración: pendiente", result.ResultsText);
+        Assert.Contains("Requiere punto de restauración y la Protección del sistema no está disponible (cap.rp2).", result.ResultsText);
+        Assert.Equal(0, restorePoints.CreatedCount);
+    }
+
+    [Fact]
+    public void Apply_SinPuntoDisponible_MuestraElMensajeNuevo()
+    {
+        var caps = new List<CapabilityDefinition>
+        {
+            SafeCapability("cap.rp3", sectionId: 1)
+                with { Restore = RestoreLevel.RestorePoint },
+        };
+        var restorePoints = new FakeRestorePointService { Available = false };
+        var vm = CreateVm(SupportedResult(), caps, restorePoints: restorePoints);
+
+        var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
+        var result = vm.Apply(cap);
+
+        Assert.Contains("Requiere punto de restauración y la Protección del sistema no está disponible (cap.rp3).", result.ResultsText);
         Assert.Equal(0, restorePoints.CreatedCount);
     }
 

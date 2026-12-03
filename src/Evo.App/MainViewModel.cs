@@ -306,7 +306,7 @@ public sealed class MainViewModel
         if (requiereRestauracion
             && !_restorePoints.IsAvailableAsync().GetAwaiter().GetResult())
         {
-            AppendResult($"Requiere punto de restauración: pendiente ({capability.Id}).");
+            AppendResult($"Requiere punto de restauración y la Protección del sistema no está disponible ({capability.Id}).");
             return this;
         }
 

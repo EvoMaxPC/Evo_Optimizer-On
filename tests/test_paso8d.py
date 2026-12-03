@@ -244,21 +244,22 @@ def test_las_categorias_mixed_ya_no_quedan_en_bloque() -> None:
 
 
 # ------------------------------------------------------------------- T2 ADR
-def test_el_adr_0004_esta_propuesto_y_no_implementa_la_llamada_real() -> None:
+def test_el_adr_0004_esta_aceptado_y_declara_la_llamada_real() -> None:
     text = ADR.read_text(encoding="utf-8")
-    assert "Estado**: propuesto" in text
+    assert "Estado**: Aceptado" in text
     assert "NO VERIFICADO" in text
     assert "Checkpoint-Computer" in text
     assert "SystemRestore.CreateRestorePoint" in text
     assert "VM del responsable" in text
-    # No se ha escrito ningún servicio real en src: sólo la interfaz y los fakes.
+    assert "System.Management" in text
+    assert "SystemRestorePointCreationFrequency" in text
     implementers = []
     for path in (ROOT / "src").rglob("*.cs"):
         content = path.read_text(encoding="utf-8")
         for line in content.splitlines():
             if "IRestorePointService" in line and "class " in line:
                 implementers.append(path.name)
-    assert implementers == ["FakeRestorePointService.cs"], implementers
+    assert sorted(implementers) == sorted(["FakeRestorePointService.cs", "WindowsRestorePointService.cs"]), implementers
 
 
 def test_las_interfaces_del_motor_estan_en_evo_core() -> None:
