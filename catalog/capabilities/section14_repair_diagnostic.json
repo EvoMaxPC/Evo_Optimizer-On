@@ -45,7 +45,7 @@
          "restore": "None",
          "reversibility": "NothingToRestore",
          "confirmation": "None",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "WinUtil"
@@ -59,8 +59,26 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:19. ledger_refs: winutil:feature:WPFPanelDISM. Línea 452 inventario sección 14.",
-         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan incluye el paso chkdsk /scan /perf (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:19). La fila también mapea por separado los otros pasos del flujo a repair.sfc-scan y repair.dism-restore-health.",
-         "actions": []
+         "technicalNote": "Línea 452 inventario sección 14: System Corruption Scan incluye el paso chkdsk /scan /perf (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:19). La fila también mapea por separado los otros pasos del flujo a repair.sfc-scan y repair.dism-restore-health. Implementado conforme ADR-0005: chkdsk.exe /scan /perf; códigos de salida aceptados [0, 1, 2] según las comprobaciones de salida declaradas en el pin. Timeout fijado en 3600 segundos.",
+         "actions": [
+            {
+               "type": "command",
+               "order": 1,
+               "description": "Analiza el disco en busca de errores sin modificar archivos ni realizar reparaciones.",
+               "fileName": "chkdsk.exe",
+               "arguments": [
+                  "/scan",
+                  "/perf"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0,
+                  1,
+                  2
+               ],
+               "timeoutSeconds": 3600
+            }
+         ]
       },
       {
          "id": "repair.dism-restore-health",
@@ -73,7 +91,7 @@
          "restore": "None",
          "reversibility": "Irreversible",
          "confirmation": "SummaryAndRestorePoint",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "WinUtil"
@@ -87,8 +105,26 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:34 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14. ledger_refs: winutil:feature:WPFPanelDISM. Líneas 453 y 472 inventario sección 14.",
-         "technicalNote": "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows Components. DISM /Online /Cleanup-Image /RestoreHealth se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). En 472, el flujo continúa con SFC, que se asigna a repair.sfc-scan. Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
+         "technicalNote": "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows Components. DISM /Online /Cleanup-Image /RestoreHealth se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). En 472, el flujo continúa con SFC, que se asigna a repair.sfc-scan. Implementado conforme ADR-0005: dism.exe /online /cleanup-image /restorehealth; códigos de salida aceptados [0, 3010] según las comprobaciones de salida declaradas en el pin. Timeout fijado en 3600 segundos.",
+         "actions": [
+            {
+               "type": "command",
+               "order": 1,
+               "description": "Repara la imagen de Windows con DISM. No conserva el estado anterior para restaurarlo automáticamente.",
+               "fileName": "dism.exe",
+               "arguments": [
+                  "/online",
+                  "/cleanup-image",
+                  "/restorehealth"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0,
+                  3010
+               ],
+               "timeoutSeconds": 3600
+            }
+         ]
       },
       {
          "id": "repair.dns-benchmark",
@@ -521,7 +557,7 @@
          "restore": "None",
          "reversibility": "Irreversible",
          "confirmation": "SummaryAndRestorePoint",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "WinUtil"
@@ -535,8 +571,23 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFSystemRepair.ps1:29 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21. ledger_refs: winutil:feature:WPFPanelDISM. Líneas 454 y 472 inventario sección 14.",
-         "technicalNote": "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. sfc /scannow se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
+         "technicalNote": "Líneas 454 y 472 inventario sección 14: SFC Repair y Repair Windows Components. sfc /scannow se ejecuta en WinUtil (Invoke-WPFSystemRepair.ps1:29) y Atlas (RepairWindowsComponents.ps1:21). Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). La línea 472 también ejecuta DISM, cubierto por repair.dism-restore-health. Implementado conforme ADR-0005: sfc.exe /scannow; códigos de salida aceptados [0] según las comprobaciones de salida declaradas en el pin. Timeout fijado en 3600 segundos.",
+         "actions": [
+            {
+               "type": "command",
+               "order": 1,
+               "description": "Examina y repara archivos protegidos de Windows con SFC; no conserva el estado anterior para restaurarlo.",
+               "fileName": "sfc.exe",
+               "arguments": [
+                  "/scannow"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 3600
+            }
+         ]
       },
       {
          "id": "repair.system-health-check",

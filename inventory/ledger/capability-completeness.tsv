@@ -49,8 +49,8 @@ updates.windows-update.mode-tasks-and-files	12	Specified	atlas	package/Executabl
 updates.windows-update.reset	12	Implemented	winutil	config/feature.json	0	14	0		0	no	OK
 updates.windows-update.reset-tasks-and-files	12	Specified	winutil	config/feature.json	0	0	0		0	no	OK
 privacy.telemetry.no-telemetry-package	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36	0	0	4	command,machine-action	0	no	OK
-repair.disk-check	14	Specified	winutil	functions/public/Invoke-WPFSystemRepair.ps1:19.	0	0	0		0	no	OK
-repair.dism-restore-health	14	Specified	winutil	functions/public/Invoke-WPFSystemRepair.ps1:34	0	0	0		0	no	OK
+repair.disk-check	14	Implemented	winutil	functions/public/Invoke-WPFSystemRepair.ps1:19.	0	0	0		0	no	OK
+repair.dism-restore-health	14	Implemented	winutil	functions/public/Invoke-WPFSystemRepair.ps1:34	0	0	0		0	no	OK
 repair.dns-benchmark	14	Specified	winutil	functions/private/Get-WinUtilDNSBenchmark.ps1.	0	0	0		0	no	OK
 repair.edge-state-detection	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84	0	0	0		0	no	OK
 repair.environment-report	14	Specified	winutil	functions/private/Get-WinUtilEnvironmentReport.ps1	0	0	0		0	no	OK
@@ -66,7 +66,7 @@ repair.recent-logs	14	Specified	winutil	functions/private/Get-WinUtilRecentLogs.
 repair.safe-mode	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1	0	0	0		0	no	OK
 repair.service-state-backup	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23.	0	0	0		0	no	OK
 repair.service-state-restoration	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112-114	0	0	0		0	no	OK
-repair.sfc-scan	14	Specified	winutil	functions/public/Invoke-WPFSystemRepair.ps1:29	0	0	0		0	no	OK
+repair.sfc-scan	14	Implemented	winutil	functions/public/Invoke-WPFSystemRepair.ps1:29	0	0	0		0	no	OK
 repair.system-health-check	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1	0	0	0		0	no	OK
 repair.tweak-state-detection	14	Specified	winutil	functions/private/Get-WinUtilTweaksStateReport.ps1.	0	0	0		0	no	OK
 repair.windows-installer-errors	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1.	0	0	0		0	no	OK

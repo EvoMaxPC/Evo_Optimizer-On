@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Evo.Core.System;
+using Evo.Core.Actions;
 using Evo.Testing;
 using Evo.Windows;
 
@@ -24,7 +25,7 @@ public partial class MainWindow : Window
         // Fall-closed: en producción el servicio de punto de restauración no
         // está disponible, así que ninguna capacidad que lo requiera se ejecuta.
         var restorePoints = new FakeRestorePointService { Available = false };
-        var commands = new WpfCommandRunner();
+        var commands = new ProcessCommandRunner(CommandAllowlist.Default);
 
         _viewModel = MainViewModel.Create(environment, registry, confirmations, restorePoints, commands);
 

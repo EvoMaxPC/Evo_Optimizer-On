@@ -107,7 +107,14 @@ internal sealed class TestHarness
                 new ServiceActionExecutor(),
                 new TaskActionExecutor(),
                 new ProcessActionExecutor(),
-                new CommandActionExecutor(),
+                new CommandActionExecutor(new CommandAllowlist(
+                [
+                    new CommandSpec("explode.exe", ["--now"]),
+                    new CommandSpec("fltmc.exe", ["filters"]),
+                    new CommandSpec("winget.exe", ["list"]),
+                    new CommandSpec("powershell.exe", ["-Command", "exit 1"]),
+                    new CommandSpec("sfc.exe", ["/scannow"]),
+                ])),
                 new RegistryDeleteKeyExecutor(),
                 new TaskCreateExecutor(),
                 new RegistryCreateKeyExecutor(),

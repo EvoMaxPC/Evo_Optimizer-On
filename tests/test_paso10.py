@@ -323,8 +323,8 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |" in plan   # fila de §9
     ranges = RANGES.read_text(encoding="utf-8")
     # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
-    # total 144, 88 Implemented y 56 Specified.
-    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in ranges
+    # total 144, 91 Implemented y 53 Specified.
+    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in ranges
     assert "`system.hibernation.hide`" in ranges
 
 

@@ -113,8 +113,13 @@ public sealed record CommandAction : CapabilityAction
     /// <summary>Si es true, un código de salida distinto de 0 no aborta.</summary>
     public bool IgnoreExitCode { get; init; }
 
-    /// <summary>Códigos de salida aceptados (por defecto solo 0).</summary>
+    /// <summary>Códigos de salida aceptados (JSON: successExitCodes; por defecto solo 0).</summary>
+    [JsonPropertyName("successExitCodes")]
     public IReadOnlyList<int> AllowedExitCodes { get; init; } = [0];
+
+    /// <summary>Tiempo máximo de ejecución; si no se declara, se limita a 600 segundos.</summary>
+    [JsonPropertyName("timeoutSeconds")]
+    public int TimeoutSeconds { get; init; } = 600;
 
     [JsonIgnore]
     public string CommandLine => Arguments.Count == 0

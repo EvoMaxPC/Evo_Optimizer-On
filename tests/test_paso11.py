@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in text
+    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in text
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -185,7 +185,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
-    assert actions == 355
+    assert actions == 358
 
 
 def test_la_copia_de_seguridad_lleva_registro_y_tarea() -> None:
@@ -333,7 +333,7 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # acción equivalente en el motor).
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
     # Etapa 9C v6: sección 14 contiene 24 capacidades Specified = 144 totales.
-    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in text
+    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
@@ -401,8 +401,9 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
 def test_el_adr_0005_existe_y_esta_propuesto() -> None:
     assert ADR5.is_file()
     text = ADR5.read_text(encoding="utf-8")
-    # Paso 12: el ADR se amplía con `registryCreateKey`, pero sigue Propuesto.
-    assert "- **Estado**: Propuesto (paso 11" in text
+    # Etapa 10: ADR-0005 aceptado incluye el contrato de comandos restringidos.
+    assert "- **Estado**: Aceptado" in text
+    assert "successExitCodes" in text and "timeoutSeconds" in text
     for section in ("## Contexto", "## Decisión", "## Consecuencias"):
         assert section in text, section
     # Los tres huecos que cierra y los dos que deja declarados.

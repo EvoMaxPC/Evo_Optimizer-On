@@ -11,14 +11,16 @@ Sección 14 del inventario: REPARACIÓN Y DIAGNÓSTICO.
 De las 29 líneas del ledger de esta sección (451-479), todas tienen
 evidencia en el pin: 27 Mapped, 0 Absent-At-Pin, 2 Informative-Header.
 
-Capacidades Specified (efectos NO expresibles por el motor): 0 acciones.
+Capacidades Specified (efectos NO expresibles por el motor): 21; tres comandos son Implemented.
 ADR-0003: solo lectura/informe → NothingToRestore (Restore None, Risk ≤
 Medium, Confirmation ≤ SimpleClick); DISM/SFC/netsh → Irreversible
 (Risk ≥ High, Confirmation ≥ SummaryAndRestorePoint, Restore None);
 cambios con inverso real → Reversible (Restore ≥ SessionUndo).
 
 TechnicalNote con el comando exacto, archivo:línea y el motivo literal
-"requiere acción de comando del motor (ADR-0005, pendiente)".
+"requiere acción de comando del motor (ADR-0005, pendiente)" para las 21 capacidades
+Specified; los tres comandos implementados registran la evidencia y los códigos
+de salida documentados por el pin.
 
 Salida determinista: orden por id, LF, UTF-8 sin BOM, 3 espacios de sangría.
 
@@ -846,9 +848,36 @@ def build() -> dict:
         ),
     ]
 
+    command_specs = {
+        "repair.disk-check": ("chkdsk.exe", ["/scan", "/perf"], [0, 1, 2]),
+        "repair.sfc-scan": ("sfc.exe", ["/scannow"], [0]),
+        "repair.dism-restore-health": ("dism.exe", ["/online", "/cleanup-image", "/restorehealth"], [0, 3010]),
+    }
     for c in CAPS:
         c["desc"] = PLAIN_DESCRIPTIONS[c["id_"]]
-        capabilities.append(_specified(**c))
+        capability = _specified(**c)
+        if c["id_"] in command_specs:
+            file_name, arguments, success_codes = command_specs[c["id_"]]
+            capability["state"] = "Implemented"
+            capability["technicalNote"] = capability["technicalNote"].replace(
+                " Requiere acción de comando del motor (ADR-0005, pendiente).", "")
+            capability["technicalNote"] += (
+                f" Implementado conforme ADR-0005: {file_name} "
+                f"{' '.join(arguments)}; códigos de salida aceptados {success_codes} "
+                "según las comprobaciones de salida declaradas en el pin. "
+                "Timeout fijado en 3600 segundos."
+            )
+            capability["actions"] = [{
+                "type": "command",
+                "order": 1,
+                "description": capability["description"],
+                "fileName": file_name,
+                "arguments": arguments,
+                "ignoreExitCode": False,
+                "successExitCodes": success_codes,
+                "timeoutSeconds": 3600,
+            }]
+        capabilities.append(capability)
 
     capabilities.sort(key=lambda c: c["id"])
 

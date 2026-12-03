@@ -249,8 +249,12 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
         assert row[5].split("|") == list(capability_id)
         for cid in capability_id:
             if cid in caps:
-                assert caps[cid]["state"] == "Specified"
-                assert caps[cid]["actions"] == []
+                if cid in {"repair.disk-check", "repair.sfc-scan", "repair.dism-restore-health"}:
+                    assert caps[cid]["state"] == "Implemented"
+                    assert len(caps[cid]["actions"]) == 1
+                else:
+                    assert caps[cid]["state"] == "Specified"
+                    assert caps[cid]["actions"] == []
             else:
                 assert cid == (
                     "atlas:effect:package/Executables/AtlasModules/Scripts/"

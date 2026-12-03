@@ -426,7 +426,7 @@ public class Tests
     }
 
     [Fact]
-    public void Tarea_O_Comando_No_Disponible_Todavia()
+    public void Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta()
     {
         var capsTarea = new List<CapabilityDefinition>
         {
@@ -457,14 +457,15 @@ public class Tests
                 {
                     Actions = new List<CapabilityAction>
                     {
-                        new CommandAction { Order = 1, FileName = "cmd.exe" },
+                        new CommandAction { Order = 1, FileName = "sfc.exe", Arguments = ["/scannow"] },
                     },
                 },
         };
         var vmComando = CreateVm(SupportedResult(), capsComando);
         var capComando = Assert.Single(vmComando.Sections.SelectMany(s => s.Capabilities));
         var resultComando = vmComando.Apply(capComando);
-        Assert.Contains("no disponible todavía", resultComando.ResultsText);
+        Assert.Contains("Success", resultComando.ResultsText, StringComparison.Ordinal);
+        Assert.Contains("exit=0", resultComando.ResultsText, StringComparison.Ordinal);
     }
 
     #endregion

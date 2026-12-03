@@ -36,7 +36,7 @@ public sealed class CatalogLoaderTests
             { "type": "service", "order": 2, "description": "deshabilitar", "serviceName": "DiagTrack", "operation": "SetStartupType", "startupType": "Disabled" },
             { "type": "registry", "order": 3, "description": "clave", "hive": "LocalMachine", "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "valueName": "AllowTelemetry", "operation": "Set", "valueType": "DWord", "value": "0" },
             { "type": "task", "order": 4, "description": "tarea", "taskPath": "\\Microsoft\\Windows\\AppID", "taskName": "PolicyConverter", "enabled": false },
-            { "type": "command", "order": 5, "description": "winget", "fileName": "winget.exe", "arguments": ["upgrade", "--all"], "ignoreExitCode": true },
+            { "type": "command", "order": 5, "description": "sfc", "fileName": "sfc.exe", "arguments": ["/scannow"], "ignoreExitCode": false },
             { "type": "process", "order": 6, "description": "search", "processName": "SearchHost", "terminate": true }
           ]
         },
