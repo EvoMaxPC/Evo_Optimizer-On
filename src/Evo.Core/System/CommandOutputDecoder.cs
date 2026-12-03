@@ -10,11 +10,11 @@ public static class CommandOutputDecoder
     /// <summary>Decodifica UTF-8 (predeterminado), UTF-8 BOM, UTF-16 LE y UTF-16 BE.</summary>
     public static string Decode(ReadOnlySpan<byte> bytes)
     {
-        if (bytes.StartsWith([0xEF, 0xBB, 0xBF]))
+        if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
             return Utf8.GetString(bytes[3..]);
-        if (bytes.StartsWith([0xFF, 0xFE]))
+        if (bytes.Length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE)
             return Encoding.Unicode.GetString(bytes[2..]);
-        if (bytes.StartsWith([0xFE, 0xFF]))
+        if (bytes.Length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF)
             return Encoding.BigEndianUnicode.GetString(bytes[2..]);
         return Utf8.GetString(bytes);
     }
