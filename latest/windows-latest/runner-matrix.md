@@ -13,11 +13,11 @@
 | BuildNumber(OS) | 26100 |
 | PROCESSOR_ARCHITECTURE | AMD64 |
 | PROCESSOR_ARCHITEW6432 |  |
-| RUNNER_NAME | GitHub Actions 1000000796 |
+| RUNNER_NAME | GitHub Actions 1000002108 |
 | RUNNER_OS | Windows |
 | RUNNER_ARCH | X64 |
 | ImageOS | win25-vs2026 |
-| ImageVersion | 20261116.315.1 |
+| ImageVersion | 20261123.321.1 |
 
 **Clasificacion: SERVER (no objetivo EVO)**
 
@@ -47,7 +47,7 @@
 
 ## Shell de usuario y AppX
 
-- explorer.exe: CORRIENDO (1 proceso/s, pid 7124)
+- explorer.exe: CORRIENDO (1 proceso/s, pid 804)
 - procesos fuera de sesion 0: 30
 - AppX instalados (Get-AppxPackage): 46
 - Microsoft.WindowsStore: AUSENTE
@@ -120,4 +120,4 @@ ems                     Yes
 - Estado Ready: 121
 
 ---
-generado: 2026-11-23T21:11:23Z sha=49bfc3fd4747492d5f5eb686fa8ac3939b90b26b run=45267030334
+generado: 2026-12-03T03:23:10Z sha=f650b42997ffb7d9978fc2f6dbd1314bcf4ddf3f run=47027163023
