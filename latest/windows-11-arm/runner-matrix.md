@@ -13,11 +13,11 @@
 | BuildNumber(OS) | 26200 |
 | PROCESSOR_ARCHITECTURE | ARM64 |
 | PROCESSOR_ARCHITEW6432 |  |
-| RUNNER_NAME | GitHub Actions 1000000795 |
+| RUNNER_NAME | GitHub Actions 1000002113 |
 | RUNNER_OS | Windows |
 | RUNNER_ARCH | ARM64 |
 | ImageOS | win11-vs2026-arm64 |
-| ImageVersion | 20261115.219.1 |
+| ImageVersion | 20261127.230.1 |
 
 **Clasificacion: CLIENTE (objetivo EVO)**
 
@@ -43,10 +43,10 @@
   - `11.0.100 [C:\Program Files\dotnet\sdk]`
 ## Shell de usuario y AppX
 
-- explorer.exe: CORRIENDO (1 proceso/s, pid 7772)
+- explorer.exe: CORRIENDO (1 proceso/s, pid 2104)
 - procesos fuera de sesion 0: 39
 - AppX instalados (Get-AppxPackage): 101
-- Microsoft.WindowsStore: PRESENTE (22609.1401.13.0)
+- Microsoft.WindowsStore: PRESENTE (22604.1400.0.0)
 
 ## Servicios
 
@@ -112,7 +112,7 @@ ems                     Yes
 ```
 
 - Tareas programadas: 253
-- Estado Ready: 167
+- Estado Ready: 169
 
 ---
-generado: 2026-11-23T21:14:45Z sha=49bfc3fd4747492d5f5eb686fa8ac3939b90b26b run=45267030334
+generado: 2026-12-03T03:26:08Z sha=f650b42997ffb7d9978fc2f6dbd1314bcf4ddf3f run=47027163023
