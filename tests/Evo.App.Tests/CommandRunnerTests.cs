@@ -33,7 +33,7 @@ public sealed class CommandRunnerTests
         if (!OperatingSystem.IsWindows())
             return;
 
-        var pair = new CommandSpec("cmd.exe", ["/c", "timeout /t 10 /nobreak"]);
+        var pair = new CommandSpec("powershell.exe", ["-NoProfile", "-Command", "Start-Sleep -Seconds 30"]);
         var runner = new ProcessCommandRunner(new CommandAllowlist([pair]));
         using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>

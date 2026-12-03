@@ -115,6 +115,7 @@ internal sealed class TestHarness
                     new CommandSpec("powershell.exe", ["-Command", "exit 1"]),
                     new CommandSpec("sfc.exe", ["/scannow"]),
                     new CommandSpec("dism.exe", ["/Online", "/Cleanup-Image", "/StartComponentCleanup"]),
+                    new CommandSpec("dism.exe", ["/Online", "/Cleanup-Image", "/StartComponentCleanup", "/ResetBase"]),
                 ])),
                 new RegistryDeleteKeyExecutor(),
                 new TaskCreateExecutor(),

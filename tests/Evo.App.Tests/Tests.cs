@@ -465,7 +465,7 @@ public class Tests
         var capComando = Assert.Single(vmComando.Sections.SelectMany(s => s.Capabilities));
         var resultComando = vmComando.Apply(capComando);
         Assert.Contains("Success", resultComando.ResultsText, StringComparison.Ordinal);
-        Assert.Contains("exit=0", resultComando.ResultsText, StringComparison.Ordinal);
+        Assert.Contains("Acciones: 1 | Éxito: 1", resultComando.ResultsText, StringComparison.Ordinal);
     }
 
     #endregion
