@@ -1,0 +1,41 @@
+Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist (Evo.Catalog.Tests): [R-REF] repair.ntp-fix: Declara conflicto con 'system.time.ntp-servers', que no existe en el catálogo.
+   at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 19
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands (Evo.Catalog.Tests): Assert.Equal() Failure: Values differ
+Expected: Specified
+Actual:   Implemented
+   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 362
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NingunaNotaTecnicaDicePendienteDeAdr0005 (Evo.Catalog.Tests): Assert.DoesNotContain() Failure: Sub-string found
+                                ↓ (pos 626)
+String: ···"paquetes del motor (ADR-0005, pendiente)."
+Found:  "ADR-0005, pendiente"
+   at Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NingunaNotaTecnicaDicePendienteDeAdr0005() in /_/tests/Evo.Catalog.Tests/StageTwelveCommandCatalogTests.cs:line 112
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences (Evo.Catalog.Tests): Assert.Empty() Failure: Collection was not empty
+Collection: ["repair.ntp-fix"]
+   at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 569
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+                                                              ↓ (pos 2)
+Expected: ["repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan"]
+Actual:   ["repair.disk-check", "repair.dism-restore-health", "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix", ···]
+                                                              ↑ (pos 2)
+   at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 124
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Engine.Tests.StageTwelveCommandExecutionTests.NetworkReset_CreaPuntoDeRestauracionYEjecutaLosDosComandosEnOrden (Evo.Engine.Tests): Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+   at Evo.Engine.Tests.StageTwelveCommandExecutionTests.NetworkReset_CreaPuntoDeRestauracionYEjecutaLosDosComandosEnOrden() in /_/tests/Evo.Engine.Tests/StageTwelveCommandExecutionTests.cs:line 52
+--- End of stack trace from previous location ---
+
