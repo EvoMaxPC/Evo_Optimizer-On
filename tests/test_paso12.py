@@ -167,8 +167,8 @@ def test_r1_no_queda_ninguna_violacion() -> None:
     violations = [r for r in rows if r["verdict"] == "R1-VIOLATION"]
     assert violations == []
     assert len(rows) == 144
-    assert sum(1 for r in rows if r["state"] == "Implemented") == 91
-    assert sum(1 for r in rows if r["state"] == "Specified") == 53
+    assert sum(1 for r in rows if r["state"] == "Implemented") == 94
+    assert sum(1 for r in rows if r["state"] == "Specified") == 50
 
     # El TSV versionado (reglas R1/R2/R3) es consistente con su propio --check.
     assert subprocess.run([sys.executable, str(ROOT / "tools" / "ledger_extract"
@@ -323,11 +323,11 @@ def test_las_cifras_del_ledger_son_las_medidas() -> None:
     paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
     caps = all_capabilities()
     assert len(caps) == 144
-    assert sum(len(c["actions"]) for c in caps.values()) == 358
+    assert sum(len(c["actions"]) for c in caps.values()) == 366
     assert len(CAPS9) == 20 and sum(len(c["actions"]) for c in CAPS9.values()) == 48
     assert len(CAPS10) == 30 and sum(len(c["actions"]) for c in CAPS10.values()) == 60
-    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 91
-    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 53
+    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 94
+    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 50
 
     cov = json.loads(run("verify_catalog_coverage.py", "--json"))
     assert cov["capacidades"] == 144
