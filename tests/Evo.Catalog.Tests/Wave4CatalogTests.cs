@@ -356,7 +356,11 @@ public sealed class Wave4CatalogTests
             if (implementedCommands.Contains(id))
             {
                 Assert.Equal(CapabilityState.Implemented, all[id].State);
-                Assert.IsType<CommandAction>(Assert.Single(all[id].Actions));
+                Assert.NotEmpty(all[id].Actions);
+                Assert.All(all[id].Actions, a => Assert.True(a is CommandAction or ServiceAction));
+                if (id == "repair.network-configuration-reset") Assert.Equal(2, all[id].Actions.Count);
+                else if (id == "repair.ntp-fix") Assert.Equal(5, all[id].Actions.Count);
+                else Assert.Single(all[id].Actions);
             }
             else
             {
