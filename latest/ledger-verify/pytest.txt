@@ -16,13 +16,17 @@ _____ test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 _____
             result = subprocess.run(
                 [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
                 capture_output=True, text=True, check=False)
->           assert result.returncode == 0, (script, result.stderr)
-E           AssertionError: ('build_build_ranges_report.py', 'rangos-build.md NO reproducible: el fichero del disco difiere
-E             ')
-E           assert 1 == 0
-E            +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
+            assert result.returncode == 0, (script, result.stderr)
+        plan = PLAN.read_text(encoding="utf-8")
+        assert "oleada 3, cerrada en el catálogo (30 de 30" in plan
+        assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |" in plan   # fila de §9
+        ranges = RANGES.read_text(encoding="utf-8")
+        # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14 + 8 acciones).
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in ranges
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
 
-tests/test_paso10.py:320: AssertionError
+tests/test_paso10.py:327: AssertionError
 _________ test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano _________
 
     def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
@@ -43,13 +47,26 @@ ____________ test_las_cifras_de_los_informes_generados_estan_al_dia ____________
             result = subprocess.run(
                 [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
                 capture_output=True, text=True, check=False)
->           assert result.returncode == 0, (script, result.stderr)
-E           AssertionError: ('build_build_ranges_report.py', 'rangos-build.md NO reproducible: el fichero del disco difiere
-E             ')
-E           assert 1 == 0
-E            +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
+            assert result.returncode == 0, (script, result.stderr)
+    
+        # El mapa de upstream no tiene `--check`: se comprueba que el fichero del
+        # disco es exactamente lo que produce el generador (doble ejecución).
+        first = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "build_upstream_capability_map.py")],
+            capture_output=True, text=True, check=True)
+        assert first.returncode == 0
+        assert MAP.read_text(encoding="utf-8").strip() != ""
+    
+        text = RANGES.read_text(encoding="utf-8")
+        # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
+        # acción equivalente en el motor).
+        # Etapa 12: 88 -> 144 sigue pero 91/53 -> 94/50 por los 3 nuevos Implemented en sec14.
+        # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
+        # Etapa 9C v6: sección 14 contiene 24 capacidades (6 Implemented tras etapa12).
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
 
-tests/test_paso11.py:322: AssertionError
+tests/test_paso11.py:338: AssertionError
 __________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
 
     def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
@@ -57,13 +74,13 @@ __________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
             [sys.executable, str(ROOT / "tools" / "ledger_extract"
                                  / "build_build_ranges_report.py"), "--check"],
             capture_output=True, text=True, check=False)
->       assert result.returncode == 0, result.stderr
-E       AssertionError: rangos-build.md NO reproducible: el fichero del disco difiere
-E         
-E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
+        assert result.returncode == 0, result.stderr
+        text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
 
-tests/test_paso9.py:432: AssertionError
+tests/test_paso9.py:435: AssertionError
 ________ test_no_telemetry_es_reversible_por_estados_add_remove_del_pin ________
 
     def test_no_telemetry_es_reversible_por_estados_add_remove_del_pin() -> None:
@@ -126,20 +143,11 @@ tools/ledger_extract/build_section10_catalog.py:375
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-FAILED tests/test_paso10.py::test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 - AssertionError: ('build_build_ranges_report.py', 'rangos-build.md NO reproducible: el fichero del disco difiere
-  ')
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
+FAILED tests/test_paso10.py::test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
 FAILED tests/test_paso11.py::test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
-FAILED tests/test_paso11.py::test_las_cifras_de_los_informes_generados_estan_al_dia - AssertionError: ('build_build_ranges_report.py', 'rangos-build.md NO reproducible: el fichero del disco difiere
-  ')
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
-FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: rangos-build.md NO reproducible: el fichero del disco difiere
-  
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
+FAILED tests/test_paso11.py::test_las_cifras_de_los_informes_generados_estan_al_dia - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
 FAILED tests/test_paso9c_v4.py::test_no_telemetry_es_reversible_por_estados_add_remove_del_pin - AssertionError: assert 'Add o Remove' in 'Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.'
 FAILED tests/test_paso9c_v4.py::test_effects_composite_seccion14_separados_por_efecto_real - AssertionError: assert 'No detiene DiagTrack' in 'Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.'
-6 failed, 593 passed, 2 warnings in 22.89s
+6 failed, 593 passed, 2 warnings in 22.97s
 pytest_exit=1

@@ -1,0 +1,153 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+...........F........F.......F........................................... [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 84%]
+........................................................................ [ 96%]
+.F......F.........F....                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 _____
+
+    def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> None:
+        for script in ("build_section9_catalog.py", "build_wave_plan.py",
+                       "build_build_ranges_report.py"):
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
+                capture_output=True, text=True, check=False)
+            assert result.returncode == 0, (script, result.stderr)
+        plan = PLAN.read_text(encoding="utf-8")
+        assert "oleada 3, cerrada en el catálogo (30 de 30" in plan
+        assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |" in plan   # fila de §9
+        ranges = RANGES.read_text(encoding="utf-8")
+        # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14 + 8 acciones).
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in ranges
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+
+tests/test_paso10.py:327: AssertionError
+_________ test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano _________
+
+    def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
+        """73/13 -> 75/11: dos capacidades de §9 dejan de ser Specified.
+    
+        Se comprueba contra el informe generado (no contra un literal suelto) y
+        contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
+        """
+        text = RANGES.read_text(encoding="utf-8")
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+
+tests/test_paso11.py:170: AssertionError
+____________ test_las_cifras_de_los_informes_generados_estan_al_dia ____________
+
+    def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
+        for script in ("build_wave_plan.py", "build_build_ranges_report.py"):
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
+                capture_output=True, text=True, check=False)
+            assert result.returncode == 0, (script, result.stderr)
+    
+        # El mapa de upstream no tiene `--check`: se comprueba que el fichero del
+        # disco es exactamente lo que produce el generador (doble ejecución).
+        first = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "build_upstream_capability_map.py")],
+            capture_output=True, text=True, check=True)
+        assert first.returncode == 0
+        assert MAP.read_text(encoding="utf-8").strip() != ""
+    
+        text = RANGES.read_text(encoding="utf-8")
+        # Paso 12h: 88 = 69 + 19 (ntp-servers pasa a Specified por R1: w32tm sin
+        # acción equivalente en el motor).
+        # Etapa 12: 88 -> 144 sigue pero 91/53 -> 94/50 por los 3 nuevos Implemented en sec14.
+        # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
+        # Etapa 9C v6: sección 14 contiene 24 capacidades (6 Implemented tras etapa12).
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+
+tests/test_paso11.py:338: AssertionError
+__________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
+
+    def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract"
+                                 / "build_build_ranges_report.py"), "--check"],
+            capture_output=True, text=True, check=False)
+        assert result.returncode == 0, result.stderr
+        text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
+>       assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
+E       AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+
+tests/test_paso9.py:435: AssertionError
+________ test_no_telemetry_es_reversible_por_estados_add_remove_del_pin ________
+
+    def test_no_telemetry_es_reversible_por_estados_add_remove_del_pin() -> None:
+        cap = _caps(CATALOG14)["privacy.telemetry.no-telemetry-package"]
+        assert cap["reversibility"] == "Reversible"
+        assert cap["restore"] == "RestorePoint"
+        assert set(cap["variants"]) == {"Evo", "Atlas"}
+>       assert "Add o Remove" in cap["technicalNote"]
+E       AssertionError: assert 'Add o Remove' in 'Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.'
+
+tests/test_paso9c_v4.py:95: AssertionError
+__________ test_effects_composite_seccion14_separados_por_efecto_real __________
+
+    def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
+        caps = _caps(CATALOG14)
+        expected = {
+            "452": ("repair.disk-check", "repair.sfc-scan", "repair.dism-restore-health"),
+            "468": ("repair.network-adapter-defaults",),
+            "472": ("repair.dism-restore-health", "repair.sfc-scan"),
+            "474": ("privacy.telemetry.no-telemetry-package",),
+            "475": ("repair.process-explorer-install-removal",
+                    "atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1::<top>#0"),
+        }
+        rows = [line.split("\t") for line in (ROOT / "inventory/ledger/inventory-reconciliation.tsv")
+                .read_text(encoding="utf-8").splitlines()[1:]]
+        for line_number, capability_id in expected.items():
+            row = next(row for row in rows if row[0] == "14" and row[1] == line_number)
+            assert row[4] == "Mapped"
+            assert row[5].split("|") == list(capability_id)
+            for cid in capability_id:
+                if cid in caps:
+                    if cid in {"repair.disk-check", "repair.sfc-scan", "repair.dism-restore-health"}:
+                        assert caps[cid]["state"] == "Implemented"
+                        assert len(caps[cid]["actions"]) == 1
+                    else:
+                        assert caps[cid]["state"] == "Specified"
+                        assert caps[cid]["actions"] == []
+                else:
+                    assert cid == (
+                        "atlas:effect:package/Executables/AtlasModules/Scripts/"
+                        "Operations/ProcessExplorer-Package.ps1::<top>#0"
+                    )
+        assert "chkdsk /scan /perf" in caps[expected["452"][0]]["technicalNote"]
+        assert "sfc /scannow" in caps["repair.sfc-scan"]["technicalNote"]
+        assert "DISM /Online" in caps["repair.dism-restore-health"]["technicalNote"]
+        assert "repair.system-corruption-scan" not in caps
+        assert "repair.windows-components" not in caps
+>       assert "No detiene DiagTrack" in caps[expected["474"][0]]["technicalNote"]
+E       AssertionError: assert 'No detiene DiagTrack' in 'Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.'
+
+tests/test_paso9c_v4.py:268: AssertionError
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:257
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:257: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:375
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:375: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_paso10.py::test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+FAILED tests/test_paso11.py::test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+FAILED tests/test_paso11.py::test_las_cifras_de_los_informes_generados_estan_al_dia - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: assert '**144** capacidades, 94 `Implemented` y 50 `Specified`' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n'
+FAILED tests/test_paso9c_v4.py::test_no_telemetry_es_reversible_por_estados_add_remove_del_pin - AssertionError: assert 'Add o Remove' in 'Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.'
+FAILED tests/test_paso9c_v4.py::test_effects_composite_seccion14_separados_por_efecto_real - AssertionError: assert 'No detiene DiagTrack' in 'Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.'
+6 failed, 593 passed, 2 warnings in 22.97s
+pytest_exit=1
