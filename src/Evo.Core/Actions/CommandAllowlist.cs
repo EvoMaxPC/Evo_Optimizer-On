@@ -71,3 +71,4 @@ public sealed class CommandAllowlist
             && command.Arguments.SequenceEqual(arguments, StringComparer.Ordinal));
     }
 }
+// trigger CI
