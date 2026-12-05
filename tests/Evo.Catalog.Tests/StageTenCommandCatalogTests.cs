@@ -18,7 +18,8 @@ public sealed class StageTenCommandCatalogTests
         // Validar el catalogo completo (cross-section conflicts), no solo seccion14,
         // porque repair.ntp-fix declara conflicto con system.time.ntp-servers (seccion9).
         var catalogDirectory = Path.Combine(AppContext.BaseDirectory, "capabilities");
-        var catalog = new CatalogLoader().LoadDirectory(catalogDirectory).ToCatalog();
+        var docs = new CatalogLoader().LoadDirectory(catalogDirectory);
+        var catalog = new CapabilityCatalog(docs[0].Metadata, docs.SelectMany(d => d.Capabilities));
         var report = new CatalogValidator().Validate(catalog);
         Assert.True(report.IsValid, report.ErrorSummary);
     }
