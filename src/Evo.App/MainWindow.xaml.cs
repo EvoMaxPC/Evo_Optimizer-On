@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
+using Evo.Core.Actions;
 using Evo.Core.System;
-using Evo.Testing;
 using Evo.Windows;
 
 namespace Evo.App;
@@ -21,10 +21,9 @@ public partial class MainWindow : Window
         var environment = new WindowsSystemEnvironment();
         var registry = new WindowsRegistryAccessor();
         var confirmations = new WpfConfirmationProvider();
-        // Fall-closed: en producción el servicio de punto de restauración no
-        // está disponible, así que ninguna capacidad que lo requiera se ejecuta.
-        var restorePoints = new FakeRestorePointService { Available = false };
-        var commands = new WpfCommandRunner();
+        // Producción: servicio real de punto de restauración con backend WMI.
+        var restorePoints = new WindowsRestorePointService();
+        var commands = new ProcessCommandRunner(CommandAllowlist.Default);
 
         _viewModel = MainViewModel.Create(environment, registry, confirmations, restorePoints, commands);
 

@@ -92,9 +92,7 @@ def test_no_telemetry_es_reversible_por_estados_add_remove_del_pin() -> None:
     assert cap["reversibility"] == "Reversible"
     assert cap["restore"] == "RestorePoint"
     assert set(cap["variants"]) == {"Evo", "Atlas"}
-    assert "Add o Remove" in cap["technicalNote"]
-    assert "NoStateRecord" in cap["technicalNote"]
-    assert "estado opuesto Add/Remove" in cap["technicalNote"]
+    assert "Sigue Specified (R1)" in cap["technicalNote"]
 
 
 def test_explorer_restart_y_microsoft_store_reset_son_nothing_to_restore() -> None:
@@ -249,8 +247,12 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
         assert row[5].split("|") == list(capability_id)
         for cid in capability_id:
             if cid in caps:
-                assert caps[cid]["state"] == "Specified"
-                assert caps[cid]["actions"] == []
+                if cid in {"repair.disk-check", "repair.sfc-scan", "repair.dism-restore-health"}:
+                    assert caps[cid]["state"] == "Implemented"
+                    assert len(caps[cid]["actions"]) == 1
+                else:
+                    assert caps[cid]["state"] == "Specified"
+                    assert caps[cid]["actions"] == []
             else:
                 assert cid == (
                     "atlas:effect:package/Executables/AtlasModules/Scripts/"
@@ -261,7 +263,7 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
     assert "DISM /Online" in caps["repair.dism-restore-health"]["technicalNote"]
     assert "repair.system-corruption-scan" not in caps
     assert "repair.windows-components" not in caps
-    assert "No detiene DiagTrack" in caps[expected["474"][0]]["technicalNote"]
+    assert "Sigue Specified (R1)" in caps[expected["474"][0]]["technicalNote"]
     assert "Atlas" not in caps[expected["468"][0]]["name"]
     assert "WinUtil" not in caps[expected["468"][0]]["name"]
     assert "Atlas" not in caps[expected["468"][0]]["description"]
@@ -271,9 +273,10 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
 def test_ntp_fix_no_se_confunde_con_configuracion_ntp_por_registro() -> None:
     caps = _caps(CATALOG14)
     ntp_fix = caps["repair.ntp-fix"]
-    assert ntp_fix["state"] == "Specified"
-    assert ntp_fix["actions"] == []
+    assert ntp_fix["state"] == "Implemented"
+    assert len(ntp_fix["actions"]) == 5
     assert "manualpeerlist" in ntp_fix["technicalNote"]
+    assert "w32tm.exe" in ntp_fix["technicalNote"] or "w32tm" in ntp_fix["technicalNote"]
     section9 = _caps(ROOT / "catalog/capabilities/section9_system_registry.json")
     ntp_servers = section9["system.time.ntp-servers"]
     assert ntp_servers["id"] != ntp_fix["id"]

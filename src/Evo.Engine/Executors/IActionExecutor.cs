@@ -27,6 +27,9 @@ public sealed record ActionContext
 
     public required string CapabilityId { get; init; }
 
+    /// <summary>Señal de cancelación propagada al proceso externo.</summary>
+    public CancellationToken CancellationToken { get; init; }
+
     /// <summary>
     /// Opción explícita del usuario: aceptar ejecutar sin punto de restauración
     /// aunque el contrato lo exija. El motor lo registra en el resumen

@@ -431,9 +431,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
         capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stderr
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
-    # Paso 12h: 88 capacidades (69 Implemented / 19 Specified; ntp-servers a
-    # Specified por R1) y 79 + 9 de rango.
-    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in text
+    # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
+    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in text
     assert "**135**" in text and "**9**" in text
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",

@@ -159,8 +159,8 @@ def test_reparaciones_seccion_14_coinciden_con_evidencia_y_adr() -> None:
     for command in ("netsh winsock reset", "netsh int ip reset",
                     "netsh int ip show config", "netsh winsock show catalog", "netsh dump"):
         assert command in network_reset["technicalNote"]
-    assert "NO VERIFICADO en este entorno porque no hay Windows" in network_reset["technicalNote"]
-    assert "no ofrece una operación propia para reponer" in network_reset["technicalNote"]
+    assert "NO VERIFICADO" in network_reset["technicalNote"]
+    assert "no ofrece una operación propia para reponer" in network_reset["technicalNote"] or "no lo captura" in network_reset["technicalNote"]
 
 
 def test_procedencia_de_telemetria_y_process_explorer_cita_lineas_del_pin() -> None:

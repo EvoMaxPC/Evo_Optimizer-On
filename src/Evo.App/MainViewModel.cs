@@ -132,6 +132,11 @@ public sealed class MainViewModel
             .ThenBy(c => c.Id, StringComparer.Ordinal)
             .ToList();
 
+        var catalogValidation = new CatalogValidator().Validate(
+            new CapabilityCatalog(documents[0].Metadata, capabilities));
+        if (!catalogValidation.IsValid)
+            throw new InvalidDataException("Catálogo inválido: " + catalogValidation.ErrorSummary);
+
         var contracts = capabilities
             .ToDictionary(c => c.Id, c => c.ToContract(), StringComparer.Ordinal);
 
@@ -301,7 +306,7 @@ public sealed class MainViewModel
         if (requiereRestauracion
             && !_restorePoints.IsAvailableAsync().GetAwaiter().GetResult())
         {
-            AppendResult($"Requiere punto de restauración: pendiente ({capability.Id}).");
+            AppendResult($"Requiere punto de restauración y la Protección del sistema no está disponible ({capability.Id}).");
             return this;
         }
 
@@ -364,12 +369,13 @@ public sealed class MainViewModel
         if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
             return;
 
-        // Tareas programadas y comandos externos: no disponibles todavía.
+        // Las tareas programadas aún no tienen un accessor Windows disponible.
+        // Los comandos pasan por CommandActionExecutor y la allowlist compilada.
         foreach (var accion in definition.Actions)
         {
-            if (accion is TaskAction or CommandAction)
+            if (accion is TaskAction)
             {
-                AppendResult($"{capability.Name}: no disponible todavía.");
+                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
                 return;
             }
         }
