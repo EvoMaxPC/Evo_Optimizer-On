@@ -31,7 +31,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28. ledger_refs: atlas:toggle:TelemetryComponents | atlas:effect:Add-AtlasTelemetryPackageToggle | atlas:effect:Remove-AtlasTelemetryPackageToggle. Línea 474 inventario sección 14.",
-         "technicalNote": "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; Add-AtlasTelemetryPackageToggle instala y Remove-AtlasTelemetryPackageToggle retira el paquete CBS de telemetría (package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36; package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28). No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. Requiere acción de gestión de paquetes del motor (ADR-0005, pendiente).",
+         "technicalNote": "Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -151,7 +151,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilDNSBenchmark.ps1. ledger_refs: winutil:feature:Get-WinUtilDNSBenchmark. Línea 463 inventario sección 14.",
-         "technicalNote": "Línea 463 inventario sección 14: DNS Benchmark. Efecto NO expresable por el motor (2D): Get-WinUtilDNSBenchmark mide la latencia TCP del puerto 53 de proveedores DNS (archivo:línea winutil/functions/private/Get-WinUtilDNSBenchmark.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 463 inventario sección 14: DNS Benchmark. Efecto NO expresable por el motor (2D): Get-WinUtilDNSBenchmark mide la latencia TCP del puerto 53 de proveedores DNS (archivo:línea winutil/functions/private/Get-WinUtilDNSBenchmark.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
@@ -179,7 +179,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/Remove-Edge.ps1:55-57,915-925,979-983. ledger_refs: atlas:effect:.../Scripts/Entry/Test-EdgeState.cmd. Línea 476 inventario sección 14.",
-         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Test-EdgeState.cmd:82-84 invoca Remove-Edge.ps1 con -InstallWebView y -InstallEdge (o solo -InstallWebView). Remove-Edge.ps1 también implementa -UninstallEdge, que ejecuta la eliminación de Edge (Remove-Edge.ps1:55,915-925), mientras -InstallEdge instala Edge (Remove-Edge.ps1:979-981). La operación inversa está explícita en el script; se conserva Risk High y Confirmation SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 476 inventario sección 14: Edge State Detection. Test-EdgeState.cmd:82-84 invoca Remove-Edge.ps1 con -InstallWebView y -InstallEdge (o solo -InstallWebView). Remove-Edge.ps1 también implementa -UninstallEdge, que ejecuta la eliminación de Edge (Remove-Edge.ps1:55,915-925), mientras -InstallEdge instala Edge (Remove-Edge.ps1:979-981). La operación inversa está explícita en el script; se conserva Risk High y Confirmation SummaryAndRestorePoint. Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -207,7 +207,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilEnvironmentReport.ps1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFExportEnvironmentReport.ps1. ledger_refs: winutil:feature:Get-WinUtilEnvironmentReport | winutil:feature:Invoke-WPFExportEnvironmentReport. Líneas 459, 460 inventario sección 14.",
-         "technicalNote": "Líneas 459 y 460 inventario sección 14: Environment Report y Export Environment Report. Efecto NO expresable por el motor (2D): Get-WinUtilEnvironmentReport recolecta datos del entorno (archivo:línea winutil/functions/private/Get-WinUtilEnvironmentReport.ps1) e Invoke-WPFExportEnvironmentReport los exporta a JSON (archivo:línea winutil/functions/public/Invoke-WPFExportEnvironmentReport.ps1:56 llama a Get-WinUtilEnvironmentReport). Son un solo efecto: el usuario ve un informe exportado. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Líneas 459 y 460 inventario sección 14: Environment Report y Export Environment Report. Efecto NO expresable por el motor (2D): Get-WinUtilEnvironmentReport recolecta datos del entorno (archivo:línea winutil/functions/private/Get-WinUtilEnvironmentReport.ps1) e Invoke-WPFExportEnvironmentReport los exporta a JSON (archivo:línea winutil/functions/public/Invoke-WPFExportEnvironmentReport.ps1:56 llama a Get-WinUtilEnvironmentReport). Son un solo efecto: el usuario ve un informe exportado. No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
@@ -235,7 +235,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38. ledger_refs: winutil:feature:WPFToggleHideSettingsHome. Línea 470 inventario sección 14.",
-         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill explorer.exe y Start-Process explorer.exe (archivo:línea winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38). No cambia estado persistente; el Explorador se reinicia solo. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. El pin ejecuta taskkill.exe /F /IM explorer.exe y después Start-Process explorer.exe (Invoke-WinUtilExplorerUpdate.ps1:37-38). NO EXPRESABLE: el ejecutor de comandos de EVO solo resuelve programas de la carpeta System32 (ProcessCommandRunner.cs:94-106) y espera a que el proceso termine (línea 76), y explorer.exe está en la carpeta de Windows y el pin lo lanza sin esperar su salida; con la lista permitida solo se podría expresar la primera mitad del pin (cerrar el Explorador), y R1 no permite marcar Implemented una capacidad que expresa solo una parte. No cambia estado persistente: NothingToRestore. Requiere ampliar el ejecutor en una etapa del motor.",
          "actions": []
       },
       {
@@ -263,13 +263,13 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilInstalledAPPX.ps1. ledger_refs: winutil:feature:Get-WinUtilInstalledAPPX. Línea 461 inventario sección 14.",
-         "technicalNote": "Línea 461 inventario sección 14: Installed APPX Detection. Efecto NO expresable por el motor (2D): Get-WinUtilInstalledAPPX obtiene los nombres de los paquetes AppX instalados (archivo:línea winutil/functions/private/Get-WinUtilInstalledAPPX.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 461 inventario sección 14: Installed APPX Detection. Efecto NO expresable por el motor (2D): Get-WinUtilInstalledAPPX obtiene los nombres de los paquetes AppX instalados (archivo:línea winutil/functions/private/Get-WinUtilInstalledAPPX.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
          "id": "repair.microsoft-store-reset",
          "name": "Restablecimiento de la tienda Microsoft",
-         "description": "Limpia la caché de Microsoft Store para ayudar a resolver problemas de la aplicación.",
+         "description": "Vuelve a registrar los componentes de la tienda de Microsoft y actualiza en segundo plano su aplicación de compras, sin abrir la tienda.",
          "sectionId": 14,
          "risk": "Low",
          "securityImpact": "Neutral",
@@ -277,7 +277,7 @@
          "restore": "None",
          "reversibility": "NothingToRestore",
          "confirmation": "SimpleClick",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "Atlas"
@@ -291,8 +291,23 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601. ledger_refs: atlas:effect:.../Scripts/Preparation/Update-Windows.ps1. Línea 471 inventario sección 14.",
-         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. Efecto NO expresable por el motor (2D): wsreset -i (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601). wsreset -i vuelve a registrar frameworks de Store y actualiza la app de compras en segundo plano (Update-Windows.ps1:1588-1605); no restaura versiones ni registra una Store ausente para el usuario. Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
+         "technicalNote": "Línea 471 inventario sección 14: Fix Microsoft Store Issues. El pin ejecuta WSReset.exe -i desde System32 con espera de 5 minutos (Update-Windows.ps1:1593-1601). El comentario de las líneas 1588-1592 dice que el modificador no está documentado, que se ejecuta sin ventana, que vuelve a registrar los marcos de la tienda y actualiza en segundo plano la aplicación de compras, y que wsreset sin parámetros abre la tienda y no se usa. Después el pin espera la cola de instalación de la tienda y registra un inventario (líneas 1602-1605); eso es seguimiento del resultado y no se reproduce. Implementado en la etapa 12 con una acción de comando (ADR-0005): wsreset.exe -i, tiempo máximo 300 segundos y código de salida 0 como único éxito, igual que el pin (línea 1605). No cambia estado persistente que el motor pueda devolver: NothingToRestore.",
+         "actions": [
+            {
+               "type": "command",
+               "order": 1,
+               "description": "Registrar de nuevo los componentes de la tienda",
+               "fileName": "wsreset.exe",
+               "arguments": [
+                  "-i"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 300
+            }
+         ]
       },
       {
          "id": "repair.network-adapter-defaults",
@@ -319,13 +334,13 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:1-18. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
-         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. El toggle selecciona el modo Atlas o el modo Windows; Set-AtlasNetworkDefaults acepta ambos modos y el modo Windows restablece pilas y dispositivos a valores predeterminados, por lo que es el inverso explícito del modo Atlas (DefaultAtlasNetwork.ps1:1-18; Defaults.ps1:279-307). El modo Atlas escribe '0' en las propiedades de ahorro de energía gestionadas (Defaults.ps1:106-115,163-186). La operación de reversión declarada es volver al modo Windows; no se modifica la clasificación de Network Reset. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. El toggle selecciona el modo Atlas o el modo Windows; Set-AtlasNetworkDefaults acepta ambos modos y el modo Windows restablece pilas y dispositivos a valores predeterminados, por lo que es el inverso explícito del modo Atlas (DefaultAtlasNetwork.ps1:1-18; Defaults.ps1:279-307). El modo Atlas escribe '0' en las propiedades de ahorro de energía gestionadas (Defaults.ps1:106-115,163-186). La operación de reversión declarada es volver al modo Windows; no se modifica la clasificación de Network Reset. Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
          "id": "repair.network-configuration-reset",
          "name": "Restablecimiento de configuración de red",
-         "description": "Restablece Winsock y TCP/IP; el estado se puede consultar antes del cambio, aunque no incluye una operación propia para reponerlo.",
+         "description": "Restablece Winsock y TCP/IP con los dos comandos de red de Windows. El estado anterior se puede consultar, pero la aplicación no lo repone por sí misma. Requiere reiniciar el equipo.",
          "sectionId": 14,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -333,7 +348,7 @@
          "restore": "RestorePoint",
          "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "WinUtil"
@@ -347,8 +362,40 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNetwork.ps1:2-3. ledger_refs: winutil:feature:WPFFixesNetwork. Línea 456 inventario sección 14.",
-         "technicalNote": "Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta `netsh winsock reset` y `netsh int ip reset`. El estado anterior es legible con `netsh int ip show config`, `netsh winsock show catalog` y `netsh dump`; son comandos de Windows y NO VERIFICADO en este entorno porque no hay Windows. El pin no ofrece una operación propia para reponer el estado anterior. Se clasifica Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
+         "technicalNote": "Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta netsh winsock reset y netsh int ip reset, y la línea 4 pide reiniciar el equipo. Implementado en la etapa 12 con dos acciones de comando (ADR-0005): netsh.exe winsock reset y netsh.exe int ip reset, con el código de salida 0 como único éxito. El pin no comprueba códigos de salida; NO VERIFICADO en este entorno qué códigos devuelve netsh int ip reset en cada compilación porque no hay Windows. El estado anterior es legible con netsh int ip show config, netsh winsock show catalog y netsh dump, pero el motor no lo captura: el diario anota los comandos como no restaurables y la vuelta atrás es el punto de restauración del sistema (NO VERIFICADO que reponga Winsock y TCP/IP). Se clasifica Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint.",
+         "actions": [
+            {
+               "type": "command",
+               "order": 1,
+               "description": "Restablecer el catálogo Winsock",
+               "fileName": "netsh.exe",
+               "arguments": [
+                  "winsock",
+                  "reset"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 300
+            },
+            {
+               "type": "command",
+               "order": 2,
+               "description": "Restablecer la pila TCP/IP",
+               "fileName": "netsh.exe",
+               "arguments": [
+                  "int",
+                  "ip",
+                  "reset"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 300
+            }
+         ]
       },
       {
          "id": "repair.ntp-fix",
@@ -361,12 +408,14 @@
          "restore": "RestorePoint",
          "reversibility": "Reversible",
          "confirmation": "SummaryAndRestorePoint",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "WinUtil"
          ],
-         "conflictsWith": [],
+         "conflictsWith": [
+            "system.time.ntp-servers"
+         ],
          "dependsOn": [],
          "supportedBuilds": [
             19045,
@@ -375,8 +424,61 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesNTPPool.ps1:12. ledger_refs: winutil:feature:WPFFixesNTPPool. Línea 458 inventario sección 14.",
-         "technicalNote": "Línea 458 inventario sección 14: NTP Fix. El pin reemplaza time.windows.com por pool.ntp.org mediante manualpeerlist:\"pool.ntp.org,0x8\" y syncfromflags:MANUAL, y después resincroniza w32time (Invoke-WPFFixesNTPPool.ps1:7-15). El servidor actual se puede consultar antes del cambio y capturar para reponerlo; conforme a ADR-0003 se clasifica Reversible con RestorePoint y Confirmation sin cambios. Requiere acción de comando del motor (ADR-0005, pendiente).",
-         "actions": []
+         "technicalNote": "Línea 458 inventario sección 14: NTP Fix. El pin (Invoke-WPFFixesNTPPool.ps1:11-15) inicia w32time, ejecuta w32tm /config /update con manualpeerlist pool.ntp.org,0x8 y syncfromflags MANUAL, reinicia w32time y ejecuta w32tm /resync. Implementado en la etapa 12 con cinco acciones en este orden: iniciar el servicio w32time, comando w32tm.exe /config /update /manualpeerlist:pool.ntp.org,0x8 /syncfromflags:MANUAL, detener el servicio, iniciarlo de nuevo y comando w32tm.exe /resync. El reinicio del servicio se expresa como parada más arranque porque el motor no tiene una acción de reinicio. Los comandos w32tm no tienen inversa en el motor (el diario los anota como no restaurables); el estado de ejecución del servicio sí se devuelve. La vuelta atrás de la configuración horaria es el punto de restauración (NO VERIFICADO que reponga NtpServer). NO VERIFICADO en este entorno qué código devuelve w32tm /resync sin red porque no hay Windows. Esta capacidad y system.time.ntp-servers escriben el mismo valor NtpServer con servidores distintos, por eso se declaran en conflicto. Se clasifica Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint.",
+         "actions": [
+            {
+               "type": "service",
+               "order": 1,
+               "description": "w32time: iniciar",
+               "serviceName": "w32time",
+               "operation": "Start"
+            },
+            {
+               "type": "command",
+               "order": 2,
+               "description": "Configurar el servidor de hora pool.ntp.org",
+               "fileName": "w32tm.exe",
+               "arguments": [
+                  "/config",
+                  "/update",
+                  "/manualpeerlist:pool.ntp.org,0x8",
+                  "/syncfromflags:MANUAL"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 120
+            },
+            {
+               "type": "service",
+               "order": 3,
+               "description": "w32time: detener",
+               "serviceName": "w32time",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 4,
+               "description": "w32time: iniciar de nuevo",
+               "serviceName": "w32time",
+               "operation": "Start"
+            },
+            {
+               "type": "command",
+               "order": 5,
+               "description": "Resincronizar la hora",
+               "fileName": "w32tm.exe",
+               "arguments": [
+                  "/resync"
+               ],
+               "ignoreExitCode": false,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 120
+            }
+         ]
       },
       {
          "id": "repair.package-log-summary",
@@ -403,7 +505,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilPackageLogSummary.ps1. ledger_refs: winutil:feature:Get-WinUtilPackageLogSummary. Línea 464 inventario sección 14.",
-         "technicalNote": "Línea 464 inventario sección 14: Package Log Summary. Efecto NO expresable por el motor (2D): Get-WinUtilPackageLogSummary resume los paquetes instalados con su identificador de origen (archivo:línea winutil/functions/private/Get-WinUtilPackageLogSummary.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 464 inventario sección 14: Package Log Summary. Efecto NO expresable por el motor (2D): Get-WinUtilPackageLogSummary resume los paquetes instalados con su identificador de origen (archivo:línea winutil/functions/private/Get-WinUtilPackageLogSummary.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
@@ -431,7 +533,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-699,737-743. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1. Línea 475 inventario sección 14.",
-         "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): Install-AtlasProcessExplorerPackage instala el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-665); Restore-AtlasProcessExplorerIntegration repone la integración (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:668-699) y Uninstall-AtlasProcessExplorerPackage retira el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:737-743). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 475 inventario sección 14: Process Explorer Installation and Removal. Efecto NO expresable por el motor (2D): Install-AtlasProcessExplorerPackage instala el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-665); Restore-AtlasProcessExplorerIntegration repone la integración (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:668-699) y Uninstall-AtlasProcessExplorerPackage retira el paquete (package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:737-743). Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -459,7 +561,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilRecentLogs.ps1. ledger_refs: winutil:feature:Get-WinUtilRecentLogs. Línea 465 inventario sección 14.",
-         "technicalNote": "Línea 465 inventario sección 14: Recent Logs. Efecto NO expresable por el motor (2D): Get-WinUtilRecentLogs concatena los registros de sesión (archivo:línea winutil/functions/private/Get-WinUtilRecentLogs.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 465 inventario sección 14: Recent Logs. Efecto NO expresable por el motor (2D): Get-WinUtilRecentLogs concatena los registros de sesión (archivo:línea winutil/functions/private/Get-WinUtilRecentLogs.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
@@ -487,7 +589,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/catalog/toggles.md:1125. ledger_refs: atlas:toggle:SafeMode | atlas:effect:Set-AtlasSafeModeBoot. Línea 473 inventario sección 14.",
-         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. El toggle en Toggles/Troubleshooting/SafeMode.ps1 selecciona el estado y despacha la operación; Scripts/Operations/SafeMode.ps1 cambia los valores de arranque con bcdedit. El mismo toggle declara Exit como estado inverso explícito (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 473 inventario sección 14: Safe Mode. El toggle (Toggles/Troubleshooting/SafeMode.ps1:5-10 y SafeMode.psd1:9-33) ofrece cuatro estados (Minimal, CommandPrompt, Networking y Exit) y Scripts/Operations/SafeMode.ps1 cambia los valores de arranque con bcdedit. NO EXPRESABLE: ese script no ejecuta solo comandos fijos: lee la configuración actual con bcdedit /enum {current} (líneas 51-73), define funciones que leen y escriben el valor Shell de Winlogon (líneas 75 y siguientes) y define un SafeMode.json en una carpeta de recuperación (línea 34); el motor no tiene una acción que lea un valor, lo guarde y lo reponga. NO VERIFICADO: los comandos exactos de bcdedit (líneas 90-188) no se han transcrito aquí. Se mantiene Reversible con RestorePoint, Risk Medium y Confirmation Summary; el estado Exit es el inverso explícito del pin (SafeMode.psd1:28-33).",
          "actions": []
       },
       {
@@ -515,7 +617,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23. ledger_refs: atlas:effect:.../Scripts/Install/Phases/Invoke-ServicesPhase.ps1. Línea 478 inventario sección 14.",
-         "technicalNote": "Línea 478 inventario sección 14: Service State Backup. Efecto NO expresable por el motor (2D): Export-AtlasServicesBackup exporta el estado de servicios (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 478 inventario sección 14: Service State Backup. Efecto NO expresable por el motor (2D): Export-AtlasServicesBackup exporta el estado de servicios (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23). Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -543,7 +645,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112-114 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Restore-AtlasServiceDefaults.ps1:72-84 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Services/Domain/Backup.ps1:115-147,150-203 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/scripts/backup-services.ps1:4-5 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:21-23. ledger_refs: atlas:effect:.../Scripts/Entry/Invoke-AtlasResetServices.ps1. Línea 479 inventario sección 14.",
-         "technicalNote": "Línea 479 inventario sección 14: Invoke-AtlasResetServices envía ResetServices al broker (Invoke-AtlasResetServices.ps1:112-114). Restore-AtlasServiceDefaults acepta WindowsBackup o AtlasBackup y llama Restore-AtlasServicesBackup sobre la copia seleccionada (Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services lee y exporta los DWORD Start a una copia .reg (Backup.ps1:18-60,150-203); backup-services.ps1:4-5 guarda el snapshot Atlas e Invoke-ServicesPhase.ps1:21-23 guarda winServices.reg. Los valores Start de esos snapshots se restauran con Backup.ps1:115-147. Se clasifica Reversible; por el Risk High se conserva RestorePoint y SummaryAndRestorePoint. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 479 inventario sección 14: Invoke-AtlasResetServices envía ResetServices al broker (Invoke-AtlasResetServices.ps1:112-114). Restore-AtlasServiceDefaults acepta WindowsBackup o AtlasBackup y llama Restore-AtlasServicesBackup sobre la copia seleccionada (Restore-AtlasServiceDefaults.ps1:72-84). Atlas.Services lee y exporta los DWORD Start a una copia .reg (Backup.ps1:18-60,150-203); backup-services.ps1:4-5 guarda el snapshot Atlas e Invoke-ServicesPhase.ps1:21-23 guarda winServices.reg. Los valores Start de esos snapshots se restauran con Backup.ps1:115-147. Se clasifica Reversible; por el Risk High se conserva RestorePoint y SummaryAndRestorePoint. Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -614,7 +716,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/AtlasHealth.ps1. ledger_refs: atlas:effect:.../Scripts/Entry/Test-AtlasHealth.ps1 | atlas:toggle:AtlasHealth | atlas:effect:Show-AtlasHealthReport. Línea 467 inventario sección 14.",
-         "technicalNote": "Línea 467 inventario sección 14: Atlas Health Check. Efecto NO expresable por el motor (2D): Test-AtlasHealth.ps1 genera el informe de salud del sistema y AtlasHealth.ps1 lo ejecuta (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1 y atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/AtlasHealth.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 467 inventario sección 14: Atlas Health Check. Efecto NO expresable por el motor (2D): Test-AtlasHealth.ps1 genera el informe de salud del sistema y AtlasHealth.ps1 lo ejecuta (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1 y atlas/package/Executables/AtlasModules/Toggles/Troubleshooting/AtlasHealth.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
@@ -642,7 +744,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilTweaksStateReport.ps1. ledger_refs: winutil:feature:Get-WinUtilTweaksStateReport. Línea 462 inventario sección 14.",
-         "technicalNote": "Línea 462 inventario sección 14: Tweak State Detection. Efecto NO expresable por el motor (2D): Get-WinUtilTweaksStateReport detecta el estado de los ajustes (archivo:línea winutil/functions/private/Get-WinUtilTweaksStateReport.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 462 inventario sección 14: Tweak State Detection. Efecto NO expresable por el motor (2D): Get-WinUtilTweaksStateReport detecta el estado de los ajustes (archivo:línea winutil/functions/private/Get-WinUtilTweaksStateReport.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       },
       {
@@ -670,7 +772,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1. ledger_refs: atlas:effect:.../Modules/Atlas.Security/Domain/Permissions.ps1. Línea 469 inventario sección 14.",
-         "technicalNote": "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. Permissions.ps1:65 obtiene el ACL con Get-Acl antes de cambiarlo; el estado anterior es capturable y permite reponer la DACL protegida después de escribir el conjunto predeterminado (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1:63-84). Se declara Reversible conforme a ADR-0003, con RestorePoint para Risk High. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 469 inventario sección 14: Fix Errors 2502 and 2503. Permissions.ps1:65 obtiene el ACL con Get-Acl antes de cambiarlo; el estado anterior es capturable y permite reponer la DACL protegida después de escribir el conjunto predeterminado (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1:63-84). Se declara Reversible conforme a ADR-0003, con RestorePoint para Risk High. Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -698,7 +800,7 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesWinget.ps1:12 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilWinget.ps1:26-28. ledger_refs: winutil:feature:WPFFixesWinget. Línea 457 inventario sección 14.",
-         "technicalNote": "Línea 457 inventario sección 14: Winget Reinstall. WPFFixesWinget llama a Install-WinUtilWinget -Force (Invoke-WPFFixesWinget.ps1:12), que instala el proveedor y el módulo y ejecuta Repair-WinGetPackageManager -AllUsers (Install-WinUtilWinget.ps1:26-28). El estado anterior se puede consultar pero el pin solo instala la versión vigente; no existe operación que reponga la anterior. Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 457 inventario sección 14: Winget Reinstall. WPFFixesWinget llama a Install-WinUtilWinget -Force (Invoke-WPFFixesWinget.ps1:12), que instala el proveedor y el módulo y ejecuta Repair-WinGetPackageManager -AllUsers (Install-WinUtilWinget.ps1:26-28). El estado anterior se puede consultar pero el pin solo instala la versión vigente; no existe operación que reponga la anterior. Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },
       {
@@ -726,7 +828,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1. ledger_refs: atlas:effect:.../Scripts/Entry/Test-TrustedWinget.ps1. Línea 477 inventario sección 14.",
-         "technicalNote": "Línea 477 inventario sección 14: Winget Trust Verification. Efecto NO expresable por el motor (2D): Test-TrustedWinget.ps1 verifica la fuente confiable de Winget con Assert-AtlasTrustedWingetSource (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1). Requiere acción de comando del motor (ADR-0005, pendiente).",
+         "technicalNote": "Línea 477 inventario sección 14: Winget Trust Verification. Efecto NO expresable por el motor (2D): Test-TrustedWinget.ps1 verifica la fuente confiable de Winget con Assert-AtlasTrustedWingetSource (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1). No es un comando: es una función de lectura o de informe del pin que requiere un módulo propio de EVO en una etapa futura; el motor todavía no la ejecuta.",
          "actions": []
       }
    ]
