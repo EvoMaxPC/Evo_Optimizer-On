@@ -50,6 +50,11 @@ public sealed class CommandAllowlist
         new("sfc.exe", ["/scannow"]),
         new("dism.exe", ["/online", "/cleanup-image", "/restorehealth"]),
         new("chkdsk.exe", ["/scan", "/perf"]),
+        new("netsh.exe", ["winsock", "reset"]),
+        new("netsh.exe", ["int", "ip", "reset"]),
+        new("wsreset.exe", ["-i"]),
+        new("w32tm.exe", ["/config", "/update", "/manualpeerlist:pool.ntp.org,0x8", "/syncfromflags:MANUAL"]),
+        new("w32tm.exe", ["/resync"]),
     ]);
 
     public IReadOnlyList<CommandSpec> Commands => _commands
