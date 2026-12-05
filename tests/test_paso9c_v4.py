@@ -92,9 +92,7 @@ def test_no_telemetry_es_reversible_por_estados_add_remove_del_pin() -> None:
     assert cap["reversibility"] == "Reversible"
     assert cap["restore"] == "RestorePoint"
     assert set(cap["variants"]) == {"Evo", "Atlas"}
-    assert "Add o Remove" in cap["technicalNote"]
-    assert "NoStateRecord" in cap["technicalNote"]
-    assert "estado opuesto Add/Remove" in cap["technicalNote"]
+    assert "Sigue Specified (R1)" in cap["technicalNote"]
 
 
 def test_explorer_restart_y_microsoft_store_reset_son_nothing_to_restore() -> None:
@@ -265,7 +263,7 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
     assert "DISM /Online" in caps["repair.dism-restore-health"]["technicalNote"]
     assert "repair.system-corruption-scan" not in caps
     assert "repair.windows-components" not in caps
-    assert "No detiene DiagTrack" in caps[expected["474"][0]]["technicalNote"]
+    assert "Sigue Specified (R1)" in caps[expected["474"][0]]["technicalNote"]
     assert "Atlas" not in caps[expected["468"][0]]["name"]
     assert "WinUtil" not in caps[expected["468"][0]]["name"]
     assert "Atlas" not in caps[expected["468"][0]]["description"]

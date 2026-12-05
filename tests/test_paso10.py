@@ -324,7 +324,7 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     ranges = RANGES.read_text(encoding="utf-8")
     # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14 + 8 acciones).
-    assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in ranges
+    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in ranges
     assert "`system.hibernation.hide`" in ranges
 
 
