@@ -346,6 +346,7 @@ public sealed class Wave4CatalogTests
         var implementedCommands = new HashSet<string>(StringComparer.Ordinal)
         {
             "repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan",
+            "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix",
         };
         Assert.Equal(24, Section14RepairIds.Length);
         Assert.Equal(24, all.Values.Count(d => d.SectionId == 14));

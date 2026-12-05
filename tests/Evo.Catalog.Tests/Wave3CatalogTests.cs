@@ -566,7 +566,14 @@ public sealed class Wave3CatalogTests
         var ids = catalog.Definitions.Select(d => d.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var definition in Wave3())
         {
-            Assert.Empty(definition.ConflictsWith);
+            if (definition.Id == "system.time.ntp-servers")
+            {
+                Assert.Equal(new[] { "repair.ntp-fix" }, definition.ConflictsWith);
+            }
+            else
+            {
+                Assert.Empty(definition.ConflictsWith);
+            }
             Assert.Empty(definition.DependsOn);
         }
 

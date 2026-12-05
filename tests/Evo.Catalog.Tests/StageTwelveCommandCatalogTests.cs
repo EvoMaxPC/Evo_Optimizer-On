@@ -109,8 +109,9 @@ public sealed class StageTwelveCommandCatalogTests
         var all = new CatalogLoader().LoadDirectory(dir).SelectMany(d => d.Capabilities).ToList();
         foreach (var cap in all)
         {
-            Assert.DoesNotContain("ADR-0005, pendiente", cap.TechnicalNote ?? "");
-            Assert.DoesNotContain("ADR-0005, pendiente", cap.Description ?? "");
+            // Solo la frase de comandos, no la de gestion de paquetes
+            Assert.DoesNotContain("Requiere acción de comando del motor (ADR-0005, pendiente)", cap.TechnicalNote ?? "");
+            Assert.DoesNotContain("Requiere acción de comando del motor (ADR-0005, pendiente)", cap.Description ?? "");
         }
     }
 

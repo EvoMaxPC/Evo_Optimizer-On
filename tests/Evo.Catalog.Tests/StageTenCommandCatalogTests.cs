@@ -15,7 +15,11 @@ public sealed class StageTenCommandCatalogTests
     [Fact]
     public void SectionFourteenValidatesAgainstCompiledCommandAllowlist()
     {
-        var report = new CatalogValidator().Validate(ReadSection14().ToCatalog());
+        // Validar el catalogo completo (cross-section conflicts), no solo seccion14,
+        // porque repair.ntp-fix declara conflicto con system.time.ntp-servers (seccion9).
+        var catalogDirectory = Path.Combine(AppContext.BaseDirectory, "capabilities");
+        var catalog = new CatalogLoader().LoadDirectory(catalogDirectory).ToCatalog();
+        var report = new CatalogValidator().Validate(catalog);
         Assert.True(report.IsValid, report.ErrorSummary);
     }
 
@@ -121,6 +125,6 @@ public sealed class StageTenCommandCatalogTests
     {
         var implemented = ReadSection14().Capabilities.Where(item => item.State == CapabilityState.Implemented)
             .Select(item => item.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray();
-        Assert.Equal(new[] { "repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan" }, implemented);
+        Assert.Equal(new[] { "repair.disk-check", "repair.dism-restore-health", "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix", "repair.sfc-scan" }, implemented);
     }
 }
