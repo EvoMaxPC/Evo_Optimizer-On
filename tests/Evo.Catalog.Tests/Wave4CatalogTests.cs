@@ -340,16 +340,33 @@ public sealed class Wave4CatalogTests
     ];
 
     [Fact]
-    public void TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless()
+    public void TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands()
     {
         var all = LoadAll().ToDictionary(d => d.Id, StringComparer.Ordinal);
+        var implementedCommands = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan",
+            "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix",
+        };
         Assert.Equal(24, Section14RepairIds.Length);
         Assert.Equal(24, all.Values.Count(d => d.SectionId == 14));
         foreach (var id in Section14RepairIds)
         {
             Assert.Equal(14, all[id].SectionId);
-            Assert.Equal(CapabilityState.Specified, all[id].State);
-            Assert.Empty(all[id].Actions);
+            if (implementedCommands.Contains(id))
+            {
+                Assert.Equal(CapabilityState.Implemented, all[id].State);
+                Assert.NotEmpty(all[id].Actions);
+                Assert.All(all[id].Actions, a => Assert.True(a is CommandAction or ServiceAction));
+                if (id == "repair.network-configuration-reset") Assert.Equal(2, all[id].Actions.Count);
+                else if (id == "repair.ntp-fix") Assert.Equal(5, all[id].Actions.Count);
+                else Assert.Single(all[id].Actions);
+            }
+            else
+            {
+                Assert.Equal(CapabilityState.Specified, all[id].State);
+                Assert.Empty(all[id].Actions);
+            }
         }
     }
 

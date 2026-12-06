@@ -11,14 +11,16 @@ Sección 14 del inventario: REPARACIÓN Y DIAGNÓSTICO.
 De las 29 líneas del ledger de esta sección (451-479), todas tienen
 evidencia en el pin: 27 Mapped, 0 Absent-At-Pin, 2 Informative-Header.
 
-Capacidades Specified (efectos NO expresibles por el motor): 0 acciones.
+Capacidades Specified (efectos NO expresibles por el motor): 21; tres comandos son Implemented.
 ADR-0003: solo lectura/informe → NothingToRestore (Restore None, Risk ≤
 Medium, Confirmation ≤ SimpleClick); DISM/SFC/netsh → Irreversible
 (Risk ≥ High, Confirmation ≥ SummaryAndRestorePoint, Restore None);
 cambios con inverso real → Reversible (Restore ≥ SessionUndo).
 
 TechnicalNote con el comando exacto, archivo:línea y el motivo literal
-"requiere acción de comando del motor (ADR-0005, pendiente)".
+"requiere acción de comando del motor (ADR-0005, pendiente)" para las 21 capacidades
+Specified; los tres comandos implementados registran la evidencia y los códigos
+de salida documentados por el pin.
 
 Salida determinista: orden por id, LF, UTF-8 sin BOM, 3 espacios de sangría.
 
@@ -178,8 +180,9 @@ def build() -> dict:
             variants=["Evo", "WinUtil"],
             technical_note=(
                 "Líneas 453 y 472 inventario sección 14: DISM Repair y Repair Windows "
-                "Components. DISM /Online /Cleanup-Image /RestoreHealth se ejecuta en "
-                "WinUtil (Invoke-WPFSystemRepair.ps1:34) y Atlas (RepairWindowsComponents.ps1:14). "
+                "Components. WinUtil ejecuta DISM /Online /Cleanup-Image /RestoreHealth "
+                "(Invoke-WPFSystemRepair.ps1:34); Atlas agrega /NoRestart "
+                "(RepairWindowsComponents.ps1:14), vector que no se expresa en el catálogo ni en la allowlist. "
                 "Reemplaza archivos o componentes dañados por versiones válidas; el contenido anterior es "
                 "el dañado, por lo que no hay un estado previo útil que reponer. El pin no declara "
                 "que un punto de restauración cubra el almacén de componentes (NO VERIFICADO). "
@@ -846,11 +849,140 @@ def build() -> dict:
         ),
     ]
 
+    command_specs = {
+        "repair.disk-check": ("chkdsk.exe", ["/scan", "/perf"], [0, 1, 2]),
+        "repair.sfc-scan": ("sfc.exe", ["/scannow"], [0]),
+        "repair.dism-restore-health": ("dism.exe", ["/online", "/cleanup-image", "/restorehealth"], [0, 3010]),
+    }
     for c in CAPS:
         c["desc"] = PLAIN_DESCRIPTIONS[c["id_"]]
-        capabilities.append(_specified(**c))
+        capability = _specified(**c)
+        if c["id_"] in command_specs:
+            file_name, arguments, success_codes = command_specs[c["id_"]]
+            capability["state"] = "Implemented"
+            capability["technicalNote"] = capability["technicalNote"].replace(
+                " Requiere acción de comando del motor (ADR-0005, pendiente).", "")
+            capability["technicalNote"] += (
+                f" Implementado conforme ADR-0005: {file_name} "
+                f"{' '.join(arguments)}; códigos de salida aceptados {success_codes} "
+                "según las comprobaciones de salida declaradas en el pin. "
+                "Timeout fijado en 3600 segundos."
+            )
+            capability["actions"] = [{
+                "type": "command",
+                "order": 1,
+                "description": capability["description"],
+                "fileName": file_name,
+                "arguments": arguments,
+                "ignoreExitCode": False,
+                "successExitCodes": success_codes,
+                "timeoutSeconds": 3600,
+            }]
+        capabilities.append(capability)
 
     capabilities.sort(key=lambda c: c["id"])
+    # --- Etapa 12: aplicar comandos de la seccion 14 y notas sin pendiente ADR-0005
+    # Mismos valores que tools/ledger_extract/apply_stage12_command_capabilities.py
+    _NET_DESC = ("Restablece Winsock y TCP/IP con los dos comandos de red de Windows. El estado anterior "
+                 "se puede consultar, pero la aplicación no lo repone por sí misma. Requiere reiniciar el equipo.")
+    _NET_NOTE = ("Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta netsh winsock reset y "
+                 "netsh int ip reset, y la línea 4 pide reiniciar el equipo. Implementado en la etapa 12 con dos "
+                 "acciones de comando (ADR-0005): netsh.exe winsock reset y netsh.exe int ip reset, con el código "
+                 "de salida 0 como único éxito. El pin no comprueba códigos de salida; NO VERIFICADO en este "
+                 "entorno qué códigos devuelve netsh int ip reset en cada compilación porque no hay Windows. "
+                 "El estado anterior es legible con netsh int ip show config, netsh winsock show catalog y "
+                 "netsh dump, pero el motor no lo captura: el diario anota los comandos como no restaurables y "
+                 "la vuelta atrás es el punto de restauración del sistema (NO VERIFICADO que reponga Winsock y "
+                 "TCP/IP). Se clasifica Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint.")
+    _STORE_DESC = ("Vuelve a registrar los componentes de la tienda de Microsoft y actualiza en segundo plano "
+                   "su aplicación de compras, sin abrir la tienda.")
+    _STORE_NOTE = ("Línea 471 inventario sección 14: Fix Microsoft Store Issues. El pin ejecuta WSReset.exe -i "
+                   "desde System32 con espera de 5 minutos (Update-Windows.ps1:1593-1601). El comentario de las "
+                   "líneas 1588-1592 dice que el modificador no está documentado, que se ejecuta sin ventana, que "
+                   "vuelve a registrar los marcos de la tienda y actualiza en segundo plano la aplicación de "
+                   "compras, y que wsreset sin parámetros abre la tienda y no se usa. Después el pin espera la "
+                   "cola de instalación de la tienda y registra un inventario (líneas 1602-1605); eso es "
+                   "seguimiento del resultado y no se reproduce. Implementado en la etapa 12 con una acción de "
+                   "comando (ADR-0005): wsreset.exe -i, tiempo máximo 300 segundos y código de salida 0 como "
+                   "único éxito, igual que el pin (línea 1605). No cambia estado persistente que el motor pueda "
+                   "devolver: NothingToRestore.")
+    _NTP_NOTE = ("Línea 458 inventario sección 14: NTP Fix. El pin (Invoke-WPFFixesNTPPool.ps1:11-15) inicia "
+                 "w32time, ejecuta w32tm /config /update con manualpeerlist pool.ntp.org,0x8 y syncfromflags "
+                 "MANUAL, reinicia w32time y ejecuta w32tm /resync. Implementado en la etapa 12 con cinco "
+                 "acciones en este orden: iniciar el servicio w32time, comando w32tm.exe /config /update "
+                 "/manualpeerlist:pool.ntp.org,0x8 /syncfromflags:MANUAL, detener el servicio, iniciarlo de "
+                 "nuevo y comando w32tm.exe /resync. El reinicio del servicio se expresa como parada más "
+                 "arranque porque el motor no tiene una acción de reinicio. Los comandos w32tm no tienen "
+                 "inversa en el motor (el diario los anota como no restaurables); el estado de ejecución del "
+                 "servicio sí se devuelve. La vuelta atrás de la configuración horaria es el punto de "
+                 "restauración (NO VERIFICADO que reponga NtpServer). NO VERIFICADO en este entorno qué código "
+                 "devuelve w32tm /resync sin red porque no hay Windows. Esta capacidad y "
+                 "system.time.ntp-servers escriben el mismo valor NtpServer con servidores distintos, por eso "
+                 "se declaran en conflicto. Se clasifica Reversible con RestorePoint; Risk High y "
+                 "Confirmation SummaryAndRestorePoint.")
+    _EXPLORER_NOTE = ("Línea 470 inventario sección 14: Fix Explorer Runtime Error. El pin ejecuta taskkill.exe /F "
+                      "/IM explorer.exe y después Start-Process explorer.exe (Invoke-WinUtilExplorerUpdate.ps1:"
+                      "37-38). NO EXPRESABLE: el ejecutor de comandos de EVO solo resuelve programas de la carpeta "
+                      "System32 (ProcessCommandRunner.cs:94-106) y espera a que el proceso termine (línea 76), y "
+                      "explorer.exe está en la carpeta de Windows y el pin lo lanza sin esperar su salida; con la "
+                      "lista permitida solo se podría expresar la primera mitad del pin (cerrar el Explorador), y "
+                      "R1 no permite marcar Implemented una capacidad que expresa solo una parte. No cambia estado "
+                      "persistente: NothingToRestore. Requiere ampliar el ejecutor en una etapa del motor.")
+    _SAFE_NOTE = ("Línea 473 inventario sección 14: Safe Mode. El toggle (Toggles/Troubleshooting/SafeMode.ps1:5-10 "
+                  "y SafeMode.psd1:9-33) ofrece cuatro estados (Minimal, CommandPrompt, Networking y Exit) y "
+                  "Scripts/Operations/SafeMode.ps1 cambia los valores de arranque con bcdedit. NO EXPRESABLE: ese "
+                  "script no ejecuta solo comandos fijos: lee la configuración actual con bcdedit /enum {current} "
+                  "(líneas 51-73), define funciones que leen y escriben el valor Shell de Winlogon (líneas 75 y "
+                  "siguientes) y define un SafeMode.json en una carpeta de recuperación (línea 34); el motor no "
+                  "tiene una acción que lea un valor, lo guarde y lo reponga. NO VERIFICADO: los comandos exactos "
+                  "de bcdedit (líneas 90-188) no se han transcrito aquí. Se mantiene Reversible con RestorePoint, "
+                  "Risk Medium y Confirmation Summary; el estado Exit es el inverso explícito del pin "
+                  "(SafeMode.psd1:28-33).")
+    _REPORT_TEXT = ("No es un comando: es una función de lectura o de informe del pin que requiere un módulo "
+                    "propio de EVO en una etapa futura; el motor todavía no la ejecuta.")
+    _COMPLEX_TEXT = ("Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales "
+                     "del motor; no depende de ADR-0005, que ya cubre los comandos.")
+    _REPORT_IDS = ["repair.dns-benchmark", "repair.environment-report", "repair.installed-appx-detection",
+                   "repair.package-log-summary", "repair.recent-logs", "repair.tweak-state-detection",
+                   "repair.system-health-check", "repair.winget-trust-verification"]
+    _COMPLEX_IDS = ["repair.winget-reinstall", "repair.windows-installer-errors",
+                    "repair.process-explorer-install-removal", "repair.edge-state-detection",
+                    "repair.network-adapter-defaults", "repair.service-state-restoration",
+                    "repair.service-state-backup", "privacy.telemetry.no-telemetry-package"]
+    import re as _re
+    _PHRASE = _re.compile(r"[Rr]equiere acci[oó]n de comando del motor \(ADR-0005, pendiente\)\.?")
+    for _c in capabilities:
+        _cid = _c["id"]
+        if _cid == "repair.network-configuration-reset":
+            _c["state"] = "Implemented"
+            _c["description"] = _NET_DESC
+            _c["technicalNote"] = _NET_NOTE
+            _c["actions"] = [
+                {"type": "command", "order": 1, "description": "Restablecer el catálogo Winsock", "fileName": "netsh.exe", "arguments": ["winsock", "reset"], "ignoreExitCode": False, "successExitCodes": [0], "timeoutSeconds": 300},
+                {"type": "command", "order": 2, "description": "Restablecer la pila TCP/IP", "fileName": "netsh.exe", "arguments": ["int", "ip", "reset"], "ignoreExitCode": False, "successExitCodes": [0], "timeoutSeconds": 300}]
+        elif _cid == "repair.microsoft-store-reset":
+            _c["state"] = "Implemented"
+            _c["description"] = _STORE_DESC
+            _c["technicalNote"] = _STORE_NOTE
+            _c["actions"] = [{"type": "command", "order": 1, "description": "Registrar de nuevo los componentes de la tienda", "fileName": "wsreset.exe", "arguments": ["-i"], "ignoreExitCode": False, "successExitCodes": [0], "timeoutSeconds": 300}]
+        elif _cid == "repair.ntp-fix":
+            _c["state"] = "Implemented"
+            _c["technicalNote"] = _NTP_NOTE
+            _c["conflictsWith"] = ["system.time.ntp-servers"]
+            _c["actions"] = [
+                {"type": "service", "order": 1, "description": "w32time: iniciar", "serviceName": "w32time", "operation": "Start"},
+                {"type": "command", "order": 2, "description": "Configurar el servidor de hora pool.ntp.org", "fileName": "w32tm.exe", "arguments": ["/config", "/update", "/manualpeerlist:pool.ntp.org,0x8", "/syncfromflags:MANUAL"], "ignoreExitCode": False, "successExitCodes": [0], "timeoutSeconds": 120},
+                {"type": "service", "order": 3, "description": "w32time: detener", "serviceName": "w32time", "operation": "Stop"},
+                {"type": "service", "order": 4, "description": "w32time: iniciar de nuevo", "serviceName": "w32time", "operation": "Start"},
+                {"type": "command", "order": 5, "description": "Resincronizar la hora", "fileName": "w32tm.exe", "arguments": ["/resync"], "ignoreExitCode": False, "successExitCodes": [0], "timeoutSeconds": 120}]
+        elif _cid == "repair.explorer-restart":
+            _c["technicalNote"] = _EXPLORER_NOTE
+        elif _cid == "repair.safe-mode":
+            _c["technicalNote"] = _SAFE_NOTE
+        elif _cid in _REPORT_IDS:
+            _c["technicalNote"] = _PHRASE.sub(_REPORT_TEXT, _c.get("technicalNote") or "")
+        elif _cid in _COMPLEX_IDS:
+            _c["technicalNote"] = _PHRASE.sub(_COMPLEX_TEXT, _c.get("technicalNote") or "")
 
     doc = {
         "metadata": {

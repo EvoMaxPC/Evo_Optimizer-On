@@ -1,10 +1,11 @@
-name: release-exe
+name: Publish exe
 
 on:
   workflow_dispatch:
   push:
     branches:
       - 'arena/ab2d6de7-evo-optimizer-on'
+      - 'arena/5e6b0783-evo-optimizer-on'
     paths:
       - 'src/**'
       - 'catalog/**'

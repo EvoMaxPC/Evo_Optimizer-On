@@ -937,6 +937,9 @@ def build() -> dict:
             "ledger_refs: atlas:manifest:qol/set-hidden-settings-pages"))
 
     capabilities.sort(key=lambda c: c["id"])
+    for c in capabilities:
+        if c["id"] == "system.time.ntp-servers":
+            c["conflictsWith"] = ["repair.ntp-fix"]
     # R1 (paso 12): las capacidades cuyo pin hace algo mas que lo declarado pasan
     # a Specified y lo dicen en description Y provenance.
     gaps = {spec["id"]: spec.get("r1_gap")
