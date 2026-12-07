@@ -1,3 +1,5 @@
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Evo.Core.Actions;
@@ -10,6 +12,7 @@ namespace Evo.App;
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
+    private CancellationTokenSource? _cts;
 
     public MainWindow()
     {
@@ -36,32 +39,99 @@ public partial class MainWindow : Window
         EditionText.Text = $"Edición: {_viewModel.EditionID}  Tipo: {_viewModel.InstallationType}";
 
         SectionsList.ItemsSource = _viewModel.Sections;
+        Closing += OnClosing;
     }
 
-    private void Simulate_Click(object sender, RoutedEventArgs e)
+    private async void Simulate_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button && button.DataContext is CapabilityViewModel capability)
         {
-            _viewModel.Simulate(capability);
-            RefreshResults();
+            _cts = new CancellationTokenSource();
+            SetBusy(true);
+            try
+            {
+                await _viewModel.SimulateAsync(capability, _cts.Token);
+                RefreshResults();
+            }
+            catch (System.Exception ex)
+            {
+                ResultsText.Text = ex.Message;
+            }
+            finally
+            {
+                SetBusy(false);
+                _cts?.Dispose();
+                _cts = null;
+            }
         }
     }
 
-    private void Apply_Click(object sender, RoutedEventArgs e)
+    private async void Apply_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button && button.DataContext is CapabilityViewModel capability)
         {
-            _viewModel.Apply(capability);
-            RefreshResults();
+            _cts = new CancellationTokenSource();
+            SetBusy(true);
+            try
+            {
+                await _viewModel.ApplyAsync(capability, _cts.Token);
+                RefreshResults();
+            }
+            catch (System.Exception ex)
+            {
+                ResultsText.Text = ex.Message;
+            }
+            finally
+            {
+                SetBusy(false);
+                _cts?.Dispose();
+                _cts = null;
+            }
         }
     }
 
-    private void Undo_Click(object sender, RoutedEventArgs e)
+    private async void Undo_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button && button.DataContext is CapabilityViewModel capability)
         {
-            _viewModel.Undo(capability.Id);
-            RefreshResults();
+            _cts = new CancellationTokenSource();
+            SetBusy(true);
+            try
+            {
+                await _viewModel.UndoAsync(capability.Id, _cts.Token);
+                RefreshResults();
+            }
+            catch (System.Exception ex)
+            {
+                ResultsText.Text = ex.Message;
+            }
+            finally
+            {
+                SetBusy(false);
+                _cts?.Dispose();
+                _cts = null;
+            }
+        }
+    }
+
+    private void Cancel_Click(object sender, RoutedEventArgs e)
+    {
+        _cts?.Cancel();
+    }
+
+    private void SetBusy(bool busy)
+    {
+        SectionsList.IsEnabled = !busy;
+        BusyBar.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        CancelButton.IsEnabled = busy;
+    }
+
+    private void OnClosing(object sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (_viewModel.IsBusy)
+        {
+            e.Cancel = true;
+            MessageBox.Show("Hay una operación en curso; esperá a que termine antes de cerrar.", "Operación en curso", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

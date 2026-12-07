@@ -15,6 +15,8 @@ using Evo.Engine.Undo;
 using Evo.Testing;
 using Evo.Windows;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -109,6 +111,9 @@ public sealed class MainViewModel
 
     /// <summary>True si se puede aplicar al menos una capacidad.</summary>
     public bool CanApplyAny { get; }
+
+    /// <summary>Indica si hay una operación en curso.</summary>
+    public bool IsBusy { get; private set; }
 
     /// <summary>Crea el ViewModel detectando Windows y cargando el catálogo del disco.</summary>
     public static MainViewModel Create(
@@ -285,40 +290,187 @@ public sealed class MainViewModel
     }
 
     /// <summary>Simula (DryRun) una capacidad.</summary>
-    public MainViewModel Simulate(CapabilityViewModel capability)
+    public async Task<MainViewModel> SimulateAsync(CapabilityViewModel capability, CancellationToken cancellationToken = default)
     {
         if (!IsWindowsCompatible) return this;
         if (!capability.CanSimulate) return this;
+        if (IsBusy)
+        {
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
+            return this;
+        }
 
-        ExecuteCapability(capability, ExecutionMode.DryRun);
+        IsBusy = true;
+        try
+        {
+            try
+            {
+                if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
+                    return this;
+
+                foreach (var accion in definition.Actions)
+                {
+                    if (accion is TaskAction)
+                    {
+                        AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
+                        return this;
+                    }
+                }
+
+                var contract = definition.ToContract();
+                var steps = definition.Actions
+                    .Select((a, i) => new PlannedStep
+                    {
+                        Order = a.Order,
+                        Description = a.Description,
+                        Action = a,
+                    })
+                    .OrderBy(s => s.Order)
+                    .ToList();
+
+                var plan = new ExecutionPlan(contract, steps);
+                var coordinator = new EngineCoordinator(
+                    _environment, _detector, _executors.Values,
+                    catalog: _catalog.Values,
+                    restorePoints: _restorePoints,
+                    confirmations: _confirmations);
+
+                var journal = JournalFor(capability.Id);
+
+                var context = new ActionContext
+                {
+                    Registry = _registry ?? new WindowsRegistryAccessor(),
+                    Services = _services ?? new WindowsServiceAccessor(),
+                    Tasks = new UnavailableTaskAccessor(),
+                    Processes = new WindowsProcessAccessor(),
+                    Commands = _commands,
+                    Mode = ExecutionMode.DryRun,
+                    Journal = journal,
+                    CapabilityId = capability.Id,
+                };
+
+                var summary = await Task.Run(async () => await coordinator.ExecuteAsync(plan, ExecutionMode.DryRun, context, cancellationToken));
+                AppendResult(summary);
+            }
+            catch (OperationCanceledException)
+            {
+                AppendResult("Operación cancelada.");
+            }
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
         return this;
     }
 
     /// <summary>Aplica (Execute) una capacidad.</summary>
-    public MainViewModel Apply(CapabilityViewModel capability)
+    public async Task<MainViewModel> ApplyAsync(CapabilityViewModel capability, CancellationToken cancellationToken = default)
     {
         if (!IsWindowsCompatible) return this;
         if (!capability.CanApply) return this;
-
-        // Punto de restauración: fail-closed antes de llamar al motor.
-        bool requiereRestauracion = capability.Restore == RestoreLevel.RestorePoint
-            || ConfirmationLadder.RequiresRestorePoint(capability.Confirmation);
-        if (requiereRestauracion
-            && !_restorePoints.IsAvailableAsync().GetAwaiter().GetResult())
+        if (IsBusy)
         {
-            AppendResult($"Requiere punto de restauración y la Protección del sistema no está disponible ({capability.Id}).");
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
             return this;
         }
 
-        ExecuteCapability(capability, ExecutionMode.Execute);
+        IsBusy = true;
+        try
+        {
+            try
+            {
+                if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
+                    return this;
+
+                foreach (var accion in definition.Actions)
+                {
+                    if (accion is TaskAction)
+                    {
+                        AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
+                        return this;
+                    }
+                }
+
+                var contract = definition.ToContract();
+                var steps = definition.Actions
+                    .Select((a, i) => new PlannedStep
+                    {
+                        Order = a.Order,
+                        Description = a.Description,
+                        Action = a,
+                    })
+                    .OrderBy(s => s.Order)
+                    .ToList();
+
+                var plan = new ExecutionPlan(contract, steps);
+                var coordinator = new EngineCoordinator(
+                    _environment, _detector, _executors.Values,
+                    catalog: _catalog.Values,
+                    restorePoints: _restorePoints,
+                    confirmations: _confirmations);
+
+                var journal = JournalFor(capability.Id);
+
+                var context = new ActionContext
+                {
+                    Registry = _registry ?? new WindowsRegistryAccessor(),
+                    Services = _services ?? new WindowsServiceAccessor(),
+                    Tasks = new UnavailableTaskAccessor(),
+                    Processes = new WindowsProcessAccessor(),
+                    Commands = _commands,
+                    Mode = ExecutionMode.Execute,
+                    Journal = journal,
+                    CapabilityId = capability.Id,
+                };
+
+                bool requiereRestauracion = capability.Restore == RestoreLevel.RestorePoint
+                    || ConfirmationLadder.RequiresRestorePoint(capability.Confirmation);
+
+                ExecutionSummary? summary = await Task.Run(async () =>
+                {
+                    if (requiereRestauracion)
+                    {
+                        var disponible = await _restorePoints.IsAvailableAsync(cancellationToken);
+                        if (!disponible)
+                            return null;
+                    }
+
+                    return await coordinator.ExecuteAsync(plan, ExecutionMode.Execute, context, cancellationToken);
+                });
+
+                if (summary is null)
+                {
+                    AppendResult($"Requiere punto de restauración y la Protección del sistema no está disponible ({capability.Id}).");
+                    return this;
+                }
+
+                AppendResult(summary);
+            }
+            catch (OperationCanceledException)
+            {
+                AppendResult("Operación cancelada.");
+            }
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
         return this;
     }
 
     /// <summary>Deshace lo aplicado de una sola capacidad (su fila). Revierte
     /// SOLO las entradas de su propio diario, no las de otras capacidades.</summary>
-    public MainViewModel Undo(string capabilityId)
+    public async Task<MainViewModel> UndoAsync(string capabilityId, CancellationToken cancellationToken = default)
     {
         if (!IsWindowsCompatible) return this;
+        if (IsBusy)
+        {
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
+            return this;
+        }
 
         if (!_journals.TryGetValue(capabilityId, out var journal) || journal.IsEmpty)
         {
@@ -326,27 +478,42 @@ public sealed class MainViewModel
             return this;
         }
 
-        var context = new UndoContext(
-            _registry ?? new WindowsRegistryAccessor(),
-            new WindowsServiceAccessor(),
-            new UnavailableTaskAccessor(),
-            new WindowsProcessAccessor(),
-            _commands,
-            dryRun: false);
+        IsBusy = true;
+        try
+        {
+            try
+            {
+                var context = new UndoContext(
+                    _registry ?? new WindowsRegistryAccessor(),
+                    new WindowsServiceAccessor(),
+                    new UnavailableTaskAccessor(),
+                    new WindowsProcessAccessor(),
+                    _commands,
+                    dryRun: false);
 
-        var report = journal.RollbackAsync(context).GetAwaiter().GetResult();
+                var report = await Task.Run(async () => await journal.RollbackAsync(context));
 
-        if (report.Restored.Count > 0)
-        {
-            AppendResult($"Se deshizo: {report.Restored.Count} cambio(s) de {capabilityId}");
+                if (report.Restored.Count > 0)
+                {
+                    AppendResult($"Se deshizo: {report.Restored.Count} cambio(s) de {capabilityId}");
+                }
+                else if (report.Failed.Count > 0)
+                {
+                    AppendResult($"Fallo al deshacer: {string.Join(" | ", report.Errors)}");
+                }
+                else
+                {
+                    AppendResult("No hay nada para deshacer");
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                AppendResult("Operación cancelada.");
+            }
         }
-        else if (report.Failed.Count > 0)
+        finally
         {
-            AppendResult($"Fallo al deshacer: {string.Join(" | ", report.Errors)}");
-        }
-        else
-        {
-            AppendResult("No hay nada para deshacer");
+            IsBusy = false;
         }
 
         return this;
@@ -364,59 +531,7 @@ public sealed class MainViewModel
         return journal;
     }
 
-    private void ExecuteCapability(CapabilityViewModel capability, ExecutionMode mode)
-    {
-        if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
-            return;
 
-        // Las tareas programadas aún no tienen un accessor Windows disponible.
-        // Los comandos pasan por CommandActionExecutor y la allowlist compilada.
-        foreach (var accion in definition.Actions)
-        {
-            if (accion is TaskAction)
-            {
-                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
-                return;
-            }
-        }
-
-        var contract = definition.ToContract();
-        var steps = definition.Actions
-            .Select((a, i) => new PlannedStep
-            {
-                Order = a.Order,
-                Description = a.Description,
-                Action = a,
-            })
-            .OrderBy(s => s.Order)
-            .ToList();
-
-        var plan = new ExecutionPlan(contract, steps);
-        var coordinator = new EngineCoordinator(
-            _environment, _detector, _executors.Values,
-            catalog: _catalog.Values,
-            restorePoints: _restorePoints,
-            confirmations: _confirmations);
-
-        // Cada capacidad usa su propio diario (ETAPA 6-I: deshacer por fila).
-        var journal = JournalFor(capability.Id);
-
-        var context = new ActionContext
-        {
-            Registry = _registry ?? new WindowsRegistryAccessor(),
-            Services = _services ?? new WindowsServiceAccessor(),
-            Tasks = new UnavailableTaskAccessor(),
-            Processes = new WindowsProcessAccessor(),
-            Commands = _commands,
-            Mode = mode,
-            Journal = journal,
-            CapabilityId = capability.Id,
-        };
-
-        var summary = coordinator.ExecuteAsync(plan, mode, context).GetAwaiter().GetResult();
-
-        AppendResult(summary);
-    }
 
     private void AppendResult(ExecutionSummary summary)
     {
