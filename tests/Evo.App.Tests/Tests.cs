@@ -9,6 +9,7 @@ using Evo.Detection;
 using Evo.Detection.Model;
 using Evo.Testing;
 using Microsoft.Win32;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace Evo.App.Tests;
@@ -221,7 +222,7 @@ public class Tests
     }
 
     [Fact]
-    public void RestorePoint_Bloqueada_SinServicio()
+    public async Task RestorePoint_Bloqueada_SinServicio()
     {
         var caps = new List<CapabilityDefinition> { RestorePointCapability("cap.rp") };
         var restorePoints = new FakeRestorePointService { Available = false };
@@ -232,7 +233,7 @@ public class Tests
         Assert.True(cap.CanApply);
 
         // El motor fall-closed: sin servicio de restauración disponible, aborta.
-        var result = vm.Apply(cap);
+        var result = await vm.ApplyAsync(cap);
         Assert.Contains("restauración", result.ResultsText,
             StringComparison.OrdinalIgnoreCase);
         Assert.False(restorePoints.CreatedCount > 0, "No se creó punto de restauración.");
@@ -243,7 +244,7 @@ public class Tests
     #region Simular y Aplicar
 
     [Fact]
-    public void Simular_DryRun_No_Muta_Fake()
+    public async Task Simular_DryRun_No_Muta_Fake()
     {
         var registry = new FakeRegistryAccessor();
         // Nota: CreateForTest usa FakeRegistryAccessor interno para el detector,
@@ -254,7 +255,7 @@ public class Tests
         var vm = CreateVm(SupportedResult(), caps, confirmations: confirmations);
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
-        var result = vm.Simulate(cap);
+        var result = await vm.SimulateAsync(cap);
 
         Assert.True(result.HasResults);
         Assert.Contains("DryRun", result.ResultsText);
@@ -263,7 +264,7 @@ public class Tests
     }
 
     [Fact]
-    public void AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original()
+    public async Task AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.undo") };
@@ -275,13 +276,13 @@ public class Tests
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
         var keyPath = @"Software\Evo\Test";
-        var applied = vm.Apply(cap);
+        var applied = await vm.ApplyAsync(cap);
 
         Assert.True(applied.HasResults);
         Assert.Equal(1, (int?)registry.GetValue(RegistryHive.CurrentUser, keyPath, "cap.undo"));
 
         // Deshacer revierte de verdad el valor aplicado.
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo", undone.ResultsText);
         Assert.Null(registry.GetValue(RegistryHive.CurrentUser, keyPath, "cap.undo"));
@@ -383,7 +384,7 @@ public class Tests
     }
 
     [Fact]
-    public void Confirmacion_No_Impide_Mutar_Fake()
+    public async Task Confirmacion_No_Impide_Mutar_Fake()
     {
         var caps = new List<CapabilityDefinition>
         {
@@ -400,7 +401,7 @@ public class Tests
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
         Assert.True(cap.CanApply);
 
-        var result = vm.Apply(cap);
+        var result = await vm.ApplyAsync(cap);
 
         // El fake no debió mutar: confirmación rechazada → sin ejecutar acciones.
         Assert.Equal(0, registry.MutationCount);
@@ -408,7 +409,7 @@ public class Tests
     }
 
     [Fact]
-    public void Restauracion_Pendiente_No_Llama_Al_Motor()
+    public async Task Restauracion_Pendiente_No_Llama_Al_Motor()
     {
         var caps = new List<CapabilityDefinition>
         {
@@ -419,14 +420,14 @@ public class Tests
         var vm = CreateVm(SupportedResult(), caps, restorePoints: restorePoints);
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
-        var result = vm.Apply(cap);
+        var result = await vm.ApplyAsync(cap);
 
         Assert.Contains("Requiere punto de restauración y la Protección del sistema no está disponible (cap.rp2).", result.ResultsText);
         Assert.Equal(0, restorePoints.CreatedCount);
     }
 
     [Fact]
-    public void Apply_SinPuntoDisponible_MuestraElMensajeNuevo()
+    public async Task Apply_SinPuntoDisponible_MuestraElMensajeNuevo()
     {
         var caps = new List<CapabilityDefinition>
         {
@@ -437,14 +438,14 @@ public class Tests
         var vm = CreateVm(SupportedResult(), caps, restorePoints: restorePoints);
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
-        var result = vm.Apply(cap);
+        var result = await vm.ApplyAsync(cap);
 
         Assert.Contains("Requiere punto de restauración y la Protección del sistema no está disponible (cap.rp3).", result.ResultsText);
         Assert.Equal(0, restorePoints.CreatedCount);
     }
 
     [Fact]
-    public void Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta()
+    public async Task Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta()
     {
         var capsTarea = new List<CapabilityDefinition>
         {
@@ -465,7 +466,7 @@ public class Tests
         };
         var vmTarea = CreateVm(SupportedResult(), capsTarea);
         var capTarea = Assert.Single(vmTarea.Sections.SelectMany(s => s.Capabilities));
-        var resultTarea = vmTarea.Apply(capTarea);
+        var resultTarea = await vmTarea.ApplyAsync(capTarea);
         Assert.Contains("no disponible todavía", resultTarea.ResultsText);
 
         var capsComando = new List<CapabilityDefinition>
@@ -481,7 +482,7 @@ public class Tests
         };
         var vmComando = CreateVm(SupportedResult(), capsComando);
         var capComando = Assert.Single(vmComando.Sections.SelectMany(s => s.Capabilities));
-        var resultComando = vmComando.Apply(capComando);
+        var resultComando = await vmComando.ApplyAsync(capComando);
         Assert.Contains("Success", resultComando.ResultsText, StringComparison.Ordinal);
         Assert.Contains("Acciones: 1 | Éxito: 1", resultComando.ResultsText, StringComparison.Ordinal);
     }
@@ -492,7 +493,7 @@ public class Tests
 
     /// <summary>1B: Todas las acciones omitidas en Execute → texto exacto "Nada que cambiar".</summary>
     [Fact]
-    public void Execute_TodasOmitidas_DiceNadaQueCambiar()
+    public async Task Execute_TodasOmitidas_DiceNadaQueCambiar()
     {
         var services = new FakeServiceAccessor();
         services.Seed("DiagTrack", ServiceStatus.Stopped, ServiceStartupType.Disabled);
@@ -529,14 +530,14 @@ public class Tests
 
         var vm = CreateVm(SupportedResult(), caps, services: services);
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
-        var result = vm.Apply(cap);
+        var result = await vm.ApplyAsync(cap);
 
         Assert.Contains("Nada que cambiar: el sistema ya estaba en el estado pedido.", result.ResultsText);
     }
 
     /// <summary>1B: Después de todo omitido, Deshacer dice "No hay nada para deshacer".</summary>
     [Fact]
-    public void Execute_TodasOmitidas_DeshacerDiceNoHayNada()
+    public async Task Execute_TodasOmitidas_DeshacerDiceNoHayNada()
     {
         var services = new FakeServiceAccessor();
         services.Seed("DiagTrack", ServiceStatus.Stopped, ServiceStartupType.Disabled);
@@ -573,9 +574,9 @@ public class Tests
 
         var vm = CreateVm(SupportedResult(), caps, services: services);
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
-        _ = vm.Apply(cap);
+        _ = await vm.ApplyAsync(cap);
 
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.Contains("No hay nada para deshacer", undone.ResultsText);
     }
 

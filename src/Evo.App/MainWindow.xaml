@@ -18,6 +18,8 @@
             <TextBlock x:Name="StatusText" FontWeight="Bold" TextWrapping="Wrap" />
             <TextBlock x:Name="BuildText" Foreground="#777777" Margin="0,4,0,0" />
             <TextBlock x:Name="EditionText" Foreground="#777777" Margin="0,2,0,0" />
+            <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" Height="6"/>
+            <Button x:Name="CancelButton" Content="Cancelar" Click="Cancel_Click" IsEnabled="False"/>
         </StackPanel>
 
         <!-- Secciones del inventario -->
