@@ -18,6 +18,8 @@ public interface IUndoContext
 
     ICommandRunner Commands { get; }
 
+    IBcdAccessor? Bcd => null;
+
     /// <summary>Si es true, el rollback no muta: solo informa.</summary>
     bool DryRun { get; }
 }
@@ -31,7 +33,8 @@ public sealed class UndoContext : IUndoContext
         ITaskAccessor tasks,
         IProcessAccessor processes,
         ICommandRunner commands,
-        bool dryRun = false)
+        bool dryRun = false,
+        IBcdAccessor? bcd = null)
     {
         Registry = registry ?? throw new ArgumentNullException(nameof(registry));
         Services = services ?? throw new ArgumentNullException(nameof(services));
@@ -39,6 +42,7 @@ public sealed class UndoContext : IUndoContext
         Processes = processes ?? throw new ArgumentNullException(nameof(processes));
         Commands = commands ?? throw new ArgumentNullException(nameof(commands));
         DryRun = dryRun;
+        Bcd = bcd;
     }
 
     public IRegistryAccessor Registry { get; }
@@ -50,6 +54,8 @@ public sealed class UndoContext : IUndoContext
     public IProcessAccessor Processes { get; }
 
     public ICommandRunner Commands { get; }
+
+    public IBcdAccessor? Bcd { get; }
 
     public bool DryRun { get; }
 }

@@ -536,6 +536,44 @@ public sealed class Wave4CatalogTests
         Assert.Equal(RegistryHiveKind.LocalMachine, action.Hive);
         Assert.Equal(@"SOFTWARE\Evo\Y", action.KeyPath);
     }
+    [Fact]
+    public void AccionBcd_SeLeeDelCatalogoJson()
+    {
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.bcd",
+              "name": "Prueba BCD",
+              "description": "prueba",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                { "type": "bcd", "order": 1, "description": "bcd set", "element": "safeboot", "operation": "Set", "value": "minimal" }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var document = new CatalogLoader().LoadFromText(json);
+        var action = Assert.IsType<BcdAction>(document.Capabilities.Single().Actions.Single());
+        Assert.Equal(ActionKind.Bcd, action.Kind);
+        Assert.Equal("safeboot", action.Element);
+        Assert.Equal(BcdOperation.Set, action.Operation);
+        Assert.Equal("minimal", action.Value);
+    }
+
+
 
     // ---------------------------------------------------------------- ayuda
     private static RegistryCreateKeyAction CreateKey(string keyPath) => new()

@@ -234,3 +234,24 @@ public sealed record RegistryCreateKeyAction : CapabilityAction
 
     protected override string Fingerprint => $"{Hive}\\{KeyPath}";
 }
+/// <summary>Operación sobre la entrada de arranque BCD.</summary>
+public enum BcdOperation
+{
+    Set = 0,
+    Delete = 1,
+}
+
+/// <summary>Entrada de arranque BCD (bcdedit).</summary>
+public sealed record BcdAction : CapabilityAction
+{
+    public override ActionKind Kind => ActionKind.Bcd;
+
+    public required string Element { get; init; }
+
+    public required BcdOperation Operation { get; init; }
+
+    public string? Value { get; init; }
+
+    protected override string Fingerprint => $"{Element}:{Operation}:{Value}";
+}
+
