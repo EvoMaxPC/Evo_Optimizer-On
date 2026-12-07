@@ -3,7 +3,7 @@
 - **Estado**: Aceptado (etapa 14)
 - **Decide**: cómo se expresa el modo seguro con `bcdedit` sin romper ADR-0003 (reversibilidad honesta) ni ADR-0005 (expresividad del motor)
 - **Contexto de código**: `src/Evo.Core/Actions/CapabilityAction.cs` (`ActionKind.Bcd`), `src/Evo.Core/Actions/ConcreteActions.cs` (`BcdOperation`, `BcdAction`), `src/Evo.Core/System/IBcdAccessor.cs`, `src/Evo.Core/System/BcdPolicy.cs`, `src/Evo.Engine/Executors/BcdActionExecutor.cs`, `src/Evo.Engine/Undo/UndoJournal.cs` (`BcdUndoEntry`), `src/Evo.Windows/WindowsBcdAccessor.cs`, `src/Evo.Testing/FakeBcdAccessor.cs`, `src/Evo.App/MainViewModel.cs` (wiring), `src/Evo.App/MainWindow.xaml.cs` (wiring)
-- **Sustituye**: la nota técnica de `repair.safe-mode` (“NO EXPRESABLE”) de la etapa 13 y el hueco de expresividad del pin `atlas@ec3c4058` `SafeMode.ps1` líneas 53-65 (lectura `/enum {current}`) y 155-181 (escritura `/set` y `/deletevalue`)
+- **Sustituye**: Resuelve solo la parte BCD del hueco de expresividad del pin `atlas@ec3c4058` `SafeMode.ps1` líneas 53-65 (lectura `/enum {current}`) y 155-181 (escritura `/set` y `/deletevalue`); la nota 'NO EXPRESABLE' de `repair.safe-mode` sigue vigente para Winlogon Shell y SafeMode.json
 
 ## Contexto
 
@@ -94,4 +94,14 @@ La etapa 13 también dejó una deuda de limpieza en `MainViewModel`: `SimulateAs
 - Fail-closed en todos los bordes: sin accesorio, elemento/valor no permitido, valor actual no restaurable, `GetValue`/`SetValue`/`DeleteValue` que lanzan, salida de `bcdedit` con código ≠ 0, timeout, ruta que se escapa.
 - NO VERIFICADO en este entorno (sin Windows): códigos de salida reales de `bcdedit`, formato exacto de `bcdedit /enum {current}` en 24H2/25H2, tiempos de ejecución, que el punto de restauración reponga BCD, y el comportamiento de `Winlogon\Shell` y `SafeMode.json`.
 - Deuda cerrada: `PrepareExecution` elimina la duplicación de `SimulateAsync`/`ApplyAsync` dejada en la etapa 13.
+
+## Límites declarados
+1. No se modela la comprobación de CbsRetry que hace el pin (SafeMode.ps1 bloquea los modos que no son Exit si hay CbsRetry pendiente).
+2. No se modela la restauración de Winlogon Shell ni SafeMode.json.
+3. BcdPolicy acepta solo "yes" para safebootalternateshell; el pin al leer acepta "yes" y "true". Un valor distinto en el sistema falla cerrado ("valor actual no restaurable").
+4. NO VERIFICADO: bcdedit podría mostrar los valores traducidos al idioma de Windows (por ejemplo "Sí"); si pasa, la acción falla cerrada. Sin prueba en Windows real.
+5. IBcdAccessor es sincrónico y no atiende el token de cancelación: una llamada puede tardar hasta 30 s dentro de Task.Run sin poder cancelarse.
+6. ResolveSystemExecutable está copiado en WindowsBcdAccessor desde ProcessCommandRunner en vez de compartirse (deuda menor).
+7. El lanzamiento de explorer.exe (repair.explorer-restart) no está cubierto por esta acción; queda para otra etapa.
+8. Ninguna capacidad del catálogo usa todavía la acción bcd.
 
