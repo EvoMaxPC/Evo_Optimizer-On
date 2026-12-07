@@ -1,1 +1,6 @@
-sin tests fallidos
+Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun (Evo.App.Tests): Assert.Contains() Failure: Sub-string not found
+String:    "[Execute] test.bcd.estado\r\n  Acciones: 1 "···
+Not found: "BCD {current} safeboot = minimal"
+   at Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun() in /_/tests/Evo.App.Tests/BcdAppTests.cs:line 107
+--- End of stack trace from previous location ---
+
