@@ -17,12 +17,14 @@ public sealed class WindowsBcdAccessor : IBcdAccessor
         _runner = runner;
     }
 
-    public string? GetValue(string element)
+    public string? GetValue(string entry, string element)
     {
-        if (!BcdPolicy.IsElementAllowed(element))
-            throw new ArgumentException($"El elemento BCD '{element}' no está permitido.", nameof(element));
+        if (!BcdPolicy.IsEntryAllowed(entry))
+            throw new ArgumentException($"La entrada BCD '{entry}' no está permitida.", nameof(entry));
+        if (!BcdPolicy.IsElementAllowed(entry, element))
+            throw new ArgumentException($"El elemento BCD '{element}' no está permitido para la entrada '{entry}'.", nameof(element));
 
-        var result = RunBcd(["/enum", BcdPolicy.Entry]);
+        var result = RunBcd(["/enum", entry]);
         if (result.ExitCode != 0)
             throw new InvalidOperationException($"bcdedit falló con código {result.ExitCode}: {result.Output}");
 
@@ -38,24 +40,28 @@ public sealed class WindowsBcdAccessor : IBcdAccessor
         return null;
     }
 
-    public void SetValue(string element, string value)
+    public void SetValue(string entry, string element, string value)
     {
-        if (!BcdPolicy.IsElementAllowed(element))
-            throw new ArgumentException($"El elemento BCD '{element}' no está permitido.", nameof(element));
-        if (!BcdPolicy.IsValueAllowed(element, value))
+        if (!BcdPolicy.IsEntryAllowed(entry))
+            throw new ArgumentException($"La entrada BCD '{entry}' no está permitida.", nameof(entry));
+        if (!BcdPolicy.IsElementAllowed(entry, element))
+            throw new ArgumentException($"El elemento BCD '{element}' no está permitido para la entrada '{entry}'.", nameof(element));
+        if (!BcdPolicy.IsValueAllowed(entry, element, value))
             throw new ArgumentException($"El valor BCD '{value}' para el elemento '{element}' no está permitido.", nameof(value));
 
-        var result = RunBcd(["/set", BcdPolicy.Entry, element, value]);
+        var result = RunBcd(["/set", entry, element, value]);
         if (result.ExitCode != 0)
             throw new InvalidOperationException($"bcdedit falló con código {result.ExitCode}: {result.Output}");
     }
 
-    public void DeleteValue(string element)
+    public void DeleteValue(string entry, string element)
     {
-        if (!BcdPolicy.IsElementAllowed(element))
-            throw new ArgumentException($"El elemento BCD '{element}' no está permitido.", nameof(element));
+        if (!BcdPolicy.IsEntryAllowed(entry))
+            throw new ArgumentException($"La entrada BCD '{entry}' no está permitida.", nameof(entry));
+        if (!BcdPolicy.IsElementAllowed(entry, element))
+            throw new ArgumentException($"El elemento BCD '{element}' no está permitido para la entrada '{entry}'.", nameof(element));
 
-        var result = RunBcd(["/deletevalue", BcdPolicy.Entry, element]);
+        var result = RunBcd(["/deletevalue", entry, element]);
         if (result.ExitCode != 0)
             throw new InvalidOperationException($"bcdedit falló con código {result.ExitCode}: {result.Output}");
     }

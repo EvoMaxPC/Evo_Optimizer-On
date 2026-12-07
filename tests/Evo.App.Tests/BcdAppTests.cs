@@ -74,10 +74,43 @@ public class BcdAppTests
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities).Where(c => c.Id == "test.bcd"));
 
         var applied = await vm.ApplyAsync(cap);
-        Assert.Equal("minimal", bcd.GetValue("safeboot"));
+        Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
         Assert.Equal(1, bcd.MutationCount);
 
         var undone = await vm.UndoAsync("test.bcd");
-        Assert.Equal("network", bcd.GetValue("safeboot"));
+        Assert.Equal("network", bcd.GetValue("{current}", "safeboot"));
+    }
+
+    [Fact]
+    public async Task Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun()
+    {
+        var bcd = new FakeBcdAccessor().Seed("{current}", "safeboot", "network");
+        var caps = new List<CapabilityDefinition> { BcdCapability("test.bcd.estado") };
+        var vm = MainViewModel.CreateForTest(
+            ClientEnv(),
+            SupportedResult(),
+            caps,
+            new FakeConfirmationProvider { Approve = true },
+            new FakeRestorePointService { Available = true },
+            new FakeCommandRunner(),
+            new FakeRegistryAccessor(),
+            new FakeServiceAccessor(),
+            bcd);
+
+        var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities).Where(c => c.Id == "test.bcd.estado"));
+
+        var applied = await vm.ApplyAsync(cap);
+        // Verifica estado devuelto por ApplyAsync, no solo el fake
+        Assert.True(applied.HasResults);
+        Assert.Contains("[Execute] test.bcd.estado", applied.ResultsText);
+        Assert.Contains("Éxito: 1", applied.ResultsText);
+        Assert.Contains("BCD {current} safeboot = minimal", applied.ResultsText);
+        Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
+        Assert.Equal(1, bcd.MutationCount);
+
+        var undone = await vm.UndoAsync("test.bcd.estado");
+        Assert.True(undone.HasResults);
+        Assert.Contains("Se deshizo: 1 cambio(s) de test.bcd.estado", undone.ResultsText);
+        Assert.Equal("network", bcd.GetValue("{current}", "safeboot"));
     }
 }

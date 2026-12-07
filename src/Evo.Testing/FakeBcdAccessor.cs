@@ -4,7 +4,8 @@ namespace Evo.Testing;
 
 public sealed class FakeBcdAccessor : IBcdAccessor
 {
-    private readonly Dictionary<string, string> _values = new(StringComparer.OrdinalIgnoreCase);
+    // Almacenamiento por (entry, element) case-insensitive
+    private readonly Dictionary<string, Dictionary<string, string>> _store = new(StringComparer.OrdinalIgnoreCase);
 
     public int MutationCount { get; private set; }
 
@@ -12,32 +13,46 @@ public sealed class FakeBcdAccessor : IBcdAccessor
 
     public bool ThrowOnSet { get; set; }
 
-    public FakeBcdAccessor Seed(string element, string value)
+    public FakeBcdAccessor Seed(string element, string value) => Seed("{current}", element, value);
+
+    public FakeBcdAccessor Seed(string entry, string element, string value)
     {
-        _values[element] = value;
+        if (!_store.TryGetValue(entry, out var inner))
+        {
+            inner = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            _store[entry] = inner;
+        }
+        inner[element] = value;
         return this;
     }
 
-    public string? GetValue(string element)
+    public string? GetValue(string entry, string element)
     {
-        Log.Add($"Get:{element}");
-        _values.TryGetValue(element, out var v);
-        return v;
+        Log.Add($"Get:{entry}:{element}");
+        if (_store.TryGetValue(entry, out var inner) && inner.TryGetValue(element, out var v))
+            return v;
+        return null;
     }
 
-    public void SetValue(string element, string value)
+    public void SetValue(string entry, string element, string value)
     {
-        Log.Add($"Set:{element}={value}");
+        Log.Add($"Set:{entry}:{element}={value}");
         if (ThrowOnSet)
             throw new InvalidOperationException("Fallo al escribir BCD.");
-        _values[element] = value;
+        if (!_store.TryGetValue(entry, out var inner))
+        {
+            inner = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            _store[entry] = inner;
+        }
+        inner[element] = value;
         MutationCount++;
     }
 
-    public void DeleteValue(string element)
+    public void DeleteValue(string entry, string element)
     {
-        Log.Add($"Delete:{element}");
-        _values.Remove(element);
+        Log.Add($"Delete:{entry}:{element}");
+        if (_store.TryGetValue(entry, out var inner))
+            inner.Remove(element);
         MutationCount++;
     }
 }
