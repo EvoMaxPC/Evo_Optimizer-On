@@ -61,15 +61,16 @@ public class BcdActionTests
 
         Assert.True(result.Success);
         Assert.True(result.Applied);
-        Assert.Equal("minimal", bcd.GetValue("safeboot"));
+        Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
         Assert.Single(journal.Entries);
         var entry = Assert.IsType<BcdUndoEntry>(journal.Entries[0]);
         Assert.Null(entry.PreviousValue);
         Assert.Equal("safeboot", entry.Element);
+        Assert.Equal("{current}", entry.Entry);
 
         var rollback = await journal.RollbackAsync(UndoCtx(bcd));
         Assert.True(rollback.Success);
-        Assert.Null(bcd.GetValue("safeboot"));
+        Assert.Null(bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -84,13 +85,13 @@ public class BcdActionTests
 
         Assert.True(result.Success);
         Assert.True(result.Applied);
-        Assert.Equal("minimal", bcd.GetValue("safeboot"));
+        Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
         var entry = Assert.IsType<BcdUndoEntry>(Assert.Single(journal.Entries));
         Assert.Equal("network", entry.PreviousValue);
 
         var rollback = await journal.RollbackAsync(UndoCtx(bcd));
         Assert.True(rollback.Success);
-        Assert.Equal("network", bcd.GetValue("safeboot"));
+        Assert.Equal("network", bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -108,7 +109,7 @@ public class BcdActionTests
         Assert.False(result.Applied);
         Assert.Equal(before, bcd.MutationCount);
         Assert.Empty(journal.Entries);
-        Assert.Equal("minimal", bcd.GetValue("safeboot"));
+        Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -123,13 +124,13 @@ public class BcdActionTests
 
         Assert.True(result.Success);
         Assert.True(result.Applied);
-        Assert.Null(bcd.GetValue("safeboot"));
+        Assert.Null(bcd.GetValue("{current}", "safeboot"));
         var entry = Assert.IsType<BcdUndoEntry>(Assert.Single(journal.Entries));
         Assert.Equal("minimal", entry.PreviousValue);
 
         var rollback = await journal.RollbackAsync(UndoCtx(bcd));
         Assert.True(rollback.Success);
-        Assert.Equal("minimal", bcd.GetValue("safeboot"));
+        Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -147,7 +148,7 @@ public class BcdActionTests
         Assert.False(result.Applied);
         Assert.Equal(before, bcd.MutationCount);
         Assert.Empty(journal.Entries);
-        Assert.Null(bcd.GetValue("safeboot"));
+        Assert.Null(bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -165,7 +166,7 @@ public class BcdActionTests
         Assert.False(result.Applied);
         Assert.Equal(before, bcd.MutationCount);
         Assert.Empty(journal.Entries);
-        Assert.Null(bcd.GetValue("safeboot"));
+        Assert.Null(bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -213,7 +214,7 @@ public class BcdActionTests
         Assert.Contains("valor actual no restaurable", result.ErrorMessage, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(before, bcd.MutationCount);
         Assert.Empty(journal.Entries);
-        Assert.Equal("dsrepair", bcd.GetValue("safeboot"));
+        Assert.Equal("dsrepair", bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -228,7 +229,7 @@ public class BcdActionTests
 
         Assert.False(result.Success);
         Assert.Empty(journal.Entries);
-        Assert.Null(bcd.GetValue("safeboot"));
+        Assert.Null(bcd.GetValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -255,8 +256,8 @@ public class BcdActionTests
 
         Assert.False(result.Success);
         Assert.Null(result.PreviousState);
-        Assert.Equal("BCD safeboot = minimal", result.Description);
+        Assert.Equal("BCD {current} safeboot = minimal", result.Description);
         Assert.Empty(journal.Entries);
-        Assert.Null(bcd.GetValue("safeboot"));
+        Assert.Null(bcd.GetValue("{current}", "safeboot"));
     }
 }

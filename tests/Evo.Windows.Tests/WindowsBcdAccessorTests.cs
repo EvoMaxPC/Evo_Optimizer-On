@@ -38,8 +38,8 @@ public class WindowsBcdAccessorTests
             return new BcdProcessResult(0, SampleOutput);
         });
 
-        var v1 = accessor.GetValue("safeboot");
-        var v2 = accessor.GetValue("safebootalternateshell");
+        var v1 = accessor.GetValue("{current}", "safeboot");
+        var v2 = accessor.GetValue("{current}", "safebootalternateshell");
 
         Assert.Equal("minimal", v1);
         Assert.Equal("yes", v2);
@@ -52,7 +52,7 @@ public class WindowsBcdAccessorTests
     public void Leer_ValorAusente_DevuelveNulo()
     {
         var accessor = new WindowsBcdAccessor(_ => new BcdProcessResult(0, "identifier {current}\ndevice partition=C:"));
-        var v = accessor.GetValue("safeboot");
+        var v = accessor.GetValue("{current}", "safeboot");
         Assert.Null(v);
     }
 
@@ -66,7 +66,7 @@ public class WindowsBcdAccessorTests
             return new BcdProcessResult(0, "");
         });
 
-        accessor.SetValue("safeboot", "minimal");
+        accessor.SetValue("{current}", "safeboot", "minimal");
 
         Assert.NotNull(captured);
         Assert.Equal(new[] { "/set", "{current}", "safeboot", "minimal" }, captured);
@@ -82,7 +82,7 @@ public class WindowsBcdAccessorTests
             return new BcdProcessResult(0, "");
         });
 
-        accessor.DeleteValue("safeboot");
+        accessor.DeleteValue("{current}", "safeboot");
 
         Assert.NotNull(captured);
         Assert.Equal(new[] { "/deletevalue", "{current}", "safeboot" }, captured);
@@ -93,9 +93,9 @@ public class WindowsBcdAccessorTests
     {
         var accessor = new WindowsBcdAccessor(_ => new BcdProcessResult(1, "error"));
 
-        Assert.Throws<InvalidOperationException>(() => accessor.GetValue("safeboot"));
-        Assert.Throws<InvalidOperationException>(() => accessor.SetValue("safeboot", "minimal"));
-        Assert.Throws<InvalidOperationException>(() => accessor.DeleteValue("safeboot"));
+        Assert.Throws<InvalidOperationException>(() => accessor.GetValue("{current}", "safeboot"));
+        Assert.Throws<InvalidOperationException>(() => accessor.SetValue("{current}", "safeboot", "minimal"));
+        Assert.Throws<InvalidOperationException>(() => accessor.DeleteValue("{current}", "safeboot"));
     }
 
     [Fact]
@@ -108,13 +108,99 @@ public class WindowsBcdAccessorTests
             return new BcdProcessResult(0, "");
         });
 
-        Assert.Throws<ArgumentException>(() => accessor.GetValue("invalid"));
+        Assert.Throws<ArgumentException>(() => accessor.GetValue("{current}", "invalid"));
         Assert.False(invoked);
-        Assert.Throws<ArgumentException>(() => accessor.SetValue("invalid", "minimal"));
+        Assert.Throws<ArgumentException>(() => accessor.SetValue("{current}", "invalid", "minimal"));
         Assert.False(invoked);
-        Assert.Throws<ArgumentException>(() => accessor.SetValue("safeboot", "invalid"));
+        Assert.Throws<ArgumentException>(() => accessor.SetValue("{current}", "safeboot", "invalid"));
         Assert.False(invoked);
-        Assert.Throws<ArgumentException>(() => accessor.DeleteValue("invalid"));
+        Assert.Throws<ArgumentException>(() => accessor.DeleteValue("{current}", "invalid"));
+        Assert.False(invoked);
+    }
+
+    [Fact]
+    public void Leer_GlobalSettings_Custom16000067_UsaEnumCorrecto()
+    {
+        var calls = new List<IReadOnlyList<string>>();
+        var output = "custom:16000067         true\n";
+        var accessor = new WindowsBcdAccessor(args =>
+        {
+            calls.Add(args);
+            return new BcdProcessResult(0, output);
+        });
+
+        var v = accessor.GetValue("{globalsettings}", "custom:16000067");
+
+        Assert.Equal("true", v);
+        Assert.Single(calls);
+        Assert.Equal(new[] { "/enum", "{globalsettings}" }, calls[0]);
+    }
+
+    [Fact]
+    public void Escribir_BootmgrTimeout_UsaArgumentosExactos()
+    {
+        IReadOnlyList<string>? captured = null;
+        var accessor = new WindowsBcdAccessor(args =>
+        {
+            captured = args;
+            return new BcdProcessResult(0, "");
+        });
+
+        accessor.SetValue("{bootmgr}", "timeout", "10");
+
+        Assert.NotNull(captured);
+        Assert.Equal(new[] { "/set", "{bootmgr}", "timeout", "10" }, captured);
+    }
+
+    [Fact]
+    public void Borrar_GlobalSettings_Highestmode_UsaArgumentosExactos()
+    {
+        IReadOnlyList<string>? captured = null;
+        var accessor = new WindowsBcdAccessor(args =>
+        {
+            captured = args;
+            return new BcdProcessResult(0, "");
+        });
+
+        accessor.DeleteValue("{globalsettings}", "highestmode");
+
+        Assert.NotNull(captured);
+        Assert.Equal(new[] { "/deletevalue", "{globalsettings}", "highestmode" }, captured);
+    }
+
+    [Fact]
+    public void EntradaNoPermitida_NoEjecutaNada()
+    {
+        var invoked = false;
+        var accessor = new WindowsBcdAccessor(_ =>
+        {
+            invoked = true;
+            return new BcdProcessResult(0, "");
+        });
+
+        Assert.Throws<ArgumentException>(() => accessor.GetValue("{invalid}", "safeboot"));
+        Assert.False(invoked);
+        Assert.Throws<ArgumentException>(() => accessor.SetValue("{invalid}", "safeboot", "minimal"));
+        Assert.False(invoked);
+        Assert.Throws<ArgumentException>(() => accessor.DeleteValue("{invalid}", "safeboot"));
+        Assert.False(invoked);
+    }
+
+    [Fact]
+    public void ElementoNoPermitidoParaEntrada_NoEjecutaNada()
+    {
+        var invoked = false;
+        var accessor = new WindowsBcdAccessor(_ =>
+        {
+            invoked = true;
+            return new BcdProcessResult(0, "");
+        });
+
+        Assert.Throws<ArgumentException>(() => accessor.GetValue("{bootmgr}", "safeboot"));
+        Assert.False(invoked);
+        Assert.Throws<ArgumentException>(() => accessor.SetValue("{globalsettings}", "bootmenupolicy", "legacy"));
+        Assert.False(invoked);
+        Assert.Throws<ArgumentException>(() => accessor.SetValue("{current}", "highestmode", "true"));
         Assert.False(invoked);
     }
 }

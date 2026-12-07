@@ -20,15 +20,21 @@ public sealed class BcdActionExecutor : IActionExecutor
             return Task.FromResult(ActionResult.Fail(action.Key, "Acción no es de BCD."));
         }
 
-        // 2) Validar con BcdPolicy: elemento permitido; Set exige Value permitido; Delete exige Value null.
-        if (!BcdPolicy.IsElementAllowed(bcdAction.Element))
+        // 1) Validar entrada
+        if (!BcdPolicy.IsEntryAllowed(bcdAction.Entry))
         {
-            return Task.FromResult(ActionResult.Fail(action.Key, $"El elemento BCD '{bcdAction.Element}' no está permitido."));
+            return Task.FromResult(ActionResult.Fail(action.Key, $"La entrada BCD '{bcdAction.Entry}' no está permitida."));
+        }
+
+        // 2) Validar con BcdPolicy: elemento permitido para esa entrada; Set exige Value permitido; Delete exige Value null.
+        if (!BcdPolicy.IsElementAllowed(bcdAction.Entry, bcdAction.Element))
+        {
+            return Task.FromResult(ActionResult.Fail(action.Key, $"El elemento BCD '{bcdAction.Element}' no está permitido para la entrada '{bcdAction.Entry}'."));
         }
 
         if (bcdAction.Operation == BcdOperation.Set)
         {
-            if (bcdAction.Value is null || !BcdPolicy.IsValueAllowed(bcdAction.Element, bcdAction.Value))
+            if (bcdAction.Value is null || !BcdPolicy.IsValueAllowed(bcdAction.Entry, bcdAction.Element, bcdAction.Value))
             {
                 return Task.FromResult(ActionResult.Fail(action.Key, $"El valor BCD '{bcdAction.Value}' para el elemento '{bcdAction.Element}' no está permitido."));
             }
@@ -51,7 +57,7 @@ public sealed class BcdActionExecutor : IActionExecutor
         string? current;
         try
         {
-            current = context.Bcd.GetValue(bcdAction.Element);
+            current = context.Bcd.GetValue(bcdAction.Entry, bcdAction.Element);
         }
         catch (Exception ex)
         {
@@ -59,15 +65,15 @@ public sealed class BcdActionExecutor : IActionExecutor
         }
 
         // 5) Valor actual no restaurable
-        if (current is not null && !BcdPolicy.IsValueAllowed(bcdAction.Element, current))
+        if (current is not null && !BcdPolicy.IsValueAllowed(bcdAction.Entry, bcdAction.Element, current))
         {
             return Task.FromResult(ActionResult.Fail(action.Key, $"El valor actual '{current}' del elemento '{bcdAction.Element}' no es restaurable: valor actual no restaurable.", current, Describe(bcdAction)));
         }
 
-        // 6) Omitida: Set mismo valor o Delete con ausente
+        // 6) Omitida: Set mismo valor (equivalente) o Delete con ausente
         if (bcdAction.Operation == BcdOperation.Set)
         {
-            if (current is not null && string.Equals(current, bcdAction.Value, StringComparison.OrdinalIgnoreCase))
+            if (current is not null && BcdPolicy.AreEquivalent(bcdAction.Entry, bcdAction.Element, current, bcdAction.Value!))
             {
                 return Task.FromResult(ActionResult.Ok(action.Key, current, current, false, Describe(bcdAction)));
             }
@@ -85,11 +91,11 @@ public sealed class BcdActionExecutor : IActionExecutor
         {
             if (bcdAction.Operation == BcdOperation.Set)
             {
-                return Task.FromResult(ActionResult.Ok(action.Key, current, $"would-set {bcdAction.Element}={bcdAction.Value}", false, Describe(bcdAction)));
+                return Task.FromResult(ActionResult.Ok(action.Key, current, $"would-set {bcdAction.Entry} {bcdAction.Element}={bcdAction.Value}", false, Describe(bcdAction)));
             }
             else
             {
-                return Task.FromResult(ActionResult.Ok(action.Key, current, $"would-delete {bcdAction.Element}", false, Describe(bcdAction)));
+                return Task.FromResult(ActionResult.Ok(action.Key, current, $"would-delete {bcdAction.Entry} {bcdAction.Element}", false, Describe(bcdAction)));
             }
         }
 
@@ -98,11 +104,11 @@ public sealed class BcdActionExecutor : IActionExecutor
         {
             if (bcdAction.Operation == BcdOperation.Set)
             {
-                context.Bcd.SetValue(bcdAction.Element, bcdAction.Value!);
+                context.Bcd.SetValue(bcdAction.Entry, bcdAction.Element, bcdAction.Value!);
             }
             else
             {
-                context.Bcd.DeleteValue(bcdAction.Element);
+                context.Bcd.DeleteValue(bcdAction.Entry, bcdAction.Element);
             }
         }
         catch (Exception ex)
@@ -116,6 +122,7 @@ public sealed class BcdActionExecutor : IActionExecutor
             ActionKey = action.Key,
             Description = Describe(bcdAction),
             PreviousState = current,
+            Entry = bcdAction.Entry,
             Element = bcdAction.Element,
             PreviousValue = current,
         });
@@ -138,7 +145,7 @@ public sealed class BcdActionExecutor : IActionExecutor
 
         try
         {
-            return context.Bcd.GetValue(bcdAction.Element);
+            return context.Bcd.GetValue(bcdAction.Entry, bcdAction.Element);
         }
         catch
         {
@@ -148,6 +155,6 @@ public sealed class BcdActionExecutor : IActionExecutor
 
     private static string Describe(BcdAction action) =>
         action.Operation == BcdOperation.Set
-            ? $"BCD {action.Element} = {action.Value}"
-            : $"BCD borrar {action.Element}";
+            ? $"BCD {action.Entry} {action.Element} = {action.Value}"
+            : $"BCD borrar {action.Entry} {action.Element}";
 }

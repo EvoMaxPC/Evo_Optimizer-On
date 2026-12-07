@@ -1,11 +1,11 @@
 namespace Evo.Core.System;
 
-/// <summary>Acceso sincrónico a la entrada de arranque BCD {current}.</summary>
+/// <summary>Acceso sincrónico a entradas de arranque BCD ({current}, {globalsettings}, {bootmgr}).</summary>
 public interface IBcdAccessor
 {
-    string? GetValue(string element);
+    string? GetValue(string entry, string element);
 
-    void SetValue(string element, string value);
+    void SetValue(string entry, string element, string value);
 
-    void DeleteValue(string element);
+    void DeleteValue(string entry, string element);
 }

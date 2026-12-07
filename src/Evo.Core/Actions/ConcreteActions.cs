@@ -246,12 +246,15 @@ public sealed record BcdAction : CapabilityAction
 {
     public override ActionKind Kind => ActionKind.Bcd;
 
+    [JsonPropertyName("entry")]
+    public string Entry { get; init; } = "{current}";
+
     public required string Element { get; init; }
 
     public required BcdOperation Operation { get; init; }
 
     public string? Value { get; init; }
 
-    protected override string Fingerprint => $"{Element}:{Operation}:{Value}";
+    protected override string Fingerprint => $"{Entry}:{Element}:{Operation}:{Value}";
 }
 

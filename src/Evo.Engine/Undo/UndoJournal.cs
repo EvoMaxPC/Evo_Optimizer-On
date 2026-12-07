@@ -362,6 +362,8 @@ public sealed record RegistryCreateKeyUndoEntry : UndoJournalEntry
 /// <summary>Deshacer un cambio BCD.</summary>
 public sealed record BcdUndoEntry : UndoJournalEntry
 {
+    public required string Entry { get; init; }
+
     public required string Element { get; init; }
 
     public string? PreviousValue { get; init; }
@@ -395,11 +397,11 @@ public sealed record BcdUndoEntry : UndoJournalEntry
         {
             if (PreviousValue is null)
             {
-                context.Bcd.DeleteValue(Element);
+                context.Bcd.DeleteValue(Entry, Element);
             }
             else
             {
-                context.Bcd.SetValue(Element, PreviousValue);
+                context.Bcd.SetValue(Entry, Element, PreviousValue);
             }
         }
         catch (Exception ex)

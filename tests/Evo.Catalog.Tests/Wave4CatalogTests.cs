@@ -572,6 +572,76 @@ public sealed class Wave4CatalogTests
         Assert.Equal(BcdOperation.Set, action.Operation);
         Assert.Equal("minimal", action.Value);
     }
+    [Fact]
+    public void Bcd_SinEntry_CargaConCurrent()
+    {
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.bcd.noentry",
+              "name": "Prueba BCD sin entry",
+              "description": "prueba",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                { "type": "bcd", "order": 1, "description": "bcd set", "element": "safeboot", "operation": "Set", "value": "minimal" }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var document = new CatalogLoader().LoadFromText(json);
+        var action = Assert.IsType<BcdAction>(document.Capabilities.Single().Actions.Single());
+        Assert.Equal("{current}", action.Entry);
+    }
+
+    [Fact]
+    public void Bcd_ConEntry_GlobalSettings_CargaConEsaEntrada()
+    {
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.bcd.entry",
+              "name": "Prueba BCD con entry",
+              "description": "prueba",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                { "type": "bcd", "order": 1, "description": "bcd set", "entry": "{globalsettings}", "element": "highestmode", "operation": "Set", "value": "true" }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var document = new CatalogLoader().LoadFromText(json);
+        var action = Assert.IsType<BcdAction>(document.Capabilities.Single().Actions.Single());
+        Assert.Equal("{globalsettings}", action.Entry);
+        Assert.Equal("highestmode", action.Element);
+        Assert.Equal("true", action.Value);
+    }
+
 
 
 
