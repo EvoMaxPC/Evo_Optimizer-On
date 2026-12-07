@@ -20,6 +20,7 @@ En la etapa 13 `Simular`, `Aplicar` y `Deshacer` dejaron de bloquear la ventana.
 - `dotnet-ci` push `47732170508` success para `bb437f1a5d89fb06a79a3dd3e49794341d70e7a4`.
 - `dotnet-ci` pull_request `47732175072` success para `bb437f1a5d89fb06a79a3dd3e49794341d70e7a4`.
 - `ledger-verify` push `47732170474` success para `bb437f1a5d89fb06a79a3dd3e49794341d70e7a4`.
+- `Publish exe` push 47732170632 success para `bb437f1a5d89fb06a79a3dd3e49794341d70e7a4`.
 - dotnet: total 417 passed 417 failed 0 en windows-2025 y total 417 passed 417 failed 0 en windows-11-arm.
 - pytest: 601 passed, 0 failed.
 
@@ -38,10 +39,14 @@ En la etapa 13 `Simular`, `Aplicar` y `Deshacer` dejaron de bloquear la ventana.
 ## 5. DESVIACIONES
 - async void en los manejadores de la ventana: `Simulate_Click`, `Apply_Click` y `Undo_Click` son `async void` como única excepción permitida, con `try/catch (Exception)` que muestra el mensaje en `ResultsText` y `finally` que libera la ventana. `SetBusy` deshabilita `SectionsList`, muestra `BusyBar` y habilita `CancelButton`.
 - Task.Run para sacar el trabajo del hilo de la ventana: `IsAvailableAsync`, `coordinator.ExecuteAsync` y `journal.RollbackAsync` corren dentro de `await Task.Run(async () => ...)`. El token no se pasa a `Task.Run`, se pasa a `coordinator.ExecuteAsync`. `Deshacer` no usa el token, la vuelta atrás nunca se cancela. `OperationCanceledException` se captura y se agrega "Operación cancelada.".
-- El botón Cancelar cancela Aplicar y Simular pero no Deshacer, y al cancelar el ejecutor mata el proceso del comando en curso: `Cancel_Click` llama `_cts?.Cancel()`; el `ProcessCommandRunner` observa el token y finaliza el proceso con `WaitForExitAsync`.
+- El botón Cancelar cancela Aplicar y Simular pero no Deshacer, y al cancelar el ejecutor mata el proceso del comando en curso: `Cancel_Click` llama `_cts?.Cancel()`; el `ProcessCommandRunner` observa el token y, al cancelarse, mata el proceso del comando y todo su árbol (`Kill(entireProcessTree: true)`).
 - No se puede cerrar la ventana durante una operación: `Closing` con `e.Cancel = true` y `MessageBox` que explica que hay una operación en curso y debe esperar.
 - Dispatcher en WpfConfirmationProvider: el diálogo se invoca con `Application.Current.Dispatcher.InvokeAsync` porque el motor llama desde el hilo de fondo; se agregaron `using System.Threading` y `System.Threading.Tasks`.
 - Los métodos sincrónicos se eliminaron y los tests usan los Async: `Simulate`/`Apply`/`Undo` ya no existen, los tests de `Evo.App.Tests` y `Evo.Windows.Tests` fueron migrados a `await SimulateAsync`/`ApplyAsync`/`UndoAsync` con métodos `async Task` sin perder `Assert` ni pruebas.
+- El botón Cancelar queda habilitado durante Deshacer pero no hace nada, porque la vuelta atrás nunca se cancela: `UndoAsync` recibe el token y no lo usa.
+- `SimulateAsync` y `ApplyAsync` repiten unas 45 líneas (armado del plan, del coordinador, del diario y del contexto) que antes estaban en `ExecuteCapability`, método que se eliminó. Queda como deuda de limpieza: extraer un método privado común en una etapa posterior.
+- Cambió el orden de los rechazos en `ApplyAsync`: ahora la comprobación de tareas programadas va antes que la del punto de restauración, y antes era al revés. Para una capacidad con tareas programadas y sin Protección del sistema, el mensaje ahora es "no disponible todavía (tareas programadas)".
+- La prueba `ApplyAsync_ConTokenCancelado_NoLanzaExcepcion` solo comprueba que no se lanza excepción; no comprueba qué mensaje queda ni que no haya cambios en el registro.
 
 ## 6. NO VERIFICADO
 No hay prueba automática de la ventana en CI. El comportamiento real de la ventana, el Dispatcher, la barra de progreso `BusyBar` y el botón Cancelar en Windows real no se verifica en el runner. Requiere ejecución manual en escritorio.
