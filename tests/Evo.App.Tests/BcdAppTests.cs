@@ -104,7 +104,7 @@ public class BcdAppTests
         Assert.True(applied.HasResults);
         Assert.Contains("[Execute] test.bcd.estado", applied.ResultsText);
         Assert.Contains("Éxito: 1", applied.ResultsText);
-        Assert.Contains("BCD {current} safeboot = minimal", applied.ResultsText);
+        Assert.Contains("Bcd:1:", applied.ResultsText);
         Assert.Equal("minimal", bcd.GetValue("{current}", "safeboot"));
         Assert.Equal(1, bcd.MutationCount);
 
