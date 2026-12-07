@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in text
+    assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -335,7 +335,7 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # Etapa 12: 88 -> 144 sigue pero 91/53 -> 94/50 por los 3 nuevos Implemented en sec14.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
     # Etapa 9C v6: sección 14 contiene 24 capacidades (6 Implemented tras etapa12).
-    assert "**144** capacidades, 91 `Implemented` y 53 `Specified`" in text
+    assert "**144** capacidades, 94 `Implemented` y 50 `Specified`" in text
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
