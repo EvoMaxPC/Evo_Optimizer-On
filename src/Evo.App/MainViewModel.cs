@@ -34,6 +34,7 @@ public sealed class MainViewModel
     private readonly ICommandRunner _commands;
     private readonly IRegistryAccessor? _registry;
     private readonly IServiceAccessor? _services;
+    private readonly IBcdAccessor? _bcd;
     private readonly IReadOnlyDictionary<ActionKind, IActionExecutor> _executors;
     private readonly IReadOnlyDictionary<string, CapabilityContract> _catalog;
     /// <summary>Un diario por capacidad (indexado por Id), para que el deshacer
@@ -56,7 +57,8 @@ public sealed class MainViewModel
         bool hasResults,
         bool canApplyAny,
         IRegistryAccessor? registry = null,
-        IServiceAccessor? services = null)
+        IServiceAccessor? services = null,
+        IBcdAccessor? bcd = null)
     {
         _environment = environment;
         _detector = detector;
@@ -80,6 +82,7 @@ public sealed class MainViewModel
 
         _byCapabilityId = capabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
         _services = services;
+        _bcd = bcd;
     }
 
     /// <summary>Build detectado.</summary>
@@ -121,7 +124,8 @@ public sealed class MainViewModel
         IRegistryAccessor registry,
         IConfirmationProvider confirmations,
         IRestorePointService restorePoints,
-        ICommandRunner commands)
+        ICommandRunner commands,
+        IBcdAccessor? bcd = null)
     {
         var catalogPath = Path.Combine(AppContext.BaseDirectory, "catalog", "windows-releases.json");
         var releaseCatalog = WindowsReleaseCatalog.LoadFromFile(catalogPath);
@@ -155,6 +159,7 @@ public sealed class MainViewModel
             new TaskCreateExecutor(),
             new ProcessActionExecutor(),
             new CommandActionExecutor(),
+            new BcdActionExecutor(),
         }.ToDictionary(e => e.Kind, e => e);
 
         var sections = BuildSections(capabilities, compatibility.Build,
@@ -166,7 +171,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny);
+            sections, string.Empty, false, canApplyAny, bcd: bcd);
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -178,7 +183,8 @@ public sealed class MainViewModel
         IRestorePointService restorePoints,
         ICommandRunner commands,
         IRegistryAccessor? registry = null,
-        IServiceAccessor? services = null)
+        IServiceAccessor? services = null,
+        IBcdAccessor? bcd = null)
     {
         var executors = new IActionExecutor[]
         {
@@ -190,6 +196,7 @@ public sealed class MainViewModel
             new TaskCreateExecutor(),
             new ProcessActionExecutor(),
             new CommandActionExecutor(),
+            new BcdActionExecutor(),
         }.ToDictionary(e => e.Kind, e => e);
 
         var contracts = capabilities
@@ -225,7 +232,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry, services);
+            sections, string.Empty, false, canApplyAny, registry, services, bcd);
     }
 
     private static ObservableCollection<SectionViewModel> BuildSections(
@@ -305,51 +312,11 @@ public sealed class MainViewModel
         {
             try
             {
-                if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
+                var prepared = PrepareExecution(capability, ExecutionMode.DryRun);
+                if (prepared is null)
                     return this;
 
-                foreach (var accion in definition.Actions)
-                {
-                    if (accion is TaskAction)
-                    {
-                        AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
-                        return this;
-                    }
-                }
-
-                var contract = definition.ToContract();
-                var steps = definition.Actions
-                    .Select((a, i) => new PlannedStep
-                    {
-                        Order = a.Order,
-                        Description = a.Description,
-                        Action = a,
-                    })
-                    .OrderBy(s => s.Order)
-                    .ToList();
-
-                var plan = new ExecutionPlan(contract, steps);
-                var coordinator = new EngineCoordinator(
-                    _environment, _detector, _executors.Values,
-                    catalog: _catalog.Values,
-                    restorePoints: _restorePoints,
-                    confirmations: _confirmations);
-
-                var journal = JournalFor(capability.Id);
-
-                var context = new ActionContext
-                {
-                    Registry = _registry ?? new WindowsRegistryAccessor(),
-                    Services = _services ?? new WindowsServiceAccessor(),
-                    Tasks = new UnavailableTaskAccessor(),
-                    Processes = new WindowsProcessAccessor(),
-                    Commands = _commands,
-                    Mode = ExecutionMode.DryRun,
-                    Journal = journal,
-                    CapabilityId = capability.Id,
-                };
-
-                var summary = await Task.Run(async () => await coordinator.ExecuteAsync(plan, ExecutionMode.DryRun, context, cancellationToken));
+                var summary = await Task.Run(async () => await prepared.Coordinator.ExecuteAsync(prepared.Plan, ExecutionMode.DryRun, prepared.Context, cancellationToken));
                 AppendResult(summary);
             }
             catch (OperationCanceledException)
@@ -381,49 +348,9 @@ public sealed class MainViewModel
         {
             try
             {
-                if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
+                var prepared = PrepareExecution(capability, ExecutionMode.Execute);
+                if (prepared is null)
                     return this;
-
-                foreach (var accion in definition.Actions)
-                {
-                    if (accion is TaskAction)
-                    {
-                        AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
-                        return this;
-                    }
-                }
-
-                var contract = definition.ToContract();
-                var steps = definition.Actions
-                    .Select((a, i) => new PlannedStep
-                    {
-                        Order = a.Order,
-                        Description = a.Description,
-                        Action = a,
-                    })
-                    .OrderBy(s => s.Order)
-                    .ToList();
-
-                var plan = new ExecutionPlan(contract, steps);
-                var coordinator = new EngineCoordinator(
-                    _environment, _detector, _executors.Values,
-                    catalog: _catalog.Values,
-                    restorePoints: _restorePoints,
-                    confirmations: _confirmations);
-
-                var journal = JournalFor(capability.Id);
-
-                var context = new ActionContext
-                {
-                    Registry = _registry ?? new WindowsRegistryAccessor(),
-                    Services = _services ?? new WindowsServiceAccessor(),
-                    Tasks = new UnavailableTaskAccessor(),
-                    Processes = new WindowsProcessAccessor(),
-                    Commands = _commands,
-                    Mode = ExecutionMode.Execute,
-                    Journal = journal,
-                    CapabilityId = capability.Id,
-                };
 
                 bool requiereRestauracion = capability.Restore == RestoreLevel.RestorePoint
                     || ConfirmationLadder.RequiresRestorePoint(capability.Confirmation);
@@ -437,7 +364,7 @@ public sealed class MainViewModel
                             return null;
                     }
 
-                    return await coordinator.ExecuteAsync(plan, ExecutionMode.Execute, context, cancellationToken);
+                    return await prepared.Coordinator.ExecuteAsync(prepared.Plan, ExecutionMode.Execute, prepared.Context, cancellationToken);
                 });
 
                 if (summary is null)
@@ -489,7 +416,8 @@ public sealed class MainViewModel
                     new UnavailableTaskAccessor(),
                     new WindowsProcessAccessor(),
                     _commands,
-                    dryRun: false);
+                    dryRun: false,
+                    bcd: _bcd);
 
                 var report = await Task.Run(async () => await journal.RollbackAsync(context));
 
@@ -531,6 +459,57 @@ public sealed class MainViewModel
         return journal;
     }
 
+    private PreparedExecution? PrepareExecution(CapabilityViewModel capability, ExecutionMode mode)
+    {
+        if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
+            return null;
+
+        foreach (var accion in definition.Actions)
+        {
+            if (accion is TaskAction)
+            {
+                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
+                return null;
+            }
+        }
+
+        var contract = definition.ToContract();
+        var steps = definition.Actions
+            .Select((a, i) => new PlannedStep
+            {
+                Order = a.Order,
+                Description = a.Description,
+                Action = a,
+            })
+            .OrderBy(s => s.Order)
+            .ToList();
+
+        var plan = new ExecutionPlan(contract, steps);
+        var coordinator = new EngineCoordinator(
+            _environment, _detector, _executors.Values,
+            catalog: _catalog.Values,
+            restorePoints: _restorePoints,
+            confirmations: _confirmations);
+
+        var journal = JournalFor(capability.Id);
+
+        var context = new ActionContext
+        {
+            Registry = _registry ?? new WindowsRegistryAccessor(),
+            Services = _services ?? new WindowsServiceAccessor(),
+            Tasks = new UnavailableTaskAccessor(),
+            Processes = new WindowsProcessAccessor(),
+            Commands = _commands,
+            Mode = mode,
+            Journal = journal,
+            CapabilityId = capability.Id,
+            Bcd = _bcd,
+        };
+
+        return new PreparedExecution(coordinator, plan, context);
+    }
+
+    private sealed record PreparedExecution(EngineCoordinator Coordinator, ExecutionPlan Plan, ActionContext Context);
 
 
     private void AppendResult(ExecutionSummary summary)

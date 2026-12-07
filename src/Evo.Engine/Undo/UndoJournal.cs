@@ -359,6 +359,70 @@ public sealed record RegistryCreateKeyUndoEntry : UndoJournalEntry
     }
 }
 
+/// <summary>Deshacer un cambio BCD.</summary>
+public sealed record BcdUndoEntry : UndoJournalEntry
+{
+    public required string Element { get; init; }
+
+    public string? PreviousValue { get; init; }
+
+    public override UndoEntryOutcome Restore(IUndoContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+
+        if (context.DryRun)
+        {
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description,
+                Result = UndoRestoreResult.NotReversible,
+            };
+        }
+
+        if (context.Bcd is null)
+        {
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description,
+                Result = UndoRestoreResult.Failed,
+                FailureMessage = "El accesor BCD no está disponible para deshacer.",
+            };
+        }
+
+        try
+        {
+            if (PreviousValue is null)
+            {
+                context.Bcd.DeleteValue(Element);
+            }
+            else
+            {
+                context.Bcd.SetValue(Element, PreviousValue);
+            }
+        }
+        catch (Exception ex)
+        {
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description,
+                Result = UndoRestoreResult.Failed,
+                FailureMessage = ex.Message,
+            };
+        }
+
+        return new UndoEntryOutcome
+        {
+            ActionKey = ActionKey,
+            Description = Description,
+            Result = UndoRestoreResult.Restored,
+        };
+    }
+}
+
+
 /// <summary>
 /// Deshacer la creación de una tarea programada (paso 11): se borra la tarea
 /// creada o se restaura el estado previo de la que ya existente, incluida su

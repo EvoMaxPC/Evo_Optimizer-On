@@ -39,6 +39,8 @@ public sealed record ActionContext
 
     /// <summary>True solo en <see cref="ExecutionMode.Execute"/>.</summary>
     public bool Mutates => Mode == ExecutionMode.Execute;
+
+    public IBcdAccessor? Bcd { get; init; }
 }
 
 /// <summary>Ejecutor de un tipo de acción.</summary>
