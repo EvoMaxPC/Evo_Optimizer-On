@@ -19,7 +19,7 @@ La etapa 13 también dejó una deuda de limpieza en `MainViewModel`: `SimulateAs
 
 - **`bcd`** (`BcdAction`): `element` (string, requerido), `operation` (`Set` | `Delete`), `value` (string, requerido para `Set`, `null` para `Delete`), `order`, `description`. Discriminador JSON exactamente `bcd`. `ActionKind.Bcd = 8`.
 - Sin `line`: la línea del pin va en la `provenance` de la capacidad, como en las oleadas 2 y 3.
-- El contrato es serializable por `System.Text.Json` con `JsonPolymorphic`/`JsonDerivedType` y se lee con `CapabilityAction` polimórfica; el cargador estricto ignora propiedades desconocidas.
+- El contrato es serializable por `System.Text.Json` con `JsonPolymorphic`/`JsonDerivedType` y se lee con `CapabilityAction` polimórfica; NO VERIFICADO: `git grep -n -i "UnmappedMemberHandling\\|Disallow\\|AllowUnknown\\|JsonUnmapped" -- src | cut -c1-220` no devolvió resultados (salida vacía, sin líneas), por lo que no se puede confirmar que el cargador estricto ignore propiedades desconocidas.
 
 ### 2. Allowlist compilada (fail-closed)
 
@@ -104,4 +104,8 @@ La etapa 13 también dejó una deuda de limpieza en `MainViewModel`: `SimulateAs
 6. ResolveSystemExecutable está copiado en WindowsBcdAccessor desde ProcessCommandRunner en vez de compartirse (deuda menor).
 7. El lanzamiento de explorer.exe (repair.explorer-restart) no está cubierto por esta acción; queda para otra etapa.
 8. Ninguna capacidad del catálogo usa todavía la acción bcd.
+
+## Actualización (etapa 15)
+
+Etapa 15 amplía la acción `bcd` con la propiedad `Entry` (`{current}`, `{globalsettings}`, `{bootmgr}`) y la política por (entrada, elemento) descrita en [ADR-0007-bcd-multi-entrada.md](ADR-0007-bcd-multi-entrada.md). Ya no es solo `{current}`: la tabla ahora incluye `bootstatuspolicy`, `bootmenupolicy` (`{current}`), `advancedoptions`, `optionsedit`, `highestmode`, `custom:16000067`, `custom:16000069` (`{globalsettings}`) y `timeout` (`{bootmgr}`), con equivalencias `yes` ≡ `true` para booleanos y numérica para `timeout`. Ver ADR-0007 para evidencia de pines, tabla exacta y límites NO VERIFICADOS.
 
