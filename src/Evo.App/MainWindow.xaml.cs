@@ -126,7 +126,7 @@ public partial class MainWindow : Window
         CancelButton.IsEnabled = busy;
     }
 
-    private void OnClosing(object sender, System.ComponentModel.CancelEventArgs e)
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         if (_viewModel.IsBusy)
         {
