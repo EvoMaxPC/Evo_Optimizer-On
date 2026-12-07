@@ -254,6 +254,8 @@ public class BcdActionTests
         var result = await executor.ExecuteAsync(action, ctx);
 
         Assert.False(result.Success);
+        Assert.Null(result.PreviousState);
+        Assert.Equal("BCD safeboot = minimal", result.Description);
         Assert.Empty(journal.Entries);
         Assert.Null(bcd.GetValue("safeboot"));
     }

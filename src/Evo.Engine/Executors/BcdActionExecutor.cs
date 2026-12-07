@@ -44,7 +44,7 @@ public sealed class BcdActionExecutor : IActionExecutor
         // 3) Sin accesorio -> fail-closed
         if (context.Bcd is null)
         {
-            return Task.FromResult(ActionResult.Fail(action.Key, "El accesor BCD no está disponible: no se puede aplicar la acción BCD (fail-closed).", Describe(bcdAction)));
+            return Task.FromResult(ActionResult.Fail(action.Key, "El accesor BCD no está disponible: no se puede aplicar la acción BCD (fail-closed).", null, Describe(bcdAction)));
         }
 
         // 4) Leer valor actual (también en DryRun)
