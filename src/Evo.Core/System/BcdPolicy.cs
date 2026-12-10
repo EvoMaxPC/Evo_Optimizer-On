@@ -1,3 +1,4 @@
+using Evo.Core.Actions;
 namespace Evo.Core.System;
 
 /// <summary>Tabla compilada de entradas BCD permitidas.</summary>
@@ -107,6 +108,36 @@ public static class BcdPolicy
             if (c < '0' || c > '9')
                 return false;
         return true;
+    }
+
+    public static string? Validate(string entry, string element, BcdOperation operation, string? value)
+    {
+        if (!IsEntryAllowed(entry))
+        {
+            return $"La entrada BCD '{entry}' no está permitida.";
+        }
+
+        if (!IsElementAllowed(entry, element))
+        {
+            return $"El elemento BCD '{element}' no está permitido para la entrada '{entry}'.";
+        }
+
+        if (operation == BcdOperation.Set)
+        {
+            if (value is null || !IsValueAllowed(entry, element, value))
+            {
+                return $"El valor BCD '{value}' para el elemento '{element}' no está permitido.";
+            }
+        }
+        else
+        {
+            if (value is not null)
+            {
+                return $"El elemento BCD '{element}' no está permitido para borrado con valor.";
+            }
+        }
+
+        return null;
     }
 
     private static bool AreIntegerEquivalent(string a, string b)

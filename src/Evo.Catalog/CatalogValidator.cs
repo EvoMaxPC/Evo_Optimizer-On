@@ -350,6 +350,28 @@ public sealed partial class CatalogValidator
                         "R-ACTION", definition.Id,
                         $"TaskCreateAction con 'runLevel' '{create.RunLevel}': Highest o Limited."));
                     break;
+
+                case Evo.Core.Actions.ShellAction shell:
+                {
+                    var shellError = Evo.Core.System.ShellPolicy.Validate(shell.Operation);
+                    if (shellError is not null)
+                    {
+                        issues.Add(Error("R-SHELL-OPERATION", definition.Id, shellError));
+                    }
+
+                    break;
+                }
+
+                case Evo.Core.Actions.BcdAction bcd:
+                {
+                    var bcdError = Evo.Core.System.BcdPolicy.Validate(bcd.Entry, bcd.Element, bcd.Operation, bcd.Value);
+                    if (bcdError is not null)
+                    {
+                        issues.Add(Error("R-BCD-POLICY", definition.Id, bcdError));
+                    }
+
+                    break;
+                }
             }
         }
     }
