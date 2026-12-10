@@ -264,7 +264,7 @@ public sealed record ShellAction : CapabilityAction
 {
     public override ActionKind Kind => ActionKind.Shell;
 
-    [System.Text.Json.Serialization.JsonPropertyName("operation")]
+    [JsonPropertyName("operation")]
     public required string Operation { get; init; }
 
     protected override string Fingerprint => Operation;
