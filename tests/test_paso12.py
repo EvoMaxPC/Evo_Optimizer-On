@@ -166,9 +166,9 @@ def test_r1_no_queda_ninguna_violacion() -> None:
     rows = mcc.measure()
     violations = [r for r in rows if r["verdict"] == "R1-VIOLATION"]
     assert violations == []
-    assert len(rows) == 144
-    assert sum(1 for r in rows if r["state"] == "Implemented") == 94
-    assert sum(1 for r in rows if r["state"] == "Specified") == 50
+    assert len(rows) == 169
+    assert sum(1 for r in rows if r["state"] == "Implemented") == 111
+    assert sum(1 for r in rows if r["state"] == "Specified") == 58
 
     # El TSV versionado (reglas R1/R2/R3) es consistente con su propio --check.
     assert subprocess.run([sys.executable, str(ROOT / "tools" / "ledger_extract"
@@ -319,40 +319,40 @@ def test_las_listas_de_ids_de_los_xunit_incluyen_las_dos_capacidades_nuevas() ->
 
 # ------------------------------------------------------------------- cifras
 def test_las_cifras_del_ledger_son_las_medidas() -> None:
-    """144 capacidades, 355 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
+    """169 capacidades, 384 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
     paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
     caps = all_capabilities()
-    assert len(caps) == 144
-    assert sum(len(c["actions"]) for c in caps.values()) == 366
+    assert len(caps) == 169
+    assert sum(len(c["actions"]) for c in caps.values()) == 384
     assert len(CAPS9) == 20 and sum(len(c["actions"]) for c in CAPS9.values()) == 48
     assert len(CAPS10) == 30 and sum(len(c["actions"]) for c in CAPS10.values()) == 60
-    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 94
-    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 50
+    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 111
+    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 58
 
     cov = json.loads(run("verify_catalog_coverage.py", "--json"))
-    assert cov["capacidades"] == 144
+    assert cov["capacidades"] == 169
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 añade 5 Mapped (404,409,417,420 + 411 corregida),
     # así que 119 -> 123.
     # Etapa 9B: sec 14 añade 10 Mapped, así que 123 -> 133.
-    assert cov["cubiertas"] == 151 and cov["lineas_mapped_1_3"] == 151
+    assert cov["cubiertas"] == 169 and cov["lineas_mapped_1_3"] == 169
     assert cov["huecos"] == 0 and cov["huecos_no_declarados"] == 0
-    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
+    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
 
     # Los tres tests xUnit que fijan el total ya dicen 88, no 86.
     for name in ("Wave1CatalogTests.cs", "Wave2CatalogTests.cs",
                  "Wave3CatalogTests.cs", "Wave4CatalogTests.cs"):
         text = (ROOT / "tests" / "Evo.Catalog.Tests" / name).read_text(encoding="utf-8")
         assert "Assert.Equal(88, " not in text, name
-        assert "Assert.Equal(144, " in text, name
+        assert "Assert.Equal(169, " in text, name
 
 
 def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
     """Aclaración 2 del paso 12: ninguna fila `differs` sin excepción, y la fila
     lleva ruta:línea en los DOS lados."""
     payload = json.loads(run("audit_catalog_values.py", "--json"))
-    assert payload["filas"] == 227
+    assert payload["filas"] == 231
     assert payload["sin_excepcion"] == 0
     assert payload["ok"] is True
     assert payload["excepciones_obsoletas"] == []
@@ -483,10 +483,10 @@ def test_el_ci_tiene_el_job_del_paso_12_con_doble_ejecucion() -> None:
     assert "build_section10_catalog.py --check" in job
     assert 'a["type"] == "registryCreateKey"' in job
     # Las cifras del job son las del paso 12.
-    assert "r1[\"capacidades\"] == 144" in job
+    assert "r1[\"capacidades\"] == 169" in job
     assert "len(caps9) == 20 and acts9 == 48" in job
     assert "len(caps10) == 30 and acts10 == 60" in job
-    assert 'aud["filas"] == 227' in job
+    assert 'aud["filas"] == 231' in job
 
 
 def test_los_generadores_no_editan_json_a_mano() -> None:

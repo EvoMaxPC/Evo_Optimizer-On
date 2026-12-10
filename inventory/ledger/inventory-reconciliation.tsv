@@ -229,25 +229,25 @@ seccion	linea	fuente_declarada	texto	status	mapped_ids	confidence	rationale
 7	237	evo	Restauración de procesos y configuraciones temporales.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
 8	239	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
 8	240	winutil	Ultimate Performance Profile.	Mapped	winutil:tweak:WPFAddUltPerf|winutil:tweak:WPFRemoveUltPerf	media	regla R2 del paso 4e: coincide con el ledger
-8	241	winutil	AutoLogon.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+8	241	winutil	AutoLogon.	Mapped	winutil:feature:WPFPanelAutologin	alta	AutoLogon existe en el pin como botón Fix: config/feature.json:137-145 WPFPanelAutologin ejecuta Autologon.exe de Sysinternals con /accepteula.
 8	242	winutil	Num Lock on Startup.	Mapped	winutil:tweak:WPFToggleNumLock	alta	regla R1 del paso 4e: coincide con el ledger
 8	243	winutil	Startup-related Windows configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
 8	244	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
-8	245	atlas	Disable Startup Delay.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	246	atlas	Decrease Shutdown Time.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	247	atlas	Enable Verbose Messages.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	248	atlas	Force End Shutdown Apps.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	249	atlas	Advanced Boot Options.	Mapped	winutil:tweak-op:WPFToggleBatteryPercentage:registry:0	media	regla R3 del paso 4e: coincide con el ledger
-8	250	atlas	Automatic Repair.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	251	atlas	Boot Logo.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	252	atlas	Highest Mode.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	253	atlas	Kernel Parameters.	Mapped	winutil:tweak-op:WPFTweaksDisableIPv6:registry:0	media	regla R3 del paso 4e: coincide con el ledger
-8	254	atlas	New Boot Menu.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	255	atlas	Spinning Animations.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	256	atlas	View Current Boot Values.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	257	atlas	Initialize New User.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	258	atlas	User Upgrade.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-8	259	atlas	User Shell Refresh.	Absent-At-Pin		media	'shell refresh' no existe como codigo ejecutable en el pin
+8	245	atlas	Disable Startup Delay.	Mapped	atlas:manifest:qol/startup-shutdown/disable-startup-delay	alta	Disable Startup Delay existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5 pone StartupDelayInMSec=0.
+8	246	atlas	Decrease Shutdown Time.	Mapped	atlas:manifest:qol/startup-shutdown/decrease-shutdown-time	alta	Decrease Shutdown Time existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5-6 acorta HungAppTimeout y WaitToKillAppTimeOut a 2000.
+8	247	atlas	Enable Verbose Messages.	Mapped	atlas:toggle:VerboseMessages	alta	Enable Verbose Messages corresponde al toggle VerboseMessages: Toggles/Interface/VerboseMessages.psd1:11 pone verbosestatus=1 en HKLM.
+8	248	atlas	Force End Shutdown Apps.	Mapped	atlas:manifest:qol/startup-shutdown/force-end-shutdown-apps	alta	Force End Shutdown Apps existe en el pin aunque desactivado: Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6 pone AutoEndTasks=1.
+8	249	atlas	Advanced Boot Options.	Mapped	atlas:toggle:AdvancedBootOptions	alta	Advanced Boot Options corresponde al toggle de arranque: Toggles/Boot/AdvancedBootOptions.ps1 pone advancedoptions true en {globalsettings}.
+8	250	atlas	Automatic Repair.	Mapped	atlas:toggle:AutomaticRepair	alta	Automatic Repair es el toggle de arranque que escribe bootstatuspolicy en {current}: Toggles/Boot/AutomaticRepair.ps1.
+8	251	atlas	Boot Logo.	Mapped	atlas:toggle:BootLogo	alta	Boot Logo corresponde al toggle que oculta/muestra el logo: Toggles/Boot/BootLogo.ps1 escribe custom:16000067 en {globalsettings}.
+8	252	atlas	Highest Mode.	Mapped	atlas:toggle:HighestMode	alta	Highest Mode es el toggle de arranque que escribe highestmode en {globalsettings}: Toggles/Boot/HighestMode.ps1.
+8	253	atlas	Kernel Parameters.	Mapped	atlas:toggle:KernelParameters	alta	Kernel Parameters es el toggle que permite editar parámetros del núcleo: Toggles/Boot/KernelParameters.ps1 escribe optionsedit en {globalsettings}.
+8	254	atlas	New Boot Menu.	Mapped	atlas:toggle:NewBootMenu|winutil:feature:WPFFeatureEnableLegacyRecovery|winutil:feature:WPFFeatureDisableLegacyRecovery	alta	New Boot Menu combina el toggle gráfico/clásico de Atlas y los dos botones de WinUtil que ponen bootmenupolicy legacy/standard en {current}.
+8	255	atlas	Spinning Animations.	Mapped	atlas:toggle:SpinningAnimations	alta	Spinning Animations es el toggle que oculta/muestra la animación: Toggles/Boot/SpinningAnimations.ps1 escribe custom:16000069 en {globalsettings}.
+8	256	atlas	View Current Boot Values.	Mapped	atlas:toggle:ViewCurrentValues	alta	View Current Boot Values es la consulta de solo lectura del arranque: Toggles/Boot/ViewCurrentValues.ps1 hace bcdedit /enum {current}.
+8	257	atlas	Initialize New User.	Mapped	atlas:manifest:misc/add-newUser-script	alta	Initialize New User es el manifiesto que deja RunOnce en el perfil por defecto: Scripts/Tweaks/misc/add-newUser-script.psd1:11.
+8	258	atlas	User Upgrade.	Mapped	atlas:manifest:misc/register-user-upgrade	alta	User Upgrade es el manifiesto de migración en actualización: Scripts/Tweaks/misc/register-user-upgrade.psd1:6 deja Run AtlasUserUpgrade.
+8	259	atlas	User Shell Refresh.	Mapped	atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1	alta	User Shell Refresh es el refresco del shell del usuario: Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1 reinicia el shell en la sesión actual.
 9	261	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
 9	262	winutil	Activity History.	Mapped	winutil:tweak:WPFTweaksActivity	alta	regla R2 del paso 4e: coincide con el ledger
 9	263	winutil	Hibernation.	Mapped	atlas:toggle:Hibernation	alta	regla R1 del paso 4e: coincide con el ledger

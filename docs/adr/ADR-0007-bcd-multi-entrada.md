@@ -109,3 +109,6 @@ Mismas 8 reglas que en ADR-0006, ahora por entrada:
 
 - `atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f` `Toggles/Boot/*.ps1`, `Scripts/Tweaks/qol/bcdedit-tweaks.psd1`, `Atlas.InstallState.psm1:1462`
 - `winutil@70c23c80641d7370532af2f619b2842658600842` `tools/autounattend.xml:527`, `config/feature.json:103,114`
+
+## Fe de erratas (etapa 16)
+- El apartado "Contexto de código" lista `src/Evo.Engine/Undo/IUndoContext.cs` / `UndoContext` como actualizado en esta etapa. En realidad `IUndoContext.Bcd` y `UndoContext(bcd:)` ya existían en `origin/main` (introducidos en `fe506a60 feat: acción BCD en el núcleo y el motor`); el `git diff origin/main..HEAD -- src/Evo.Engine/Undo/IUndoContext.cs` es vacío, por lo que no hubo cambio en ese fichero en la etapa 15. La corrección no afecta a `BcdActionExecutor` ni a `BcdUndoEntry`, que sí se actualizaron.
