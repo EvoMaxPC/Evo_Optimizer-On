@@ -94,3 +94,7 @@ Pasos con snapshot (no en equipo real):
 4. Deshacer desde la app; confirmar que `bcdedit /enum {globalsettings}` vuelve a estado previo y `timeout` vuelve a previo, y que no se tocó `{current}` (cierra límite (b)).
 5. Repetir con `custom:16000067` y `custom:16000069` y anotar el nombre exacto con que aparecen en `/enum {globalsettings}`; si difiere, reportar para ajustar parsing.
 
+
+## Fe de erratas (etapa 16)
+- En `docs/adr` fueron **1 M + 1 A** (`ADR-0006` M, `ADR-0007` A), no `2 M + 1 A`; la cifra `2 M` contaba un fichero que no cambió en ese rango (`git diff --name-status 3c967dcd..HEAD -- docs/adr` da `1 M + 1 A`).
+- Los **74 tests nuevos** `435→509` son correctos (conteo `test-summary.txt` total `509`, previo `435`); el desglose por métodos no cuenta las filas de los `Theory` (cada fila es un test), por eso la suma de métodos visibles parece menor.
