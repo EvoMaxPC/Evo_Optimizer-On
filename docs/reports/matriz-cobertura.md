@@ -73,7 +73,7 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 | De ellos, operaciones de tweak de WinUtil | 15 |
 | De ellos, efectos de script de Atlas | 12 |
 | De ellos, valores `.reg` de Atlas | 0 |
-| De ellos, sin ledger de origen reconocido | 1 |
+| De ellos, sin ledger de origen reconocido | 0 |
 
 Ademas, las filas `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.
 

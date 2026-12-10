@@ -95,6 +95,7 @@ def coverage(recon: list[dict], data: dict) -> dict:
                  if r["source_ref"].lower().endswith(".reg")}
     tweak_ops = {r["item_id"] for r in data["winutil-tweak-ops"]}
     effects = {r["item_id"] for r in data["atlas-effects"]}
+    atlas_files = {r["item_id"] for r in data["atlas-files"]}
 
     # ids distintos, no ocurrencias
     mapped_ids = sorted({m for r in recon
@@ -106,7 +107,7 @@ def coverage(recon: list[dict], data: dict) -> dict:
     reg_hit = {m for m in mapped_ids if m in reg_entries}
     effects_hit = {m for m in mapped_ids if m in effects}
     op_hit = {m for m in mapped_ids if m in tweak_ops}
-    conocidos = items | apps | toggles | manifest_ids | reg_entries | effects | tweak_ops | catalog_ids()
+    conocidos = items | apps | toggles | manifest_ids | reg_entries | effects | tweak_ops | atlas_files | catalog_ids()
     otros = [m for m in mapped_ids if m not in conocidos and m not in EVO_EXCLUSIVE_CAPABILITY_IDS]
 
     return {
