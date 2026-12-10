@@ -41,6 +41,8 @@ public sealed record ActionContext
     public bool Mutates => Mode == ExecutionMode.Execute;
 
     public IBcdAccessor? Bcd { get; init; }
+
+    public IShellAccessor? Shell { get; init; }
 }
 
 /// <summary>Ejecutor de un tipo de acción.</summary>

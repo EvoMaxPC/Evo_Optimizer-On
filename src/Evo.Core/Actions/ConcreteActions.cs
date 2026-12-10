@@ -258,3 +258,13 @@ public sealed record BcdAction : CapabilityAction
     protected override string Fingerprint => $"{Entry}:{Element}:{Operation}:{Value}";
 }
 
+
+/// <summary>Refresco del shell de Windows (paso 17).</summary>
+public sealed record ShellAction : CapabilityAction
+{
+    public override ActionKind Kind => ActionKind.Shell;
+
+    public required string Operation { get; init; }
+
+    protected override string Fingerprint => Operation;
+}
