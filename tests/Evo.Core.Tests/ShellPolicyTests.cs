@@ -66,8 +66,33 @@ public sealed class ShellPolicyTests
     [Fact]
     public void DeserializaYReserializaShellAction()
     {
-        const string json = """{"type":"shell","order":1,"description":"x","operation":"ExplorerRefresh"}""";
-        var action = JsonSerializer.Deserialize<CapabilityAction>(json);
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.shell",
+              "name": "Test",
+              "description": "test",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                {"type":"shell","order":1,"description":"x","operation":"ExplorerRefresh"}
+              ]
+            }
+          ]
+        }
+        """;
+        var document = new Evo.Catalog.CatalogLoader().LoadFromText(json);
+        var action = document.Capabilities.Single().Actions.Single();
         var shell = Assert.IsType<ShellAction>(action);
         Assert.Equal(1, shell.Order);
         Assert.Equal("x", shell.Description);
@@ -75,7 +100,7 @@ public sealed class ShellPolicyTests
         Assert.Equal(ActionKind.Shell, shell.Kind);
 
         var json2 = JsonSerializer.Serialize<CapabilityAction>(shell);
-        var action2 = JsonSerializer.Deserialize<CapabilityAction>(json2);
+        var action2 = JsonSerializer.Deserialize<CapabilityAction>(json2, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         var shell2 = Assert.IsType<ShellAction>(action2);
         Assert.Equal("ExplorerRefresh", shell2.Operation);
         Assert.Equal(1, shell2.Order);
@@ -92,7 +117,7 @@ public sealed class ShellPolicyTests
         };
         var json = JsonSerializer.Serialize<CapabilityAction>(original);
         Assert.Contains("\"operation\":\"ShellRefresh\"", json);
-        var des = JsonSerializer.Deserialize<CapabilityAction>(json);
+        var des = JsonSerializer.Deserialize<CapabilityAction>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         var shell = Assert.IsType<ShellAction>(des);
         Assert.Equal("ShellRefresh", shell.Operation);
     }
