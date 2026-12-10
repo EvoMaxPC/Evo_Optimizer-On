@@ -1324,7 +1324,8 @@
          "state": "Implemented",
          "variants": [
             "Evo",
-            "Atlas"
+            "Atlas",
+            "WinUtil"
          ],
          "conflictsWith": [],
          "dependsOn": [],
@@ -1334,7 +1335,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/VerboseMessages.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: verbosestatus=1. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:VerboseMessages",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/VerboseMessages.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: verbosestatus=1. Variante WinUtil: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1511 (#WPFToggleVerboseLogon, Type=Toggle). Valores tomados de la fuente: VerboseStatus=1. ledger_refs: winutil:tweak:WPFToggleVerboseLogon Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:VerboseMessages",
          "actions": [
             {
                "type": "registry",

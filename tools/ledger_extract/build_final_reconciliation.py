@@ -431,6 +431,41 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: Invoke-AtlasResetServices envía la operación "
                   "ResetServices al broker TrustedInstaller (atlas/package/Executables/"
                   "AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112)."),
+    # ===================== Etapa 16 — sección 8 (Administración de Inicio y Apagado) ===
+    # Líneas con evidencia real en el pin (medido con greps y cat -n sobre /tmp/upstream).
+    (8, "241"): ("winutil:feature:WPFPanelAutologin",
+                 "AutoLogon existe en el pin como botón Fix: config/feature.json:137-145 WPFPanelAutologin ejecuta Autologon.exe de Sysinternals con /accepteula."),
+    (8, "245"): ("atlas:manifest:qol/startup-shutdown/disable-startup-delay",
+                 "Disable Startup Delay existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5 pone StartupDelayInMSec=0."),
+    (8, "246"): ("atlas:manifest:qol/startup-shutdown/decrease-shutdown-time",
+                 "Decrease Shutdown Time existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5-6 acorta HungAppTimeout y WaitToKillAppTimeOut a 2000."),
+    (8, "247"): ("atlas:toggle:VerboseMessages",
+                 "Enable Verbose Messages corresponde al toggle VerboseMessages: Toggles/Interface/VerboseMessages.psd1:11 pone verbosestatus=1 en HKLM."),
+    (8, "248"): ("atlas:manifest:qol/startup-shutdown/force-end-shutdown-apps",
+                 "Force End Shutdown Apps existe en el pin aunque desactivado: Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6 pone AutoEndTasks=1."),
+    (8, "249"): ("atlas:toggle:AdvancedBootOptions",
+                 "Advanced Boot Options corresponde al toggle de arranque: Toggles/Boot/AdvancedBootOptions.ps1 pone advancedoptions true en {globalsettings}."),
+    (8, "250"): ("atlas:toggle:AutomaticRepair",
+                 "Automatic Repair es el toggle de arranque que escribe bootstatuspolicy en {current}: Toggles/Boot/AutomaticRepair.ps1."),
+    (8, "251"): ("atlas:toggle:BootLogo",
+                 "Boot Logo corresponde al toggle que oculta/muestra el logo: Toggles/Boot/BootLogo.ps1 escribe custom:16000067 en {globalsettings}."),
+    (8, "252"): ("atlas:toggle:HighestMode",
+                 "Highest Mode es el toggle de arranque que escribe highestmode en {globalsettings}: Toggles/Boot/HighestMode.ps1."),
+    (8, "253"): ("atlas:toggle:KernelParameters",
+                 "Kernel Parameters es el toggle que permite editar parámetros del núcleo: Toggles/Boot/KernelParameters.ps1 escribe optionsedit en {globalsettings}."),
+    (8, "254"): ("atlas:toggle:NewBootMenu|winutil:feature:WPFFeatureEnableLegacyRecovery|winutil:feature:WPFFeatureDisableLegacyRecovery",
+                 "New Boot Menu combina el toggle gráfico/clásico de Atlas y los dos botones de WinUtil que ponen bootmenupolicy legacy/standard en {current}."),
+    (8, "255"): ("atlas:toggle:SpinningAnimations",
+                 "Spinning Animations es el toggle que oculta/muestra la animación: Toggles/Boot/SpinningAnimations.ps1 escribe custom:16000069 en {globalsettings}."),
+    (8, "256"): ("atlas:toggle:ViewCurrentValues",
+                 "View Current Boot Values es la consulta de solo lectura del arranque: Toggles/Boot/ViewCurrentValues.ps1 hace bcdedit /enum {current}."),
+    (8, "257"): ("atlas:manifest:misc/add-newUser-script",
+                 "Initialize New User es el manifiesto que deja RunOnce en el perfil por defecto: Scripts/Tweaks/misc/add-newUser-script.psd1:11."),
+    (8, "258"): ("atlas:manifest:misc/register-user-upgrade",
+                 "User Upgrade es el manifiesto de migración en actualización: Scripts/Tweaks/misc/register-user-upgrade.psd1:6 deja Run AtlasUserUpgrade."),
+    (8, "259"): ("atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1",
+                 "User Shell Refresh es el refresco del shell del usuario: Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1 reinicia el shell en la sesión actual."),
+
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen

@@ -579,8 +579,8 @@ jobs:
           # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +12 seccion 12 = 116. (+12 seccion 4, +1 bateria seccion 9).
           # Secciones terminadas: [1, 2, 3, 4, 9, 10, 12]. Seccion 9: 31 lineas mapped
           # (278 ahora Mapped con WPFToggleBatteryPercentage).
-          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
-                and cov["capacidades"] == 144
+          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
+                and cov["capacidades"] == 169
                 and sec9["lineas_mapped"] == 31
                 and sec9["cubiertas"] == 31
                 and sec9["huecos"] == 0
@@ -667,10 +667,10 @@ jobs:
           loc = [(a.get("serviceName"), a["operation"])
                  for a in caps9["system.location.consent-deny"]["actions"]
                  if a["type"] == "service"]
-          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "9", "10", "12", "14"]
+          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
                 # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +12 seccion 12 = 116. (+12 seccion 4, +1 bateria seccion 9).
                 # Seccion 9: 20 caps / 48 acciones (+1 bateria). Specified: 6 (lista cerrada).
-                and cov["capacidades"] == 144
+                and cov["capacidades"] == 169
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
                 and len(caps9) == 20 and acts9 == 48
@@ -687,7 +687,7 @@ jobs:
                 and len(deletes) == 1 and deletes[0]["recursive"] is False
                 and len(loc) == 4
                 # Paso 7: 197 -> 198 filas (la fila de bateria en seccion 9).
-                and aud["filas"] == 227
+                and aud["filas"] == 231
                 and aud["sin_excepcion"] == 0
                 and aud["distribucion"].get("ambiguous", 0) == 0)
           sys.exit(0 if ok else 1)
@@ -767,18 +767,18 @@ jobs:
           print("seccion 9:", len(caps9), "caps /", acts9, "acciones |",
                 "seccion 10:", len(caps10), "caps /", acts10, "acciones")
           print("registryCreateKey:", sorted(creates))
-          ok = (r1["capacidades"] == 144
+          ok = (r1["capacidades"] == 169
                 and r1["violaciones_r1"] == []
-                and r1["implemented"] + r1["specified"] == 144
+                and r1["implemented"] + r1["specified"] == 169
                 and t3["veredicto"] == "CONTRARIOS_DETECTADOS"
                 and t3["contrarios"] == ["explorer.home.hide", "explorer.home.restore", "explorer.removable-drives.sidebar"]
                 and t3["totales"]["CONTRARIO"] == 3
                 and t3["totales"]["OK"] == 7
                 and t3["totales"]["PENDIENTE"] == 16
-                and cov["capacidades"] == 144
+                and cov["capacidades"] == 169
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
-                and aud["filas"] == 227
+                and aud["filas"] == 231
                 and aud["sin_excepcion"] == 0
                 and len(caps9) == 20 and acts9 == 48
                 and len(caps10) == 30 and acts10 == 60
@@ -898,8 +898,8 @@ jobs:
           r1 = json.load(open("ci-out/paso12g-r1.json", encoding="utf-8"))
           print("R1:", r1["capacidades"], "caps | Implemented", r1["implemented"],
                 "| Specified", r1["specified"], "| violaciones", r1["violaciones_r1"])
-          sys.exit(0 if (r1["capacidades"] == 144 and r1["violaciones_r1"] == []
-                         and r1["implemented"] + r1["specified"] == 144) else 1)
+          sys.exit(0 if (r1["capacidades"] == 169 and r1["violaciones_r1"] == []
+                         and r1["implemented"] + r1["specified"] == 169) else 1)
           PYEOF
 
       - name: G3 - estados de toggles y estados contrarios (T3)

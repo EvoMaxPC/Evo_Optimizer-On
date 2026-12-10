@@ -380,11 +380,11 @@ public sealed class Wave4CatalogTests
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
     {
         var all = LoadAll();
-        Assert.Equal(144, all.Count);
+        Assert.Equal(169, all.Count);
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();
-        Assert.Equal(new[] { 1, 2, 3, 4, 9, 10, 12, 14 }, sections);
+        Assert.Equal(new[] { 1, 2, 3, 4, 8, 9, 10, 12, 14 }, sections);
 
         var report = new CatalogValidator(KnownBuilds).Validate(
             new CapabilityCatalog(new CatalogMetadata { Version = "1.0.0", SchemaVersion = 1 }, all));
