@@ -62,7 +62,7 @@ public sealed class Section8BcdCatalogTests
         foreach (var action in cap.Actions.OfType<BcdAction>().OrderBy(a => a.Order))
         {
             var result = await executor.ExecuteAsync(action, ContextFor(bcd, journal));
-            Assert.True(result.Success, $"{cap.Id} fallo al aplicar {action.Element} {action.Operation}: {result.Error}");
+            Assert.True(result.Success, $"{cap.Id} fallo al aplicar {action.Element} {action.Operation}: {result.ErrorMessage}");
         }
     }
 

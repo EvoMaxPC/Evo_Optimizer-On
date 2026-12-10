@@ -1,5 +1,6 @@
 using Evo.Catalog;
 using Evo.Catalog.Model;
+using Evo.Core.Enums;
 using Evo.Core.Actions;
 using Evo.Core.System;
 using Xunit;
@@ -157,7 +158,7 @@ public sealed class Wave5CatalogTests
             Assert.True(note.Contains("NO EXPRESABLE", StringComparison.Ordinal) || note.Contains("NO VERIFICADO", StringComparison.Ordinal),
                 $"{id} technicalNote debe contener NO EXPRESABLE o NO VERIFICADO, tiene: {note[..Math.Min(120, note.Length)]}");
         }
-        Assert.Equal(8, s8.Count(d => d.State == CapabilityState.Specified));
-        Assert.Equal(17, s8.Count(d => d.State == CapabilityState.Implemented));
+        Assert.Equal(8, s8.Values.Count(d => d.State == CapabilityState.Specified));
+        Assert.Equal(17, s8.Values.Count(d => d.State == CapabilityState.Implemented));
     }
 }
