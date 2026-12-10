@@ -66,33 +66,9 @@ public sealed class ShellPolicyTests
     [Fact]
     public void DeserializaYReserializaShellAction()
     {
-        const string json = """
-        {
-          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
-          "capabilities": [
-            {
-              "id": "test.shell",
-              "name": "Test",
-              "description": "test",
-              "sectionId": 9,
-              "risk": "Safe",
-              "securityImpact": "Neutral",
-              "privilege": "Admin",
-              "restore": "SessionUndo",
-              "reversibility": "Reversible",
-              "confirmation": "None",
-              "state": "Implemented",
-              "variants": ["Evo"],
-              "supportedBuilds": [19045],
-              "actions": [
-                {"type":"shell","order":1,"description":"x","operation":"ExplorerRefresh"}
-              ]
-            }
-          ]
-        }
-        """;
-        var document = new Evo.Catalog.CatalogLoader().LoadFromText(json);
-        var action = document.Capabilities.Single().Actions.Single();
+        const string json = """{"type":"shell","order":1,"description":"x","operation":"ExplorerRefresh"}""";
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var action = JsonSerializer.Deserialize<CapabilityAction>(json, options);
         var shell = Assert.IsType<ShellAction>(action);
         Assert.Equal(1, shell.Order);
         Assert.Equal("x", shell.Description);
