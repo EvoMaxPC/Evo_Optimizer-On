@@ -371,10 +371,10 @@ public sealed class Wave4CatalogTests
     }
 
     /// <summary>
-    /// Barrido de TODO el catálogo (144). Existe porque cada oleada enumera sólo
+    /// Barrido de TODO el catálogo (169). Existe porque cada oleada enumera sólo
     /// sus ids: si una capacidad se colara fuera de las listas (o una oleada
     /// dejara de enumerar la suya), ningún test se enteraría. Aquí se exige que
-    /// las 144 cumplan lo mismo, sin listas de ids de por medio.
+    /// las 169 cumplan lo mismo, sin listas de ids de por medio.
     /// </summary>
     [Fact]
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
