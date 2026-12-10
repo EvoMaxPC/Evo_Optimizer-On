@@ -132,3 +132,7 @@ Además se modificaron, sin estar en el diseño de la etapa: `tools/ledger_extra
 - Commit de código `fa0b6e04`: `dotnet-ci` `48448359851` success (windows-2025 y windows-11-arm: `total=543 passed=543 failed=0`; 509 previos + 34 nuevos = Wave5 6 + Section8Bcd 28), `ledger-verify` `48448359691` (commit `fa0b6e04`) success (`606 passed, 2 warnings`; antes 601, +5 de `test_paso16.py`).
 - Evidencia `origin/ci-report`: `runs/48448359851-dotnet-windows-2025/test-summary.txt` `total=543 passed=543 failed=0`, `runs/48448359851-dotnet-windows-2025/test-per-project.txt` `Evo.Catalog.Tests 109, Evo.Engine.Tests 256, Evo.App.Tests 41, Evo.Core.Tests 63, Evo.Detection.Tests 35, Evo.Windows.Tests 39`, `runs/48448359691-ledger-verify/pytest.txt` `606 passed, 2 warnings in 45.95s` (antes 601, +5 de `test_paso16.py`).
 - El `HEAD` final tras el informe se publicará con los mismos totales; el wiring `WindowsBcdAccessor` no cambió.
+
+## Fe de erratas (etapa 17)
+
+El informe de la etapa 16 no menciona que `tools/ledger_extract/measure_capability_completeness.py` pasó a comparar los nombres de clave y de valor del registro en minúsculas (sin distinguir mayúsculas; líneas 123, 124, 182, 278). El informe solo describía `generate_coverage_matrix.py` y `tests/test_paso8c.py`. El cambio se hizo en la etapa 16 y se declara aquí.
