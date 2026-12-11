@@ -69,9 +69,8 @@ public sealed class Wave5CatalogTests
         "power.ultimate-performance.enable",
         "startup.autologon.configure",
         "startup.new-user.initialize",
-        "startup.user-shell.refresh",
         "startup.user-upgrade.register",
-    ];
+    ]; // DESVIACIÓN etapa 17: startup.user-shell.refresh → Implemented (7→6 Specified)
 
     [Fact]
     public void Section8_Carga25CapacidadesConIdsExactos()
@@ -148,7 +147,7 @@ public sealed class Wave5CatalogTests
     public void Section8_SpecifiedTienenActionsVaciasYNotaNoExpresableOVerificado()
     {
         var s8 = Section8().ToDictionary(d => d.Id, StringComparer.Ordinal);
-        Assert.Equal(8, SpecifiedIds.Length);
+        Assert.Equal(7, SpecifiedIds.Length); // DESVIACIÓN etapa 17: 8→7 (startup.user-shell.refresh Implemented)
         foreach (var id in SpecifiedIds)
         {
             var cap = s8[id];
@@ -158,7 +157,7 @@ public sealed class Wave5CatalogTests
             Assert.True(note.Contains("NO EXPRESABLE", StringComparison.Ordinal) || note.Contains("NO VERIFICADO", StringComparison.Ordinal),
                 $"{id} technicalNote debe contener NO EXPRESABLE o NO VERIFICADO, tiene: {note[..Math.Min(120, note.Length)]}");
         }
-        Assert.Equal(8, s8.Values.Count(d => d.State == CapabilityState.Specified));
-        Assert.Equal(17, s8.Values.Count(d => d.State == CapabilityState.Implemented));
+        Assert.Equal(7, s8.Values.Count(d => d.State == CapabilityState.Specified)); // DESVIACIÓN etapa 17: 8→7
+        Assert.Equal(18, s8.Values.Count(d => d.State == CapabilityState.Implemented)); // DESVIACIÓN etapa 17: 17→18
     }
 }

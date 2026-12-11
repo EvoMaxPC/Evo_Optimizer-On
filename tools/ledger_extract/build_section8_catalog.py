@@ -65,7 +65,7 @@ def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
           risk: str, security_impact: str, privilege: str, restore: str,
           reversibility: str, confirmation: str, state: str,
           variants: list[str], technical_note: str,
-          provenance_extra: str = "") -> dict:
+          provenance_extra: str = "", actions: list[dict] | None = None) -> dict:
     provenance = f"{pin_ref}. ledger_refs: {ledger_ref}. {provenance_extra}".strip()
     return {
         "id": id_,
@@ -85,7 +85,7 @@ def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
         "supportedBuilds": list(DEFAULT_BUILDS),
         "provenance": provenance,
         "technicalNote": technical_note,
-        "actions": [],
+        "actions": actions if actions is not None else [],
     }
 
 def build() -> dict:
@@ -645,15 +645,15 @@ def build() -> dict:
         desc="Cierra y vuelve a abrir los procesos del escritorio para aplicar cambios visuales sin reiniciar. Solo afecta a la sesión actual y no modifica la configuración guardada.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1:{l_shell}",
         ledger_ref="atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1",
-        risk="Low", security_impact="Neutral", privilege="User", restore="None", reversibility="NothingToRestore", confirmation="SimpleClick", state="Specified",
+        risk="Low", security_impact="Neutral", privilege="User", restore="None", reversibility="NothingToRestore", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
-            "Línea 259 inventario sección 8: User Shell Refresh. Atlas refresca el shell del usuario actual en su sesión: detiene los procesos del shell nombrados por la operación en la sesión de Windows y espera a que Explorer vuelva, iniciándolo solo si no vuelve "
-            f"(archivo:línea {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1:1-33,54-59, parámetros CurrentSession/ExpectedUserSid, operaciones ShellRefresh/ExplorerRefresh etc, códigos 0/10-17). "
-            "NO EXPRESABLE: cierra los procesos del shell en la sesión y espera a que Explorer vuelva, exigiendo token no elevado; mismo hueco del motor que repair.explorer-restart. "
-            "Reversibilidad: NothingToRestore — no cambia estado persistente; Restore None y riesgo Low permiten SimpleClick."
+            "Acción shell ShellRefresh: cierra ShellExperienceHost y explorer solo en la sesión actual (espera hasta 5 s a cada uno), espera hasta 5 s a que Windows restaure el shell y, si no lo hizo y EVO no es elevado, inicia explorer.exe desde la carpeta de Windows y espera hasta 15 s. Con proceso elevado nunca inicia explorer.exe: espera hasta 15 s más a que Windows lo relance y falla si no ocurre. Pin: Invoke-AtlasUserShellRefresh.ps1 (operación ShellRefresh, modo -CurrentSession) y Processes.ps1 (Stop-AtlasProcess, Wait-AtlasExplorerShellRecovery). Desviación declarada: el pin rechaza el token elevado (código de salida 11) y EVO, que arranca elevado por manifiesto, lo admite sin lanzar explorer.exe. No se expresa el modo -ExpectedUserSid de la instalación. Implemented con pruebas contra dobles; no verificado en una VM."
         ),
         provenance_extra="Línea 259 inventario sección 8. Origen Atlas Invoke-AtlasUserShellRefresh.ps1.",
+        actions=[
+            {"type": "shell", "order": 1, "description": "Cerrar el shell del usuario y esperar a que Windows lo restaure", "operation": "ShellRefresh"},
+        ],
     )
     capabilities.append(c)
 

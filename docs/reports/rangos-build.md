@@ -2,7 +2,7 @@
 
 Generado por `tools/ledger_extract/build_build_ranges_report.py` a partir de `catalog/capabilities/*.json`. No editar a mano: CI compara el fichero con el generado.
 
-Catálogo: **169** capacidades, 111 `Implemented` y 58 `Specified`.
+Catálogo: **169** capacidades, 113 `Implemented` y 56 `Specified`.
 
 ## Método
 

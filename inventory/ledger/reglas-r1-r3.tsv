@@ -77,7 +77,7 @@ repair.dism-restore-health	14	Implemented	Irreversible	High	Neutral	Admin	Summar
 repair.dns-benchmark	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
 repair.edge-state-detection	14	Specified	Reversible	High	Neutral	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
 repair.environment-report	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
-repair.explorer-restart	14	Specified	NothingToRestore	Low	Neutral	Admin	SimpleClick	None	19045,22631,26100,26200		si	si	no	-
+repair.explorer-restart	14	Implemented	NothingToRestore	Low	Neutral	Admin	SimpleClick	None	19045,22631,26100,26200	shell	si	si	no	-
 repair.installed-appx-detection	14	Specified	NothingToRestore	Safe	Neutral	Admin	None	None	19045,22631,26100,26200		si	si	no	-
 repair.microsoft-store-reset	14	Implemented	NothingToRestore	Low	Neutral	Admin	SimpleClick	None	19045,22631,26100,26200	command	si	si	no	-
 repair.network-adapter-defaults	14	Specified	Reversible	High	Neutral	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
@@ -113,7 +113,7 @@ startup.new-user.initialize	8	Specified	Reversible	Medium	Neutral	Admin	Summary	
 startup.shutdown-apps.force-close	8	Implemented	Reversible	Medium	Neutral	User	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
 startup.shutdown-time.decrease	8	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 startup.startup-delay.disable	8	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
-startup.user-shell.refresh	8	Specified	NothingToRestore	Low	Neutral	User	SimpleClick	None	19045,22631,26100,26200		si	si	no	-
+startup.user-shell.refresh	8	Implemented	NothingToRestore	Low	Neutral	User	SimpleClick	None	19045,22631,26100,26200	shell	si	si	no	-
 startup.user-upgrade.register	8	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
 system.error-reporting.crash-control	9	Implemented	Reversible	Medium	Reduces	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
 system.error-reporting.wpbt-disable	9	Implemented	Reversible	Medium	Improves	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
