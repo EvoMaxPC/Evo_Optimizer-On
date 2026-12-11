@@ -1,4 +1,5 @@
 using Evo.Catalog;
+using Evo.Catalog.Model;
 using Evo.Core.Enums;
 using Evo.Core.Models;
 using Evo.Engine;
