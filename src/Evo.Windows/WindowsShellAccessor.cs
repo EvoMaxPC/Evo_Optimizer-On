@@ -7,22 +7,8 @@ namespace Evo.Windows;
 /// <summary>Acceso real al shell de Windows.</summary>
 public sealed class WindowsShellAccessor : IShellAccessor
 {
-    public bool IsElevated
-    {
-        get
-        {
-            try
-            {
-                using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
-                var principal = new System.Security.Principal.WindowsPrincipal(identity);
-                return principal.IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
-            }
-            catch
-            {
-                return false;
-            }
-        }
-    }
+    /// <summary>Si no se puede determinar, IsPrivilegedProcess no lanza; nunca se asume no elevado por una excepción.</summary>
+    public bool IsElevated => Environment.IsPrivilegedProcess;
 
     public int CurrentSessionId
     {
@@ -155,8 +141,14 @@ public sealed class WindowsShellAccessor : IShellAccessor
         return false;
     }
 
+    /// <summary>Process.Start hereda la sesión y el token del proceso de EVO; por eso solo se permite iniciar explorer.exe en la propia sesión.</summary>
     public void StartExplorer(int sessionId)
     {
+        if (sessionId != CurrentSessionId)
+        {
+            throw new InvalidOperationException("EVO solo inicia explorer.exe en su propia sesión.");
+        }
+
         var windowsDir = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         var ruta = Path.Combine(windowsDir, "explorer.exe");
         if (!File.Exists(ruta))
