@@ -74,7 +74,7 @@ public sealed class ShellRefreshCatalogTests
         var def = Load("repair.explorer-restart");
         Assert.Equal(CapabilityState.Implemented, def.State);
         var shell = new FakeShellAccessor();
-        var env = FakeSystemEnvironment.Win11_24H2_Client();
+        var env = FakeSystemEnvironment.Win11_24H2_Client().AsAdminElevated();
         var confirmations = new FakeConfirmationProvider();
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
@@ -211,7 +211,7 @@ public sealed class ShellRefreshCatalogTests
             Shell = shell,
         };
         var summary = await coordinator.ExecuteAsync(plan, ExecutionMode.Execute, context);
-        Assert.True(summary.Aborted);
+        Assert.True(summary.HasFailures);
         Assert.DoesNotContain(shell.Calls, c => c.StartsWith("Start:"));
     }
 
@@ -220,7 +220,7 @@ public sealed class ShellRefreshCatalogTests
     {
         var def = Load("repair.explorer-restart");
         var shell = new FakeShellAccessor { IsElevated = true, AutoRelaunchExplorer = false, ExplorerStartsOnLaunch = false };
-        var env = FakeSystemEnvironment.Win11_24H2_Client();
+        var env = FakeSystemEnvironment.Win11_24H2_Client().AsAdminElevated();
         var confirmations = new FakeConfirmationProvider();
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
@@ -240,7 +240,7 @@ public sealed class ShellRefreshCatalogTests
             Shell = shell,
         };
         var summary = await coordinator.ExecuteAsync(plan, ExecutionMode.Execute, context);
-        Assert.True(summary.Aborted);
+        Assert.True(summary.HasFailures);
         Assert.DoesNotContain(shell.Calls, c => c.StartsWith("Start:"));
     }
 }

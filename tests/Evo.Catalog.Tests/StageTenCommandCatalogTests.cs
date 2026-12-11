@@ -126,6 +126,6 @@ public sealed class StageTenCommandCatalogTests
     {
         var implemented = ReadSection14().Capabilities.Where(item => item.State == CapabilityState.Implemented)
             .Select(item => item.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray();
-        Assert.Equal(new[] { "repair.disk-check", "repair.dism-restore-health", "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix", "repair.sfc-scan" }, implemented);
+        Assert.Equal(new[] { "repair.disk-check", "repair.dism-restore-health", "repair.explorer-restart", "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix", "repair.sfc-scan" }, implemented);
     }
 }

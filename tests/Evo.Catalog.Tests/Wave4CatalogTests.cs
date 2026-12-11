@@ -347,6 +347,7 @@ public sealed class Wave4CatalogTests
         {
             "repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan",
             "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix",
+            "repair.explorer-restart",
         };
         Assert.Equal(24, Section14RepairIds.Length);
         Assert.Equal(24, all.Values.Count(d => d.SectionId == 14));
@@ -357,7 +358,7 @@ public sealed class Wave4CatalogTests
             {
                 Assert.Equal(CapabilityState.Implemented, all[id].State);
                 Assert.NotEmpty(all[id].Actions);
-                Assert.All(all[id].Actions, a => Assert.True(a is CommandAction or ServiceAction));
+                Assert.All(all[id].Actions, a => Assert.True(a is CommandAction or ServiceAction or ShellAction));
                 if (id == "repair.network-configuration-reset") Assert.Equal(2, all[id].Actions.Count);
                 else if (id == "repair.ntp-fix") Assert.Equal(5, all[id].Actions.Count);
                 else Assert.Single(all[id].Actions);
