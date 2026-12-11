@@ -79,7 +79,7 @@ public sealed class ShellRefreshCatalogTests
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
         var contract = ToContract(def);
-        var plan = new CapabilityActionPlan(contract, def.Actions.ToArray());
+        var plan = TestHarness.Plan(contract, def.Actions);
         var context = new ActionContext
         {
             Registry = registry,
@@ -109,7 +109,7 @@ public sealed class ShellRefreshCatalogTests
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
         var contract = ToContract(def);
-        var plan = new CapabilityActionPlan(contract, def.Actions.ToArray());
+        var plan = TestHarness.Plan(contract, def.Actions);
         var context = new ActionContext
         {
             Registry = registry,
@@ -138,7 +138,7 @@ public sealed class ShellRefreshCatalogTests
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
         var contract = ToContract(def);
-        var plan = new CapabilityActionPlan(contract, def.Actions.ToArray());
+        var plan = TestHarness.Plan(contract, def.Actions);
         var context = new ActionContext
         {
             Registry = registry,
@@ -167,7 +167,7 @@ public sealed class ShellRefreshCatalogTests
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
         var contract = ToContract(def);
-        var plan = new CapabilityActionPlan(contract, def.Actions.ToArray());
+        var plan = TestHarness.Plan(contract, def.Actions);
         var context = new ActionContext
         {
             Registry = registry,
@@ -196,7 +196,7 @@ public sealed class ShellRefreshCatalogTests
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
         var contract = ToContract(def);
-        var plan = new CapabilityActionPlan(contract, def.Actions.ToArray());
+        var plan = TestHarness.Plan(contract, def.Actions);
         var context = new ActionContext
         {
             Registry = registry,
@@ -225,7 +225,7 @@ public sealed class ShellRefreshCatalogTests
         var restorePoints = new FakeRestorePointService();
         var coordinator = MakeCoordinator(env, shell, confirmations, restorePoints, out var registry);
         var contract = ToContract(def);
-        var plan = new CapabilityActionPlan(contract, def.Actions.ToArray());
+        var plan = TestHarness.Plan(contract, def.Actions);
         var context = new ActionContext
         {
             Registry = registry,
