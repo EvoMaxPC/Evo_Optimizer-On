@@ -1,9 +1,12 @@
 using Evo.Catalog;
 using Evo.Catalog.Model;
+using Evo.Core.Actions;
 using Evo.Core.Enums;
 using Evo.Core.Models;
+using Evo.Detection;
 using Evo.Engine;
 using Evo.Engine.Execution;
+using Evo.Engine.Executors;
 using Evo.Testing;
 using Xunit;
 
