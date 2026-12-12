@@ -137,15 +137,13 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     # Etapa 18: mapeos forzados de sección 13 (Seguridad y Protección).
     # 427/428 son applets wscui.cpl/firewall.cpl sin operación propia: se mapean a
     # security.windows-security.configuration (documenta la ausencia precisa).
-    # 431 Windows Recovery es recuperación al arranque -> mapeo a repair.safe-mode (sec14) y
-    # security.recovery.safe-mode (sec13) que comparten SafeMode toggle.
+    # 427/428 son paneles de applet: mapeo a panel caps
     # 435 Defender Toggle usa R3 (Atlas.Verify) pero la capacidad real es security.defender.disable.
     # 448 Windows Security Configuration no tiene definición precisa en el pin.
-    ("13", "427"): "security.windows-security.configuration",
-    ("13", "428"): "security.windows-security.configuration",
-    ("13", "431"): ("repair.safe-mode", "security.recovery.safe-mode"),
+    ("13", "427"): "security.panel.firewall.open",
+    ("13", "428"): "security.panel.security-maintenance.open",
     ("13", "435"): "security.defender.disable",
-    ("13", "446"): "security.recovery.safe-mode",
+    ("13", "438"): ("security.mitigations.windows-default", "security.mitigations.enable"),
     ("13", "448"): "security.windows-security.configuration",
 }
 

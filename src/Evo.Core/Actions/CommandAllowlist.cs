@@ -56,6 +56,15 @@ public sealed class CommandAllowlist
         new("w32tm.exe", ["/config", "/update", "/manualpeerlist:pool.ntp.org,0x8", "/syncfromflags:MANUAL"]),
         new("w32tm.exe", ["/resync"]),
         new("netsh.exe", ["advfirewall", "firewall", "set", "rule", "group=Remote Assistance", "new", "enable=no"]),
+        new("dism.exe", ["/Online", "/Cleanup-Image", "/StartComponentCleanup", "/ResetBase"]),
+        new("icacls.exe", ["%LocalAppData%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\store.db", "/deny", "*S-1-1-0:F"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "$b='HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell';foreach($k in @('Bags','BagMRU')){if(Test-Path \"$b\\$k\"){Remove-Item \"$b\\$k\" -Recurse -Force}}"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "$d=Join-Path ${env:ProgramFiles(x86)} 'Microsoft\\Edge\\Application';$s=Get-ChildItem $d -Recurse -Filter setup.exe -ErrorAction SilentlyContinue | Select-Object -First 1;if($s){& $s.FullName --uninstall --force-uninstall --system-level}else{Get-AppxPackage -AllUsers *MicrosoftEdge* | Remove-AppxPackage -AllUsers}"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "$p=Join-Path $env:SystemRoot 'Installer\\Razer';if(Test-Path $p){Remove-Item \"$p\\*\" -Recurse -Force -ErrorAction SilentlyContinue}"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "Get-AppxPackage -AllUsers *Copilot* | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "Import-Module (Join-Path $env:ProgramFiles 'AtlasModules\\Atlas.Shell\\Atlas.Shell.psd1') -Force;Set-AtlasStartLayout"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "Stop-Process -Name logi_download_assistant -Force -ErrorAction SilentlyContinue;$pf=if($env:ProgramW6432){$env:ProgramW6432}else{$env:ProgramFiles};$p=Join-Path $pf 'LogiDownloadAssistant';if(Test-Path $p){Remove-Item \"$p\\*\" -Recurse -Force -ErrorAction SilentlyContinue}else{New-Item -Path $p -ItemType Directory -Force | Out-Null};icacls $p /deny *S-1-1-0:(OI)(CI)(W)"]),
+        new("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "$h=Invoke-RestMethod -Uri 'https://github.com/Ruddernation-Designs/Adobe-URL-Block-List/raw/refs/heads/master/hosts';Add-Content -Path (Join-Path $env:SystemRoot 'System32\\drivers\\etc\\hosts') -Value $h;ipconfig /flushdns | Out-Null"]),
     ]);
 
     public IReadOnlyList<CommandSpec> Commands => _commands

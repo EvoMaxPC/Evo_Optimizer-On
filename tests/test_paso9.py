@@ -341,10 +341,10 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
     # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
-    assert report["capacidades"] == 189
+    assert report["capacidades"] == 193
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing 19).
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 22 + 27
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 20 + 27
 
 
 def test_la_seccion_10_del_ledger_tiene_29_mapped_y_ninguna_queda_absente() -> None:
@@ -432,8 +432,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     assert result.returncode == 0, result.stderr
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
-    assert "**189** capacidades, 125 `Implemented` y 64 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113
-    assert "**180**" in text and "**9**" in text
+    assert "**193** capacidades, 125 `Implemented` y 68 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113
+    assert "**184**" in text and "**9**" in text
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",

@@ -10,10 +10,10 @@ Total: **588** líneas no vacías.
 
 | estado | líneas | qué significa |
 |---|---:|---|
-| `Mapped` | 221 | existe como tweak/toggle/servicio/clave en el pin, con id |
+| `Mapped` | 219 | existe como tweak/toggle/servicio/clave en el pin, con id |
 | `Mapped-To-App` | 5 | entrada de `winutil-apps.tsv` (sección 15) |
 | `EVO-Exclusive` | 37 | requisito propio de EVO |
-| `Absent-At-Pin` | 254 | nombrado en el inventario, no existe en el pin |
+| `Absent-At-Pin` | 256 | nombrado en el inventario, no existe en el pin |
 | `Informative-Header` | 71 | encabezado, nota o cabecera de tabla |
 
 ## Tabla 17 × 5
@@ -32,12 +32,12 @@ Total: **588** líneas no vacías.
 | 10 | EXPLORADOR DE ARCHIVOS E INTERFAZ | 29 | 0 | 0 | 17 | 2 | 48 |
 | 11 | RED Y CONECTIVIDAD | 4 | 0 | 0 | 20 | 2 | 26 |
 | 12 | WINDOWS UPDATE Y MANTENIMIENTO | 24 | 0 | 0 | 2 | 2 | 28 |
-| 13 | SEGURIDAD Y PROTECCIÓN | 22 | 0 | 0 | 0 | 3 | 25 |
+| 13 | SEGURIDAD Y PROTECCIÓN | 20 | 0 | 0 | 2 | 3 | 25 |
 | 14 | REPARACIÓN Y DIAGNÓSTICO | 27 | 0 | 0 | 0 | 2 | 29 |
 | 15 | ADMINISTRACIÓN DE APLICACIONES | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | FUNCIONES DE INSTALACIÓN Y ADMINISTRACIÓN AV | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | CAPACIDADES ADICIONALES QUE NO DEBEMOS PERDE | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Σ** | | 221 | 5 | 37 | 254 | 71 | **588** |
+| **Σ** | | 219 | 5 | 37 | 256 | 71 | **588** |
 
 ## Reglas aplicadas
 

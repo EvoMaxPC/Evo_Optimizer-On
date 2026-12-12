@@ -104,13 +104,17 @@ repair.winget-reinstall | 14 | Specified | Irreversible | High | Neutral | Admin
 repair.winget-trust-verification | 14 | Specified | NothingToRestore | Safe | Neutral | Admin | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 security.adobe-url-blocklist.enable | 13 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.app-browser-control.hide | 13 | Implemented | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
-security.app-browser-control.show | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
+security.app-browser-control.show | 13 | Implemented | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
 security.autologon-signon.disable | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
 security.bitlocker.disable | 13 | Specified | Reversible | High | Reduces | Admin | TypeOperationName | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.defender.disable | 13 | Specified | Reversible | High | Reduces | TrustedInstaller | TypeOperationName | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.defender.enable | 13 | Specified | Reversible | Medium | Improves | TrustedInstaller | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.fth.disable | 13 | Implemented | Reversible | Medium | Reduces | Admin | Summary | RestorePoint | 19045,22631,26100,26200 | registry | si | si | no | -
 security.fth.enable | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
+security.mitigations.enable | 13 | Specified | Reversible | Medium | Improves | TrustedInstaller | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+security.mitigations.windows-default | 13 | Specified | Reversible | Medium | Improves | TrustedInstaller | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+security.panel.firewall.open | 13 | Specified | Reversible | Safe | Neutral | User | None | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+security.panel.security-maintenance.open | 13 | Specified | Reversible | Safe | Neutral | User | None | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 security.rdp-unsigned-warnings.disable | 13 | Implemented | Reversible | Medium | Reduces | Admin | Summary | RestorePoint | 19045,22631,26100,26200 | registry | si | si | no | -
 security.recovery.safe-mode | 13 | Specified | Reversible | High | Neutral | Admin | TypeOperationName | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.remote-assistance.disable | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | command,registry | si | si | no | -
@@ -198,8 +202,8 @@ updates.windows-update.reset-tasks-and-files | 12 | Specified | Reversible | Low
 ```
 
 ### Totales
-- Capacidades totales: 189  (Implemented=125, Specified=64, Stub=0)
-- securityImpact=Improves: 15
+- Capacidades totales: 193  (Implemented=125, Specified=68, Stub=0)
+- securityImpact=Improves: 16
 - R3 aplica (Admin + tarea/servicio): 18, de las cuales R3_ok=18
 
 ### Capacidades `Specified` con motivo literal
@@ -240,6 +244,10 @@ updates.windows-update.reset-tasks-and-files | 12 | Specified | Reversible | Low
 - `security.bitlocker.disable`: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksDisableBitLocker:657. ledger_refs: winutil:tweak:WPFTweaksDisableBitLocker. Línea 426 inventario sección 13. Nota R1: pin deshace con Enable-BitLocker; motor registra command como NotReversible, deshacer completo no expresado.
 - `security.defender.disable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263. ledger_refs: atlas:toggle:ToggleDefender. Línea 435 inventario sección 13. Cita Defender.psd1, ToggleDefender.psd1, Defender.ps1:35-54.
 - `security.defender.enable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263. ledger_refs: atlas:toggle:ToggleDefender. Línea 435 inventario sección 13.
+- `security.mitigations.enable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:40 (estado 'Enable'). ledger_refs: atlas:toggle:Mitigations. Línea 438 inventario sección 13. Cita Mitigations.psd1 Enable con FeatureSettingsOverrideMask y ProtectionMode=1.
+- `security.mitigations.windows-default`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:24 (estado 'WindowsDefault'). ledger_refs: atlas:toggle:Mitigations. Línea 438 inventario sección 13. Cita Mitigations.psd1 WindowsDefault con ProtectionMode=1 y borrado de FeatureSettingsOverride.
+- `security.panel.firewall.open`: winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:WPFPanelFirewall:314. ledger_refs: winutil:feature:WPFPanelFirewall. Línea 427 inventario sección 13. Valores tomados: firewall.cpl en WPFPanelFirewall.
+- `security.panel.security-maintenance.open`: winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:WPFPanelSecurity:270. ledger_refs: winutil:feature:WPFPanelSecurity. Línea 428 inventario sección 13. Valores tomados: wscui.cpl en WPFPanelSecurity.
 - `security.recovery.safe-mode`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6. ledger_refs: atlas:toggle:SafeMode. Línea 447 inventario sección 13. Buscado en Atlas SafeMode.ps1; no encaja en BcdPolicy sin lectura.
 - `security.vbs.disable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:8. ledger_refs: atlas:toggle:VbsState. Línea 436-437 inventario sección 13. Cita VbsState.psd1:12 y 20.
 - `security.vbs.enable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:16. ledger_refs: atlas:toggle:VbsState. Línea 436-437 inventario sección 13. Cita VbsState.psd1:12 y 20.

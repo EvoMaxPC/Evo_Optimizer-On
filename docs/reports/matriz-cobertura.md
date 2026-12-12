@@ -3,17 +3,17 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `293519516a4eb46bb45ee0672d7b2530d9f39fd58e3d9a882535a0c4898da35c`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `5e8b4773e08fb7f2d7000ffa8555773b04b701b48f5d45e0de9915c3ecf9ba24`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
 
 | Estado | Filas | % |
 |---|---:|---:|
-| `Mapped` | 221 | 37.6 % |
+| `Mapped` | 219 | 37.2 % |
 | `Mapped-To-App` | 5 | 0.9 % |
 | `EVO-Exclusive` | 37 | 6.3 % |
-| `Absent-At-Pin` | 254 | 43.2 % |
+| `Absent-At-Pin` | 256 | 43.5 % |
 | `Informative-Header` | 71 | 12.1 % |
 | **Total** | **588** | 100.0 % |
 
@@ -33,12 +33,12 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 10 | 29 | 0 | 0 | 17 | 2 | 48 |
 | 11 | 4 | 0 | 0 | 20 | 2 | 26 |
 | 12 | 24 | 0 | 0 | 2 | 2 | 28 |
-| 13 | 22 | 0 | 0 | 0 | 3 | 25 |
+| 13 | 20 | 0 | 0 | 2 | 3 | 25 |
 | 14 | 27 | 0 | 0 | 0 | 2 | 29 |
 | 15 | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Total** | **221** | **5** | **37** | **254** | **71** | **588** |
+| **Total** | **219** | **5** | **37** | **256** | **71** | **588** |
 
 ## 3. Cobertura WinUtil
 

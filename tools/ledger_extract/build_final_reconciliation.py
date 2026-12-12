@@ -466,14 +466,16 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
     # ===================== Etapa 18 — sección 13 (Seguridad y protección) =========
     # Líneas con efecto real en el pin (medido en /tmp/upstream pin atlas@ec3c4058).
     # Sin estas, el validador marca Absent; con ellas, Mapped correcto.
-    (13, "431"): ("atlas:toggle:SafeMode",
-                  "medido en el paso 13: Windows Recovery (línea 431) no tiene tweak propio; se documenta como bcdedit SafeMode (security.recovery.safe-mode Specified) por función de recuperación. Mapeo a SafeMode."),
+    (13, "427"): ("winutil:feature:WPFPanelFirewall",
+                  "medido en el paso 13: Windows Defender Firewall corresponde a WPFPanelFirewall (firewall.cpl) en config/feature.json:314. Capacidad security.panel.firewall.open (Specified, Safe, Neutral, User)."),
+    (13, "428"): ("winutil:feature:WPFPanelSecurity",
+                  "medido en el paso 13: Security and Maintenance corresponde a WPFPanelSecurity (wscui.cpl) en config/feature.json:270. Capacidad security.panel.security-maintenance.open (Specified, Safe, Neutral, User)."),
     (13, "436"): ("atlas:toggle:VbsState",
                   "medido en el paso 13: VbsState.psd1:12 Disable y :20 Enable con MachineAction Set-AtlasVbsState y Show-AtlasVbsConfiguration (ConfigVBS.psd1). Capacidades security.vbs.disable/enable (Specified)."),
     (13, "437"): ("atlas:toggle:VbsState",
                   "medido en el paso 13: Core Isolation usa el mismo VbsState.psd1 (VBS incluye Core Isolation/Memory Integrity). Capacidades security.vbs.* (Specified)."),
     (13, "438"): ("atlas:toggle:Mitigations",
-                  "medido en el paso 13: Security Mitigations corresponde a Toggles/Security/Mitigations.psd1."),
+                  "medido en el paso 13: Security Mitigations corresponde a Toggles/Security/Mitigations.psd1. Capacidades security.mitigations.* y system.mitigations.disable (3 estados: Disable, WindowsDefault, Enable)."),
     (13, "439"): ("atlas:toggle:FaultTolerantHeap",
                   "medido en el paso 13: FaultTolerantHeap.psd1:8 Disable y :20 Enable."),
     (13, "440"): ("atlas:toggle:SecurityHealthTray",
@@ -488,8 +490,6 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 13: disable-automatic-restart-signon.psd1:8 DisableAutomaticRestartSignOn=1 en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System. Capacidad security.autologon-signon.disable (Implemented)."),
     (13, "445"): ("atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1",
                   "medido en el paso 13: disable-uac-secure-desktop.psd1:8 PromptOnSecureDesktop=0 en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System. Capacidad security.uac.secure-desktop.disable (Implemented, Reduces)."),
-    (13, "446"): ("atlas:toggle:SafeMode",
-                  "medido en el paso 13: Windows Recovery Environment se mapea a SafeMode (bcdedit) por función de recuperación al arranque. Capacidad security.recovery.safe-mode (Specified, bcdedit no expresable como BcdPolicy sin lectura)."),
     (13, "447"): ("atlas:toggle:SafeMode",
                   "medido en el paso 13: SafeMode toggle con bcdedit /enum {current} y Winlogon Shell + SafeMode.json (SafeMode.ps1:3-6). Capacidad security.recovery.safe-mode (Specified, bcdedit no expresable como BcdPolicy sin lectura)."),
     (13, "448"): ("security.windows-security.configuration",
@@ -515,6 +515,9 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
     (12, "403"): ("medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' "
                   "en los pins WinUtil y Atlas; sin candidato en los ledgers "
                   "y no es requisito EVO."),
+    # ===================== Sección 13 — líneas sin evidencia en pin (paso 13) ===
+    (13, "431"): ("medido en el paso 13: Windows Recovery (línea 431) no tiene tweak ni toggle propio en el pin; buscado en Toggles/Security/* y Tweaks/security/* sin candidato único; no es efecto de SafeMode (línea 447)."),
+    (13, "446"): ("medido en el paso 13: Windows Recovery Environment (línea 446) no tiene definición precisa en el pin; buscado en Toggles/Troubleshooting/* sin mapeo único; no equivale a SafeMode de la línea 447."),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }

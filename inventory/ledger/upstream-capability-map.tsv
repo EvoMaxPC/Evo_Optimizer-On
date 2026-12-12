@@ -223,7 +223,7 @@ atlas:toggle:LanmanWorkstation	atlas-toggle	LanmanWorkstation	4	category	service
 atlas:toggle:Location	atlas-toggle	Location	3	item-name-rule	system.location.consent-deny	covered	cubierta por system.location.consent-deny (ledger_refs de su provenance)
 atlas:toggle:LockScreen	atlas-toggle	LockScreen	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:MicrosoftStore	atlas-toggle	MicrosoftStore	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:Mitigations	atlas-toggle	Mitigations	13	category	system.mitigations.disable	covered	cubierta por system.mitigations.disable (ledger_refs de su provenance)
+atlas:toggle:Mitigations	atlas-toggle	Mitigations	13	category	security.mitigations.enable	covered	cubierta por security.mitigations.enable (ledger_refs de su provenance)
 atlas:toggle:ModernBatteryFlyout	atlas-toggle	ModernBatteryFlyout	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ModernDateTime	atlas-toggle	ModernDateTime	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ModernVolumeFlyout	atlas-toggle	ModernVolumeFlyout	10	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -332,7 +332,7 @@ winutil:feature:WPFPanelAutologin	winutil	AutoLogon - Run	8	item-name-rule	start
 winutil:feature:WPFPanelComputer	winutil	Computer Management		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelControl	winutil	Control Panel		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelDISM	winutil	System Corruption Scan - Run	14	item-name-rule	repair.disk-check	covered	cubierta por repair.disk-check (ledger_refs de su provenance)
-winutil:feature:WPFPanelFirewall	winutil	Windows Defender Firewall	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFPanelFirewall	winutil	Windows Defender Firewall	13	item-name-rule	security.panel.firewall.open	covered	cubierta por security.panel.firewall.open (ledger_refs de su provenance)
 winutil:feature:WPFPanelMouse	winutil	Mouse Properties	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelNetwork	winutil	Network Connections	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelPower	winutil	Power Panel	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
@@ -340,7 +340,7 @@ winutil:feature:WPFPanelPrinter	winutil	Printer Panel		none		pending	ninguna cap
 winutil:feature:WPFPanelPrograms	winutil	Programs and Features		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelRegion	winutil	Region		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelRestore	winutil	Windows Restore		none		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFPanelSecurity	winutil	Security and Maintenance	13	text-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFPanelSecurity	winutil	Security and Maintenance	13	text-rule	security.panel.security-maintenance.open	covered	cubierta por security.panel.security-maintenance.open (ledger_refs de su provenance)
 winutil:feature:WPFPanelSound	winutil	Sound Settings	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelSystem	winutil	System Properties		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelTimedate	winutil	Time and Date	9	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia

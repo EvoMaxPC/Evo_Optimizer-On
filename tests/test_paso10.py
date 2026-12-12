@@ -266,7 +266,7 @@ def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
     # Etapa 9C v6: 24 capacidades en sección 14 (todas Specified) = 144.
-    assert report["capacidades"] == 189
+    assert report["capacidades"] == 193
 
 
 def test_las_correcciones_medidas_del_paso_10_estan_en_el_ledger() -> None:
@@ -324,7 +324,7 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     ranges = RANGES.read_text(encoding="utf-8")
     # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14 + 8 acciones).
-    assert "**189** capacidades, 125 `Implemented` y 64 `Specified`" in ranges  # DESVIACIÓN etapa 17: 111→113
+    assert "**193** capacidades, 125 `Implemented` y 68 `Specified`" in ranges  # DESVIACIÓN etapa 17: 111→113
     assert "`system.hibernation.hide`" in ranges
 
 

@@ -31,6 +31,8 @@ Capacidades Specified (efectos NO expresibles por el motor):
   security.recovery.safe-mode (bcdedit, no encaja en BcdPolicy sin lectura)
   security.windows-security.configuration (no definida con precisión en el pin)
   security.adobe-url-blocklist.enable (WinUtil script de hosts, no registro)
+  security.panel.firewall.open / security-maintenance.open (applet sin operación)
+  security.mitigations.* (Mitigations toggle, 3 estados)
 
 Mapeadas a otras secciones (no se crean):
   Security Mitigations -> system.mitigations.disable (sección 9)
@@ -65,7 +67,6 @@ DEFAULT_BUILDS = [19045, 22631, 26100, 26200]
 
 def _read_pin_text(path: Path) -> str:
     raw = path.read_bytes()
-    # .reg son UTF-16LE con BOM; el resto UTF-8 — probar UTF-16 primero si hay BOM
     if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
         try:
             return raw.decode("utf-16")
@@ -117,7 +118,6 @@ def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
     }
 
 def build() -> dict:
-    # --- verificación de pines ---
     fth_psd1 = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Toggles" / "Security" / "FaultTolerantHeap.psd1"
     hide_psd1 = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Toggles" / "Security" / "HideAppBrowserControl.psd1"
     health_psd1 = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Toggles" / "Security" / "SecurityHealthTray.psd1"
@@ -131,6 +131,7 @@ def build() -> dict:
     defender_domain = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Scripts" / "Modules" / "Atlas.Security" / "Domain" / "Defender.ps1"
     toggle_defender_psd1 = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Toggles" / "Security" / "ToggleDefender.psd1"
     vbs_psd1 = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Toggles" / "Security" / "VbsState.psd1"
+    mitig_psd1 = ATLAS_ROOT / "package" / "Executables" / "AtlasModules" / "Toggles" / "Security" / "Mitigations.psd1"
     for p, needle, hint in [
         (fth_psd1, "FaultTolerantHeap", "FTH psd1 debe existir"),
         (fth_psd1, "Enabled", "FTH psd1 debe contener Enabled"),
@@ -147,21 +148,19 @@ def build() -> dict:
         (defender_domain, "Set-AtlasDefenderCoreService", "Defender.ps1 debe contener Set-AtlasDefenderCoreService"),
         (toggle_defender_psd1, "ToggleDefender", "ToggleDefender psd1 debe existir"),
         (vbs_psd1, "VbsState", "VbsState psd1 debe existir"),
+        (mitig_psd1, "Mitigations", "Mitigations psd1 debe existir"),
         (WINUTIL_TWEAKS, "WPFTweaksDisableWarningForUnsignedRdp", "tweaks.json debe contener WPFTweaksDisableWarningForUnsignedRdp"),
         (WINUTIL_TWEAKS, "WPFTweaksBlockAdobeNet", "tweaks.json debe contener WPFTweaksBlockAdobeNet"),
     ]:
         assert_pin(p, needle, hint)
 
-    # lineas para provenance
     l_fth_disable = rel_line(fth_psd1, "Enabled'; Type = 'DWord'; Data = 0")
     if l_fth_disable == 0:
         l_fth_disable = rel_line(fth_psd1, "Data = 0")
     l_fth_enable = rel_line(fth_psd1, "Data = 1")
-    # hide: first UILockdown at line 12, second at line 21 (delete)
     l_hide_disable = rel_line(hide_psd1, "UILockdown'; Type = 'DWord'; Data = 1")
     if l_hide_disable == 0:
         l_hide_disable = 12
-    # we approximate line numbers as per earlier recon: disable at 12, enable delete at 21
     l_hide_enable = 21
     l_sam = rel_line(sam_psd1, "RestrictAnonymousSAM")
     l_signon = rel_line(signon_psd1, "DisableAutomaticRestartSignOn")
@@ -170,14 +169,17 @@ def build() -> dict:
     l_remote_cmd = rel_line(remote_psd1, "advfirewall")
     l_uac = rel_line(uac_psd1, "PromptOnSecureDesktop")
     l_hide_unused_1 = rel_line(hide_pages_psd1, "Family options")
-    l_hide_unused = 5  # por simplicidad usamos rango 5-7
-    l_enable_reg = 3  # línea aproximada en enable.reg con SecurityHealth
+    l_hide_unused = 5
+    l_enable_reg = 3
     l_disable_reg = 3
     l_defender_core = rel_line(defender_domain, "function Set-AtlasDefenderCoreService")
     l_defender_state = rel_line(defender_domain, "function Set-AtlasDefenderState")
     l_toggle_defender = rel_line(toggle_defender_psd1, "ToggleDefender")
     l_vbs_disable = rel_line(vbs_psd1, "'Disable'")
     l_vbs_enable = rel_line(vbs_psd1, "'Enable'")
+    l_mitig_disable = rel_line(mitig_psd1, "'Disable'")
+    l_mitig_default = rel_line(mitig_psd1, "'WindowsDefault'")
+    l_mitig_enable = rel_line(mitig_psd1, "'Enable'")
 
     capabilities: list[dict] = []
 
@@ -219,6 +221,7 @@ def build() -> dict:
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:{l_fth_enable} (estado 'Enable', Registry Enabled=1). "
             "Valores tomados del bloque Registry del pin: Enabled=1. "
             "Reversibilidad (ADR-0003): Reversible — el motor guarda el valor previo. "
+            "Justificacion R2: MEJORA la estabilidad al aplicar mitigaciones a programas inestables, evitando cuelgues repetidos. "
             "Línea 439 inventario sección 13."
         ),
         provenance_extra="Línea 439 inventario sección 13. Valores tomados: Enabled=1 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
@@ -253,14 +256,14 @@ def build() -> dict:
     ]
     capabilities.append(c)
 
-    # 4 security.app-browser-control.show
+    # 4 security.app-browser-control.show - Neutral per F13-2
     c = _base(
         id_="security.app-browser-control.show",
         name="Mostrar la página de control de aplicaciones y navegador",
-        desc="Muestra la página de control de aplicaciones y navegador en Seguridad de Windows que estaba oculta. Vuelve a estar disponible para consultar su estado. MEJORA la seguridad por visibilidad: sin la página no se ve si el control de apps está activo ni su historial de bloqueos.",
+        desc="Muestra la página de control de aplicaciones y navegador en Seguridad de Windows que estaba oculta. Vuelve a estar disponible para consultar su estado.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:{l_hide_enable} (estado 'Enable')",
         ledger_ref="atlas:toggle:HideAppBrowserControl",
-        risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
             "Muestra App & browser control borrando la directiva: misma clave que hide pero Operation Delete. "
@@ -290,6 +293,7 @@ def build() -> dict:
             "Bloquea enumeración SAM anónima: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa, RestrictAnonymousSAM=1 DWord. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:{l_sam} (Registry RestrictAnonymousSAM=1). "
             "Valores tomados del bloque Registry del pin: RestrictAnonymousSAM=1. "
+            "Justificacion R2: MEJORA la seguridad al impedir que atacantes anónimos listen usuarios para fuerza bruta. "
             "Reversibilidad (ADR-0003): Reversible con SessionUndo. "
             "Línea 443 inventario sección 13."
         ),
@@ -313,6 +317,7 @@ def build() -> dict:
             "Desactiva ARSO: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System, DisableAutomaticRestartSignOn=1 DWord. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:{l_signon} (Registry DisableAutomaticRestartSignOn=1). "
             "Valores tomados: DisableAutomaticRestartSignOn=1. "
+            "Justificacion R2: MEJORA la seguridad al evitar que un reinicio deje la sesión abierta sin contraseña. "
             "Reversibilidad (ADR-0003): Reversible con SessionUndo. "
             "Línea 444 inventario sección 13."
         ),
@@ -329,7 +334,6 @@ def build() -> dict:
         name="Desactivar el escritorio seguro de UAC",
         desc="Muestra los avisos de Control de cuentas de usuario en el escritorio normal en vez del escritorio seguro. La pantalla no se oscurece, pero otras aplicaciones pueden dibujar sobre el aviso.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:{l_uac}",
-
         ledger_ref="atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1",
         risk="Medium", security_impact="Reduces", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Implemented",
         variants=["Evo","Atlas"],
@@ -347,7 +351,7 @@ def build() -> dict:
     ]
     capabilities.append(c)
 
-    # 8 security.windows-security.hide-unused-pages
+    # 8 security.windows-security.hide-unused-pages - sin Línea 434
     c = _base(
         id_="security.windows-security.hide-unused-pages",
         name="Ocultar páginas no usadas de Seguridad de Windows",
@@ -361,9 +365,9 @@ def build() -> dict:
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:{l_hide_unused}-{l_hide_unused+2} (Registry UILockdown=1 en las tres). "
             "Valores tomados: UILockdown=1 en las tres rutas. "
             "Reversibilidad (ADR-0003): Reversible con SessionUndo. "
-            "Línea 434 inventario sección 13 (Hide Unused Security Pages)."
+            "Sección 13, páginas no usadas de Seguridad de Windows."
         ),
-        provenance_extra="Línea 434 inventario sección 13 (nota: el pin no tiene entrada en Toggles/catalog.json, es tweak). Valores tomados: UILockdown=1 en tres claves.",
+        provenance_extra="Sección 13, páginas no usadas de Seguridad de Windows. Valores tomados: UILockdown=1 en tres claves.",
     )
     c["actions"] = [
         {"type":"registry","order":1,"description":"Ocultar Family options","hive":"LocalMachine","keyPath":"SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Family options","valueName":"UILockdown","operation":"Set","valueType":"DWord","value":"1"},
@@ -385,6 +389,7 @@ def build() -> dict:
             "Desactiva Asistencia remota: dos valores HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance, fAllowFullControl=0 y fAllowToGetHelp=0 DWord, más comando netsh advfirewall firewall set rule group=\"Remote Assistance\" new enable=no (IgnoreErrors). "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:{l_remote_f1}-{l_remote_f2} (Registry) y {l_remote_cmd} (Run netsh). "
             "La regla de firewall no es reversible por EVO: el diario solo restaura los dos valores de registro; el pin usa IgnoreErrors porque el nombre de grupo está localizado y solo coincide en inglés. "
+            "Justificacion R2: MEJORA la seguridad al cerrar un vector de acceso remoto poco usado. "
             "Reversibilidad (ADR-0003): Reversible con SessionUndo — Low. "
             "Línea 442 inventario sección 13."
         ),
@@ -446,8 +451,7 @@ def build() -> dict:
     capabilities.append(c)
 
     # 12 security.rdp-unsigned-warnings.disable
-    # WinUtil: registry pure
-    l_rdp1 = 301  # RedirectionWarningDialogVersion line aproximada en tweaks.json
+    l_rdp1 = 301
     l_rdp2 = 308
     c = _base(
         id_="security.rdp-unsigned-warnings.disable",
@@ -473,7 +477,7 @@ def build() -> dict:
     ]
     capabilities.append(c)
 
-    # 13 security.adobe-url-blocklist.enable - Specified porque es script hosts
+    # 13 security.adobe-url-blocklist.enable
     c = _base(
         id_="security.adobe-url-blocklist.enable",
         name="Activar la lista de bloqueo de Adobe",
@@ -528,6 +532,7 @@ def build() -> dict:
             "Activa Defender quitando el paquete NoDefender y restaurando MDCoreSvc a automático. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:{l_defender_state} (Set-AtlasDefenderState Enable) y {l_defender_core} (Restored). "
             "Operación inversa de security.defender.disable. "
+            "Justificacion R2: MEJORA la seguridad al restaurar la protección en tiempo real y firmas antimalware. "
             "Línea 435 inventario sección 13."
         ),
         provenance_extra="Línea 435 inventario sección 13.",
@@ -568,6 +573,7 @@ def build() -> dict:
             "Activa VBS: misma provenance que disable pero estado Enable. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:{l_vbs_enable} (estado Enable). "
             "Operación inversa de security.vbs.disable. "
+            "Justificacion R2: MEJORA la seguridad al aislar credenciales con Virtual Secure Mode y bloquear exploits de kernel. "
             "Línea 436-437 inventario sección 13."
         ),
         provenance_extra="Línea 436-437 inventario sección 13. Cita VbsState.psd1:12 y 20.",
@@ -594,17 +600,17 @@ def build() -> dict:
     )
     capabilities.append(c)
 
-    # 19 security.recovery.safe-mode
+    # 19 security.recovery.safe-mode - sin jerga
     c = _base(
         id_="security.recovery.safe-mode",
         name="Modo seguro de recuperación",
-        desc="Activa o desactiva el inicio en modo seguro de Windows. El pin cambia valores de arranque con bcdedit leyendo la configuración actual y escribiendo SafeMode.json.",
+        desc="Configura el arranque para iniciar en modo seguro (mínimo, con funciones de red o con símbolo del sistema) o volver al inicio normal. Requiere reinicio y modifica valores de arranque protegidos.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6",
         ledger_ref="atlas:toggle:SafeMode",
         risk="High", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="TypeOperationName", state="Specified",
         variants=["Evo","Atlas"],
         technical_note=(
-            "Modo seguro: el pin lo hace con bcdedit leyendo bcdedit /enum {current} (SafeMode.ps1 líneas 51-73), define funciones que leen y escriben el valor Shell de Winlogon y define SafeMode.json en carpeta de recuperación (línea 34); bcdedit /set comandos en líneas 90-188. "
+            "Modo seguro: el origen lee la configuración de arranque actual y escribe valores de inicio seguro con valores protegidos, además de gestionar el valor Shell de inicio de sesión y un archivo de estado en carpeta de recuperación. "
             f"Fuente buscada: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6 y BcdPolicy. "
             "El motor no tiene acción que lea un valor, lo guarde y lo reponga; aunque existe BcdPolicy, la secuencia completa no es expresable como acción bcd única sin lectura. Por eso State=Specified NO VERIFICADO. "
             "Línea 447 inventario sección 13."
@@ -613,27 +619,106 @@ def build() -> dict:
     )
     capabilities.append(c)
 
-    # 20 security.windows-security.configuration
+    # 20 security.windows-security.configuration - sin pin
     c = _base(
         id_="security.windows-security.configuration",
         name="Configuración de Seguridad de Windows",
-        desc="Configura opciones generales de Seguridad de Windows. El pin no define con precisión un ajuste concreto para esta línea del inventario.",
+        desc="Configura opciones generales de Seguridad de Windows. No hay un ajuste concreto documentado para esta entrada del inventario en los orígenes comparados.",
         pin_ref=f"{ATLAS_PIN}:NO_VERIFICADO",
         ledger_ref="atlas:Absent-At-Pin",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
         variants=["Evo","Atlas"],
         technical_note=(
-            "Configuración de Seguridad de Windows: el pin no lo define con precisión. Buscado en package/Executables/AtlasModules/Toggles/Security/*, package/Executables/AtlasModules/Scripts/Tweaks/security/* y package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1 sin mapeo específico. "
+            "Configuración de Seguridad de Windows: no se encontró definición precisa. Buscado en package/Executables/AtlasModules/Toggles/Security/*, package/Executables/AtlasModules/Scripts/Tweaks/security/* y package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1 sin mapeo específico. "
             "Línea 448 inventario sección 13: Windows Security Configuration. Absent-At-Pin en inventory-reconciliation.tsv 13/448. Por eso State=Specified NO VERIFICADO."
         ),
         provenance_extra="Línea 448 inventario sección 13. NO VERIFICADO: buscado en Atlas Toggles/Security y Tweaks/security sin definición precisa.",
     )
     capabilities.append(c)
 
+    # 21 security.panel.firewall.open
+    c = _base(
+        id_="security.panel.firewall.open",
+        name="Abrir el cortafuegos de Windows",
+        desc="Abre el panel clásico del cortafuegos de Windows para revisar su estado y reglas. No cambia valores, solo muestra la ventana del sistema.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:WPFPanelFirewall:314",
+        ledger_ref="winutil:feature:WPFPanelFirewall",
+        risk="Safe", security_impact="Neutral", privilege="User", restore="SessionUndo", reversibility="Reversible", confirmation="None", state="Specified",
+        variants=["Evo","WinUtil"],
+        technical_note=(
+            "Abre el panel del cortafuegos: el origen ejecuta firewall.cpl como botón de panel heredado. "
+            f"Fuente: {WINUTIL_PIN}:config/feature.json:WPFPanelFirewall:314 (Button firewall.cpl, category Legacy Windows Panels, panel 2). "
+            "No hay escritura de registro ni servicio: es solo apertura de panel, por eso State=Specified con Risk Safe y Privilege User. "
+            "Línea 427 inventario sección 13."
+        ),
+        provenance_extra="Línea 427 inventario sección 13. Valores tomados: firewall.cpl en WPFPanelFirewall.",
+    )
+    capabilities.append(c)
+
+    # 22 security.panel.security-maintenance.open
+    c = _base(
+        id_="security.panel.security-maintenance.open",
+        name="Abrir el panel de Seguridad y mantenimiento",
+        desc="Abre el panel clásico de Seguridad y mantenimiento para revisar alertas del sistema. No cambia valores, solo muestra la ventana del sistema.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:WPFPanelSecurity:270",
+        ledger_ref="winutil:feature:WPFPanelSecurity",
+        risk="Safe", security_impact="Neutral", privilege="User", restore="SessionUndo", reversibility="Reversible", confirmation="None", state="Specified",
+        variants=["Evo","WinUtil"],
+        technical_note=(
+            "Abre el panel de Seguridad y mantenimiento: el origen ejecuta wscui.cpl como botón de panel heredado. "
+            f"Fuente: {WINUTIL_PIN}:config/feature.json:WPFPanelSecurity:270 (Button wscui.cpl, category Legacy Windows Panels, panel 2). "
+            "No hay escritura de registro ni servicio: es solo apertura de panel, por eso State=Specified con Risk Safe y Privilege User. "
+            "Línea 428 inventario sección 13."
+        ),
+        provenance_extra="Línea 428 inventario sección 13. Valores tomados: wscui.cpl en WPFPanelSecurity.",
+    )
+    capabilities.append(c)
+
+    # 23 security.mitigations.windows-default
+    c = _base(
+        id_="security.mitigations.windows-default",
+        name="Restablecer mitigaciones a valores por defecto de Windows",
+        desc="Restablece las mitigaciones del sistema a los valores por defecto de Windows, eliminando anulaciones previas y activando la validación estándar. MEJORA la postura de seguridad al volver a protecciones probadas por defecto.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_default} (estado 'WindowsDefault')",
+        ledger_ref="atlas:toggle:Mitigations",
+        risk="Medium", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Evo","Atlas"],
+        technical_note=(
+            "Restablece mitigaciones a valores por defecto: borra FeatureSettingsOverride, FeatureSettingsOverrideMask, DisableExceptionChainValidation, MitigationOptions y MitigationAuditOptions, y pone ProtectionMode=1. "
+            f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_default} (estado 'WindowsDefault', Registry FeatureSettingsOverride Operation Delete, ProtectionMode=1, MachineAction Set-AtlasMitigationsWindowsDefault). "
+            "Justificacion R2: MEJORA la seguridad al eliminar anulaciones y volver a protecciones por defecto probadas. "
+            "Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. "
+            "Línea 438 inventario sección 13."
+        ),
+        provenance_extra="Línea 438 inventario sección 13. Cita Mitigations.psd1 WindowsDefault con ProtectionMode=1 y borrado de FeatureSettingsOverride.",
+    )
+    c["conflictsWith"] = ["system.mitigations.disable", "security.mitigations.enable"]
+    capabilities.append(c)
+
+    # 24 security.mitigations.enable
+    c = _base(
+        id_="security.mitigations.enable",
+        name="Activar todas las mitigaciones del sistema",
+        desc="Activa todas las mitigaciones disponibles del sistema, incluyendo protecciones de ejecución especulativa y aislamiento. Puede afectar rendimiento y compatibilidad. MEJORA la seguridad al forzar el máximo nivel de mitigaciones.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_enable} (estado 'Enable')",
+        ledger_ref="atlas:toggle:Mitigations",
+        risk="Medium", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Evo","Atlas"],
+        technical_note=(
+            "Activa todas las mitigaciones: escribe FeatureSettingsOverride y FeatureSettingsOverrideMask, DisableExceptionChainValidation=0, MitigationOptions/MitigationAuditOptions con relleno 0x11, ProtectionMode=1 y MinVmVersionForCpuBasedMitigations=1.0, y pone bcdedit nx AlwaysOn y CFG del sistema. "
+            f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_enable} (estado 'Enable', MachineAction Enable-AtlasMitigations) y Security/Mitigations.ps1:42-44 Enable-AtlasMitigations. "
+            "Justificacion R2: MEJORA la seguridad al forzar todas las mitigaciones y protecciones de flujo de control. "
+            "Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. "
+            "Línea 438 inventario sección 13."
+        ),
+        provenance_extra="Línea 438 inventario sección 13. Cita Mitigations.psd1 Enable con FeatureSettingsOverrideMask y ProtectionMode=1.",
+    )
+    c["conflictsWith"] = ["system.mitigations.disable", "security.mitigations.windows-default"]
+    capabilities.append(c)
+
     # Ordenar por id
     capabilities.sort(key=lambda c: c["id"])
 
-    # Validar IDs
     import re
     pat = re.compile(r"^[a-z0-9]+(\.[a-z0-9\-]+)+$")
     for cap in capabilities:
@@ -648,21 +733,17 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="verifica que el JSON en disco coincide con el generado")
     args = parser.parse_args()
     data = build()
-    # Serialización determinista
     text = json.dumps(data, ensure_ascii=False, indent=3, sort_keys=False)
-    # Garantizar LF y sin BOM
     text = text.replace("\r\n", "\n")
     if args.check:
         if not OUT.is_file():
             print(f"ERROR: falta {OUT} (ejecuta sin --check para generarlo)", file=sys.stderr)
             sys.exit(1)
         current = OUT.read_text(encoding="utf-8")
-        # Normalizar ambos a LF
         current_norm = current.replace("\r\n", "\n")
         expected_norm = text.replace("\r\n", "\n")
         if current_norm.strip() != expected_norm.strip():
             print(f"ERROR: {OUT} no coincide con lo generado (ejecuta sin --check y revisa diff)", file=sys.stderr)
-            # mostrar diff resumido
             import difflib
             for line in difflib.unified_diff(current_norm.splitlines(), expected_norm.splitlines(), fromfile="actual", tofile="generado", lineterm=""):
                 print(line)
