@@ -148,6 +148,151 @@ Commit 83967238 — corrección de las líneas 429, 431, 435 y 446:
 6. La línea 429 (System Restore) se mapeó con confianza "alta" y se había pedido "media". La línea 435 (Defender Toggle) está declarada en verify_catalog_coverage.py solo con security.defender.disable, aunque su nota menciona también security.defender.enable.
 7. Las líneas 431 y 446 quedan Absent-At-Pin (sin evidencia en el pin; ver ADR-0009). La línea 434 es un encabezado del inventario y no tiene capacidad propia.
 8. El dotnet-ci del commit 83967238 se ejecutó por workflow_dispatch; ese commit no toca src/, tests/ ni catalog/.
+9. Constantes de pruebas y de ledger-verify.yml que cambiaron respecto de main 577fc195 (antes con "-", después con "+"), generado con:
+   git diff -U0 577fc195 83967238 -- tests .github/workflows/ledger-verify.yml | grep -E '^(diff --git|[-+][^-+])' | cut -c1-160
+```text
+diff --git a/.github/workflows/ledger-verify.yml b/.github/workflows/ledger-verify.yml
+-          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
+-                and cov["capacidades"] == 169
++          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
++                and cov["capacidades"] == 193
+-          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
++          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
+-                and cov["capacidades"] == 169
++                and cov["capacidades"] == 193
+-                and aud["filas"] == 231
++                and aud["filas"] == 247
+-          ok = (r1["capacidades"] == 169
++          ok = (r1["capacidades"] == 193
+-                and r1["implemented"] + r1["specified"] == 169
++                and r1["implemented"] + r1["specified"] == 193
+-                and t3["totales"]["PENDIENTE"] == 16
+-                and cov["capacidades"] == 169
++                and t3["totales"]["PENDIENTE"] == 22
++                and cov["capacidades"] == 193
+-                and aud["filas"] == 231
++                and aud["filas"] == 247
+-          sys.exit(0 if (r1["capacidades"] == 169 and r1["violaciones_r1"] == []
+-                         and r1["implemented"] + r1["specified"] == 169) else 1)
++          sys.exit(0 if (r1["capacidades"] == 193 and r1["violaciones_r1"] == []
++                         and r1["implemented"] + r1["specified"] == 193) else 1)
+-                        and t3["totales"]["PENDIENTE"] == 16
++                        and t3["totales"]["PENDIENTE"] == 22
+diff --git a/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs b/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs
+-        Assert.Equal(169, catalog.Count);
++        Assert.Equal(193, catalog.Count);
+-            catalog.Definitions.Where(d => d.SectionId is not 10 and not 9 and not 8 and not 4 and not 12 and not 14)
++            catalog.Definitions.Where(d => d.SectionId is not 10 and not 9 and not 8 and not 4 and not 12 and not 13 and not 14)
+diff --git a/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs b/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs
+-        Assert.Equal(169, catalog.Count);
++        Assert.Equal(193, catalog.Count);
+diff --git a/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs b/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs
+-        Assert.Equal(169, catalog.Count);
++        Assert.Equal(193, catalog.Count);
++            else if (definition.Id == "system.mitigations.disable")
++            {
++                Assert.Equal(new[] { "security.mitigations.enable", "security.mitigations.windows-default" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(
++            }
+-        Assert.Equal(169, ids.Count);
++        Assert.Equal(193, ids.Count);
+diff --git a/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs b/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs
+-    /// Barrido de TODO el catálogo (169). Existe porque cada oleada enumera sólo
++    /// Barrido de TODO el catálogo (193). Existe porque cada oleada enumera sólo
+-        Assert.Equal(169, all.Count);
++        Assert.Equal(193, all.Count);
+-        Assert.Equal(new[] { 1, 2, 3, 4, 8, 9, 10, 12, 14 }, sections);
++        Assert.Equal(new[] { 1, 2, 3, 4, 8, 9, 10, 12, 13, 14 }, sections);
+diff --git a/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs b/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs
+-    ]; // DESVIACIÓN etapa 17: startup.user-shell.refresh → Implemented (7→6 Specified)
++    ]; // DESVIACIÓN etapa 17: startup.user-shell.refresh → Implemented (8 a 7 Specified)
+diff --git a/tests/test_paso10.py b/tests/test_paso10.py
+-    assert report["capacidades"] == 169
++    assert report["capacidades"] == 193
+-    assert "**169** capacidades, 113 `Implemented` y 56 `Specified`" in ranges  # DESVIACIÓN etapa 17: 111→113
++    assert "**193** capacidades, 125 `Implemented` y 68 `Specified`" in ranges  # DESVIACIÓN etapa 17: 111→113
+diff --git a/tests/test_paso11.py b/tests/test_paso11.py
+-    assert "**169** capacidades, 113 `Implemented` y 56 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113, 58→56
++    assert "**193** capacidades, 125 `Implemented` y 68 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113, 58→56
+-    assert total == 169
++    assert total == 193
+-    assert actions == 386  # DESVIACIÓN etapa 17: 384→386 (+2 shell)
++    assert actions == 403  # DESVIACIÓN etapa 18: 386→403 (+17 sec13)
+-    assert report["filas"] == 231
++    assert report["filas"] == 247
++    assert report["por_seccion"]["13"] == 16
+-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
++    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
+-    assert report["lineas_mapped_1_3"] == 169
+-    assert report["cubiertas"] == 169
++    assert report["lineas_mapped_1_3"] == 189
++    assert report["cubiertas"] == 189
+-    assert report["capacidades"] == 169
++    assert report["capacidades"] == 193
+-    assert "**169** capacidades, 113 `Implemented` y 56 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113, 58→56
++    assert "**193** capacidades, 125 `Implemented` y 68 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113, 58→56
+-    assert "Assert.Equal(169, all.Count)" in sweep
++    assert "Assert.Equal(193, all.Count)" in sweep
+diff --git a/tests/test_paso12.py b/tests/test_paso12.py
+-    assert len(rows) == 169
+-    assert sum(1 for r in rows if r["state"] == "Implemented") == 113  # DESVIACIÓN etapa 17: 111→113 (shell ExplorerRefresh/ShellRefresh)
+-    assert sum(1 for r in rows if r["state"] == "Specified") == 56  # DESVIACIÓN etapa 17: 58→56
++    assert len(rows) == 193
++    assert sum(1 for r in rows if r["state"] == "Implemented") == 125  # DESVIACIÓN etapa 17: 111→113 (shell ExplorerRefresh/ShellRefresh)
++    assert sum(1 for r in rows if r["state"] == "Specified") == 68  # DESVIACIÓN etapa 18: 56→68 (+4 sec13)
+-    assert len(rows) == 26
++    assert len(rows) == 32
+-    assert sum(1 for r in rows if r["clasificacion"] == "PENDIENTE") == 16
++    assert sum(1 for r in rows if r["clasificacion"] == "PENDIENTE") == 22
+-    assert payload["totales"] == {"CONTRARIO": 3, "OK": 7, "PENDIENTE": 16}
++    assert payload["totales"] == {"CONTRARIO": 3, "OK": 7, "PENDIENTE": 22}
+-        payload["capacidades_con_toggle"] == 26
++        payload["capacidades_con_toggle"] == 32
+-    """169 capacidades, 384 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
++    """193 capacidades, 403 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
+-    assert len(caps) == 169
+-    assert sum(len(c["actions"]) for c in caps.values()) == 386  # DESVIACIÓN etapa 17: 384→386 (+2 shell)
++    assert len(caps) == 193
++    assert sum(len(c["actions"]) for c in caps.values()) == 403  # DESVIACIÓN etapa 18: 386→403 (+17 sec13)
+-    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 113  # DESVIACIÓN etapa 17: 111→113
+-    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 56  # DESVIACIÓN etapa 17: 58→56
++    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 125  # DESVIACIÓN etapa 18: 113→125 (+12 sec13)
++    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 68  # DESVIACIÓN etapa 18: 56→68 (+4 sec13)
+-    assert cov["capacidades"] == 169
++    assert cov["capacidades"] == 193
+-    assert cov["cubiertas"] == 169 and cov["lineas_mapped_1_3"] == 169
++    assert cov["cubiertas"] == 189 and cov["lineas_mapped_1_3"] == 189
+-    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
++    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
+-        assert "Assert.Equal(169, " in text, name
++        assert "Assert.Equal(193, " in text, name
+-    assert payload["filas"] == 231
++    assert payload["filas"] == 247
+-    assert "r1[\"capacidades\"] == 169" in job
++    assert "r1[\"capacidades\"] == 193" in job
+-    assert 'aud["filas"] == 231' in job
++    assert 'aud["filas"] == 247' in job
+diff --git a/tests/test_paso8b.py b/tests/test_paso8b.py
+-    assert len(implemented) + len(specified) == len(caps) == 169
++    assert len(implemented) + len(specified) == len(caps) == 193
+diff --git a/tests/test_paso8c.py b/tests/test_paso8c.py
+-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 27  # 169: sec 1-3 + sec 4 + sec 9 + sec 10 + sec 12 + sec 14
++    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 20 + 27  # 189: sec 1-3 + sec 4 + sec 9 + sec 10 + sec 12 + sec 14
+-    assert report["cubiertas"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 27  # 169: sec 1-3 + sec 4 + sec 9 + sec 10 + sec 12 + sec 14
++    assert report["cubiertas"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 20 + 27  # 189: sec 1-3 + sec 4 + sec 9 + sec 10 + sec 12 + sec 14
+diff --git a/tests/test_paso9.py b/tests/test_paso9.py
+-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "14"]
++    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
+-    assert report["capacidades"] == 169
++    assert report["capacidades"] == 193
+-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 27
++    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 20 + 27
+-    assert "**169** capacidades, 113 `Implemented` y 56 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113
+-    assert "**160**" in text and "**9**" in text
++    assert "**193** capacidades, 125 `Implemented` y 68 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113
++    assert "**184**" in text and "**9**" in text
+```
+10. La línea 448 (Windows Security Configuration) quedó con confianza alta aunque su nota dice que no hay definición precisa en el pin; debía ser media. No se cambió el ledger; queda declarado.
+11. El archivo chk13c.py (script de trabajo) quedó en la raíz del repositorio por el PR 10; se eliminó en este commit.
 
 ## 8. DEUDAS QUE PASAN A LA ETAPA SIGUIENTE
 1. Las 12 capacidades Implemented de la sección 13 se probaron solo contra dobles de prueba; no hay prueba en una máquina virtual.
