@@ -142,6 +142,7 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     # 448 Windows Security Configuration no tiene definición precisa en el pin.
     ("13", "427"): "security.panel.firewall.open",
     ("13", "428"): "security.panel.security-maintenance.open",
+    ("13", "429"): "updates.system-restore-point.create",
     ("13", "435"): "security.defender.disable",
     ("13", "438"): ("security.mitigations.windows-default", "security.mitigations.enable"),
     ("13", "448"): "security.windows-security.configuration",
