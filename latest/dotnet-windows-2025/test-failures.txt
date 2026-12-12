@@ -1,3 +1,17 @@
+Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+Expected: [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush"]
+Actual:   [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush", "security.adobe-url-blocklist.enable", "security.app-browser-control.hide", "security.app-browser-control.show", ···]
+                                                                              ↑ (pos 39)
+   at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 130
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences (Evo.Catalog.Tests): Assert.Empty() Failure: Collection was not empty
+Collection: ["security.mitigations.windows-default", "security.mitigations.enable"]
+   at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 575
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
 Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
                               ↓ (pos 8)
 Expected: [···, 8, 9, 10, 12, 14]
@@ -7,11 +21,8 @@ Actual:   [···, 9, 10, 12, 13, 14]
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
-Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
-Expected: [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush"]
-Actual:   [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush", "security.adobe-url-blocklist.enable", "security.app-browser-control.hide", "security.app-browser-control.show", ···]
-                                                                              ↑ (pos 39)
-   at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 130
+Evo.Catalog.Tests.StageTenCommandCatalogTests.DefaultAllowlistEqualsImplementedCatalogCommands (Evo.Catalog.Tests): La allowlist y el catálogo Implemented difieren. Sobran: [{"fileName":"dism.exe","arguments":["/Online","/Cleanup-Image","/StartComponentCleanup","/ResetBase"]}, {"fileName":"icacls.exe","arguments":["%LocalAppData%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\store.db","/deny","*S-1-1-0:F"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","$b=\u0027HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\u0027;foreach($k in @(\u0027Bags\u0027,\u0027BagMRU\u0027)){if(Test-Path \u0022$b\\$k\u0022){Remove-Item \u0022$b\\$k\u0022 -Recurse -Force}}"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","$d=Join-Path ${env:ProgramFiles(x86)} \u0027Microsoft\\Edge\\Application\u0027;$s=Get-ChildItem $d -Recurse -Filter setup.exe -ErrorAction SilentlyContinue | Select-Object -First 1;if($s){\u0026 $s.FullName --uninstall --force-uninstall --system-level}else{Get-AppxPackage -AllUsers *MicrosoftEdge* | Remove-AppxPackage -AllUsers}"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","$h=Invoke-RestMethod -Uri \u0027https://github.com/Ruddernation-Designs/Adobe-URL-Block-List/raw/refs/heads/master/hosts\u0027;Add-Content -Path (Join-Path $env:SystemRoot \u0027System32\\drivers\\etc\\hosts\u0027) -Value $h;ipconfig /flushdns | Out-Null"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","$p=Join-Path $env:SystemRoot \u0027Installer\\Razer\u0027;if(Test-Path $p){Remove-Item \u0022$p\\*\u0022 -Recurse -Force -ErrorAction SilentlyContinue}"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","Get-AppxPackage -AllUsers *Copilot* | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","Import-Module (Join-Path $env:ProgramFiles \u0027AtlasModules\\Atlas.Shell\\Atlas.Shell.psd1\u0027) -Force;Set-AtlasStartLayout"]}, {"fileName":"powershell.exe","arguments":["-NoProfile","-NonInteractive","-Command","Stop-Process -Name logi_download_assistant -Force -ErrorAction SilentlyContinue;$pf=if($env:ProgramW6432){$env:ProgramW6432}else{$env:ProgramFiles};$p=Join-Path $pf \u0027LogiDownloadAssistant\u0027;if(Test-Path $p){Remove-Item \u0022$p\\*\u0022 -Recurse -Force -ErrorAction SilentlyContinue}else{New-Item -Path $p -ItemType Directory -Force | Out-Null};icacls $p /deny *S-1-1-0:(OI)(CI)(W)"]}]. Faltan: [].
+   at Evo.Catalog.Tests.StageTenCommandCatalogTests.DefaultAllowlistEqualsImplementedCatalogCommands() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 46
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
