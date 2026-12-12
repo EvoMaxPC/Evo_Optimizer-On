@@ -70,7 +70,7 @@ public sealed class Wave5CatalogTests
         "startup.autologon.configure",
         "startup.new-user.initialize",
         "startup.user-upgrade.register",
-    ]; // DESVIACIÓN etapa 17: startup.user-shell.refresh → Implemented (7→6 Specified)
+    ]; // DESVIACIÓN etapa 17: startup.user-shell.refresh → Implemented (8 a 7 Specified)
 
     [Fact]
     public void Section8_Carga25CapacidadesConIdsExactos()

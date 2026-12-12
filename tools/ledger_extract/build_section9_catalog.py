@@ -940,6 +940,8 @@ def build() -> dict:
     for c in capabilities:
         if c["id"] == "system.time.ntp-servers":
             c["conflictsWith"] = ["repair.ntp-fix"]
+        if c["id"] == "system.mitigations.disable":
+            c["conflictsWith"] = ["security.mitigations.windows-default", "security.mitigations.enable"]
     # R1 (paso 12): las capacidades cuyo pin hace algo mas que lo declarado pasan
     # a Specified y lo dicen en description Y provenance.
     gaps = {spec["id"]: spec.get("r1_gap")
