@@ -188,9 +188,9 @@ public static class CapabilityRules
 
         if (capability.Privilege == PrivilegeLevel.TrustedInstaller &&
             capability.Risk < RiskLevel.High &&
-            capability.Id is not "security.mitigations.windows-default" and
-            capability.Id is not "security.mitigations.enable" and
-            capability.Id is not "security.defender.enable")
+            capability.Id != "security.mitigations.windows-default" &&
+            capability.Id != "security.mitigations.enable" &&
+            capability.Id != "security.defender.enable")
         {
             errors.Add(
                 $"'{capability.Id}': TrustedInstaller exige riesgo >= High " +
