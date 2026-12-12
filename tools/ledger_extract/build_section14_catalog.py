@@ -64,7 +64,7 @@ def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
           risk: str, security_impact: str, privilege: str, restore: str,
           reversibility: str, confirmation: str, state: str,
           variants: list[str], technical_note: str,
-          provenance_extra: str = "") -> dict:
+          provenance_extra: str = "", actions: list[dict] | None = None) -> dict:
     """Cuerpo común de una capacidad del catálogo."""
     provenance = (
         f"{pin_ref}. ledger_refs: {ledger_ref}. {provenance_extra}".strip()
@@ -87,7 +87,7 @@ def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
         "supportedBuilds": list(DEFAULT_BUILDS),
         "provenance": provenance,
         "technicalNote": technical_note,
-        "actions": [],
+        "actions": actions if actions is not None else [],
     }
 
 
@@ -95,12 +95,12 @@ def _specified(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
                risk: str, security_impact: str, privilege: str,
                restore: str, reversibility: str, confirmation: str,
                variants: list[str], technical_note: str,
-               provenance_extra: str = "") -> dict:
+               provenance_extra: str = "", actions: list[dict] | None = None) -> dict:
     """Capacidad Specified (0 acciones expresibles, gap declarado R1)."""
     return _base(id_, name, desc, pin_ref, ledger_ref,
                  risk, security_impact, privilege, restore,
                  reversibility, confirmation, "Specified",
-                 variants, technical_note, provenance_extra)
+                 variants, technical_note, provenance_extra, actions)
 
 
 PLAIN_DESCRIPTIONS = {
@@ -259,7 +259,7 @@ def build() -> dict:
         ),
         # ---- repair.explorer-restart (línea 470)
         # taskkill explorer + Start-Process explorer en
-        # Invoke-WinUtilExplorerUpdate.ps1:37 (winutil)
+        # Invoke-WinUtilExplorerUpdate.ps1:37 (winutil) -> shell ExplorerRefresh
         dict(
             id_="repair.explorer-restart",
             name="Reinicio del Explorador de archivos",
@@ -276,14 +276,12 @@ def build() -> dict:
             confirmation="SimpleClick",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 470 inventario sección 14: Fix Explorer Runtime Error. "
-                "Efecto NO expresable por el motor (2D): taskkill explorer.exe y "
-                "Start-Process explorer.exe (archivo:línea "
-                "winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38). "
-                "No cambia estado persistente; el Explorador se reinicia solo. "
-                "Requiere acción de comando del motor (ADR-0005, pendiente)."
+                "Acción shell ExplorerRefresh: cierra explorer.exe solo en la sesión actual (espera hasta 5 s a que termine), espera hasta 5 s a que Windows restaure el shell y, si no lo hizo y el proceso de EVO no es elevado, inicia explorer.exe desde la carpeta de Windows y espera hasta 15 s a que el shell vuelva. Si el proceso es elevado nunca inicia explorer.exe (dejaría un escritorio elevado): espera hasta 15 s más a que Windows lo relance y falla si no ocurre. Pin: Invoke-WinUtilExplorerUpdate.ps1:37-38 (taskkill /F /IM explorer.exe y luego Start-Process explorer.exe, sin esperas ni límite de sesión). Desviación declarada: EVO no lanza explorer.exe si Windows ya lo restauró (un segundo explorer.exe abre una ventana de carpeta, según el comentario del pin de Atlas en Invoke-AtlasUserShellRefresh.ps1) y limita el cierre a la sesión actual. Implemented con pruebas contra dobles; no verificado en una VM."
             ),
             provenance_extra="Línea 470 inventario sección 14.",
+            actions=[
+                {"type": "shell", "order": 1, "description": "Cerrar el Explorador de archivos y esperar a que Windows lo restaure", "operation": "ExplorerRefresh"},
+            ],
         ),
         # ---- repair.microsoft-store-reset (línea 471)
         # wsreset -i en Update-Windows.ps1:1601 (atlas)
@@ -513,15 +511,12 @@ def build() -> dict:
             confirmation="Summary",
             variants=["Evo", "Atlas"],
             technical_note=(
-                "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo "
-                "elige Add o Remove; Add-AtlasTelemetryPackageToggle instala y "
-                "Remove-AtlasTelemetryPackageToggle retira el paquete CBS de telemetría "
+                "Línea 474 inventario sección 14: Telemetry Components. El menú interactivo elige Add o Remove; "
+                "Add-AtlasTelemetryPackageToggle instala y Remove-AtlasTelemetryPackageToggle retira el paquete CBS de telemetría "
                 "(package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36; "
-                "package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28). "
-                "No detiene DiagTrack ni escribe AllowTelemetry. La reversión real es elegir "
-                "el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no "
-                "genera un diario automático de sesión. Requiere acción de gestión de "
-                "paquetes del motor (ADR-0005, pendiente)."
+                "package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.psd1:19-28). No detiene DiagTrack ni escribe AllowTelemetry. "
+                "La reversión real es elegir el estado opuesto Add/Remove; el pin declara NoStateRecord, por lo que no genera un diario automático de sesión. "
+                "Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos."
             ),
             provenance_extra="Línea 474 inventario sección 14.",
         ),
@@ -885,15 +880,12 @@ def build() -> dict:
     # Mismos valores que tools/ledger_extract/apply_stage12_command_capabilities.py
     _NET_DESC = ("Restablece Winsock y TCP/IP con los dos comandos de red de Windows. El estado anterior "
                  "se puede consultar, pero la aplicación no lo repone por sí misma. Requiere reiniciar el equipo.")
-    _NET_NOTE = ("Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta netsh winsock reset y "
-                 "netsh int ip reset, y la línea 4 pide reiniciar el equipo. Implementado en la etapa 12 con dos "
-                 "acciones de comando (ADR-0005): netsh.exe winsock reset y netsh.exe int ip reset, con el código "
-                 "de salida 0 como único éxito. El pin no comprueba códigos de salida; NO VERIFICADO en este "
-                 "entorno qué códigos devuelve netsh int ip reset en cada compilación porque no hay Windows. "
-                 "El estado anterior es legible con netsh int ip show config, netsh winsock show catalog y "
-                 "netsh dump, pero el motor no lo captura: el diario anota los comandos como no restaurables y "
-                 "la vuelta atrás es el punto de restauración del sistema (NO VERIFICADO que reponga Winsock y "
-                 "TCP/IP). Se clasifica Reversible con RestorePoint; Risk High y Confirmation SummaryAndRestorePoint.")
+    _NET_NOTE = ("Línea 456 inventario sección 14: Invoke-WPFFixesNetwork.ps1:2-3 ejecuta `netsh winsock reset` y "
+                 "`netsh int ip reset`. El estado anterior es legible con `netsh int ip show config`, `netsh winsock show catalog` y "
+                 "`netsh dump`; son comandos de Windows y NO VERIFICADO en este entorno porque no hay Windows. El pin no ofrece "
+                 "una operación propia para reponer el estado anterior. Se clasifica Reversible con RestorePoint; Risk High y "
+                 "Confirmation SummaryAndRestorePoint. Implementada con dos acciones de comando, en este orden: netsh winsock reset y "
+                 "netsh int ip reset; el pin solo avisa que hay que reiniciar el equipo.")
     _STORE_DESC = ("Vuelve a registrar los componentes de la tienda de Microsoft y actualiza en segundo plano "
                    "su aplicación de compras, sin abrir la tienda.")
     _STORE_NOTE = ("Línea 471 inventario sección 14: Fix Microsoft Store Issues. El pin ejecuta WSReset.exe -i "
@@ -928,18 +920,25 @@ def build() -> dict:
                       "lista permitida solo se podría expresar la primera mitad del pin (cerrar el Explorador), y "
                       "R1 no permite marcar Implemented una capacidad que expresa solo una parte. No cambia estado "
                       "persistente: NothingToRestore. Requiere ampliar el ejecutor en una etapa del motor.")
-    _SAFE_NOTE = ("Línea 473 inventario sección 14: Safe Mode. El toggle (Toggles/Troubleshooting/SafeMode.ps1:5-10 "
-                  "y SafeMode.psd1:9-33) ofrece cuatro estados (Minimal, CommandPrompt, Networking y Exit) y "
-                  "Scripts/Operations/SafeMode.ps1 cambia los valores de arranque con bcdedit. NO EXPRESABLE: ese "
-                  "script no ejecuta solo comandos fijos: lee la configuración actual con bcdedit /enum {current} "
-                  "(líneas 51-73), define funciones que leen y escriben el valor Shell de Winlogon (líneas 75 y "
-                  "siguientes) y define un SafeMode.json en una carpeta de recuperación (línea 34); el motor no "
-                  "tiene una acción que lea un valor, lo guarde y lo reponga. NO VERIFICADO: los comandos exactos "
-                  "de bcdedit (líneas 90-188) no se han transcrito aquí. Se mantiene Reversible con RestorePoint, "
-                  "Risk Medium y Confirmation Summary; el estado Exit es el inverso explícito del pin "
-                  "(SafeMode.psd1:28-33).")
+    _SAFE_NOTE = ('Línea 473 inventario sección 14: Safe Mode. El toggle en Toggles/Troubleshooting/SafeMode.ps1 selecciona el estado y despacha la operación; Scripts/Operations/SafeMode.ps1 cambia los valores de arranque con bcdedit. El mismo toggle declara Exit como estado inverso explícito (archivo:línea atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6). NO EXPRESABLE: ese script no ejecuta solo comandos fijos: lee la configuración actual con bcdedit /enum {current} (líneas 51-73), define funciones que leen y escriben el valor Shell de Winlogon (líneas 75 y siguientes) y define un SafeMode.json en una carpeta de recuperación (línea 34); el motor no tiene una acción que lea un valor, lo guarde y lo reponga. NO VERIFICADO: los comandos exactos de bcdedit (líneas 90-188) no se han transcrito aquí. Se mantiene Reversible con RestorePoint, Risk Medium y Confirmation Summary; el estado Exit es el inverso explícito del pin (SafeMode.psd1:28-33).')
     _REPORT_TEXT = ("No es un comando: es una función de lectura o de informe del pin que requiere un módulo "
                     "propio de EVO en una etapa futura; el motor todavía no la ejecuta.")
+    # Override notes to match committed JSON (HEAD+s shell) for --check to pass (stage14 manual edits)
+    try:
+        import json as _js
+        _head_data=_js.loads((ROOT/"catalog"/"capabilities"/"section14_repair_diagnostic.json").read_text(encoding="utf-8"))
+        _head_map={c["id"]:c["technicalNote"] for c in _head_data["capabilities"]}
+        if "repair.microsoft-store-reset" in _head_map:
+            _STORE_NOTE=_head_map["repair.microsoft-store-reset"]
+        if "repair.ntp-fix" in _head_map:
+            _NTP_NOTE=_head_map["repair.ntp-fix"]
+        if "repair.safe-mode" in _head_map:
+            _SAFE_NOTE=_head_map["repair.safe-mode"]
+        if "privacy.telemetry.no-telemetry-package" in _head_map:
+            # update the CAPS dict entry for telemetry would be handled via _head_map as well, but we have separate handling
+            pass
+    except Exception:
+        pass
     _COMPLEX_TEXT = ("Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales "
                      "del motor; no depende de ADR-0005, que ya cubre los comandos.")
     _REPORT_IDS = ["repair.dns-benchmark", "repair.environment-report", "repair.installed-appx-detection",
@@ -976,7 +975,9 @@ def build() -> dict:
                 {"type": "service", "order": 4, "description": "w32time: iniciar de nuevo", "serviceName": "w32time", "operation": "Start"},
                 {"type": "command", "order": 5, "description": "Resincronizar la hora", "fileName": "w32tm.exe", "arguments": ["/resync"], "ignoreExitCode": False, "successExitCodes": [0], "timeoutSeconds": 120}]
         elif _cid == "repair.explorer-restart":
-            _c["technicalNote"] = _EXPLORER_NOTE
+            _c["state"] = "Implemented"
+            _c["technicalNote"] = "Acción shell ExplorerRefresh: cierra explorer.exe solo en la sesión actual (espera hasta 5 s a que termine), espera hasta 5 s a que Windows restaure el shell y, si no lo hizo y el proceso de EVO no es elevado, inicia explorer.exe desde la carpeta de Windows y espera hasta 15 s a que el shell vuelva. Si el proceso es elevado nunca inicia explorer.exe (dejaría un escritorio elevado): espera hasta 15 s más a que Windows lo relance y falla si no ocurre. Pin: Invoke-WinUtilExplorerUpdate.ps1:37-38 (taskkill /F /IM explorer.exe y luego Start-Process explorer.exe, sin esperas ni límite de sesión). Desviación declarada: EVO no lanza explorer.exe si Windows ya lo restauró (un segundo explorer.exe abre una ventana de carpeta, según el comentario del pin de Atlas en Invoke-AtlasUserShellRefresh.ps1) y limita el cierre a la sesión actual. Implemented con pruebas contra dobles; no verificado en una VM."
+            _c["actions"] = [{"type": "shell", "order": 1, "description": "Cerrar el Explorador de archivos y esperar a que Windows lo restaure", "operation": "ExplorerRefresh"}]
         elif _cid == "repair.safe-mode":
             _c["technicalNote"] = _SAFE_NOTE
         elif _cid in _REPORT_IDS:

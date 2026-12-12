@@ -85,12 +85,13 @@ public sealed class StageTwelveCommandCatalogTests
     }
 
     [Fact]
-    public void ExplorerRestart_SigueSpecifiedSinAcciones()
+    public void ExplorerRestart_AhoraImplementedConShell()
     {
         var cap = Load("repair.explorer-restart");
-        Assert.Equal(CapabilityState.Specified, cap.State);
-        Assert.Empty(cap.Actions);
-        Assert.Contains("NO EXPRESABLE:", cap.TechnicalNote);
+        Assert.Equal(CapabilityState.Implemented, cap.State); // DESVIACIÓN etapa 17: Specified→Implemented (shell ExplorerRefresh)
+        var shell = Assert.IsType<Evo.Core.Actions.ShellAction>(Assert.Single(cap.Actions));
+        Assert.Equal("ExplorerRefresh", shell.Operation);
+        Assert.Contains("Acción shell ExplorerRefresh:", cap.TechnicalNote);
     }
 
     [Fact]

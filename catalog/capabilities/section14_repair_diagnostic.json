@@ -221,7 +221,7 @@
          "restore": "None",
          "reversibility": "NothingToRestore",
          "confirmation": "SimpleClick",
-         "state": "Specified",
+         "state": "Implemented",
          "variants": [
             "Evo",
             "WinUtil"
@@ -235,8 +235,15 @@
             26200
          ],
          "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38. ledger_refs: winutil:feature:WPFToggleHideSettingsHome. Línea 470 inventario sección 14.",
-         "technicalNote": "Línea 470 inventario sección 14: Fix Explorer Runtime Error. Efecto NO expresable por el motor (2D): taskkill explorer.exe y Start-Process explorer.exe (archivo:línea winutil/functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38). No cambia estado persistente; el Explorador se reinicia solo. NO EXPRESABLE: el ejecutor de comandos de EVO solo resuelve programas de la carpeta System32 (ProcessCommandRunner.cs:94-106) y espera a que el proceso termine (línea 76), y explorer.exe está en la carpeta de Windows y el pin lo lanza sin esperar su salida; con la lista permitida solo se podría expresar la primera mitad del pin (cerrar el Explorador), y R1 no permite marcar Implemented una capacidad que expresa solo una parte. No cambia estado persistente: NothingToRestore. Requiere ampliar el ejecutor en una etapa del motor.",
-         "actions": []
+         "technicalNote": "Acción shell ExplorerRefresh: cierra explorer.exe solo en la sesión actual (espera hasta 5 s a que termine), espera hasta 5 s a que Windows restaure el shell y, si no lo hizo y el proceso de EVO no es elevado, inicia explorer.exe desde la carpeta de Windows y espera hasta 15 s a que el shell vuelva. Si el proceso es elevado nunca inicia explorer.exe (dejaría un escritorio elevado): espera hasta 15 s más a que Windows lo relance y falla si no ocurre. Pin: Invoke-WinUtilExplorerUpdate.ps1:37-38 (taskkill /F /IM explorer.exe y luego Start-Process explorer.exe, sin esperas ni límite de sesión). Desviación declarada: EVO no lanza explorer.exe si Windows ya lo restauró (un segundo explorer.exe abre una ventana de carpeta, según el comentario del pin de Atlas en Invoke-AtlasUserShellRefresh.ps1) y limita el cierre a la sesión actual. Implemented con pruebas contra dobles; no verificado en una VM.",
+         "actions": [
+            {
+               "type": "shell",
+               "order": 1,
+               "description": "Cerrar el Explorador de archivos y esperar a que Windows lo restaure",
+               "operation": "ExplorerRefresh"
+            }
+         ]
       },
       {
          "id": "repair.installed-appx-detection",

@@ -20,31 +20,10 @@ public sealed class BcdActionExecutor : IActionExecutor
             return Task.FromResult(ActionResult.Fail(action.Key, "Acción no es de BCD."));
         }
 
-        // 1) Validar entrada
-        if (!BcdPolicy.IsEntryAllowed(bcdAction.Entry))
+        var validation = BcdPolicy.Validate(bcdAction.Entry, bcdAction.Element, bcdAction.Operation, bcdAction.Value);
+        if (validation is not null)
         {
-            return Task.FromResult(ActionResult.Fail(action.Key, $"La entrada BCD '{bcdAction.Entry}' no está permitida."));
-        }
-
-        // 2) Validar con BcdPolicy: elemento permitido para esa entrada; Set exige Value permitido; Delete exige Value null.
-        if (!BcdPolicy.IsElementAllowed(bcdAction.Entry, bcdAction.Element))
-        {
-            return Task.FromResult(ActionResult.Fail(action.Key, $"El elemento BCD '{bcdAction.Element}' no está permitido para la entrada '{bcdAction.Entry}'."));
-        }
-
-        if (bcdAction.Operation == BcdOperation.Set)
-        {
-            if (bcdAction.Value is null || !BcdPolicy.IsValueAllowed(bcdAction.Entry, bcdAction.Element, bcdAction.Value))
-            {
-                return Task.FromResult(ActionResult.Fail(action.Key, $"El valor BCD '{bcdAction.Value}' para el elemento '{bcdAction.Element}' no está permitido."));
-            }
-        }
-        else // Delete
-        {
-            if (bcdAction.Value is not null)
-            {
-                return Task.FromResult(ActionResult.Fail(action.Key, $"El elemento BCD '{bcdAction.Element}' no está permitido para borrado con valor."));
-            }
+            return Task.FromResult(ActionResult.Fail(action.Key, validation));
         }
 
         // 3) Sin accesorio -> fail-closed

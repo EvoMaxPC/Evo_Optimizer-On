@@ -139,11 +139,13 @@ def build_edits():
         "repair.microsoft-store-reset": {
             "state": "Implemented", "description": STORE_DESC, "technicalNote": "",
             "actions": [cmd(1, "Registrar de nuevo los componentes de la tienda", "wsreset.exe", ["-i"], 300)]},
-        "repair.explorer-restart": {"technicalNote": ""},
+        "repair.explorer-restart": {"state": "Implemented", "technicalNote": "Acción shell ExplorerRefresh: cierra explorer.exe solo en la sesión actual (espera hasta 5 s a que termine), espera hasta 5 s a que Windows restaure el shell y, si no lo hizo y el proceso de EVO no es elevado, inicia explorer.exe desde la carpeta de Windows y espera hasta 15 s a que el shell vuelva. Si el proceso es elevado nunca inicia explorer.exe (dejaría un escritorio elevado): espera hasta 15 s más a que Windows lo relance y falla si no ocurre. Pin: Invoke-WinUtilExplorerUpdate.ps1:37-38 (taskkill /F /IM explorer.exe y luego Start-Process explorer.exe, sin esperas ni límite de sesión). Desviación declarada: EVO no lanza explorer.exe si Windows ya lo restauró (un segundo explorer.exe abre una ventana de carpeta, según el comentario del pin de Atlas en Invoke-AtlasUserShellRefresh.ps1) y limita el cierre a la sesión actual. Implemented con pruebas contra dobles; no verificado en una VM.", "actions": [{"type": "shell", "order": 1, "description": "Cerrar el Explorador de archivos y esperar a que Windows lo restaure", "operation": "ExplorerRefresh"}]},
         "repair.safe-mode": {"technicalNote": ""},
     }
     # Las technicalNote se generan via reemplazar_frase desde BASE_NOTES, no hardcodeadas
     for cid in IDS21:
+        if cid == "repair.explorer-restart":
+            continue  # DESVIACIÓN etapa 17: Implemented con shell, no se regenera desde base+replace
         if cid in BASE_NOTES:
             base = BASE_NOTES[cid]
             repl = REPLACE_MAP[cid]

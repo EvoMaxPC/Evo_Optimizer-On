@@ -35,6 +35,7 @@ public sealed class MainViewModel
     private readonly IRegistryAccessor? _registry;
     private readonly IServiceAccessor? _services;
     private readonly IBcdAccessor? _bcd;
+    private readonly IShellAccessor? _shell;
     private readonly IReadOnlyDictionary<ActionKind, IActionExecutor> _executors;
     private readonly IReadOnlyDictionary<string, CapabilityContract> _catalog;
     /// <summary>Un diario por capacidad (indexado por Id), para que el deshacer
@@ -58,7 +59,8 @@ public sealed class MainViewModel
         bool canApplyAny,
         IRegistryAccessor? registry = null,
         IServiceAccessor? services = null,
-        IBcdAccessor? bcd = null)
+        IBcdAccessor? bcd = null,
+        IShellAccessor? shell = null)
     {
         _environment = environment;
         _detector = detector;
@@ -83,6 +85,7 @@ public sealed class MainViewModel
         _byCapabilityId = capabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
         _services = services;
         _bcd = bcd;
+        _shell = shell;
     }
 
     /// <summary>Build detectado.</summary>
@@ -125,7 +128,8 @@ public sealed class MainViewModel
         IConfirmationProvider confirmations,
         IRestorePointService restorePoints,
         ICommandRunner commands,
-        IBcdAccessor? bcd = null)
+        IBcdAccessor? bcd = null,
+        IShellAccessor? shell = null)
     {
         var catalogPath = Path.Combine(AppContext.BaseDirectory, "catalog", "windows-releases.json");
         var releaseCatalog = WindowsReleaseCatalog.LoadFromFile(catalogPath);
@@ -160,6 +164,7 @@ public sealed class MainViewModel
             new ProcessActionExecutor(),
             new CommandActionExecutor(),
             new BcdActionExecutor(),
+            new ShellActionExecutor(),
         }.ToDictionary(e => e.Kind, e => e);
 
         var sections = BuildSections(capabilities, compatibility.Build,
@@ -171,7 +176,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, bcd: bcd);
+            sections, string.Empty, false, canApplyAny, bcd: bcd, shell: shell);
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -184,7 +189,8 @@ public sealed class MainViewModel
         ICommandRunner commands,
         IRegistryAccessor? registry = null,
         IServiceAccessor? services = null,
-        IBcdAccessor? bcd = null)
+        IBcdAccessor? bcd = null,
+        IShellAccessor? shell = null)
     {
         var executors = new IActionExecutor[]
         {
@@ -197,6 +203,7 @@ public sealed class MainViewModel
             new ProcessActionExecutor(),
             new CommandActionExecutor(),
             new BcdActionExecutor(),
+            new ShellActionExecutor(),
         }.ToDictionary(e => e.Kind, e => e);
 
         var contracts = capabilities
@@ -232,7 +239,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry, services, bcd);
+            sections, string.Empty, false, canApplyAny, registry, services, bcd, shell);
     }
 
     private static ObservableCollection<SectionViewModel> BuildSections(
@@ -504,6 +511,7 @@ public sealed class MainViewModel
             Journal = journal,
             CapabilityId = capability.Id,
             Bcd = _bcd,
+            Shell = _shell,
         };
 
         return new PreparedExecution(coordinator, plan, context);

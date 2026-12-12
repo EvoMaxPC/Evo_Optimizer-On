@@ -55,8 +55,8 @@ def test_section8_17_implemented_8_specified():
     doc = json.loads(SECTION8.read_text(encoding="utf-8"))
     impl = sum(1 for c in doc["capabilities"] if c["state"] == "Implemented")
     spec = sum(1 for c in doc["capabilities"] if c["state"] == "Specified")
-    assert impl == 17
-    assert spec == 8
+    assert impl == 18  # DESVIACIÓN etapa 17: 17→18 (startup.user-shell.refresh Implemented)
+    assert spec == 7  # DESVIACIÓN etapa 17: 8→7
 
 def test_secciones_terminadas_incluye_8():
     result = subprocess.run(

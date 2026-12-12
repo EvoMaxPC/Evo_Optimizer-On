@@ -432,7 +432,7 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     assert result.returncode == 0, result.stderr
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
-    assert "**169** capacidades, 111 `Implemented` y 58 `Specified`" in text
+    assert "**169** capacidades, 113 `Implemented` y 56 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113
     assert "**160**" in text and "**9**" in text
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",

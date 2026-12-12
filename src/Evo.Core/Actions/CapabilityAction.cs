@@ -26,6 +26,9 @@ public enum ActionKind
 
     /// <summary>Entrada de arranque BCD (paso 14).</summary>
     Bcd = 8,
+
+    /// <summary>Refresco del shell de Windows (paso 17).</summary>
+    Shell = 9,
 }
 
 /// <summary>Acción atómica y reversible declarada por una capacidad.</summary>
@@ -39,6 +42,7 @@ public enum ActionKind
 [JsonDerivedType(typeof(TaskCreateAction), "taskCreate")]
 [JsonDerivedType(typeof(RegistryCreateKeyAction), "registryCreateKey")]
 [JsonDerivedType(typeof(BcdAction), "bcd")]
+[JsonDerivedType(typeof(ShellAction), "shell")]
 public abstract record CapabilityAction
 {
     /// <summary>Orden de aplicación dentro del plan (menor primero).</summary>
