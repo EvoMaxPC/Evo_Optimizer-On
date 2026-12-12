@@ -1,0 +1,794 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 18, sección 13 (SEGURIDAD Y PROTECCIÓN). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y referencias se leen del pin con tools/ledger_extract/build_section13_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 18 (sección 13)"
+   },
+   "capabilities": [
+      {
+         "id": "security.adobe-url-blocklist.enable",
+         "name": "Activar la lista de bloqueo de Adobe",
+         "description": "Añade entradas de Adobe a la lista de bloqueo para reducir interrupciones por activación y telemetría. La lista se obtiene de un repositorio externo en cada ejecución.",
+         "sectionId": 13,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksBlockAdobeNet:1139. ledger_refs: winutil:tweak:WPFTweaksBlockAdobeNet. Línea 433 inventario sección 13. NO VERIFICADO: script de hosts no expresable como registro.",
+         "technicalNote": "Lista de bloqueo de Adobe: el pin no expresa valores de registro puros, usa InvokeScript con hosts remoto (Invoke-RestMethod https://github.com/Ruddernation-Designs/Adobe-URL-Block-List/raw/refs/heads/master/hosts) y Add-Content a hosts. Fuente: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksBlockAdobeNet:1139 (InvokeScript hosts). Bloque JSON completo: Content Adobe URL Block List - Enable, Description reduce interrupciones bloqueando conexiones Adobe. El motor no tiene acción de hosts; por eso State=Specified. NO VERIFICADO: contenido exacto de la lista remota no se cita porque cambia. Línea 433 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.app-browser-control.hide",
+         "name": "Ocultar la página de control de aplicaciones y navegador",
+         "description": "Oculta la página de control de aplicaciones y navegador en Seguridad de Windows. La protección sigue activa pero la página deja de mostrarse.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.app-browser-control.show"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:12 (estado 'Disable'). ledger_refs: atlas:toggle:HideAppBrowserControl. Línea 441 inventario sección 13. Valores tomados: UILockdown=1.",
+         "technicalNote": "Oculta App & browser control: HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\App and Browser protection, UILockdown=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:12 (estado 'Disable', Registry UILockdown=1). Valores tomados del bloque Registry del pin: UILockdown=1. Reversibilidad (ADR-0003): Reversible con SessionUndo — Low. Línea 441 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Ocultar la página de control de aplicaciones y navegador",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\App and Browser protection",
+               "valueName": "UILockdown",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "security.app-browser-control.show",
+         "name": "Mostrar la página de control de aplicaciones y navegador",
+         "description": "Muestra la página de control de aplicaciones y navegador en Seguridad de Windows que estaba oculta. Vuelve a estar disponible para consultar su estado. MEJORA la seguridad por visibilidad: sin la página no se ve si el control de apps está activo ni su historial de bloqueos.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.app-browser-control.hide"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:21 (estado 'Enable'). ledger_refs: atlas:toggle:HideAppBrowserControl. Línea 441 inventario sección 13. Borrado de UILockdown.",
+         "technicalNote": "Muestra App & browser control borrando la directiva: misma clave que hide pero Operation Delete. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:21 (estado 'Enable', Operation Delete). Valores tomados del bloque Registry del pin: borrado de UILockdown. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 441 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Mostrar la página de control de aplicaciones y navegador",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\App and Browser protection",
+               "valueName": "UILockdown",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "security.autologon-signon.disable",
+         "name": "Desactivar el inicio de sesión automático tras reinicio",
+         "description": "Evita que Windows use las credenciales guardadas para iniciar sesión automáticamente tras un reinicio y restaurar aplicaciones detrás de la pantalla de bloqueo. Requiere iniciar sesión manualmente. MEJORA la seguridad: evita que un reinicio deje la sesión abierta sin contraseña.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:6. ledger_refs: atlas:tweak:security/disable-automatic-restart-signon. Línea 444 inventario sección 13. Valores tomados: DisableAutomaticRestartSignOn=1 (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System).",
+         "technicalNote": "Desactiva ARSO: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System, DisableAutomaticRestartSignOn=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:6 (Registry DisableAutomaticRestartSignOn=1). Valores tomados: DisableAutomaticRestartSignOn=1. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 444 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Desactivar inicio de sesión automático tras reinicio",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+               "valueName": "DisableAutomaticRestartSignOn",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "security.bitlocker.disable",
+         "name": "Desactivar BitLocker",
+         "description": "Desactiva BitLocker en la unidad del sistema. El volumen deja de estar cifrado y los datos quedan sin protección por cifrado de unidad.",
+         "sectionId": 13,
+         "risk": "High",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "TypeOperationName",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksDisableBitLocker:657. ledger_refs: winutil:tweak:WPFTweaksDisableBitLocker. Línea 426 inventario sección 13. Nota R1: pin deshace con Enable-BitLocker; motor registra command como NotReversible, deshacer completo no expresado.",
+         "technicalNote": "Desactiva BitLocker: el pin usa InvokeScript Get-BitLockerVolume -MountPoint $Env:SystemDrive y Disable-BitLocker, y deshace con Enable-BitLocker (tweaks.json UndoScript). Fuente: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksDisableBitLocker:657 (InvokeScript Disable-BitLocker) y 674 (UndoScript Enable-BitLocker). El motor registra los command como NotReversible, así que el deshacer completo del pin no queda expresado; por eso State=Specified (R1). Línea 426 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.defender.disable",
+         "name": "Desactivar Windows Defender",
+         "description": "Desactiva Windows Defender instalando el paquete CBS NoDefender. El sistema queda sin protección antimalware integrada hasta que se revierta.",
+         "sectionId": 13,
+         "risk": "High",
+         "securityImpact": "Reduces",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "TypeOperationName",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.defender.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263. ledger_refs: atlas:toggle:ToggleDefender. Línea 435 inventario sección 13. Cita Defender.psd1, ToggleDefender.psd1, Defender.ps1:35-54.",
+         "technicalNote": "Desactiva Defender instalando el paquete CBS NoDefender y apagando WinDefend con creación de tarea de arranque para MDCoreSvc. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/ToggleDefender.psd1:2 (ToggleDefender, estados Run/Disable/Enable) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:35-263 (Set-AtlasDefenderCoreService Removed 35-54 y Set-AtlasDefenderState 263-317 con Invoke-AtlasDefenderPackageInstaller). La tarea desactiva MDCoreSvc al próximo inicio (cmd reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\MDCoreSvc Start=4). Risk High y Reduces porque deja sin antimalware. Línea 435 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.defender.enable",
+         "name": "Activar Windows Defender",
+         "description": "Activa Windows Defender quitando el paquete NoDefender y restaurando su servicio principal. El sistema vuelve a contar con protección antimalware integrada. MEJORA la seguridad: restaura la protección en tiempo real y las firmas de antimalware.",
+         "sectionId": 13,
+         "risk": "Medium",
+         "securityImpact": "Improves",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.defender.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263. ledger_refs: atlas:toggle:ToggleDefender. Línea 435 inventario sección 13.",
+         "technicalNote": "Activa Defender quitando el paquete NoDefender y restaurando MDCoreSvc a automático. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263 (Set-AtlasDefenderState Enable) y 35 (Restored). Operación inversa de security.defender.disable. Línea 435 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.fth.disable",
+         "name": "Desactivar Fault Tolerant Heap",
+         "description": "Desactiva Fault Tolerant Heap (FTH) para que no aplique mitigaciones a programas que fallan repetidamente. El sistema deja de intentar estabilizar aplicaciones inestables.",
+         "sectionId": 13,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.fth.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12 (estado 'Disable'). ledger_refs: atlas:toggle:FaultTolerantHeap. Línea 439 inventario sección 13. Valores tomados: Enabled=0 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
+         "technicalNote": "Desactiva FTH: HKLM\\SOFTWARE\\Microsoft\\FTH, Enabled=0 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12 (estado 'Disable', Registry Enabled=0). Valores tomados del bloque Registry del pin: Enabled=0. Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint; el motor guarda el valor previo. Línea 439 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Desactivar Fault Tolerant Heap",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\FTH",
+               "valueName": "Enabled",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "security.fth.enable",
+         "name": "Activar Fault Tolerant Heap",
+         "description": "Activa Fault Tolerant Heap para que aplique mitigaciones a programas que fallan repetidamente y mejore su estabilidad. MEJORA la estabilidad: los programas que fallan repetidamente reciben mitigación y no se cuelgan.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.fth.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21 (estado 'Enable'). ledger_refs: atlas:toggle:FaultTolerantHeap. Línea 439 inventario sección 13. Valores tomados: Enabled=1 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
+         "technicalNote": "Activa FTH: HKLM\\SOFTWARE\\Microsoft\\FTH, Enabled=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21 (estado 'Enable', Registry Enabled=1). Valores tomados del bloque Registry del pin: Enabled=1. Reversibilidad (ADR-0003): Reversible — el motor guarda el valor previo. Línea 439 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Activar Fault Tolerant Heap",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\FTH",
+               "valueName": "Enabled",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "security.rdp-unsigned-warnings.disable",
+         "name": "Desactivar avisos por archivos RDP sin firmar",
+         "description": "Desactiva los avisos que aparecen al abrir archivos RDP sin firma introducidos en actualizaciones recientes de Windows.",
+         "sectionId": 13,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksDisableWarningForUnsignedRdp:301. ledger_refs: winutil:tweak:WPFTweaksDisableWarningForUnsignedRdp. Línea 432 inventario sección 13. Valores tomados: RedirectionWarningDialogVersion=1 (HKLM), RdpLaunchConsentAccepted=1 (HKCU). Bloque JSON completo citado en PASO 3.",
+         "technicalNote": "Desactiva avisos RDP sin firmar: HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\\Client, RedirectionWarningDialogVersion=1 DWord y HKCU\\SOFTWARE\\Microsoft\\Terminal Server Client, RdpLaunchConsentAccepted=1 DWord. Fuente: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksDisableWarningForUnsignedRdp:301-308 (registry RedirectionWarningDialogVersion=1, RdpLaunchConsentAccepted=1). Bloque JSON completo: Content RDP Unsigned File Warnings - Disable, Description Desactiva avisos por RDP sin firmar, category z__Advanced Tweaks - CAUTION. Riesgo Medium y Reduces porque ocultar el aviso deja de advertir sobre RDP potencialmente malicioso. Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. Línea 432 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Desactivar diálogo de redirección RDP",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\\Client",
+               "valueName": "RedirectionWarningDialogVersion",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Aceptar consentimiento de lanzamiento RDP",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Terminal Server Client",
+               "valueName": "RdpLaunchConsentAccepted",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "security.recovery.safe-mode",
+         "name": "Modo seguro de recuperación",
+         "description": "Activa o desactiva el inicio en modo seguro de Windows. El pin cambia valores de arranque con bcdedit leyendo la configuración actual y escribiendo SafeMode.json.",
+         "sectionId": 13,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "TypeOperationName",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6. ledger_refs: atlas:toggle:SafeMode. Línea 447 inventario sección 13. Buscado en Atlas SafeMode.ps1; no encaja en BcdPolicy sin lectura.",
+         "technicalNote": "Modo seguro: el pin lo hace con bcdedit leyendo bcdedit /enum {current} (SafeMode.ps1 líneas 51-73), define funciones que leen y escriben el valor Shell de Winlogon y define SafeMode.json en carpeta de recuperación (línea 34); bcdedit /set comandos en líneas 90-188. Fuente buscada: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6 y BcdPolicy. El motor no tiene acción que lea un valor, lo guarde y lo reponga; aunque existe BcdPolicy, la secuencia completa no es expresable como acción bcd única sin lectura. Por eso State=Specified NO VERIFICADO. Línea 447 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.remote-assistance.disable",
+         "name": "Desactivar la Asistencia remota",
+         "description": "Desactiva la Asistencia remota y sus reglas de firewall. El equipo deja de ofrecer una vía poco usada para acceso remoto. MEJORA la seguridad: cierra un vector de acceso remoto que rara vez se usa y que puede ser abusado.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5. ledger_refs: atlas:tweak:security/disable-remote-assistance. Línea 442 inventario sección 13. Valores tomados: fAllowFullControl=0, fAllowToGetHelp=0 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance) y comando netsh. La deshace el diario solo en los dos valores de registro: la regla de firewall no es reversible por EVO.",
+         "technicalNote": "Desactiva Asistencia remota: dos valores HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance, fAllowFullControl=0 y fAllowToGetHelp=0 DWord, más comando netsh advfirewall firewall set rule group=\"Remote Assistance\" new enable=no (IgnoreErrors). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5-6 (Registry) y 12 (Run netsh). La regla de firewall no es reversible por EVO: el diario solo restaura los dos valores de registro; el pin usa IgnoreErrors porque el nombre de grupo está localizado y solo coincide en inglés. Reversibilidad (ADR-0003): Reversible con SessionUndo — Low. Línea 442 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Desactivar control total de Asistencia remota",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+               "valueName": "fAllowFullControl",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Desactivar Asistencia remota",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+               "valueName": "fAllowToGetHelp",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            },
+            {
+               "type": "command",
+               "order": 3,
+               "description": "Desactivar reglas de firewall de Asistencia remota",
+               "fileName": "netsh.exe",
+               "arguments": [
+                  "advfirewall",
+                  "firewall",
+                  "set",
+                  "rule",
+                  "group=Remote Assistance",
+                  "new",
+                  "enable=no"
+               ],
+               "ignoreExitCode": true,
+               "successExitCodes": [
+                  0
+               ],
+               "timeoutSeconds": 60
+            }
+         ]
+      },
+      {
+         "id": "security.sam-anonymous.block",
+         "name": "Bloquear la enumeración anónima de cuentas SAM",
+         "description": "Impide que usuarios anónimos enumeren las cuentas locales (SAM) del equipo. Cierra una vía que los atacantes usan para saber qué cuentas atacar. MEJORA la seguridad: sin enumeración anónima no se puede listar usuarios para ataques de fuerza bruta.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:6. ledger_refs: atlas:tweak:security/block-anonymous-enum-sam. Línea 443 inventario sección 13. Valores tomados: RestrictAnonymousSAM=1 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa).",
+         "technicalNote": "Bloquea enumeración SAM anónima: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa, RestrictAnonymousSAM=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:6 (Registry RestrictAnonymousSAM=1). Valores tomados del bloque Registry del pin: RestrictAnonymousSAM=1. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 443 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Bloquear enumeración anónima de SAM",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+               "valueName": "RestrictAnonymousSAM",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "security.security-health-tray.add",
+         "name": "Agregar el icono de Seguridad de Windows al inicio",
+         "description": "Agrega el icono de Seguridad de Windows al inicio del sistema para que aparezca en la bandeja al iniciar sesión.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.security-health-tray.remove"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Registry/SecurityHealthTray/enable.reg:3. ledger_refs: atlas:toggle:SecurityHealthTray. Línea 440 inventario sección 13. Valores tomados de enable.reg: SecurityHealth en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run.",
+         "technicalNote": "Agrega SecurityHealth al inicio: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run, SecurityHealth=hex(2):25,00,77,00,69,00,6e,00,64,00,69,00,72,00,25,00,5c,00,73,00,79,00,73,00,74,00,65,00,6d,00,33,00,32,00,5c,00,53,00,65,00,63,00,75,00,72,00,69,00,74,00,79,00,48,00,65,00,61,00,6c,00,74,00,68,00,53,00,79,00,73,00,74,00,72,00,61,00,79,00,2e,00,65,00,78,00,65,00,00,00 ExpandString (%windir%\\system32\\SecurityHealthSystray.exe). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Registry/SecurityHealthTray/enable.reg:3 (Registry SecurityHealth). Contenido literal del pin: Windows Registry Editor Version 5.00 con clave Run y valor ExpandString. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 440 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Agregar icono de Seguridad de Windows al inicio",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+               "valueName": "SecurityHealth",
+               "operation": "Set",
+               "valueType": "ExpandString",
+               "value": "%windir%\\system32\\SecurityHealthSystray.exe"
+            }
+         ]
+      },
+      {
+         "id": "security.security-health-tray.remove",
+         "name": "Quitar el icono de Seguridad de Windows del inicio",
+         "description": "Quita el icono de Seguridad de Windows del inicio para que no aparezca en la bandeja al iniciar sesión.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.security-health-tray.add"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Registry/SecurityHealthTray/disable.reg:3. ledger_refs: atlas:toggle:SecurityHealthTray. Línea 440 inventario sección 13. Borrado de SecurityHealth en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run.",
+         "technicalNote": "Quita SecurityHealth del inicio borrando el valor: misma clave que add pero Operation Delete. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Registry/SecurityHealthTray/disable.reg:3 (SecurityHealth=-). Contenido literal del pin: Windows Registry Editor Version 5.00 con clave Run y borrado de SecurityHealth. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 440 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Quitar icono de Seguridad de Windows del inicio",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+               "valueName": "SecurityHealth",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "security.uac.secure-desktop.disable",
+         "name": "Desactivar el escritorio seguro de UAC",
+         "description": "Muestra los avisos de Control de cuentas de usuario en el escritorio normal en vez del escritorio seguro. La pantalla no se oscurece, pero otras aplicaciones pueden dibujar sobre el aviso.",
+         "sectionId": 13,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:5. ledger_refs: atlas:tweak:qol/security/disable-uac-secure-desktop. Línea 445 inventario sección 13. Valores tomados: PromptOnSecureDesktop=0 (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System).",
+         "technicalNote": "Desactiva escritorio seguro de UAC: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System, PromptOnSecureDesktop=0 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:5 (Registry PromptOnSecureDesktop=0). El escritorio seguro impide que otro software suplante el aviso; sin él, otras apps pueden dibujar sobre los avisos de UAC. Por eso Risk Medium y Reduces. Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. Línea 445 inventario sección 13.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Desactivar escritorio seguro de UAC",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+               "valueName": "PromptOnSecureDesktop",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "security.vbs.disable",
+         "name": "Desactivar la Seguridad basada en virtualización",
+         "description": "Desactiva la Seguridad basada en virtualización (VBS) y la Integridad de memoria. El sistema pierde aislamiento de credenciales y mitigaciones dependientes de VBS.",
+         "sectionId": 13,
+         "risk": "High",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "TypeOperationName",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.vbs.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:8. ledger_refs: atlas:toggle:VbsState. Línea 436-437 inventario sección 13. Cita VbsState.psd1:12 y 20.",
+         "technicalNote": "Desactiva VBS: el pin declara MachineAction Set-AtlasVbsState (VbsState.psd1:12 Disable) que escribe valores de virtualización y cambia BCD; no es solo registro. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:8 (estado Disable) y 16 (Enable). El motor no expresa la secuencia completa de VBS sin ejecutar el script; por eso State=Specified. Línea 436-437 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.vbs.enable",
+         "name": "Activar la Seguridad basada en virtualización",
+         "description": "Activa la Seguridad basada en virtualización y la Integridad de memoria. El sistema ganha aislamiento y protecciones dependientes de VBS, con posible impacto en rendimiento. MEJORA la seguridad: VBS aísla credenciales con Virtual Secure Mode y bloquea exploits de kernel.",
+         "sectionId": 13,
+         "risk": "Medium",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "security.vbs.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:16. ledger_refs: atlas:toggle:VbsState. Línea 436-437 inventario sección 13. Cita VbsState.psd1:12 y 20.",
+         "technicalNote": "Activa VBS: misma provenance que disable pero estado Enable. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:16 (estado Enable). Operación inversa de security.vbs.disable. Línea 436-437 inventario sección 13.",
+         "actions": []
+      },
+      {
+         "id": "security.windows-security.configuration",
+         "name": "Configuración de Seguridad de Windows",
+         "description": "Configura opciones generales de Seguridad de Windows. El pin no define con precisión un ajuste concreto para esta línea del inventario.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:NO_VERIFICADO. ledger_refs: atlas:Absent-At-Pin. Línea 448 inventario sección 13. NO VERIFICADO: buscado en Atlas Toggles/Security y Tweaks/security sin definición precisa.",
+         "technicalNote": "Configuración de Seguridad de Windows: el pin no lo define con precisión. Buscado en package/Executables/AtlasModules/Toggles/Security/*, package/Executables/AtlasModules/Scripts/Tweaks/security/* y package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1 sin mapeo específico. Línea 448 inventario sección 13: Windows Security Configuration. Absent-At-Pin en inventory-reconciliation.tsv 13/448. Por eso State=Specified NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "security.windows-security.hide-unused-pages",
+         "name": "Ocultar páginas no usadas de Seguridad de Windows",
+         "description": "Oculta las páginas de opciones familiares, rendimiento del dispositivo y protección de cuentas en Seguridad de Windows. La protección sigue activa pero esas páginas dejan de mostrarse.",
+         "sectionId": 13,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:5. ledger_refs: atlas:tweak:debloat/hide-unused-security-pages. Línea 434 inventario sección 13 (nota: el pin no tiene entrada en Toggles/catalog.json, es tweak). Valores tomados: UILockdown=1 en tres claves.",
+         "technicalNote": "Oculta páginas no usadas: tres claves bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Family options, Device performance and health y Account protection, todas UILockdown=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:5-7 (Registry UILockdown=1 en las tres). Valores tomados: UILockdown=1 en las tres rutas. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 434 inventario sección 13 (Hide Unused Security Pages).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Ocultar Family options",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Family options",
+               "valueName": "UILockdown",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Ocultar Device performance and health",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Device performance and health",
+               "valueName": "UILockdown",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "Ocultar Account protection",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Account protection",
+               "valueName": "UILockdown",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      }
+   ]
+}
