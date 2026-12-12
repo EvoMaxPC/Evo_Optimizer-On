@@ -1,0 +1,861 @@
+Build started 12/12/2026 11:24:56 PM.
+Test run for D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.07]   Discovering: Evo.App.Tests
+[xUnit.net 00:00:00.12]   Discovered:  Evo.App.Tests
+[xUnit.net 00:00:00.12]   Starting:    Evo.App.Tests
+  Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X86, esperado: "x86") [5 ms]
+  Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm, esperado: "desconocido-Arm") [1 ms]
+  Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X64, esperado: "x64") [< 1 ms]
+  Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm64, esperado: "arm64") [< 1 ms]
+  Passed Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada [34 ms]
+  Passed Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo [53 ms]
+  Passed Evo.App.Tests.Tests.TrustedInstaller_No_Disponible [5 ms]
+  Passed Evo.App.Tests.CommandRunnerTests.RunnerRejectsPairNotInItsAllowlist [6 ms]
+  Passed Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake [60 ms]
+  Passed Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B [99 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_ConTokenCancelado_NoLanzaExcepcion [135 ms]
+  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_EliminaValorCreado [15 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.IsBusy_EsVerdaderoDuranteLaOperacionYFalsoAlTerminar [16 ms]
+  Passed Evo.App.Tests.CommandRunnerTests.WindowsRunnerStartsAllowlistedSystemCommandAndCapturesOutput [61 ms]
+  Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DeshacerDiceNoHayNada [29 ms]
+  Passed Evo.App.Tests.UndoTests.DosClicsEnDeshacer_ElSegundo_DiceNoHayNada [12 ms]
+  Passed Evo.App.Tests.Tests.Build_Conocido_Cliente_Compatible [< 1 ms]
+  Passed Evo.App.Tests.Tests.Specified_No_Ejecutable [3 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_SinProteccionDelSistema_RechazaSinMutar [10 ms]
+  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera [8 ms]
+  Passed Evo.App.Tests.Tests.RestorePoint_Bloqueada_SinServicio [6 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_RechazaUnaSegundaOperacionMientrasHayUnaEnCurso [4 ms]
+  Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar [6 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_DevuelveElControlAntesDeQueTermineElPuntoDeRestauracion [4 ms]
+  Passed Evo.App.Tests.UndoTests.AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal [7 ms]
+  Passed Evo.App.Tests.Tests.Critical_Bloqueada [3 ms]
+  Passed Evo.App.Tests.UndoTests.Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original [8 ms]
+  Passed Evo.App.Tests.Tests.Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta [7 ms]
+  Passed Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_ConFake_MutaYDeshaceHastaElEstadoOriginal [14 ms]
+  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_RestauraValorPrevio [7 ms]
+  Passed Evo.App.Tests.Tests.Confirmacion_No_Impide_Mutar_Fake [6 ms]
+  Passed Evo.App.Tests.Tests.Diecisiete_Secciones_Titulos_Exactos [< 1 ms]
+  Passed Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun [3 ms]
+  Passed Evo.App.Tests.Tests.Apply_SinPuntoDisponible_MuestraElMensajeNuevo [2 ms]
+  Passed Evo.App.Tests.Tests.Privilege_Admin_NoAdmin_Muestra_Aviso [< 1 ms]
+  Passed Evo.App.Tests.Tests.Build_Desconocido_NoAplicaNada [1 ms]
+  Passed Evo.App.Tests.Tests.Restauracion_Pendiente_No_Llama_Al_Motor [2 ms]
+[xUnit.net 00:00:00.85]   Finished:    Evo.App.Tests
+  Passed Evo.App.Tests.Tests.Windows_NoCompatible_NoAplicaNada [< 1 ms]
+  Passed Evo.App.Tests.Tests.AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original [2 ms]
+  Passed Evo.App.Tests.Tests.Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia [< 1 ms]
+  Passed Evo.App.Tests.CommandRunnerTests.WindowsRunnerPropagatesCancellationAndKillsCommandTree [519 ms]
+Results File: D:\a\Evo_Optimizer-On\Evo_Optimizer-On\ci-out\test-results\Evo.App.Tests\Evo.App.Tests.trx
+
+Test Run Successful.
+Total tests: 41
+     Passed: 41
+ Total time: 1.2719 Seconds
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.91
+Build started 12/12/2026 11:24:58 PM.
+Test run for D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\bin\Release\net10.0-windows\Evo.Catalog.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.06]   Discovering: Evo.Catalog.Tests
+[xUnit.net 00:00:00.11]   Discovered:  Evo.Catalog.Tests
+[xUnit.net 00:00:00.11]   Starting:    Evo.Catalog.Tests
+[xUnit.net 00:00:00.30]     Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [FAIL]
+[xUnit.net 00:00:00.30]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.30]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.31]       Stack Trace:
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.31]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(63,0): at Evo.Catalog.Tests.Wave3CatalogTests.LoadAll()
+[xUnit.net 00:00:00.31]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(565,0): at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences()
+[xUnit.net 00:00:00.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.31]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.31]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.31]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [FAIL]
+[xUnit.net 00:00:00.31]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.31]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.31]       Stack Trace:
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.31]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(25,0): at Evo.Catalog.Tests.Wave4CatalogTests.LoadAll()
+[xUnit.net 00:00:00.31]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(31,0): at Evo.Catalog.Tests.Wave4CatalogTests.Definition(String id)
+[xUnit.net 00:00:00.31]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(428,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations()
+[xUnit.net 00:00:00.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.31]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.31]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.31]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.31]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.31]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.31]       Stack Trace:
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.31]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(81,0): at Evo.Catalog.Tests.Wave2CatalogTests.LoadAll()
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(115,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates()
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.32]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.32]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.32]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.32]       Stack Trace:
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(25,0): at Evo.Catalog.Tests.Wave4CatalogTests.LoadAll()
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(31,0): at Evo.Catalog.Tests.Wave4CatalogTests.Definition(String id)
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(210,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop()
+[xUnit.net 00:00:00.31]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:00.32]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [FAIL]
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.32]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.32]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [FAIL]
+[xUnit.net 00:00:00.32]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.32]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.32]       Stack Trace:
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(25,0): at Evo.Catalog.Tests.Wave4CatalogTests.LoadAll()
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(383,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.32]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.32]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [FAIL]
+[xUnit.net 00:00:00.32]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.32]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.32]       Stack Trace:
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(81,0): at Evo.Catalog.Tests.Wave2CatalogTests.LoadAll()
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(87,0): at Evo.Catalog.Tests.Wave2CatalogTests.Wave2()
+[xUnit.net 00:00:00.32]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(201,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites()
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.32]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.32]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.32]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.32]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.33]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [FAIL]
+[xUnit.net 00:00:00.33]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.33]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.33]       Stack Trace:
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.33]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(81,0): at Evo.Catalog.Tests.Wave2CatalogTests.LoadAll()
+[xUnit.net 00:00:00.33]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(87,0): at Evo.Catalog.Tests.Wave2CatalogTests.Wave2()
+[xUnit.net 00:00:00.33]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(220,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk()
+[xUnit.net 00:00:00.33]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.33]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.33]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.33]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.33]     Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [FAIL]
+[xUnit.net 00:00:00.33]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.33]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.33]       Stack Trace:
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.33]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(63,0): at Evo.Catalog.Tests.Wave3CatalogTests.LoadAll()
+[xUnit.net 00:00:00.33]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(69,0): at Evo.Catalog.Tests.Wave3CatalogTests.Wave3()
+[xUnit.net 00:00:00.33]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(304,0): at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay()
+[xUnit.net 00:00:00.33]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.33]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.33]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.33]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.33]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.33]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+  Failed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [131 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Catalog.Tests.Wave3CatalogTests.LoadAll() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 63
+   at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 565
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [131 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Catalog.Tests.Wave4CatalogTests.LoadAll() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 25
+   at Evo.Catalog.Tests.Wave4CatalogTests.Definition(String id) in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 31
+   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 428
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Failed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [131 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Catalog.Tests.Wave2CatalogTests.LoadAll() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 81
+   at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 115
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [2 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Catalog.Tests.Wave4CatalogTests.LoadAll() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 25
+   at Evo.Catalog.Tests.Wave4CatalogTests.Definition(String id) in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 31
+   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 210
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+
+... [TRUNCADO POR publish-report.sh: fichero de 990967 bytes, se conservan 60000 de cabeza y 60000 de cola; original no publicado] ...
+
+
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.62]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+  Passed Evo.Engine.Tests.ExecutorTests.ProcessExecutorSkipsWhenNotRunning [< 1 ms]
+  Passed Evo.Engine.Tests.RestorePointGateTests.FailClosed_SiElPuntoNoEstaDisponible_NoMutaNada [1 ms]
+  Passed Evo.Engine.Tests.ExecutorTests.RollbackPorIdentidad_SoloEntradaFallida_SeConserva [1 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ProcesoNoCorriendo_SeToleraYSigue [8 ms]
+  Passed Evo.Engine.Tests.RestorePointGateTests.TypeOperationName_ExigeElNombreExacto [2 ms]
+  Passed Evo.Engine.Tests.ExecutorTests.RegistryDeleteKey_EnsureKeyLanzaRestauracion_FailedEntradaConservada [1 ms]
+  Failed Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_CatalogoReal_EjecutaConShell_ExitoYOrdenCalls [2 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id) in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 21
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_CatalogoReal_EjecutaConShell_ExitoYOrdenCalls() in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 104
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+[xUnit.net 00:00:00.62]     Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_DryRun_SinLlamadas [FAIL]
+[xUnit.net 00:00:00.62]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.62]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.62]       Stack Trace:
+[xUnit.net 00:00:00.62]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.62]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.62]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.62]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(21,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id)
+[xUnit.net 00:00:00.62]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(134,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_DryRun_SinLlamadas()
+[xUnit.net 00:00:00.62]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.62]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.62]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.62]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.62]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.63]     Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_Elevado_SinRelanzar_Falla [FAIL]
+[xUnit.net 00:00:00.63]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.63]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.63]       Stack Trace:
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(21,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id)
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(221,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_Elevado_SinRelanzar_Falla()
+[xUnit.net 00:00:00.63]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.63]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.63]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+  Passed Evo.Engine.Tests.ExecutorTests.RegistryExecutorSupportsAllValueTypes [3 ms]
+  Passed Evo.Engine.Tests.ExecutorTests.NetworkDiscovery_DedicatedTest_AccionesYInversa [3 ms]
+  Failed Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_DryRun_SinLlamadas [3 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id) in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 21
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_DryRun_SinLlamadas() in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 134
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Passed Evo.Engine.Tests.ExecutorTests.TaskCreateExistente_PreviousDefinitionOriginal_RestoreRestauraOriginal [2 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_NoElevado_WindowsRelanza_ShellRefresh_Exito_SinStart [7 ms]
+  Failed Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_Elevado_SinRelanzar_Falla [3 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id) in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 21
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_Elevado_SinRelanzar_Falla() in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 221
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Passed Evo.Engine.Tests.UndoUsesContextJournalTests.RollbackAutomatico_No_Afecta_Otra_Capacidad [2 ms]
+[xUnit.net 00:00:00.63]     Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRestart_CatalogoReal_EjecutaConShell_ExitoYOrdenCalls [FAIL]
+[xUnit.net 00:00:00.63]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.63]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.63]       Stack Trace:
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(21,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id)
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(74,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRestart_CatalogoReal_EjecutaConShell_ExitoYOrdenCalls()
+[xUnit.net 00:00:00.63]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.63]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.63]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.63]     Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_DryRun_SinLlamadas [FAIL]
+[xUnit.net 00:00:00.63]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.63]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.63]       Stack Trace:
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(21,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id)
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(163,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_DryRun_SinLlamadas()
+[xUnit.net 00:00:00.63]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.63]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.63]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.63]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.63]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.64]     Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_Elevado_SinRelanzar_Falla [FAIL]
+[xUnit.net 00:00:00.64]       Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.64]       ---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+[xUnit.net 00:00:00.64]       Stack Trace:
+[xUnit.net 00:00:00.64]         /_/src/Evo.Catalog/CatalogLoader.cs(79,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+[xUnit.net 00:00:00.64]         /_/src/Evo.Catalog/CatalogLoader.cs(64,0): at Evo.Catalog.CatalogLoader.LoadFile(String path)
+[xUnit.net 00:00:00.64]         /_/src/Evo.Catalog/CatalogLoader.cs(49,0): at Evo.Catalog.CatalogLoader.LoadDirectory(String directory)
+[xUnit.net 00:00:00.64]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(21,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id)
+[xUnit.net 00:00:00.64]         /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs(192,0): at Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_Elevado_SinRelanzar_Falla()
+[xUnit.net 00:00:00.64]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.64]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:00.64]            at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+[xUnit.net 00:00:00.64]            at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+[xUnit.net 00:00:00.64]         /_/src/Evo.Catalog/CatalogLoader.cs(75,0): at Evo.Catalog.CatalogLoader.Load(Stream stream)
+  Passed Evo.Engine.Tests.UndoUsesContextJournalTests.ExecuteAsync_Uses_ContextJournal_Not_CoordinatorOwnJournal [1 ms]
+  Passed Evo.Engine.Tests.UndoUsesContextJournalTests.RollbackAutomatico_No_Revierte_EjecucionPreviaExitosa [1 ms]
+  Failed Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRestart_CatalogoReal_EjecutaConShell_ExitoYOrdenCalls [3 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id) in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 21
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRestart_CatalogoReal_EjecutaConShell_ExitoYOrdenCalls() in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 74
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Failed Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_DryRun_SinLlamadas [2 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id) in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 21
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.ExplorerRefresh_DryRun_SinLlamadas() in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 163
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Failed Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_Elevado_SinRelanzar_Falla [2 ms]
+  Error Message:
+   Evo.Catalog.CatalogLoadException : JSON del catálogo inválido: The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+---- System.Text.Json.JsonException : The JSON value could not be converted to Evo.Core.Enums.Variant. Path: $.capabilities[1].variants[0] | LineNumber: 46 | BytePositionInLine: 21.
+  Stack Trace:
+     at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 79
+   at Evo.Catalog.CatalogLoader.LoadFile(String path) in /_/src/Evo.Catalog/CatalogLoader.cs:line 64
+   at Evo.Catalog.CatalogLoader.LoadDirectory(String directory) in /_/src/Evo.Catalog/CatalogLoader.cs:line 49
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.Load(String id) in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 21
+   at Evo.Engine.Tests.ShellRefreshCatalogTests.ShellRefresh_Elevado_SinRelanzar_Falla() in /_/tests/Evo.Engine.Tests/ShellRefreshCatalogTests.cs:line 192
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException(String message)
+   at System.Text.Json.Serialization.Converters.EnumConverter`1.Read(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.ReadJsonAndSetMember(Object obj, ReadStack& state, Utf8JsonReader& reader)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Stream utf8Json)
+   at Evo.Catalog.CatalogLoader.Load(Stream stream) in /_/src/Evo.Catalog/CatalogLoader.cs:line 75
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_SoloSeParanProcesosDeSesionActual [13 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ProcesoTerco_Falla_NoSigueNiArranca [2 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_Diario_GuardaShellUndoEntry_NotReversible_YDeshacerNoLlamaAlAccesor [2 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ShellNull_Falla_TambienEnDryRun [1 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ThrowOnStop_FallaConMensaje_SinExcepcionQueEscape [3 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ExplorerRefresh_NoElevado_Relanza_Exito [2 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_OperacionDesconocida_Falla_YCallsVacio [< 1 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ExplorerRefresh_NoElevado_NoRelanza_StartYWait15 [2 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_Elevado_NoRelanza_Wait5YWait15_SinStart_FallaConMensaje [3 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_NoElevado_ExplorerArrancaPeroShellNoAparece_Falla [2 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_ReadCurrentState_DevuelveShellRunningONotRunning_YNullSiShellNull [< 1 ms]
+  Passed Evo.Engine.Tests.ShellActionTests.Shell_DryRun_Exito_CallsVacio_SinDiario [< 1 ms]
+  Passed Evo.Engine.Tests.CommandActionPolicyTests.TimeoutFailureRollsBackEarlierReversibleActions [1 s]
+[xUnit.net 00:00:02.42]   Finished:    Evo.Engine.Tests
+  Passed Evo.Engine.Tests.CommandActionPolicyTests.ExecutorRejectsUnlistedCommandInDryRunBeforeInvokingRunner [1 ms]
+  Passed Evo.Engine.Tests.CommandActionPolicyTests.FakeRunnerRecordsTheExactExecutionOrder [2 ms]
+  Passed Evo.Engine.Tests.CommandActionPolicyTests.ExecutorForwardsCancellationToRunnerAndReportsTimeout [1 s]
+  Passed Evo.Engine.Tests.CommandActionPolicyTests.ExecutorRejectsOutOfRangeTimeoutBeforeCallingRunner [1 ms]
+Results File: D:\a\Evo_Optimizer-On\Evo_Optimizer-On\ci-out\test-results\Evo.Engine.Tests\Evo.Engine.Tests.trx
+
+Test Run Failed.
+Total tests: 266
+     Passed: 218
+     Failed: 48
+ Total time: 2.8435 Seconds
+     1>Project "D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Engine.Tests\Evo.Engine.Tests.csproj" on node 1 (VSTest target(s)).
+     1>_VSTestConsole:
+         MSB4181: The "VSTestTask" task returned false but did not log an error.
+     1>Done Building Project "D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Engine.Tests\Evo.Engine.Tests.csproj" (VSTest target(s)) -- FAILED.
+
+Build FAILED.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.45
+Build started 12/12/2026 11:25:07 PM.
+Test run for D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Windows.Tests\bin\Release\net10.0-windows\Evo.Windows.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.06]   Discovering: Evo.Windows.Tests
+[xUnit.net 00:00:00.10]   Discovered:  Evo.Windows.Tests
+[xUnit.net 00:00:00.10]   Starting:    Evo.Windows.Tests
+  Passed Evo.Windows.Tests.RegistryDeleteKeyRealRollbackTest.BorradoReal_RestauraValores_Kinds_Y_Subclave [38 ms]
+  Passed Evo.Windows.Tests.EngineCoordinatorRealTest.Motor_Real_Escribe_Y_Deshace_En_HKCU [37 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.ElementoNoPermitido_NoEjecutaNada [4 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Escribir_UsaLosArgumentosExactos [8 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.CodigoDeSalidaDistintoDeCero_Lanza [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_GlobalSettings_Custom16000067_UsaEnumCorrecto [2 ms]
+  Passed Evo.Windows.Tests.DetectorRealArchitectureTests.DetectorReal_NoRechazaPorArquitecturaVacia [61 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_ValorAusente_DevuelveNulo [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.EntradaNoPermitida_NoEjecutaNada [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Escribir_BootmgrTimeout_UsaArgumentosExactos [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.IsElevated_EsIgualAEnvironmentIsPrivilegedProcess [3 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_ValorPresente_DevuelveElValor [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Borrar_UsaLosArgumentosExactos [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Borrar_GlobalSettings_Highestmode_UsaArgumentosExactos [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.ElementoNoPermitidoParaEntrada_NoEjecutaNada [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_Roundtrip_AllSupportedKinds [4 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_Binary_ZeroAndFF [1 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_NestedKey_AncestorsCreated [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_MissingKeyAndValue_ReturnNull [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_ExpandString_NotExpanded [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.WaitForShell_NoLanza [7 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiElBackendLanza [16 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_DefaultValue_EmptyName [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.CurrentSessionId_EsMayorOIgualACero [2 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.StopProcess_Inexistente_DevuelveNotRunning [9 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.StartExplorer_SesionDistinta_LanzaInvalidOperationException [2 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiLaPoliticaDeshabilitaSystemRestore [14 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_FallaSiElBackendDevuelveCodigoDistintoDeCero [12 ms]
+  Passed Evo.Windows.Tests.UndoRealRegistryTest.AplicarYDeshacer_RegistroReal_RevierteValor [37 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_RestauraLaFrecuenciaAunqueElBackendLance [2 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_TrueConPoliticaAusenteYBackendAlcanzable [1 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_BorraLaFrecuenciaSiNoExistiaAntes [1 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_ExitoCuandoApareceUnPuntoNuevoConSuDescripcion [3 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiElBackendNoEstaAlcanzable [1 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.ServicioReal_IsAvailable_NoLanzaEnEsteEquipo [51 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_NoHaceNadaSiLaCancelacionYaEstabaPedida [2 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_FallaSiElPuntoNoApareceTrasLaLlamada [1 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_PoneLaFrecuenciaACeroYRestauraElValorAnterior [1 ms]
+[xUnit.net 00:00:01.06]   Finished:    Evo.Windows.Tests
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.NoHayInterbloqueoConContextoDeSincronizacionDeUnHilo [4 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_TruncaLaDescripcionA256 [1 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Process_StartAndTerminate_Ping [214 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Service_EventLog_ReadOnly [620 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Service_MissingService_NoException [4 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.RegistryDeleteKey_RealExecutor_RollbackRestoresTree [4 ms]
+Results File: D:\a\Evo_Optimizer-On\Evo_Optimizer-On\ci-out\test-results\Evo.Windows.Tests\Evo.Windows.Tests.trx
+
+Test Run Successful.
+Total tests: 44
+     Passed: 44
+ Total time: 1.4846 Seconds
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.02
