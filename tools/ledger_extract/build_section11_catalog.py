@@ -177,7 +177,7 @@ def build() -> dict:
         desc="Activa o desactiva el uso compartido de archivos e impresoras, incluidos los servicios de red asociados y las reglas de firewall.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1:{l_filesharing} y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1",
         ledger_ref="atlas:toggle:FileSharing",
-        risk="Medium", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="Summary", state="Specified",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
         variants=["disable", "enable"],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1 y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1. "
@@ -196,7 +196,7 @@ def build() -> dict:
         desc="Deshabilita IPv6 en el equipo mediante el valor DisabledComponents y el desenlace del protocolo en los adaptadores.",
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_ipv6dis} (WPFTweaksDisableIPv6)",
         ledger_ref="winutil:tweak:WPFTweaksDisableIPv6",
-        risk="Medium", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="Summary", state="Specified",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
         variants=[],
         technical_note=(
             "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksDisableIPv6). Escribe DisabledComponents=255 y ejecuta Disable-NetAdapterBinding -ComponentID ms_tcpip6 (deshacer: Enable-NetAdapterBinding). "

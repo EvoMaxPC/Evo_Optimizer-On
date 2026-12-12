@@ -29,6 +29,17 @@ ui.taskbar.task-view-button	10	Implemented	winutil	config/tweaks.json:1920	1	1	0
 ui.theme.dark	10	Implemented	winutil	config/tweaks.json:1413	2	2	0		2	no	OK
 ui.verbose-messages.enable	10	Implemented	winutil	config/tweaks.json:1511	1	1	0		0	no	OK
 ui.visual-effects.minimal	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/Animation.psd1:11	11	11	0		0	no	OK
+network.dns.servers	11	Specified	winutil	config/tweaks.json:1990	0	0	0		0	no	OK
+network.file-sharing	11	Specified	atlas	package/Executables/AtlasModules/Toggles/General/FileSharing.psd1:2	0	0	4	command,machine-action,user-action	0	no	OK
+network.ipv6.disable	11	Specified	winutil	config/tweaks.json:1266	1	0	1	unexpressed	0	no	OK
+network.ipv6.prefer-ipv4	11	Implemented	winutil	config/tweaks.json:1208	1	1	0		0	no	OK
+network.llmnr.disable	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1:6.	0	1	0		0	no	OK
+network.panel.connections	11	Specified	winutil	config/feature.json:215	0	0	0		0	no	OK
+network.smb.anonymous-access.restrict	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1:6.	0	1	0		0	no	OK
+network.smb.anonymous-enumeration.restrict	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1:6	0	1	0		0	no	OK
+network.smb.bandwidth-throttling.disable	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/disable-smb-bandwidth-throttling.psd1:6.	0	1	0		0	no	OK
+network.ssh-server.enable	11	Specified	winutil	config/feature.json:354	0	0	0		0	si	OK
+network.teredo.disable	11	Specified	winutil	config/tweaks.json:1224	1	0	1	unexpressed	0	no	OK
 services.atlas.cbs-repair-source-policy	12	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0.	0	0	0		0	no	OK
 updates.cbs-repair-source	12	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1.	0	0	0		0	no	OK
 updates.defer-feature-updates	12	Implemented	winutil	config/tweaks.json	0	2	0		0	no	OK

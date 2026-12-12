@@ -12,11 +12,11 @@ atlas:manifest:misc/delete-windows-specific-files	atlas-manifest	misc/delete-win
 atlas:manifest:misc/make-measuresleep-admin	atlas-manifest	misc/make-measuresleep-admin		none		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:misc/rebuild-perf-counters	atlas-manifest	misc/rebuild-perf-counters	14	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:misc/register-user-upgrade	atlas-manifest	misc/register-user-upgrade	8	text-rule	startup.user-upgrade.register	covered	cubierta por startup.user-upgrade.register (ledger_refs de su provenance)
-atlas:manifest:networking/atlas-network-settings	atlas-manifest	networking/atlas-network-settings	11	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:networking/disable-llmnr	atlas-manifest	networking/disable-llmnr	11	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:networking/shares/disable-smb-bandwidth-throttling	atlas-manifest	networking/shares/disable-smb-bandwidth-throttling	11	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:networking/shares/restrict-anonymous-access	atlas-manifest	networking/shares/restrict-anonymous-access	11	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:networking/shares/restrict-anonymous-enumeration	atlas-manifest	networking/shares/restrict-anonymous-enumeration	11	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:networking/atlas-network-settings	atlas-manifest	networking/atlas-network-settings	11	category	repair.network-adapter-defaults	covered	cubierta por repair.network-adapter-defaults (ledger_refs de su provenance)
+atlas:manifest:networking/disable-llmnr	atlas-manifest	networking/disable-llmnr	11	category	network.llmnr.disable	covered	cubierta por network.llmnr.disable (ledger_refs de su provenance)
+atlas:manifest:networking/shares/disable-smb-bandwidth-throttling	atlas-manifest	networking/shares/disable-smb-bandwidth-throttling	11	category	network.smb.bandwidth-throttling.disable	covered	cubierta por network.smb.bandwidth-throttling.disable (ledger_refs de su provenance)
+atlas:manifest:networking/shares/restrict-anonymous-access	atlas-manifest	networking/shares/restrict-anonymous-access	11	category	network.smb.anonymous-access.restrict	covered	cubierta por network.smb.anonymous-access.restrict (ledger_refs de su provenance)
+atlas:manifest:networking/shares/restrict-anonymous-enumeration	atlas-manifest	networking/shares/restrict-anonymous-enumeration	11	category	network.smb.anonymous-enumeration.restrict	covered	cubierta por network.smb.anonymous-enumeration.restrict (ledger_refs de su provenance)
 atlas:manifest:performance/config-automatic-maintenance	atlas-manifest	performance/config-automatic-maintenance	5	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:performance/config-mmcss	atlas-manifest	performance/config-mmcss	5	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:performance/disable-auto-folder-discovery	atlas-manifest	performance/disable-auto-folder-discovery	5	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -205,7 +205,7 @@ atlas:toggle:EdgeSwipe	atlas-toggle	EdgeSwipe	10	category		pending	ninguna capac
 atlas:toggle:ExtractContextMenu	atlas-toggle	ExtractContextMenu	10	category	explorer.extract-context-menu.add	covered	cubierta por explorer.extract-context-menu.add (ledger_refs de su provenance)
 atlas:toggle:FSOGameBar	atlas-toggle	FSOGameBar	6	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:FaultTolerantHeap	atlas-toggle	FaultTolerantHeap	13	category	security.fth.disable	covered	cubierta por security.fth.disable (ledger_refs de su provenance)
-atlas:toggle:FileSharing	atlas-toggle	FileSharing	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:FileSharing	atlas-toggle	FileSharing	11	item-name-rule	network.file-sharing	covered	cubierta por network.file-sharing (ledger_refs de su provenance)
 atlas:toggle:FixErrors2502and2503	atlas-toggle	FixErrors2502and2503	14	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:FixExplorerRuntimeError	atlas-toggle	FixExplorerRuntimeError	14	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:FixMSStoreIssues	atlas-toggle	FixMSStoreIssues	14	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -334,7 +334,7 @@ winutil:feature:WPFPanelControl	winutil	Control Panel		none		pending	ninguna cap
 winutil:feature:WPFPanelDISM	winutil	System Corruption Scan - Run	14	item-name-rule	repair.disk-check	covered	cubierta por repair.disk-check (ledger_refs de su provenance)
 winutil:feature:WPFPanelFirewall	winutil	Windows Defender Firewall	13	item-name-rule	security.panel.firewall.open	covered	cubierta por security.panel.firewall.open (ledger_refs de su provenance)
 winutil:feature:WPFPanelMouse	winutil	Mouse Properties	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFPanelNetwork	winutil	Network Connections	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFPanelNetwork	winutil	Network Connections	11	item-name-rule	network.panel.connections	covered	cubierta por network.panel.connections (ledger_refs de su provenance)
 winutil:feature:WPFPanelPower	winutil	Power Panel	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelPrinter	winutil	Printer Panel		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelPrograms	winutil	Programs and Features		none		pending	ninguna capacidad del catalogo la cita todavia
@@ -345,7 +345,7 @@ winutil:feature:WPFPanelSound	winutil	Sound Settings	10	item-name-rule		pending	
 winutil:feature:WPFPanelSystem	winutil	System Properties		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelTimedate	winutil	Time and Date	9	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFWinUtilInstallPSProfile	winutil	CTT PowerShell Profile - Install	16	category		pending	ninguna capacidad del catalogo la cita todavia
-winutil:feature:WPFWinUtilSSHServer	winutil	OpenSSH Server - Enable	11	category		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFWinUtilSSHServer	winutil	OpenSSH Server - Enable	11	category	network.ssh-server.enable	covered	cubierta por network.ssh-server.enable (ledger_refs de su provenance)
 winutil:feature:WPFWinUtilUninstallPSProfile	winutil	CTT PowerShell Profile - Remove	16	category		pending	ninguna capacidad del catalogo la cita todavia
 winutil:nav-entry:ChocoRadioButton	winutil	Chocolatey		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
 winutil:nav-entry:WPFClearInstallSelection	winutil	Clear Selection		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
@@ -402,7 +402,7 @@ winutil:tweak:WPFTweaksDeliveryOptimization	winutil	Delivery Optimization - Disa
 winutil:tweak:WPFTweaksDisableBGapps	winutil	Background Apps - Disable	7	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFTweaksDisableBitLocker	winutil	BitLocker - Disable	13	item-name-rule	security.bitlocker.disable	covered	cubierta por security.bitlocker.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableExplorerAutoDiscovery	winutil	File Explorer Automatic Folder Discovery - Disable	10	item-name-rule	debloat.explorer.auto-folder-discovery	covered	cubierta por debloat.explorer.auto-folder-discovery (ledger_refs de su provenance)
-winutil:tweak:WPFTweaksDisableIPv6	winutil	IPv6 - Disable	11	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksDisableIPv6	winutil	IPv6 - Disable	11	item-effect	network.ipv6.disable	covered	cubierta por network.ipv6.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableNotifications	winutil	System Tray Notifications & Calendar - Disable	10	item-name-rule	ui.notifications.center-hide	covered	cubierta por ui.notifications.center-hide (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableSearchIndexing	winutil	Windows Search Indexing - Disable	9	item-name-rule	system.search-indexing.disable	covered	cubierta por system.search-indexing.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableStoreSearch	winutil	Microsoft Store Recommended Search Results - Disable	15	item-name-rule	debloat.store.search	covered	cubierta por debloat.store.search (ledger_refs de su provenance)
@@ -412,7 +412,7 @@ winutil:tweak:WPFTweaksDisplay	winutil	Visual Effects - Set to Best Performance	
 winutil:tweak:WPFTweaksEdgeDebloat	winutil	Microsoft Edge - Debloat	10	item-effect	debloat.edge.policies	covered	cubierta por debloat.edge.policies (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksEndTaskOnTaskbar	winutil	End Task With Right Click - Enable	10	item-effect	ui.taskbar.end-task	covered	cubierta por ui.taskbar.end-task (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksHiber	winutil	Hibernation - Disable	5	item-effect		pending	ninguna capacidad del catalogo la cita todavia
-winutil:tweak:WPFTweaksIPv46	winutil	IPv6 - Set IPv4 as Preferred	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksIPv46	winutil	IPv6 - Set IPv4 as Preferred	11	item-name-rule	network.ipv6.prefer-ipv4	covered	cubierta por network.ipv6.prefer-ipv4 (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksLocation	winutil	Location Tracking - Disable	3	item-name-rule	privacy.location.sensors	covered	cubierta por privacy.location.sensors (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksLogiBlock	winutil	Logitech Download Assistant Auto-Install - Disable	2	item-name-rule	debloat.drivers.logitech	covered	cubierta por debloat.drivers.logitech (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksPreventDeviceMetadataFromNetwork	winutil	Prevent Device Companion Apps	2	text-rule	debloat.devices.companion-apps	covered	cubierta por debloat.devices.companion-apps (ledger_refs de su provenance)
@@ -428,9 +428,9 @@ winutil:tweak:WPFTweaksServices	winutil	Services - Set to Manual	4	item-effect	s
 winutil:tweak:WPFTweaksStorage	winutil	Storage Sense - Disable	1	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFTweaksSvcHostSplitting	winutil	svchost.exe Splitting - Disable	7	item-name-rule	services.winutil.svchostsplit	covered	cubierta por services.winutil.svchostsplit (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksTelemetry	winutil	Telemetry - Disable	3	item-name-rule	debloat.start.websearch	covered	cubierta por debloat.start.websearch (ledger_refs de su provenance)
-winutil:tweak:WPFTweaksTeredo	winutil	Teredo - Disable	11	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksTeredo	winutil	Teredo - Disable	11	item-effect	network.teredo.disable	covered	cubierta por network.teredo.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksUTC	winutil	Date & Time - Set Time to UTC	9	item-name-rule	system.time.utc-rtc	covered	cubierta por system.time.utc-rtc (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksWPBT	winutil	Windows Platform Binary Table (WPBT) - Disable	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFTweaksWidget	winutil	Widgets - Remove	15	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFTweaksWindowsAI	winutil	Windows AI - Disable And Remove	2	item-name-rule	debloat.windows.ai.recall	covered	cubierta por debloat.windows.ai.recall (ledger_refs de su provenance)
-winutil:tweak:WPFchangedns	winutil	DNS - Set to:	11	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFchangedns	winutil	DNS - Set to:	11	item-name-rule	network.dns.servers	covered	cubierta por network.dns.servers (ledger_refs de su provenance)
