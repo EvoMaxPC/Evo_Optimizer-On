@@ -1,0 +1,644 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+...................................FFF...F.FFFFFF.FF.................... [ 35%]
+.............F...............FF.................F....................... [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 71%]
+........................................................................ [ 83%]
+............................F.F......................................... [ 95%]
+..F....F......................                                           [100%]
+=================================== FAILURES ===================================
+________________________________ test_588_filas ________________________________
+
+    def test_588_filas():
+>       assert len(_rows()) == 588
+E       AssertionError: assert 589 == 588
+E        +  where 589 = len([{'seccion': '1', 'linea': '4', 'fuente_declarada': 'winutil', 'texto': 'WinUtil', ...}, {'seccion': '1', 'linea': '5'...ón.', ...}, {'seccion': '1', 'linea': '9', 'fuente_declarada': 'winutil', 'texto': 'Widgets — eliminación.', ...}, ...])
+E        +    where [{'seccion': '1', 'linea': '4', 'fuente_declarada': 'winutil', 'texto': 'WinUtil', ...}, {'seccion': '1', 'linea': '5'...ón.', ...}, {'seccion': '1', 'linea': '9', 'fuente_declarada': 'winutil', 'texto': 'Widgets — eliminación.', ...}, ...] = _rows()
+
+tools/ledger_extract/tests/test_paso5.py:63: AssertionError
+________________________ test_lineas_unicas_y_ordenadas ________________________
+
+    def test_lineas_unicas_y_ordenadas():
+>       lineas = [int(r["linea"]) for r in _rows()]
+                  ^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: 'linea'
+
+tools/ledger_extract/tests/test_paso5.py:67: ValueError
+__________________________ test_cinco_estados_exactos __________________________
+
+    def test_cinco_estados_exactos():
+        estados = Counter(r["status"] for r in _rows())
+>       assert set(estados) == set(STATUSES)
+E       AssertionError: assert {'Absent-At-P...pp', 'status'} == {'Absent-At-P...apped-To-App'}
+E         
+E         Extra items in the left set:
+E         'status'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'Absent-At-Pin',
+E               'EVO-Exclusive',
+E               'Informative-Header',
+E               'Mapped',
+E               'Mapped-To-App',
+E         +     'status',
+E           }
+
+tools/ledger_extract/tests/test_paso5.py:75: AssertionError
+________________________ test_confianza_valores_validos ________________________
+
+    def test_confianza_valores_validos():
+        for r in _rows():
+>           assert r["confidence"] in ("alta", "media", "baja", "ninguna")
+E           AssertionError: assert 'confidence' in ('alta', 'media', 'baja', 'ninguna')
+
+tools/ledger_extract/tests/test_paso5.py:103: AssertionError
+____________________ test_fuente_declarada_valores_validos _____________________
+
+    def test_fuente_declarada_valores_validos():
+        for r in _rows():
+>           assert r["fuente_declarada"] in ("winutil", "atlas", "evo", "general")
+E           AssertionError: assert 'fuente_declarada' in ('winutil', 'atlas', 'evo', 'general')
+
+tools/ledger_extract/tests/test_paso5.py:116: AssertionError
+______________________ test_todas_las_secciones_presentes ______________________
+
+    def test_todas_las_secciones_presentes():
+>       assert {int(r["seccion"]) for r in _rows()} == set(range(1, 18))
+                ^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: 'seccion'
+
+tools/ledger_extract/tests/test_paso5.py:120: ValueError
+_________________________ test_matriz_cruzada_suma_588 _________________________
+
+    def test_matriz_cruzada_suma_588():
+>       por_sec, totales, totales_sec = gm.build_matrix(_rows())
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ledger_extract/tests/test_paso5.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+recon = [{'seccion': '1', 'linea': '4', 'fuente_declarada': 'winutil', 'texto': 'WinUtil', ...}, {'seccion': '1', 'linea': '5'...ón.', ...}, {'seccion': '1', 'linea': '9', 'fuente_declarada': 'winutil', 'texto': 'Widgets — eliminación.', ...}, ...]
+
+    def build_matrix(recon: list[dict]) -> tuple[dict, dict, dict]:
+        """Devuelve (por_seccion, totales_estado, totales_seccion)."""
+        por_seccion: dict[int, Counter] = defaultdict(Counter)
+        for r in recon:
+>           por_seccion[int(r["seccion"])][r["status"]] += 1
+                        ^^^^^^^^^^^^^^^^^
+E           ValueError: invalid literal for int() with base 10: 'seccion'
+
+tools/ledger_extract/generate_coverage_matrix.py:80: ValueError
+___________________________ test_matriz_md_generada ____________________________
+
+    def test_matriz_md_generada():
+        assert MATRIX.is_file()
+        txt = MATRIX.read_text(encoding="utf-8")
+        for s in STATUSES:
+            assert s in txt
+        assert txt.count("| **Total** |") >= 2
+        sha = hashlib.sha256(RECON.read_bytes()).hexdigest()
+>       assert sha in txt
+E       AssertionError: assert '93d8eab15022d57dacc17c66d0ec994e68d5d258a308b5c7fe08ae8953003aa6' in '# Matriz de cobertura maestra — paso 5\n\nGenerado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar ...s `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.\n\n'
+
+tools/ledger_extract/tests/test_paso5.py:140: AssertionError
+_________________________ test_matriz_es_reproducible __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_matriz_es_reproducible0')
+
+    def test_matriz_es_reproducible(tmp_path):
+        out = tmp_path / "m.md"
+        res = subprocess.run(
+            [sys.executable,
+             str(ROOT / "tools" / "ledger_extract" / "generate_coverage_matrix.py"),
+             "--report", str(out)], capture_output=True, text=True)
+>       assert res.returncode == 0, res.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 261, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 232, in main
+E             md = render(data)
+E           File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 137, in render
+E             por_seccion, totales_estado, totales_seccion = build_matrix(recon)
+E                                                            ~~~~~~~~~~~~^^^^^^^
+E           File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 80, in build_matrix
+E             por_seccion[int(r["seccion"])][r["status"]] += 1
+E                         ~~~^^^^^^^^^^^^^^
+E         ValueError: invalid literal for int() with base 10: 'seccion'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/g..."status"]] += 1\n                ~~~^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: \'seccion\'\n').returncode
+
+tools/ledger_extract/tests/test_paso5.py:149: AssertionError
+___________________ test_ids_mapeados_existen_en_los_ledgers ___________________
+
+    def test_ids_mapeados_existen_en_los_ledgers():
+        data = gm.load()
+        cov = gm.coverage(data["recon"], data)
+>       assert cov["ids_otros"] == 0
+E       assert 5 == 0
+
+tools/ledger_extract/tests/test_paso5.py:156: AssertionError
+____________________________ test_validador_exit_0 _____________________________
+
+    def test_validador_exit_0():
+        res = subprocess.run(
+            [sys.executable,
+             str(ROOT / "tools" / "ledger_extract" / "validate_reconciliation.py"),
+             "--skip-determinism"], capture_output=True, text=True)
+>       assert res.returncode == 0, res.stdout + res.stderr
+E       AssertionError: filas      : 589
+E           Mapped               221
+E           Mapped-To-App        5
+E           EVO-Exclusive        37
+E           Absent-At-Pin        254
+E           Informative-Header   71
+E         determinismo: OK  sha256=93d8eab15022d57d…
+E         FALLOS:
+E           - filas: 589 != 588
+E           - estados desconocidos o vacios: {'status': 1}
+E           - suma de estados 589 != 588
+E           - linea 442: id inexistente atlas:tweak:security/disable-remote-assistance
+E           - linea 443: id inexistente atlas:tweak:security/block-anonymous-enum-sam
+E           - linea 444: id inexistente atlas:tweak:security/disable-automatic-restart-signon
+E           - linea 445: id inexistente atlas:tweak:qol/security/disable-uac-secure-desktop
+E           - linea linea: id inexistente mapped_ids
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/v...445: id inexistente atlas:tweak:qol/security/disable-uac-secure-desktop\n  - linea linea: id inexistente mapped_ids\n").returncode
+
+tools/ledger_extract/tests/test_paso5.py:182: AssertionError
+________________________ test_validador_detecta_errores ________________________
+
+    def test_validador_detecta_errores():
+        rows = _rows()
+        ids = vr.source_ids()
+>       assert vr.check(rows, ids) == []
+E       assert ['filas: 589 ...-signon', ...] == []
+E         
+E         Left contains 8 more items, first extra item: 'filas: 589 != 588'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     'filas: 589 != 588',
+E         +     "estados desconocidos o vacios: {'status': 1}",
+E         +     'suma de estados 589 != 588',
+E         +     'linea 442: id inexistente atlas:tweak:security/disable-remote-assistance',
+E         +     'linea 443: id inexistente atlas:tweak:security/block-anonymous-enum-sam',
+E         +     'linea 444: id inexistente '
+E         +     'atlas:tweak:security/disable-automatic-restart-signon',
+E         +     'linea 445: id inexistente '
+E         +     'atlas:tweak:qol/security/disable-uac-secure-desktop',
+E         +     'linea linea: id inexistente mapped_ids',
+E         + ]
+
+tools/ledger_extract/tests/test_paso5.py:188: AssertionError
+_____ test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 _____
+
+    def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> None:
+        for script in ("build_section9_catalog.py", "build_wave_plan.py",
+                       "build_build_ranges_report.py"):
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
+                capture_output=True, text=True, check=False)
+>           assert result.returncode == 0, (script, result.stderr)
+E           AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
+E             ')
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+
+tests/test_paso10.py:320: AssertionError
+________________ test_la_cobertura_sigue_en_85_de_85_sin_huecos ________________
+
+    def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
+        assert vcc.main([]) == 0
+        report = json.loads(subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
+             "--json"], capture_output=True, text=True, check=False).stdout)
+        assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
+        # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
+        # línea más del inventario queda cubierta, así que 98 -> 99.
+        # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing),
+        # así que 119 -> 123.
+>       assert report["lineas_mapped_1_3"] == 191
+E       assert 178 == 191
+
+tests/test_paso11.py:307: AssertionError
+----------------------------- Captured stdout call -----------------------------
+capacidades del catalogo : 189
+lineas Mapped 1+2+3+4+8+9+10+12+13+14   : 178
+  cubiertas             : 178
+  huecos declarados     : 0 (de 0 declarados)
+  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
+  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
+  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
+  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
+  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
+  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
+  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
+  seccion 13: 9 Mapped, 9 cubiertas, 0 huecos
+  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
+
+(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
+  boot.configuration.tune
+  cleanup.delivery.optimization
+  cleanup.memory.dumps
+  cleanup.recycle.bin
+  cleanup.temp.system
+  cleanup.temp.user
+  cleanup.wer.reports
+  cleanup.winsxs.component
+  cleanup.winsxs.resetbase
+  debloat.appx.consumer
+  debloat.content.delivery
+  debloat.copilot.remove
+  debloat.cortana.remove
+  debloat.telemetry.appx
+  debloat.windows.ai.recall
+  explorer.check-boxes.disable
+  explorer.long-paths.enable
+  explorer.quick-access.hide
+  explorer.recent-items.disable
+  explorer.removable-drives.sidebar
+  explorer.shortcut-icon.classic
+  explorer.shortcut-text.hide
+  privacy.advertising.id
+  privacy.ceip.tasks
+  privacy.feedback.frequency
+  privacy.kms.activation.telemetry
+  privacy.telemetry.diagtrack
+  privacy.telemetry.dmwappush
+  security.app-browser-control.hide
+  security.app-browser-control.show
+  security.autologon-signon.disable
+  security.defender.enable
+  security.fth.disable
+  security.fth.enable
+  security.remote-assistance.disable
+  security.sam-anonymous.block
+  security.security-health-tray.add
+  security.security-health-tray.remove
+  security.uac.secure-desktop.disable
+  security.vbs.disable
+  security.vbs.enable
+  security.windows-security.hide-unused-pages
+  system.error-reporting.crash-control
+  system.menu-delay.disable
+  system.network.location-wizard.disable
+  system.time.ntp-servers
+  system.time.utc-rtc
+  ui.snap-layouts.disable
+  updates.defer-quality-updates
+
+veredicto: OK
+____________ test_las_cifras_de_los_informes_generados_estan_al_dia ____________
+
+    def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
+        for script in ("build_wave_plan.py", "build_build_ranges_report.py"):
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
+                capture_output=True, text=True, check=False)
+>           assert result.returncode == 0, (script, result.stderr)
+E           AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
+E             ')
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+
+tests/test_paso11.py:323: AssertionError
+__________________ test_las_cifras_del_ledger_son_las_medidas __________________
+
+    def test_las_cifras_del_ledger_son_las_medidas() -> None:
+        """189 capacidades, 403 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
+        paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
+        caps = all_capabilities()
+        assert len(caps) == 189
+        assert sum(len(c["actions"]) for c in caps.values()) == 403  # DESVIACIÓN etapa 18: 386→403 (+17 sec13)
+        assert len(CAPS9) == 20 and sum(len(c["actions"]) for c in CAPS9.values()) == 48
+        assert len(CAPS10) == 30 and sum(len(c["actions"]) for c in CAPS10.values()) == 60
+        assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 125  # DESVIACIÓN etapa 18: 113→125 (+12 sec13)
+        assert sum(1 for c in caps.values() if c["state"] == "Specified") == 64  # DESVIACIÓN etapa 18: 56→64 (+8 sec13)
+    
+        cov = json.loads(run("verify_catalog_coverage.py", "--json"))
+        assert cov["capacidades"] == 189
+        # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
+        # línea más del inventario queda cubierta, así que 98 -> 99.
+        # Etapa 8 Parte B: sec 12 añade 5 Mapped (404,409,417,420 + 411 corregida),
+        # así que 119 -> 123.
+        # Etapa 9B: sec 14 añade 10 Mapped, así que 123 -> 133.
+>       assert cov["cubiertas"] == 191 and cov["lineas_mapped_1_3"] == 191
+E       assert (178 == 191)
+
+tests/test_paso12.py:339: AssertionError
+_______ test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones _______
+
+    def test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones() -> None:
+>       assert bwp.main(["--check"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x7b8ba6c635e0>(['--check'])
+E        +    where <function main at 0x7b8ba6c635e0> = bwp.main
+
+tests/test_paso8c.py:266: AssertionError
+----------------------------- Captured stderr call -----------------------------
+plan-oleadas.md NO reproducible: el fichero del disco difiere
+_________________ test_la_cobertura_1_3_sigue_siendo_26_de_26 __________________
+
+    def test_la_cobertura_1_3_sigue_siendo_26_de_26() -> None:
+        assert vcc.main([]) == 0
+        report = json.loads(subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
+             "--json"], capture_output=True, text=True, check=False).stdout)
+        # Paso 9 sumó la sección 10 (26 de 1-3 + 29) y el paso 10 la sección 9
+        # (30 Mapped tras las seis correcciones medidas), así que el campo vale 82.
+        # Lo que este test protege sigue siendo lo mismo: que 1+2+3 no pierdan ni
+        # una línea Mapped al añadir secciones al verificador.
+        # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
+>       assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 22 + 27  # 191: sec 1-3 + sec 4 + sec 9 + sec 10 + sec 12 + sec 14
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 178 == (((((((((3 + 17) + 6) + 14) + 18) + 31) + 29) + 24) + 22) + 27)
+
+tests/test_paso8c.py:291: AssertionError
+----------------------------- Captured stdout call -----------------------------
+capacidades del catalogo : 189
+lineas Mapped 1+2+3+4+8+9+10+12+13+14   : 178
+  cubiertas             : 178
+  huecos declarados     : 0 (de 0 declarados)
+  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
+  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
+  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
+  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
+  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
+  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
+  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
+  seccion 13: 9 Mapped, 9 cubiertas, 0 huecos
+  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
+
+(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
+  boot.configuration.tune
+  cleanup.delivery.optimization
+  cleanup.memory.dumps
+  cleanup.recycle.bin
+  cleanup.temp.system
+  cleanup.temp.user
+  cleanup.wer.reports
+  cleanup.winsxs.component
+  cleanup.winsxs.resetbase
+  debloat.appx.consumer
+  debloat.content.delivery
+  debloat.copilot.remove
+  debloat.cortana.remove
+  debloat.telemetry.appx
+  debloat.windows.ai.recall
+  explorer.check-boxes.disable
+  explorer.long-paths.enable
+  explorer.quick-access.hide
+  explorer.recent-items.disable
+  explorer.removable-drives.sidebar
+  explorer.shortcut-icon.classic
+  explorer.shortcut-text.hide
+  privacy.advertising.id
+  privacy.ceip.tasks
+  privacy.feedback.frequency
+  privacy.kms.activation.telemetry
+  privacy.telemetry.diagtrack
+  privacy.telemetry.dmwappush
+  security.app-browser-control.hide
+  security.app-browser-control.show
+  security.autologon-signon.disable
+  security.defender.enable
+  security.fth.disable
+  security.fth.enable
+  security.remote-assistance.disable
+  security.sam-anonymous.block
+  security.security-health-tray.add
+  security.security-health-tray.remove
+  security.uac.secure-desktop.disable
+  security.vbs.disable
+  security.vbs.enable
+  security.windows-security.hide-unused-pages
+  system.error-reporting.crash-control
+  system.menu-delay.disable
+  system.network.location-wizard.disable
+  system.time.ntp-servers
+  system.time.utc-rtc
+  ui.snap-layouts.disable
+  updates.defer-quality-updates
+
+veredicto: OK
+_______ test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 ________
+
+    def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
+        assert vcc.main([]) == 0
+        report = json.loads(subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
+             "--json"], capture_output=True, text=True, check=False).stdout)
+        # Paso 10 suma la sección 9 y sus 18 capacidades al mismo verificador.
+        assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "12", "13", "14"]
+        assert report["por_seccion"]["10"]["lineas_mapped"] == 29
+        assert report["por_seccion"]["10"]["cubiertas"] == 29
+        assert report["por_seccion"]["10"]["huecos"] == 0
+        assert report["huecos"] == 0
+        assert report["huecos_no_declarados"] == 0
+        # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
+        # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
+        assert report["capacidades"] == 189
+        # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
+        # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing 19).
+>       assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 24 + 22 + 27
+E       assert 178 == (((((((((3 + 17) + 6) + 14) + 18) + 31) + 29) + 24) + 22) + 27)
+
+tests/test_paso9.py:347: AssertionError
+----------------------------- Captured stdout call -----------------------------
+capacidades del catalogo : 189
+lineas Mapped 1+2+3+4+8+9+10+12+13+14   : 178
+  cubiertas             : 178
+  huecos declarados     : 0 (de 0 declarados)
+  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
+  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
+  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
+  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
+  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
+  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
+  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
+  seccion 13: 9 Mapped, 9 cubiertas, 0 huecos
+  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
+
+(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
+  boot.configuration.tune
+  cleanup.delivery.optimization
+  cleanup.memory.dumps
+  cleanup.recycle.bin
+  cleanup.temp.system
+  cleanup.temp.user
+  cleanup.wer.reports
+  cleanup.winsxs.component
+  cleanup.winsxs.resetbase
+  debloat.appx.consumer
+  debloat.content.delivery
+  debloat.copilot.remove
+  debloat.cortana.remove
+  debloat.telemetry.appx
+  debloat.windows.ai.recall
+  explorer.check-boxes.disable
+  explorer.long-paths.enable
+  explorer.quick-access.hide
+  explorer.recent-items.disable
+  explorer.removable-drives.sidebar
+  explorer.shortcut-icon.classic
+  explorer.shortcut-text.hide
+  privacy.advertising.id
+  privacy.ceip.tasks
+  privacy.feedback.frequency
+  privacy.kms.activation.telemetry
+  privacy.telemetry.diagtrack
+  privacy.telemetry.dmwappush
+  security.app-browser-control.hide
+  security.app-browser-control.show
+  security.autologon-signon.disable
+  security.defender.enable
+  security.fth.disable
+  security.fth.enable
+  security.remote-assistance.disable
+  security.sam-anonymous.block
+  security.security-health-tray.add
+  security.security-health-tray.remove
+  security.uac.secure-desktop.disable
+  security.vbs.disable
+  security.vbs.enable
+  security.windows-security.hide-unused-pages
+  system.error-reporting.crash-control
+  system.menu-delay.disable
+  system.network.location-wizard.disable
+  system.time.ntp-servers
+  system.time.utc-rtc
+  ui.snap-layouts.disable
+  updates.defer-quality-updates
+
+veredicto: OK
+___________ test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada ___________
+
+    def test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada() -> None:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "build_wave_plan.py"), "--check"],
+            capture_output=True, text=True, check=False)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: plan-oleadas.md NO reproducible: el fichero del disco difiere
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+
+tests/test_paso9.py:416: AssertionError
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:257
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:257: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:380
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:380: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ledger_extract/tests/test_paso5.py::test_588_filas - AssertionError: assert 589 == 588
+ +  where 589 = len([{'seccion': '1', 'linea': '4', 'fuente_declarada': 'winutil', 'texto': 'WinUtil', ...}, {'seccion': '1', 'linea': '5'...ón.', ...}, {'seccion': '1', 'linea': '9', 'fuente_declarada': 'winutil', 'texto': 'Widgets — eliminación.', ...}, ...])
+ +    where [{'seccion': '1', 'linea': '4', 'fuente_declarada': 'winutil', 'texto': 'WinUtil', ...}, {'seccion': '1', 'linea': '5'...ón.', ...}, {'seccion': '1', 'linea': '9', 'fuente_declarada': 'winutil', 'texto': 'Widgets — eliminación.', ...}, ...] = _rows()
+FAILED tools/ledger_extract/tests/test_paso5.py::test_lineas_unicas_y_ordenadas - ValueError: invalid literal for int() with base 10: 'linea'
+FAILED tools/ledger_extract/tests/test_paso5.py::test_cinco_estados_exactos - AssertionError: assert {'Absent-At-P...pp', 'status'} == {'Absent-At-P...apped-To-App'}
+  
+  Extra items in the left set:
+  'status'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'Absent-At-Pin',
+        'EVO-Exclusive',
+        'Informative-Header',
+        'Mapped',
+        'Mapped-To-App',
+  +     'status',
+    }
+FAILED tools/ledger_extract/tests/test_paso5.py::test_confianza_valores_validos - AssertionError: assert 'confidence' in ('alta', 'media', 'baja', 'ninguna')
+FAILED tools/ledger_extract/tests/test_paso5.py::test_fuente_declarada_valores_validos - AssertionError: assert 'fuente_declarada' in ('winutil', 'atlas', 'evo', 'general')
+FAILED tools/ledger_extract/tests/test_paso5.py::test_todas_las_secciones_presentes - ValueError: invalid literal for int() with base 10: 'seccion'
+FAILED tools/ledger_extract/tests/test_paso5.py::test_matriz_cruzada_suma_588 - ValueError: invalid literal for int() with base 10: 'seccion'
+FAILED tools/ledger_extract/tests/test_paso5.py::test_matriz_md_generada - AssertionError: assert '93d8eab15022d57dacc17c66d0ec994e68d5d258a308b5c7fe08ae8953003aa6' in '# Matriz de cobertura maestra — paso 5\n\nGenerado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar ...s `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.\n\n'
+FAILED tools/ledger_extract/tests/test_paso5.py::test_matriz_es_reproducible - AssertionError: Traceback (most recent call last):
+    File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 261, in <module>
+      raise SystemExit(main())
+                       ~~~~^^
+    File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 232, in main
+      md = render(data)
+    File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 137, in render
+      por_seccion, totales_estado, totales_seccion = build_matrix(recon)
+                                                     ~~~~~~~~~~~~^^^^^^^
+    File "/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/generate_coverage_matrix.py", line 80, in build_matrix
+      por_seccion[int(r["seccion"])][r["status"]] += 1
+                  ~~~^^^^^^^^^^^^^^
+  ValueError: invalid literal for int() with base 10: 'seccion'
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/g..."status"]] += 1\n                ~~~^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: \'seccion\'\n').returncode
+FAILED tools/ledger_extract/tests/test_paso5.py::test_ids_mapeados_existen_en_los_ledgers - assert 5 == 0
+FAILED tools/ledger_extract/tests/test_paso5.py::test_validador_exit_0 - AssertionError: filas      : 589
+    Mapped               221
+    Mapped-To-App        5
+    EVO-Exclusive        37
+    Absent-At-Pin        254
+    Informative-Header   71
+  determinismo: OK  sha256=93d8eab15022d57d…
+  FALLOS:
+    - filas: 589 != 588
+    - estados desconocidos o vacios: {'status': 1}
+    - suma de estados 589 != 588
+    - linea 442: id inexistente atlas:tweak:security/disable-remote-assistance
+    - linea 443: id inexistente atlas:tweak:security/block-anonymous-enum-sam
+    - linea 444: id inexistente atlas:tweak:security/disable-automatic-restart-signon
+    - linea 445: id inexistente atlas:tweak:qol/security/disable-uac-secure-desktop
+    - linea linea: id inexistente mapped_ids
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/v...445: id inexistente atlas:tweak:qol/security/disable-uac-secure-desktop\n  - linea linea: id inexistente mapped_ids\n").returncode
+FAILED tools/ledger_extract/tests/test_paso5.py::test_validador_detecta_errores - assert ['filas: 589 ...-signon', ...] == []
+  
+  Left contains 8 more items, first extra item: 'filas: 589 != 588'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     'filas: 589 != 588',
+  +     "estados desconocidos o vacios: {'status': 1}",
+  +     'suma de estados 589 != 588',
+  +     'linea 442: id inexistente atlas:tweak:security/disable-remote-assistance',
+  +     'linea 443: id inexistente atlas:tweak:security/block-anonymous-enum-sam',
+  +     'linea 444: id inexistente '
+  +     'atlas:tweak:security/disable-automatic-restart-signon',
+  +     'linea 445: id inexistente '
+  +     'atlas:tweak:qol/security/disable-uac-secure-desktop',
+  +     'linea linea: id inexistente mapped_ids',
+  + ]
+FAILED tests/test_paso10.py::test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 - AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
+  ')
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+FAILED tests/test_paso11.py::test_la_cobertura_sigue_en_85_de_85_sin_huecos - assert 178 == 191
+FAILED tests/test_paso11.py::test_las_cifras_de_los_informes_generados_estan_al_dia - AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
+  ')
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+FAILED tests/test_paso12.py::test_las_cifras_del_ledger_son_las_medidas - assert (178 == 191)
+FAILED tests/test_paso8c.py::test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones - AssertionError: assert 1 == 0
+ +  where 1 = <function main at 0x7b8ba6c635e0>(['--check'])
+ +    where <function main at 0x7b8ba6c635e0> = bwp.main
+FAILED tests/test_paso8c.py::test_la_cobertura_1_3_sigue_siendo_26_de_26 - assert 178 == (((((((((3 + 17) + 6) + 14) + 18) + 31) + 29) + 24) + 22) + 27)
+FAILED tests/test_paso9.py::test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 - assert 178 == (((((((((3 + 17) + 6) + 14) + 18) + 31) + 29) + 24) + 22) + 27)
+FAILED tests/test_paso9.py::test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada - AssertionError: plan-oleadas.md NO reproducible: el fichero del disco difiere
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+20 failed, 586 passed, 2 warnings in 33.50s
+pytest_exit=1
