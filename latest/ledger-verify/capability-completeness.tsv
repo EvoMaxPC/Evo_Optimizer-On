@@ -57,6 +57,10 @@ security.defender.disable	13	Specified	atlas	package/Executables/AtlasModules/Sc
 security.defender.enable	13	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263.	0	0	0		0	no	OK
 security.fth.disable	13	Implemented	atlas	package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12	1	1	0		0	no	OK
 security.fth.enable	13	Implemented	atlas	package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21	1	1	0		0	no	OK
+security.mitigations.enable	13	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:40	0	0	1	machine-action	0	no	OK
+security.mitigations.windows-default	13	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:24	7	0	8	machine-action,unexpressed	0	no	OK
+security.panel.firewall.open	13	Specified	winutil	config/feature.json:WPFPanelFirewall:314.	0	0	0		0	no	OK
+security.panel.security-maintenance.open	13	Specified	winutil	config/feature.json:WPFPanelSecurity:270.	0	0	0		0	no	OK
 security.rdp-unsigned-warnings.disable	13	Implemented	winutil	config/tweaks.json:WPFTweaksDisableWarningForUnsignedRdp:301.	2	2	0		0	no	OK
 security.recovery.safe-mode	13	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6.	0	0	0		0	no	OK
 security.remote-assistance.disable	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5.	0	2	0		0	no	OK
