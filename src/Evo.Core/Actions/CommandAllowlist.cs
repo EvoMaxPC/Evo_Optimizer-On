@@ -55,6 +55,7 @@ public sealed class CommandAllowlist
         new("wsreset.exe", ["-i"]),
         new("w32tm.exe", ["/config", "/update", "/manualpeerlist:pool.ntp.org,0x8", "/syncfromflags:MANUAL"]),
         new("w32tm.exe", ["/resync"]),
+        new("netsh.exe", ["advfirewall", "firewall", "set", "rule", "group=Remote Assistance", "new", "enable=no"]),
     ]);
 
     public IReadOnlyList<CommandSpec> Commands => _commands

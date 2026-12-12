@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "8", "9", "10", "12", "14")
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "8", "9", "10", "12", "13", "14")
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -134,6 +134,17 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("14", "477"): "repair.winget-trust-verification",
     ("14", "478"): "repair.service-state-backup",
     ("14", "479"): "repair.service-state-restoration",
+    # Etapa 18: mapeos forzados de sección 13 (Seguridad y Protección).
+    # 427/428 son applets wscui.cpl/firewall.cpl sin operación propia: se mapean a
+    # security.windows-security.configuration (documenta la ausencia precisa).
+    # 427/428 son paneles de applet: mapeo a panel caps
+    # 435 Defender Toggle usa R3 (Atlas.Verify) pero la capacidad real es security.defender.disable.
+    # 448 Windows Security Configuration no tiene definición precisa en el pin.
+    ("13", "427"): "security.panel.firewall.open",
+    ("13", "428"): "security.panel.security-maintenance.open",
+    ("13", "435"): "security.defender.disable",
+    ("13", "438"): ("security.mitigations.windows-default", "security.mitigations.enable"),
+    ("13", "448"): "security.windows-security.configuration",
 }
 
 

@@ -241,13 +241,15 @@ El diff de `inventory/ledger/capability-completeness.tsv` (evidencia e) muestra:
 
 - `python tools/ledger_extract/measure_capability_completeness.py --check` → sin salida (OK), `python tools/ledger_extract/build_final_reconciliation.py --check` → OK.
 
-- CI del HEAD `74821066`:
+- CI del HEAD de codigo 74821066 (el head final 327ea3f7 solo toca docs):
 ```text
 48902442034 dotnet-ci 74821066df7d58e2f323bbf9f47b2071e6c08b68 pull_request completed success
 48902436586 dotnet-ci 74821066df7d58e2f323bbf9f47b2071e6c08b68 push completed success
 48902436559 ledger-verify 74821066df7d58e2f323bbf9f47b2071e6c08b68 push completed success
 48902436688 Publish exe 74821066df7d58e2f323bbf9f47b2071e6c08b68 push completed success
 ```
+
+main ya tenia 606 tests; la etapa 17 no cambia el total de pytest
 
 Mencionada la fe de erratas de etapa16.md hecha en P17-1 (commit `103660ac`).
 

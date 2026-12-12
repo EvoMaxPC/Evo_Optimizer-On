@@ -412,7 +412,10 @@
             "Evo",
             "Atlas"
          ],
-         "conflictsWith": [],
+         "conflictsWith": [
+            "security.mitigations.windows-default",
+            "security.mitigations.enable"
+         ],
          "dependsOn": [],
          "supportedBuilds": [
             19045,

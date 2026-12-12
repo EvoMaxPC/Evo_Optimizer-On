@@ -372,7 +372,7 @@ public sealed class Wave4CatalogTests
     }
 
     /// <summary>
-    /// Barrido de TODO el catálogo (169). Existe porque cada oleada enumera sólo
+    /// Barrido de TODO el catálogo (193). Existe porque cada oleada enumera sólo
     /// sus ids: si una capacidad se colara fuera de las listas (o una oleada
     /// dejara de enumerar la suya), ningún test se enteraría. Aquí se exige que
     /// las 169 cumplan lo mismo, sin listas de ids de por medio.
@@ -381,11 +381,11 @@ public sealed class Wave4CatalogTests
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
     {
         var all = LoadAll();
-        Assert.Equal(169, all.Count);
+        Assert.Equal(193, all.Count);
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();
-        Assert.Equal(new[] { 1, 2, 3, 4, 8, 9, 10, 12, 14 }, sections);
+        Assert.Equal(new[] { 1, 2, 3, 4, 8, 9, 10, 12, 13, 14 }, sections);
 
         var report = new CatalogValidator(KnownBuilds).Validate(
             new CapabilityCatalog(new CatalogMetadata { Version = "1.0.0", SchemaVersion = 1 }, all));
