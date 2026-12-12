@@ -470,6 +470,10 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 13: Windows Defender Firewall corresponde a WPFPanelFirewall (firewall.cpl) en config/feature.json:314. Capacidad security.panel.firewall.open (Specified, Safe, Neutral, User)."),
     (13, "428"): ("winutil:feature:WPFPanelSecurity",
                   "medido en el paso 13: Security and Maintenance corresponde a WPFPanelSecurity (wscui.cpl) en config/feature.json:270. Capacidad security.panel.security-maintenance.open (Specified, Safe, Neutral, User)."),
+    (13, "429"): ("winutil:tweak:WPFTweaksRestorePoint",
+                  "medido en el paso 13: System Restore corresponde a WPFTweaksRestorePoint (config/tweaks.json:893), capacidad updates.system-restore-point.create. Reemplaza el mapeo heredado a WPFToggleLoginBlur, que no corresponde."),
+    (13, "435"): ("atlas:toggle:ToggleDefender",
+                  "medido en el paso 13: Defender Toggle corresponde a Toggles/Security/ToggleDefender.psd1 (estados Run/Disable/Enable). Capacidades security.defender.disable y security.defender.enable (Specified). Reemplaza el mapeo heredado a un efecto de tests."),
     (13, "436"): ("atlas:toggle:VbsState",
                   "medido en el paso 13: VbsState.psd1:12 Disable y :20 Enable con MachineAction Set-AtlasVbsState y Show-AtlasVbsConfiguration (ConfigVBS.psd1). Capacidades security.vbs.disable/enable (Specified)."),
     (13, "437"): ("atlas:toggle:VbsState",
@@ -516,8 +520,8 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
                   "en los pins WinUtil y Atlas; sin candidato en los ledgers "
                   "y no es requisito EVO."),
     # ===================== Sección 13 — líneas sin evidencia en pin (paso 13) ===
-    (13, "431"): ("buscado en winutil/config, winutil/functions y atlas/package sin resultado de recuperación; no se mapea a modo seguro sin evidencia"),
-    (13, "446"): ("buscado en winutil/config, winutil/functions y atlas/package sin resultado de recuperación; no se mapea a modo seguro sin evidencia"),
+    (13, "431"): ("No hay un ítem llamado Windows Recovery. El único ítem de recuperación del pin es Legacy F8 Boot Recovery (config/feature.json:96-117), ya asignado a la línea 254 (sección 8); no se duplica."),
+    (13, "446"): ("buscado reagentc, winre, rstrui y 'recovery environment' en winutil/config, winutil/functions y atlas/package; no hay operación de WinRE; los otros resultados de 'recovery' son Legacy F8 Boot Recovery (sección 8) y el archivo de recuperación de SafeMode (línea 447). No se mapea sin evidencia."),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }
