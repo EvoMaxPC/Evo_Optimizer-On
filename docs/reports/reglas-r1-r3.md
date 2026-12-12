@@ -108,13 +108,13 @@ security.app-browser-control.show | 13 | Implemented | Reversible | Low | Neutra
 security.autologon-signon.disable | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
 security.bitlocker.disable | 13 | Specified | Reversible | High | Reduces | Admin | TypeOperationName | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.defender.disable | 13 | Specified | Reversible | High | Reduces | TrustedInstaller | TypeOperationName | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
-security.defender.enable | 13 | Specified | Reversible | Medium | Improves | TrustedInstaller | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+security.defender.enable | 13 | Specified | Reversible | High | Improves | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.fth.disable | 13 | Implemented | Reversible | Medium | Reduces | Admin | Summary | RestorePoint | 19045,22631,26100,26200 | registry | si | si | no | -
 security.fth.enable | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | registry | si | si | no | -
-security.mitigations.enable | 13 | Specified | Reversible | Medium | Improves | TrustedInstaller | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
-security.mitigations.windows-default | 13 | Specified | Reversible | Medium | Improves | TrustedInstaller | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
-security.panel.firewall.open | 13 | Specified | Reversible | Safe | Neutral | User | None | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
-security.panel.security-maintenance.open | 13 | Specified | Reversible | Safe | Neutral | User | None | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+security.mitigations.enable | 13 | Specified | Reversible | High | Improves | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+security.mitigations.windows-default | 13 | Specified | Reversible | High | Improves | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+security.panel.firewall.open | 13 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
+security.panel.security-maintenance.open | 13 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 security.rdp-unsigned-warnings.disable | 13 | Implemented | Reversible | Medium | Reduces | Admin | Summary | RestorePoint | 19045,22631,26100,26200 | registry | si | si | no | -
 security.recovery.safe-mode | 13 | Specified | Reversible | High | Neutral | Admin | TypeOperationName | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 security.remote-assistance.disable | 13 | Implemented | Reversible | Low | Improves | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 | command,registry | si | si | no | -

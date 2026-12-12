@@ -516,8 +516,8 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
                   "en los pins WinUtil y Atlas; sin candidato en los ledgers "
                   "y no es requisito EVO."),
     # ===================== Sección 13 — líneas sin evidencia en pin (paso 13) ===
-    (13, "431"): ("medido en el paso 13: Windows Recovery (línea 431) no tiene tweak ni toggle propio en el pin; buscado en Toggles/Security/* y Tweaks/security/* sin candidato único; no es efecto de SafeMode (línea 447)."),
-    (13, "446"): ("medido en el paso 13: Windows Recovery Environment (línea 446) no tiene definición precisa en el pin; buscado en Toggles/Troubleshooting/* sin mapeo único; no equivale a SafeMode de la línea 447."),
+    (13, "431"): ("buscado en winutil/config, winutil/functions y atlas/package sin resultado de recuperación; no se mapea a modo seguro sin evidencia"),
+    (13, "446"): ("buscado en winutil/config, winutil/functions y atlas/package sin resultado de recuperación; no se mapea a modo seguro sin evidencia"),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }

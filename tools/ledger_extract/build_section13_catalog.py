@@ -103,6 +103,7 @@ def _base(id_: str, name: str, desc: str, pin_ref: str, ledger_ref: str,
         "sectionId": 13,
         "risk": risk,
         "securityImpact": security_impact,
+        "securityimpact": security_impact,
         "privilege": privilege,
         "restore": restore,
         "reversibility": reversibility,
@@ -526,13 +527,14 @@ def build() -> dict:
         desc="Activa Windows Defender quitando el paquete NoDefender y restaurando su servicio principal. El sistema vuelve a contar con protección antimalware integrada. MEJORA la seguridad: restaura la protección en tiempo real y las firmas de antimalware.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:{l_defender_state}",
         ledger_ref="atlas:toggle:ToggleDefender",
-        risk="Medium", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        risk="High", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Evo","Atlas"],
         technical_note=(
             "Activa Defender quitando el paquete NoDefender y restaurando MDCoreSvc a automático. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:{l_defender_state} (Set-AtlasDefenderState Enable) y {l_defender_core} (Restored). "
             "Operación inversa de security.defender.disable. "
             "Justificacion R2: MEJORA la seguridad al restaurar la protección en tiempo real y firmas antimalware. "
+            "Riesgo High porque la regla del motor exige riesgo High para cualquier operación TrustedInstaller. "
             "Línea 435 inventario sección 13."
         ),
         provenance_extra="Línea 435 inventario sección 13.",
@@ -643,7 +645,7 @@ def build() -> dict:
         desc="Abre el panel clásico del cortafuegos de Windows para revisar su estado y reglas. No cambia valores, solo muestra la ventana del sistema.",
         pin_ref=f"{WINUTIL_PIN}:config/feature.json:WPFPanelFirewall:314",
         ledger_ref="winutil:feature:WPFPanelFirewall",
-        risk="Safe", security_impact="Neutral", privilege="User", restore="SessionUndo", reversibility="Reversible", confirmation="None", state="Specified",
+        risk="Safe", security_impact="Neutral", privilege="User", restore="None", reversibility="NothingToRestore", confirmation="None", state="Specified",
         variants=["Evo","WinUtil"],
         technical_note=(
             "Abre el panel del cortafuegos: el origen ejecuta firewall.cpl como botón de panel heredado. "
@@ -662,7 +664,7 @@ def build() -> dict:
         desc="Abre el panel clásico de Seguridad y mantenimiento para revisar alertas del sistema. No cambia valores, solo muestra la ventana del sistema.",
         pin_ref=f"{WINUTIL_PIN}:config/feature.json:WPFPanelSecurity:270",
         ledger_ref="winutil:feature:WPFPanelSecurity",
-        risk="Safe", security_impact="Neutral", privilege="User", restore="SessionUndo", reversibility="Reversible", confirmation="None", state="Specified",
+        risk="Safe", security_impact="Neutral", privilege="User", restore="None", reversibility="NothingToRestore", confirmation="None", state="Specified",
         variants=["Evo","WinUtil"],
         technical_note=(
             "Abre el panel de Seguridad y mantenimiento: el origen ejecuta wscui.cpl como botón de panel heredado. "
@@ -681,13 +683,14 @@ def build() -> dict:
         desc="Restablece las mitigaciones del sistema a los valores por defecto de Windows, eliminando anulaciones previas y activando la validación estándar. MEJORA la postura de seguridad al volver a protecciones probadas por defecto.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_default} (estado 'WindowsDefault')",
         ledger_ref="atlas:toggle:Mitigations",
-        risk="Medium", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        risk="High", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Evo","Atlas"],
         technical_note=(
             "Restablece mitigaciones a valores por defecto: borra FeatureSettingsOverride, FeatureSettingsOverrideMask, DisableExceptionChainValidation, MitigationOptions y MitigationAuditOptions, y pone ProtectionMode=1. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_default} (estado 'WindowsDefault', Registry FeatureSettingsOverride Operation Delete, ProtectionMode=1, MachineAction Set-AtlasMitigationsWindowsDefault). "
             "Justificacion R2: MEJORA la seguridad al eliminar anulaciones y volver a protecciones por defecto probadas. "
-            "Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. "
+            "Riesgo High porque la regla del motor exige riesgo High para cualquier operación TrustedInstaller. "
+            "Reversibilidad (ADR-0003): Reversible con RestorePoint — High exige RestorePoint. "
             "Línea 438 inventario sección 13."
         ),
         provenance_extra="Línea 438 inventario sección 13. Cita Mitigations.psd1 WindowsDefault con ProtectionMode=1 y borrado de FeatureSettingsOverride.",
@@ -702,13 +705,14 @@ def build() -> dict:
         desc="Activa todas las mitigaciones disponibles del sistema, incluyendo protecciones de ejecución especulativa y aislamiento. Puede afectar rendimiento y compatibilidad. MEJORA la seguridad al forzar el máximo nivel de mitigaciones.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_enable} (estado 'Enable')",
         ledger_ref="atlas:toggle:Mitigations",
-        risk="Medium", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        risk="High", security_impact="Improves", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Evo","Atlas"],
         technical_note=(
             "Activa todas las mitigaciones: escribe FeatureSettingsOverride y FeatureSettingsOverrideMask, DisableExceptionChainValidation=0, MitigationOptions/MitigationAuditOptions con relleno 0x11, ProtectionMode=1 y MinVmVersionForCpuBasedMitigations=1.0, y pone bcdedit nx AlwaysOn y CFG del sistema. "
             f"Fuente: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:{l_mitig_enable} (estado 'Enable', MachineAction Enable-AtlasMitigations) y Security/Mitigations.ps1:42-44 Enable-AtlasMitigations. "
             "Justificacion R2: MEJORA la seguridad al forzar todas las mitigaciones y protecciones de flujo de control. "
-            "Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. "
+            "Riesgo High porque la regla del motor exige riesgo High para cualquier operación TrustedInstaller. "
+            "Reversibilidad (ADR-0003): Reversible con RestorePoint — High exige RestorePoint. "
             "Línea 438 inventario sección 13."
         ),
         provenance_extra="Línea 438 inventario sección 13. Cita Mitigations.psd1 Enable con FeatureSettingsOverrideMask y ProtectionMode=1.",
