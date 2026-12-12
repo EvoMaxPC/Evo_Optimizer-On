@@ -283,7 +283,7 @@ def build() -> dict:
         name="Bloquear la enumeración anónima de cuentas SAM",
         desc="Impide que usuarios anónimos enumeren las cuentas locales (SAM) del equipo. Cierra una vía que los atacantes usan para saber qué cuentas atacar. MEJORA la seguridad: sin enumeración anónima no se puede listar usuarios para ataques de fuerza bruta.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:{l_sam}",
-        ledger_ref="atlas:tweak:security/block-anonymous-enum-sam",
+        ledger_ref="atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
@@ -306,7 +306,7 @@ def build() -> dict:
         name="Desactivar el inicio de sesión automático tras reinicio",
         desc="Evita que Windows use las credenciales guardadas para iniciar sesión automáticamente tras un reinicio y restaurar aplicaciones detrás de la pantalla de bloqueo. Requiere iniciar sesión manualmente. MEJORA la seguridad: evita que un reinicio deje la sesión abierta sin contraseña.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:{l_signon}",
-        ledger_ref="atlas:tweak:security/disable-automatic-restart-signon",
+        ledger_ref="atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
@@ -330,7 +330,7 @@ def build() -> dict:
         desc="Muestra los avisos de Control de cuentas de usuario en el escritorio normal en vez del escritorio seguro. La pantalla no se oscurece, pero otras aplicaciones pueden dibujar sobre el aviso.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:{l_uac}",
 
-        ledger_ref="atlas:tweak:qol/security/disable-uac-secure-desktop",
+        ledger_ref="atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1",
         risk="Medium", security_impact="Reduces", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
@@ -353,7 +353,7 @@ def build() -> dict:
         name="Ocultar páginas no usadas de Seguridad de Windows",
         desc="Oculta las páginas de opciones familiares, rendimiento del dispositivo y protección de cuentas en Seguridad de Windows. La protección sigue activa pero esas páginas dejan de mostrarse.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:{l_hide_unused}",
-        ledger_ref="atlas:tweak:debloat/hide-unused-security-pages",
+        ledger_ref="atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
@@ -378,7 +378,7 @@ def build() -> dict:
         name="Desactivar la Asistencia remota",
         desc="Desactiva la Asistencia remota y sus reglas de firewall. El equipo deja de ofrecer una vía poco usada para acceso remoto. MEJORA la seguridad: cierra un vector de acceso remoto que rara vez se usa y que puede ser abusado.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:{l_remote_f1}",
-        ledger_ref="atlas:tweak:security/disable-remote-assistance",
+        ledger_ref="atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(

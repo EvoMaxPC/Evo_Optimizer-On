@@ -140,7 +140,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:6. ledger_refs: atlas:tweak:security/disable-automatic-restart-signon. Línea 444 inventario sección 13. Valores tomados: DisableAutomaticRestartSignOn=1 (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:6. ledger_refs: atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1. Línea 444 inventario sección 13. Valores tomados: DisableAutomaticRestartSignOn=1 (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System).",
          "technicalNote": "Desactiva ARSO: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System, DisableAutomaticRestartSignOn=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:6 (Registry DisableAutomaticRestartSignOn=1). Valores tomados: DisableAutomaticRestartSignOn=1. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 444 inventario sección 13.",
          "actions": [
             {
@@ -431,7 +431,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5. ledger_refs: atlas:tweak:security/disable-remote-assistance. Línea 442 inventario sección 13. Valores tomados: fAllowFullControl=0, fAllowToGetHelp=0 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance) y comando netsh. La deshace el diario solo en los dos valores de registro: la regla de firewall no es reversible por EVO.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5. ledger_refs: atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1. Línea 442 inventario sección 13. Valores tomados: fAllowFullControl=0, fAllowToGetHelp=0 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance) y comando netsh. La deshace el diario solo en los dos valores de registro: la regla de firewall no es reversible por EVO.",
          "technicalNote": "Desactiva Asistencia remota: dos valores HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance, fAllowFullControl=0 y fAllowToGetHelp=0 DWord, más comando netsh advfirewall firewall set rule group=\"Remote Assistance\" new enable=no (IgnoreErrors). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5-6 (Registry) y 12 (Run netsh). La regla de firewall no es reversible por EVO: el diario solo restaura los dos valores de registro; el pin usa IgnoreErrors porque el nombre de grupo está localizado y solo coincide en inglés. Reversibilidad (ADR-0003): Reversible con SessionUndo — Low. Línea 442 inventario sección 13.",
          "actions": [
             {
@@ -502,7 +502,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:6. ledger_refs: atlas:tweak:security/block-anonymous-enum-sam. Línea 443 inventario sección 13. Valores tomados: RestrictAnonymousSAM=1 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:6. ledger_refs: atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1. Línea 443 inventario sección 13. Valores tomados: RestrictAnonymousSAM=1 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa).",
          "technicalNote": "Bloquea enumeración SAM anónima: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa, RestrictAnonymousSAM=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:6 (Registry RestrictAnonymousSAM=1). Valores tomados del bloque Registry del pin: RestrictAnonymousSAM=1. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 443 inventario sección 13.",
          "actions": [
             {
@@ -624,7 +624,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:5. ledger_refs: atlas:tweak:qol/security/disable-uac-secure-desktop. Línea 445 inventario sección 13. Valores tomados: PromptOnSecureDesktop=0 (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:5. ledger_refs: atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1. Línea 445 inventario sección 13. Valores tomados: PromptOnSecureDesktop=0 (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System).",
          "technicalNote": "Desactiva escritorio seguro de UAC: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System, PromptOnSecureDesktop=0 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:5 (Registry PromptOnSecureDesktop=0). El escritorio seguro impide que otro software suplante el aviso; sin él, otras apps pueden dibujar sobre los avisos de UAC. Por eso Risk Medium y Reduces. Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint. Línea 445 inventario sección 13.",
          "actions": [
             {
@@ -752,7 +752,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:5. ledger_refs: atlas:tweak:debloat/hide-unused-security-pages. Línea 434 inventario sección 13 (nota: el pin no tiene entrada en Toggles/catalog.json, es tweak). Valores tomados: UILockdown=1 en tres claves.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:5. ledger_refs: atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1. Línea 434 inventario sección 13 (nota: el pin no tiene entrada en Toggles/catalog.json, es tweak). Valores tomados: UILockdown=1 en tres claves.",
          "technicalNote": "Oculta páginas no usadas: tres claves bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Family options, Device performance and health y Account protection, todas UILockdown=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:5-7 (Registry UILockdown=1 en las tres). Valores tomados: UILockdown=1 en las tres rutas. Reversibilidad (ADR-0003): Reversible con SessionUndo. Línea 434 inventario sección 13 (Hide Unused Security Pages).",
          "actions": [
             {
