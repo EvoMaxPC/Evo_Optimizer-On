@@ -130,7 +130,7 @@
       {
          "id": "network.llmnr.disable",
          "name": "Deshabilitar LLMNR",
-         "description": "Deshabilita la resolución de nombres por multidifusión (LLMNR) en el equipo.",
+         "description": "Deshabilita la resolución de nombres por multidifusión (LLMNR) en el equipo. Por que mejora la seguridad: MEJORA la seguridad al eliminar LLMNR, un vector de suplantación de nombres sin autenticación en la red local.",
          "sectionId": 11,
          "risk": "Low",
          "securityImpact": "Improves",
@@ -192,7 +192,7 @@
       {
          "id": "network.smb.anonymous-access.restrict",
          "name": "Restringir el acceso anónimo a recursos compartidos",
-         "description": "Impide que las sesiones anónimas accedan a los recursos compartidos del equipo.",
+         "description": "Impide que las sesiones anónimas accedan a los recursos compartidos del equipo. Por que mejora la seguridad: MEJORA la seguridad al bloquear el acceso de sesiones nulas a recursos compartidos sin credenciales.",
          "sectionId": 11,
          "risk": "Low",
          "securityImpact": "Improves",
@@ -229,7 +229,7 @@
       {
          "id": "network.smb.anonymous-enumeration.restrict",
          "name": "Restringir la enumeración anónima de recursos compartidos",
-         "description": "Impide que usuarios anónimos listen los recursos compartidos del equipo.",
+         "description": "Impide que usuarios anónimos listen los recursos compartidos del equipo. Por que mejora la seguridad: MEJORA la seguridad al impedir la enumeración anónima de recursos compartidos sin credenciales.",
          "sectionId": 11,
          "risk": "Low",
          "securityImpact": "Improves",

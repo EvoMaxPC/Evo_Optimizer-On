@@ -351,6 +351,7 @@ def build() -> dict:
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/"
                     f"Troubleshooting/DefaultAtlasNetwork.ps1:1-18",
             ledger_ref="atlas:toggle:DefaultAtlasNetwork | "
+                       "atlas:manifest:networking/atlas-network-settings | "
                        "atlas:effect:Set-AtlasNetworkDefaultState",
             risk="High",
             security_impact="Neutral",

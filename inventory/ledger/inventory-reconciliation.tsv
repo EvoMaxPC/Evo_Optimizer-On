@@ -355,31 +355,31 @@ seccion	linea	fuente_declarada	texto	status	mapped_ids	confidence	rationale
 10	366	atlas	Explorer Context Menu Configuration.	Mapped	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	media	regla R3 del paso 4e: coincide con el ledger
 10	367	atlas	Shell Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
 11	369	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
-11	370	winutil	DNS Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	371	winutil	DNS Benchmark.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	372	winutil	IPv6 — Prefer IPv4.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	373	winutil	IPv6 — Disable.	Mapped	winutil:tweak:WPFTweaksDisableIPv6	alta	regla R1 del paso 4e: coincide con el ledger
-11	374	winutil	Teredo — Disable.	Mapped	winutil:tweak:WPFTweaksTeredo	alta	regla R1 del paso 4e: coincide con el ledger
-11	375	winutil	Network Reset.	Mapped	winutil:feature:WPFFixesNetwork	alta	regla R1 del paso 4e: coincide con el ledger
-11	376	winutil	NTP Server Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	377	winutil	Winget Network Fixes.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	378	winutil	Network Troubleshooting.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	379	winutil	Network Connections Panel.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	380	winutil	OpenSSH Server.	Mapped	winutil:feature:WPFWinUtilSSHServer	alta	regla R2 del paso 4e: coincide con el ledger
+11	370	winutil	DNS Configuration.	Mapped	network.dns.servers	alta	sección 11 red y conectividad: WPFchangedns (config/tweaks.json) y Set-WinUtilDNS.ps1 con config/dns.json; capacidad network.dns.servers (Specified, R1).
+11	371	winutil	DNS Benchmark.	Mapped	repair.dns-benchmark	alta	sección 11 red y conectividad: Get-WinUtilDNSBenchmark.ps1 mide latencia DNS; capacidad repair.dns-benchmark (sección 14, reutilizada vía DECLARED_SOURCES).
+11	372	winutil	IPv6 — Prefer IPv4.	Mapped	network.ipv6.prefer-ipv4	alta	sección 11 red y conectividad: WPFTweaksIPv46 escribe DisabledComponents=32 en Tcpip6\Parameters; capacidad network.ipv6.prefer-ipv4 (Implemented).
+11	373	winutil	IPv6 — Disable.	Mapped	network.ipv6.disable	alta	sección 11 red y conectividad: WPFTweaksDisableIPv6 escribe DisabledComponents=255 y Disable-NetAdapterBinding ms_tcpip6; capacidad network.ipv6.disable (Specified, R1).
+11	374	winutil	Teredo — Disable.	Mapped	network.teredo.disable	alta	sección 11 red y conectividad: WPFTweaksTeredo escribe DisabledComponents=1 y netsh interface teredo set state disabled; capacidad network.teredo.disable (Specified, R1).
+11	375	winutil	Network Reset.	Mapped	repair.network-configuration-reset	alta	sección 11 red y conectividad: Invoke-WPFFixesNetwork.ps1 ejecuta netsh winsock reset y netsh int ip reset; capacidad repair.network-configuration-reset (sección 14, reutilizada).
+11	376	winutil	NTP Server Configuration.	Mapped	repair.ntp-fix	alta	sección 11 red y conectividad: Invoke-WPFFixesNTPPool.ps1 configura pool.ntp.org con w32tm; capacidad repair.ntp-fix (sección 14, reutilizada).
+11	377	winutil	Winget Network Fixes.	Mapped	repair.winget-reinstall	alta	sección 11 red y conectividad: Invoke-WPFFixesWinget.ps1 reinstala winget; capacidad repair.winget-reinstall (sección 14, reutilizada).
+11	378	winutil	Network Troubleshooting.	Absent-At-Pin		alta	Sin ítem equivalente en el pin: se buscó Troubleshoot en config/feature.json, config/tweaks.json y functions/ del pin WinUtil; los ítems de red del pin son Reset (WPFFixesNetwork), WinGet (WPFFixesWinget), NTP (WPFFixesNTPPool), panel (WPFPanelNetwork) y SSH (WPFWinUtilSSHServer).
+11	379	winutil	Network Connections Panel.	Mapped	network.panel.connections	alta	sección 11 red y conectividad: WPFPanelNetwork abre ncpa.cpl; capacidad network.panel.connections (Specified, panel).
+11	380	winutil	OpenSSH Server.	Mapped	network.ssh-server.enable	alta	sección 11 red y conectividad: WPFWinUtilSSHServer e Invoke-WinUtilSSHServer.ps1 instalan OpenSSH.Server y abren puerto 22; capacidad network.ssh-server.enable (Specified, R1).
 11	381	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
-11	382	atlas	Atlas Network Settings.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	383	atlas	Disable LLMNR.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	384	atlas	Disable SMB Bandwidth Throttling.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	385	atlas	Restrict Anonymous Access.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	386	atlas	Restrict Anonymous Enumeration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	387	atlas	File Sharing Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	388	atlas	Network Discovery.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	389	atlas	Lanman Workstation.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	390	atlas	Default Atlas Network.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	391	atlas	Windows Default Network.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	392	atlas	Update Network Drivers.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	393	atlas	DNS and Network Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-11	394	atlas	Mobile Hotspot Compatibility.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+11	382	atlas	Atlas Network Settings.	Mapped	repair.network-adapter-defaults	alta	sección 11 red y conectividad: DefaultAtlasNetwork.ps1 y Atlas.Network/Domain/Defaults.ps1 aplican valores predeterminados a adaptadores; capacidad repair.network-adapter-defaults (sección 14, reutilizada).
+11	383	atlas	Disable LLMNR.	Mapped	network.llmnr.disable	alta	sección 11 red y conectividad: disable-llmnr.psd1 escribe EnableMulticast=0 en DNSClient; capacidad network.llmnr.disable (Implemented).
+11	384	atlas	Disable SMB Bandwidth Throttling.	Mapped	network.smb.bandwidth-throttling.disable	alta	sección 11 red y conectividad: disable-smb-bandwidth-throttling.psd1 escribe DisableBandwidthThrottling=1 en LanmanWorkstation\Parameters; capacidad network.smb.bandwidth-throttling.disable (Implemented).
+11	385	atlas	Restrict Anonymous Access.	Mapped	network.smb.anonymous-access.restrict	alta	sección 11 red y conectividad: restrict-anonymous-access.psd1 escribe RestrictNullSessAccess=1 en LanManServer\Parameters; capacidad network.smb.anonymous-access.restrict (Implemented).
+11	386	atlas	Restrict Anonymous Enumeration.	Mapped	network.smb.anonymous-enumeration.restrict	alta	sección 11 red y conectividad: restrict-anonymous-enumeration.psd1 escribe RestrictAnonymous=1 en Lsa; capacidad network.smb.anonymous-enumeration.restrict (Implemented).
+11	387	atlas	File Sharing Configuration.	Mapped	network.file-sharing	alta	sección 11 red y conectividad: FileSharing.psd1 y FileSharing.ps1 modifican bindings y NetBT por interfaz; capacidad network.file-sharing (Specified, R1).
+11	388	atlas	Network Discovery.	Mapped	services.atlas.networkdiscovery	alta	sección 11 red y conectividad: NetworkDiscovery.psd1 gestiona fdPHost/FDResPub/lmhosts/SSDPSRV; capacidad services.atlas.networkdiscovery (sección 4, reutilizada).
+11	389	atlas	Lanman Workstation.	Mapped	services.atlas.lanmanworkstation	alta	sección 11 red y conectividad: LanmanWorkstation.psd1 gestiona KSecPkg/LanmanServer/LanmanWorkstation/mrxsmb; capacidad services.atlas.lanmanworkstation (sección 4, reutilizada).
+11	390	atlas	Default Atlas Network.	Mapped	repair.network-adapter-defaults	alta	sección 11 red y conectividad: DefaultAtlasNetwork (Windows Default) restablece pilas y dispositivos; capacidad repair.network-adapter-defaults (sección 14, reutilizada).
+11	391	atlas	Windows Default Network.	Mapped	repair.network-adapter-defaults	alta	sección 11 red y conectividad: Windows Default Network es el inverso explícito del modo Atlas; capacidad repair.network-adapter-defaults (sección 14, reutilizada).
+11	392	atlas	Update Network Drivers.	Absent-At-Pin		alta	El pin no tiene un ítem de actualización de drivers de red: el único ítem de drivers es el toggle genérico de AtlasOS en package/Executables/AtlasModules/Toggles/General/UpdateDrivers.psd1 más Scripts/Operations/Update-Drivers.ps1, que no es específico de red.
+11	393	atlas	DNS and Network Configuration.	Absent-At-Pin		alta	Sin ítem con ese nombre ni con efecto equivalente: los ajustes de red del pin están individualizados (LLMNR, SMB, uso compartido, descubrimiento, adaptadores, Lanman) y se declaran en las líneas 382 a 391 de esta sección.
+11	394	atlas	Mobile Hotspot Compatibility.	Absent-At-Pin		alta	Sin ítem de compatibilidad de hotspot: la búsqueda de hotspot, tethering, icssvc y MobileHotspot no tiene coincidencias en todo AtlasModules del pin.
 12	396	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
 12	397	winutil	Windows Update Reset.	Mapped	winutil:feature:WPFFixesUpdate	alta	regla R1 del paso 4e: coincide con el ledger
 12	398	winutil	Windows Update Disable.	Mapped	winutil:feature:WPFFixesUpdate	alta	medido en el paso 12 (2B): Invoke-WPFUpdatesdisable.ps1 detiene BITS/wuauserv/UsoSvc y establece DODownloadMode=0, NoAutoUpdate=1, AUOptions=1; el pin implementa el efecto de 'Windows Update Disable'.

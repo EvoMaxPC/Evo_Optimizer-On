@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "8", "9", "10", "12", "13", "14")
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "8", "9", "10", "11", "12", "13", "14")
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -146,6 +146,29 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("13", "435"): "security.defender.disable",
     ("13", "438"): ("security.mitigations.windows-default", "security.mitigations.enable"),
     ("13", "448"): "security.windows-security.configuration",
+    # Etapa 19 — sección 11 (Red y Conectividad): mapeos forzados.
+    # Reutilizadas desde otras secciones:
+    ("11", "371"): "repair.dns-benchmark",
+    ("11", "375"): "repair.network-configuration-reset",
+    ("11", "376"): "repair.ntp-fix",
+    ("11", "377"): "repair.winget-reinstall",
+    ("11", "382"): "repair.network-adapter-defaults",
+    ("11", "388"): "services.atlas.networkdiscovery",
+    ("11", "389"): "services.atlas.lanmanworkstation",
+    ("11", "390"): "repair.network-adapter-defaults",
+    ("11", "391"): "repair.network-adapter-defaults",
+    # Nativas de sección 11 (mapped_id es el propio capability id):
+    ("11", "370"): "network.dns.servers",
+    ("11", "372"): "network.ipv6.prefer-ipv4",
+    ("11", "373"): "network.ipv6.disable",
+    ("11", "374"): "network.teredo.disable",
+    ("11", "379"): "network.panel.connections",
+    ("11", "380"): "network.ssh-server.enable",
+    ("11", "383"): "network.llmnr.disable",
+    ("11", "384"): "network.smb.bandwidth-throttling.disable",
+    ("11", "385"): "network.smb.anonymous-access.restrict",
+    ("11", "386"): "network.smb.anonymous-enumeration.restrict",
+    ("11", "387"): "network.file-sharing",
 }
 
 

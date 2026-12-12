@@ -340,7 +340,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:1-18. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/DefaultAtlasNetwork.ps1:1-18. ledger_refs: atlas:toggle:DefaultAtlasNetwork | atlas:manifest:networking/atlas-network-settings | atlas:effect:Set-AtlasNetworkDefaultState. Línea 468 inventario sección 14.",
          "technicalNote": "Línea 468 inventario sección 14: Default Atlas Network. El toggle selecciona el modo Atlas o el modo Windows; Set-AtlasNetworkDefaults acepta ambos modos y el modo Windows restablece pilas y dispositivos a valores predeterminados, por lo que es el inverso explícito del modo Atlas (DefaultAtlasNetwork.ps1:1-18; Defaults.ps1:279-307). El modo Atlas escribe '0' en las propiedades de ahorro de energía gestionadas (Defaults.ps1:106-115,163-186). La operación de reversión declarada es volver al modo Windows; no se modifica la clasificación de Network Reset. Sigue Specified (R1): todavía no expresa todo lo que hace el pin con las acciones actuales del motor; no depende de ADR-0005, que ya cubre los comandos.",
          "actions": []
       },

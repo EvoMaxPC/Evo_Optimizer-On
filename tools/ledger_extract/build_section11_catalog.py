@@ -235,7 +235,7 @@ def build() -> dict:
     c = _base(
         id_="network.llmnr.disable",
         name="Deshabilitar LLMNR",
-        desc="Deshabilita la resolución de nombres por multidifusión (LLMNR) en el equipo.",
+        desc="Deshabilita la resolución de nombres por multidifusión (LLMNR) en el equipo. Por que mejora la seguridad: MEJORA la seguridad al eliminar LLMNR, un vector de suplantación de nombres sin autenticación en la red local.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1:{l_llmnr}",
         ledger_ref="atlas:manifest:networking/disable-llmnr",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
@@ -274,7 +274,7 @@ def build() -> dict:
     c = _base(
         id_="network.smb.anonymous-access.restrict",
         name="Restringir el acceso anónimo a recursos compartidos",
-        desc="Impide que las sesiones anónimas accedan a los recursos compartidos del equipo.",
+        desc="Impide que las sesiones anónimas accedan a los recursos compartidos del equipo. Por que mejora la seguridad: MEJORA la seguridad al bloquear el acceso de sesiones nulas a recursos compartidos sin credenciales.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1:{l_smb_acc}",
         ledger_ref="atlas:manifest:networking/shares/restrict-anonymous-access",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
@@ -295,7 +295,7 @@ def build() -> dict:
     c = _base(
         id_="network.smb.anonymous-enumeration.restrict",
         name="Restringir la enumeración anónima de recursos compartidos",
-        desc="Impide que usuarios anónimos listen los recursos compartidos del equipo.",
+        desc="Impide que usuarios anónimos listen los recursos compartidos del equipo. Por que mejora la seguridad: MEJORA la seguridad al impedir la enumeración anónima de recursos compartidos sin credenciales.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1:{l_smb_enum} (referencia STIG V-220930)",
         ledger_ref="atlas:manifest:networking/shares/restrict-anonymous-enumeration",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
