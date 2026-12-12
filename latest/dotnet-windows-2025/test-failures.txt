@@ -1,1 +1,17 @@
-sin tests fallidos
+Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+                              ↓ (pos 8)
+Expected: [···, 8, 9, 10, 12, 14]
+Actual:   [···, 9, 10, 12, 13, 14]
+                           ↑ (pos 8)
+   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 388
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+Expected: [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush"]
+Actual:   [···, "privacy.telemetry.diagtrack", "privacy.telemetry.dmwappush", "security.adobe-url-blocklist.enable", "security.app-browser-control.hide", "security.app-browser-control.show", ···]
+                                                                              ↑ (pos 39)
+   at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 130
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
