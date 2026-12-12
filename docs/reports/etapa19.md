@@ -32,7 +32,7 @@ Generado: 2026-12-12 · Rama: `arena/5e6b0783-evo-optimizer-on` · Pins fijados 
 | `network.ssh-server.enable` | Specified | High | Admin | Reduces | — (OpenSSH.Server + firewall TCP22, R1) | `WPFWinUtilSSHServer` |
 | `network.teredo.disable` | Specified | Low | Admin | Neutral | — (DisabledComponents=1 + netsh teredo, R1) | `WPFTweaksTeredo` |
 
-**Totales catálogo tras etapa 19 (medidos PASO 1):** 204 capacidades (130 Implemented, 74 Specified), 408 acciones (registry 249, service 100, command 32, bcd 14, task 5, taskCreate 1, registryDeleteKey 3, registryCreateKey 2, shell 2, bcd 14), con variants no vacío 194.
+**Totales catálogo tras etapa 19 (medidos PASO 1, corregido variant):** 204 capacidades (130 Implemented, 74 Specified), 408 acciones (registry 249, service 100, command 32, bcd 14, task 5, taskCreate 1, registryDeleteKey 3, registryCreateKey 2, shell 2, bcd 14), con variants no vacío 193.
 
 ## 3. Inventario líneas 369–394 — decisión final
 
