@@ -570,6 +570,10 @@ public sealed class Wave3CatalogTests
             {
                 Assert.Equal(new[] { "repair.ntp-fix" }, definition.ConflictsWith);
             }
+            else if (definition.Id == "system.mitigations.disable")
+            {
+                Assert.Equal(new[] { "security.mitigations.enable", "security.mitigations.windows-default" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));
+            }
             else
             {
                 Assert.Empty(definition.ConflictsWith);
