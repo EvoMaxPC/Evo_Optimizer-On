@@ -178,7 +178,7 @@ def build() -> dict:
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1:{l_filesharing} y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1",
         ledger_ref="atlas:toggle:FileSharing",
         risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
-        variants=["disable", "enable"],
+        variants=[],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1 y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1. "
             "Dos estados (deshabilitar y habilitar). Modifica los bindings de cada adaptador (ms_msclient, ms_server, ms_lltdio, ms_rspndr), NetBIOS sobre NetBT por interfaz, reglas de firewall por grupo y perfil, y el menú contextual Compartir. "
