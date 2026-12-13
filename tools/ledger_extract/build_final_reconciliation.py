@@ -501,7 +501,54 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
 
     (8, "259"): ("atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1",
                  "User Shell Refresh es el refresco del shell del usuario: Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1 reinicia el shell en la sesión actual."),
+    # ===================== Etapa 19 — sección 11 (Red y Conectividad) =========
+    (11, "370"): ("network.dns.servers",
+                  "sección 11 red y conectividad: WPFchangedns (config/tweaks.json) y Set-WinUtilDNS.ps1 con config/dns.json; capacidad network.dns.servers (Specified, R1)."),
+    (11, "371"): ("repair.dns-benchmark",
+                  "sección 11 red y conectividad: Get-WinUtilDNSBenchmark.ps1 mide latencia DNS; capacidad repair.dns-benchmark (sección 14, reutilizada vía DECLARED_SOURCES)."),
+    (11, "372"): ("network.ipv6.prefer-ipv4",
+                  "sección 11 red y conectividad: WPFTweaksIPv46 escribe DisabledComponents=32 en Tcpip6\\Parameters; capacidad network.ipv6.prefer-ipv4 (Implemented)."),
+    (11, "373"): ("network.ipv6.disable",
+                  "sección 11 red y conectividad: WPFTweaksDisableIPv6 escribe DisabledComponents=255 y Disable-NetAdapterBinding ms_tcpip6; capacidad network.ipv6.disable (Specified, R1)."),
+    (11, "374"): ("network.teredo.disable",
+                  "sección 11 red y conectividad: WPFTweaksTeredo escribe DisabledComponents=1 y netsh interface teredo set state disabled; capacidad network.teredo.disable (Specified, R1)."),
+    (11, "375"): ("repair.network-configuration-reset",
+                  "sección 11 red y conectividad: Invoke-WPFFixesNetwork.ps1 ejecuta netsh winsock reset y netsh int ip reset; capacidad repair.network-configuration-reset (sección 14, reutilizada)."),
+    (11, "376"): ("repair.ntp-fix",
+                  "sección 11 red y conectividad: Invoke-WPFFixesNTPPool.ps1 configura pool.ntp.org con w32tm; capacidad repair.ntp-fix (sección 14, reutilizada)."),
+    (11, "377"): ("repair.winget-reinstall",
+                  "sección 11 red y conectividad: Invoke-WPFFixesWinget.ps1 reinstala winget; capacidad repair.winget-reinstall (sección 14, reutilizada)."),
+    (11, "379"): ("network.panel.connections",
+                  "sección 11 red y conectividad: WPFPanelNetwork abre ncpa.cpl; capacidad network.panel.connections (Specified, panel)."),
+    (11, "380"): ("network.ssh-server.enable",
+                  "sección 11 red y conectividad: WPFWinUtilSSHServer e Invoke-WinUtilSSHServer.ps1 instalan OpenSSH.Server y abren puerto 22; capacidad network.ssh-server.enable (Specified, R1)."),
+    (11, "382"): ("repair.network-adapter-defaults",
+                  "sección 11 red y conectividad: DefaultAtlasNetwork.ps1 y Atlas.Network/Domain/Defaults.ps1 aplican valores predeterminados a adaptadores; capacidad repair.network-adapter-defaults (sección 14, reutilizada)."),
+    (11, "383"): ("network.llmnr.disable",
+                  "sección 11 red y conectividad: disable-llmnr.psd1 escribe EnableMulticast=0 en DNSClient; capacidad network.llmnr.disable (Implemented)."),
+    (11, "384"): ("network.smb.bandwidth-throttling.disable",
+                  "sección 11 red y conectividad: disable-smb-bandwidth-throttling.psd1 escribe DisableBandwidthThrottling=1 en LanmanWorkstation\\Parameters; capacidad network.smb.bandwidth-throttling.disable (Implemented)."),
+    (11, "385"): ("network.smb.anonymous-access.restrict",
+                  "sección 11 red y conectividad: restrict-anonymous-access.psd1 escribe RestrictNullSessAccess=1 en LanManServer\\Parameters; capacidad network.smb.anonymous-access.restrict (Implemented)."),
+    (11, "386"): ("network.smb.anonymous-enumeration.restrict",
+                  "sección 11 red y conectividad: restrict-anonymous-enumeration.psd1 escribe RestrictAnonymous=1 en Lsa; capacidad network.smb.anonymous-enumeration.restrict (Implemented)."),
+    (11, "387"): ("network.file-sharing",
+                  "sección 11 red y conectividad: FileSharing.psd1 y FileSharing.ps1 modifican bindings y NetBT por interfaz; capacidad network.file-sharing (Specified, R1)."),
+    (11, "388"): ("services.atlas.networkdiscovery",
+                  "sección 11 red y conectividad: NetworkDiscovery.psd1 gestiona fdPHost/FDResPub/lmhosts/SSDPSRV; capacidad services.atlas.networkdiscovery (sección 4, reutilizada)."),
+    (11, "389"): ("services.atlas.lanmanworkstation",
+                  "sección 11 red y conectividad: LanmanWorkstation.psd1 gestiona KSecPkg/LanmanServer/LanmanWorkstation/mrxsmb; capacidad services.atlas.lanmanworkstation (sección 4, reutilizada)."),
+    (11, "390"): ("repair.network-adapter-defaults",
+                  "sección 11 red y conectividad: DefaultAtlasNetwork (Windows Default) restablece pilas y dispositivos; capacidad repair.network-adapter-defaults (sección 14, reutilizada)."),
+    (11, "391"): ("repair.network-adapter-defaults",
+                  "sección 11 red y conectividad: Windows Default Network es el inverso explícito del modo Atlas; capacidad repair.network-adapter-defaults (sección 14, reutilizada)."),
 
+}
+
+# Confianza corregida en la etapa 19: la línea 448 no tiene definición precisa
+# en el pin (ver nota en MAPPED_OVERRIDES) y debe quedar en "media".
+CONFIDENCE_OVERRIDES: dict[tuple[int, str], str] = {
+    (13, "448"): "media",
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
@@ -522,6 +569,11 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
     # ===================== Sección 13 — líneas sin evidencia en pin (paso 13) ===
     (13, "431"): ("No hay un ítem llamado Windows Recovery. El único ítem de recuperación del pin es Legacy F8 Boot Recovery (config/feature.json:96-117), ya asignado a la línea 254 (sección 8); no se duplica."),
     (13, "446"): ("buscado reagentc, winre, rstrui y 'recovery environment' en winutil/config, winutil/functions y atlas/package; no hay operación de WinRE; los otros resultados de 'recovery' son Legacy F8 Boot Recovery (sección 8) y el archivo de recuperación de SafeMode (línea 447). No se mapea sin evidencia."),
+    # ===================== Etapa 19 — sección 11 (Red y Conectividad) =========
+    (11, "378"): ("Sin ítem equivalente en el pin: se buscó Troubleshoot en config/feature.json, config/tweaks.json y functions/ del pin WinUtil; los ítems de red del pin son Reset (WPFFixesNetwork), WinGet (WPFFixesWinget), NTP (WPFFixesNTPPool), panel (WPFPanelNetwork) y SSH (WPFWinUtilSSHServer)."),
+    (11, "392"): ("El pin no tiene un ítem de actualización de drivers de red: el único ítem de drivers es el toggle genérico de AtlasOS en package/Executables/AtlasModules/Toggles/General/UpdateDrivers.psd1 más Scripts/Operations/Update-Drivers.ps1, que no es específico de red."),
+    (11, "393"): ("Sin ítem con ese nombre ni con efecto equivalente: los ajustes de red del pin están individualizados (LLMNR, SMB, uso compartido, descubrimiento, adaptadores, Lanman) y se declaran en las líneas 382 a 391 de esta sección."),
+    (11, "394"): ("Sin ítem de compatibilidad de hotspot: la búsqueda de hotspot, tethering, icssvc y MobileHotspot no tiene coincidencias en todo AtlasModules del pin."),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }
@@ -804,10 +856,11 @@ def main(argv: list[str] | None = None) -> int:
         # --- E0 correcciones medidas del paso 9 (antes de cualquier heuristica)
         forced = MAPPED_OVERRIDES.get((cur_sec, str(idx)))
         if forced:
+            conf = CONFIDENCE_OVERRIDES.get((cur_sec, str(idx)), "alta")
             rows.append({
                 "seccion": cur_sec, "linea": idx, "fuente_declarada": fuente,
                 "texto": texto[:bc.TEXTO_MAX], "status": "Mapped",
-                "mapped_ids": forced[0], "confidence": "alta",
+                "mapped_ids": forced[0], "confidence": conf,
                 "rationale": forced[1],
             })
             continue

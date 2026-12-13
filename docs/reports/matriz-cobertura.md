@@ -3,17 +3,17 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `5375f3b4ee458182835edc60377da23307a4bb1e3d4f9d964dcc18d6d7e1540e`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `67323e745932fe11933d58b4e3899e9bbed0c9e6fc9aa61331806aca1810b983`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
 
 | Estado | Filas | % |
 |---|---:|---:|
-| `Mapped` | 219 | 37.2 % |
+| `Mapped` | 235 | 40.0 % |
 | `Mapped-To-App` | 5 | 0.9 % |
 | `EVO-Exclusive` | 37 | 6.3 % |
-| `Absent-At-Pin` | 256 | 43.5 % |
+| `Absent-At-Pin` | 240 | 40.8 % |
 | `Informative-Header` | 71 | 12.1 % |
 | **Total** | **588** | 100.0 % |
 
@@ -31,20 +31,20 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 8 | 18 | 0 | 0 | 1 | 2 | 21 |
 | 9 | 31 | 0 | 0 | 25 | 2 | 58 |
 | 10 | 29 | 0 | 0 | 17 | 2 | 48 |
-| 11 | 4 | 0 | 0 | 20 | 2 | 26 |
+| 11 | 20 | 0 | 0 | 4 | 2 | 26 |
 | 12 | 24 | 0 | 0 | 2 | 2 | 28 |
 | 13 | 20 | 0 | 0 | 2 | 3 | 25 |
 | 14 | 27 | 0 | 0 | 0 | 2 | 29 |
 | 15 | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Total** | **219** | **5** | **37** | **256** | **71** | **588** |
+| **Total** | **235** | **5** | **37** | **240** | **71** | **588** |
 
 ## 3. Cobertura WinUtil
 
 | Conjunto | Total | Mapeados | Cobertura |
 |---|---:|---:|---:|
-| Items de WinUtil | 162 | 57 | 35.2 % |
+| Items de WinUtil | 162 | 53 | 32.7 % |
 | Operaciones de tweak de WinUtil | 179 | 15 | 8.4 % |
 | Apps de WinUtil | 239 | 5 | 2.1 % |
 
@@ -65,9 +65,9 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 167 |
+| `mapped_ids` distintos en toda la conciliacion | 176 |
 | De ellos, apps de WinUtil | 5 |
-| De ellos, items de WinUtil | 57 |
+| De ellos, items de WinUtil | 53 |
 | De ellos, toggles Atlas | 36 |
 | De ellos, entradas de manifiesto Atlas | 10 |
 | De ellos, operaciones de tweak de WinUtil | 15 |

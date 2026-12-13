@@ -2,8 +2,8 @@
 
 - **Estado**: Aceptado
 - **Decide**: clasificar por impacto de seguridad las capacidades de la sección 13, exigir justificación R2 para Improves, cerrar la excepción TrustedInstaller y declarar alcance de Implemented vs Specified
-- **Contexto de código**: `src/Evo.Core/Actions/CapabilityRules.cs` (regla TrustedInstaller exige High), `src/Evo.Core/System/CommandAllowlist.cs` (`netsh advfirewall firewall set rule group="Remote Assistance" new enable=no`), `catalog/capabilities/*.json` (sección 13), `tools/ledger_extract/verify_catalog_coverage.py` (DECLARED_SOURCES), `inventory/ledger/inventory-reconciliation.tsv` (líneas 426-448)
-- **Sustituye**: resuelve la deuda de clasificación de seguridad y expresividad de la sección 13; las líneas 431 y 446 quedan Absent-At-Pin como en ADR-0009; la excepción TrustedInstaller de 8b5791ce/d79c4c00 se revierte en 7199a6e3
+- **Contexto de código**: `src/Evo.Core/Models/CapabilityRules.cs` (regla TrustedInstaller exige High), `src/Evo.Core/Actions/CommandAllowlist.cs` (`netsh advfirewall firewall set rule group="Remote Assistance" new enable=no`), `catalog/capabilities/*.json` (sección 13), `tools/ledger_extract/verify_catalog_coverage.py` (DECLARED_SOURCES), `inventory/ledger/inventory-reconciliation.tsv` (líneas 426-448)
+- **Relacionado**: ADR-0003 (reversibilidad y restauración) y ADR-0008 (acción shell). Las líneas 431 y 446 quedan Absent-At-Pin. La excepción TrustedInstaller de los commits d79c4c00 y 8b5791ce se revirtió en 7199a6e3.
 
 ## Contexto
 
