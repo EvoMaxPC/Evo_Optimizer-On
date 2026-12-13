@@ -4,7 +4,7 @@ Generado: 2026-12-12 · Rama: `arena/5e6b0783-evo-optimizer-on` · Pins fijados 
 
 ## 1. Alcance y fuentes
 
-**Alcance:** catálogo, ledger y documentación de la sección 11 (RED Y CONECTIVIDAD) del inventario aplanado (líneas 368–394, 27 filas: 2 headers + 20 Mapped + 4 Absent + 1 EVO-Exclusive? ver §3).
+**Alcance:** catálogo, ledger y documentación de la sección 11 (RED Y CONECTIVIDAD) del inventario aplanado (26 líneas, 369 a 394: 2 encabezados informativos, 20 Mapped y 4 Absent-At-Pin).
 
 **Fuentes fijadas (no se copia código, solo literales):**
 - **WinUtil** `70c23c80641d7370532af2f619b2842658600842` (ChrisTitusTech/winutil, commit 2026-11-18) — `config/tweaks.json`, `config/feature.json`, `config/dns.json`, `functions/private/Set-WinUtilDNS.ps1`, `functions/private/Invoke-WinUtilSSHServer.ps1`
@@ -12,7 +12,7 @@ Generado: 2026-12-12 · Rama: `arena/5e6b0783-evo-optimizer-on` · Pins fijados 
 
 **Generadores:** `tools/ledger_extract/build_section11_catalog.py` (determinista, orden por id, LF, UTF-8, 3 espacios) → `catalog/capabilities/section11_network.json` (11 capacidades). `build_final_reconciliation.py` corrige ledger vía `MAPPED_OVERRIDES` y `ABSENT_OVERRIDES`. `build_section14_catalog.py` añade `ledger_ref` de red.
 
-**ADR:** `docs/adr/ADR-0010-red-y-conectividad.md` (Aceptado) — decisiones R1 (6 Specified por motor sin netsh/bindings), R2 (3 Improves justificadas), R3 (ssh High/SummaryAndRestorePoint).
+**ADR:** `docs/adr/ADR-0010-red-y-conectividad.md` (Aceptado) — decisiones R1 (6 Specified por motor sin netsh/bindings), R2 (3 Improves justificadas), regla de Reduces (ADR-0003): Riesgo alto, punto de restauración (ssh High/SummaryAndRestorePoint).
 
 **Sin cambios en `src/` ni en `CommandAllowlist`.**
 
@@ -32,7 +32,7 @@ Generado: 2026-12-12 · Rama: `arena/5e6b0783-evo-optimizer-on` · Pins fijados 
 | `network.ssh-server.enable` | Specified | High | Admin | Reduces | — (OpenSSH.Server + firewall TCP22, R1) | `WPFWinUtilSSHServer` |
 | `network.teredo.disable` | Specified | Low | Admin | Neutral | — (DisabledComponents=1 + netsh teredo, R1) | `WPFTweaksTeredo` |
 
-**Totales catálogo tras etapa 19 (medidos PASO 1, corregido variant):** 204 capacidades (130 Implemented, 74 Specified), 408 acciones (registry 249, service 100, command 32, bcd 14, task 5, taskCreate 1, registryDeleteKey 3, registryCreateKey 2, shell 2, bcd 14), con variants no vacío 193.
+**Totales catálogo tras etapa 19 (medidos PASO 1, corregido variant):** 204 capacidades (130 Implemented, 74 Specified), 408 acciones (registry 249, service 100, command 32, bcd 14, task 5, taskCreate 1, registryDeleteKey 3, registryCreateKey 2, shell 2, bcd 14), con variants no vacío 204.
 
 ## 3. Inventario líneas 369–394 — decisión final
 
@@ -92,13 +92,15 @@ Toda cifra es **medida** por scripts, no inventada. Tabla antes→después:
 | acciones totales (todos los tipos) | 403 | **408** (+5 registry §11) | `sum(acc.values())` |
 | `audit_catalog_values` filas | 247 | **252** (+5 registry) | `audit_catalog_values.py --json` |
 | `verify_catalog_coverage` capacidades | 193 | **204** | `verify_catalog_coverage.py --json` |
+| con variants no vacío | 193 | **204** | fix Variant enum |
 | `verify_catalog_coverage` lineas_mapped_1_3 | 189 (3+17+6+14+18+31+29+24+20+27) | **209** (+20 §11) | `cov["lineas_mapped_1_3"]` |
 | `verify_catalog_coverage` cubiertas | 189 | **209** | `cov["cubiertas"]` |
 | `verify_catalog_coverage` secciones_terminadas | `[1,2,3,4,8,9,10,12,13,14]` | **`[1,2,3,4,8,9,10,11,12,13,14]`** | +§11 |
 | `Wave*.cs` `Assert.Equal(193` | 193 | **204** | mismo catálogo |
 | `Wave*.cs` `Assert.Equal(125` / `68` | 125/68 | **130/74** | mismo |
-| `rangos-build.md` full builds | 184 (195-? ) | **195** | `195 con builds completas, 9 recortadas` |
-| `plan-oleadas.md` / `rangos-build.md` repro | old sha | **d08a3301...** | `build_wave_plan.py`, `build_build_ranges_report.py` |
+| `rangos-build.md` full builds | 184 | **195** | `195 con builds completas, 9 recortadas` |
+| `plan-oleadas.md` / `rangos-build.md` repro | old sha | **67323e74...** | `build_wave_plan.py`, `build_build_ranges_report.py` |
+| `inventory-reconciliation.tsv` sha | d08a3301... | **67323e74...** | confianza 448 alta→media |
 | `.github/workflows/ledger-verify.yml` `cov["capacidades"]==193` | 193 | **204** | 4 jobs |
 | `.github/workflows/ledger-verify.yml` `aud["filas"]==247` | 247 | **252** | 2 jobs |
 | `.github/workflows/ledger-verify.yml` `r1["capacidades"]==193` | 193 | **204** | 2 jobs |
@@ -113,7 +115,9 @@ Toda cifra es **medida** por scripts, no inventada. Tabla antes→después:
 | **Capacidades Implemented se prueban con fakes** | Las 5 registry puras (§11) se validan con `registry` executor fake (valor 32/0/1) y no contra Windows real; `FakeRegistry` en tests. | `tests/test_paso*` |
 | **Toggle genérico de drivers queda pendiente** | `atlas:toggle:UpdateDrivers` (AtlasOS genérico) no es específico de red; línea 392 queda Absent-At-Pin con justificación. Permanece `pending` en `inventory/ledger/upstream-capability-map.tsv` (279 pending totales tras etapa 19). | `upstream-capability-map.tsv` `pending` 279 |
 | **Network Reset / LLMNR no tienen rollback de red real** | `repair.network-adapter-defaults` restablece pilas/dispositivos vía `Set-AtlasNetworkDefaultState`; el estado previo no se guarda (RestorePoint). | `section14_repair_diagnostic.json` |
-| **SSH amplía superficie** | `network.ssh-server.enable` instala OpenSSH.Server y abre TCP22; riesgo High, Reduces, RestorePoint, requiere CommandAllowlist (fuera de alcance etapa 19). | ADR-0010 R3 |
+| **SSH amplía superficie** | `network.ssh-server.enable` instala OpenSSH.Server y abre TCP22; riesgo High, Reduces, RestorePoint, requiere CommandAllowlist (fuera de alcance etapa 19). | ADR-0010, regla de Reduces (ADR-0003): Riesgo alto, punto de restauración |
+| **Tests de historial fallan localmente** | En el sandbox del agente fallaron 4 tests de historial de git (`test_ntp_servers_estado_por_commit` y los 3 de `test_reproducibilidad_worktrees`) y pasan en la CI, causa no investigada. | `tools/ledger_extract/tests/test_report_specified_history.py`, `tools/ledger_extract/tests/test_reproducibilidad_worktrees.py` |
+| **Implementadas §11 solo con fakes** | Las capacidades Implemented de la sección 11 solo se probaron con fakes. | `FakeRegistry`, `tests/test_paso*` |
 
 ## 7. Verificaciones ejecutadas
 
@@ -121,7 +125,7 @@ Toda cifra es **medida** por scripts, no inventada. Tabla antes→después:
 |---|---|
 | `python3 tools/ledger_extract/build_section11_catalog.py --check` | `section11_network.json reproducible: OK (11 capacidades)` |
 | `python3 tools/ledger_extract/build_section14_catalog.py --check` | `section14_repair_diagnostic.json reproducible: OK (24 capacidades)` |
-| `python3 tools/ledger_extract/build_final_reconciliation.py --check` | `reconciliación e informe reproducibles: OK` (sha `d08a3301...`, 588 filas) |
+| `python3 tools/ledger_extract/build_final_reconciliation.py --check` | `reconciliación e informe reproducibles: OK` (sha `67323e74...`, 588 filas) |
 | `python3 tools/ledger_extract/verify_catalog_coverage.py` | `capacidades 204, lineas Mapped 209, cubiertas 209, huecos 0, sección 11: 20 Mapped 20 cubiertas — veredicto OK` |
 | `python3 tools/ledger_extract/audit_catalog_values.py` | `filas 252, sin_excepcion 0` (tras regenerar `catalog-value-audit.tsv`; 8 preexistentes corregidas con upstream fetch) |
 | `python3 tools/ledger_extract/report_rules_state.py` | `204 caps, Implemented 130 Specified 74, Improves 19, R3 aplica 18 R3_ok 18` |
@@ -129,10 +133,12 @@ Toda cifra es **medida** por scripts, no inventada. Tabla antes→después:
 | `python3 tools/ledger_extract/build_build_ranges_report.py --check` | `rangos-build.md reproducible: OK` (204 caps, 195 con builds completas, 9 recortadas) |
 | `python3 tools/ledger_extract/measure_capability_completeness.py --check` | `204 caps, 130 Implemented, 74 Specified, violaciones R1 0` |
 | `python3 tools/ledger_extract/measure_toggle_states.py --check` | `32 toggles, OK 7 PENDIENTE 22 CONTRARIO 3` |
-| `python3 tools/ledger_extract/generate_coverage_matrix.py --check` | `matriz reproducible: OK` (sha `d08a3301...`) |
+| `python3 tools/ledger_extract/generate_coverage_matrix.py --check` | `matriz reproducible: OK` (sha `67323e74...`) |
 | `python3 -m pytest -q` | **606 passed** (0 failed) tras actualizar cifras fijas — sin cambios de lógica |
 
 **CI:** `ledger-verify` corre los mismos checks con `fetch_upstream --dest /tmp/upstream` (pins 70c23c8/ec3c405) y compara TSV/MD versionados.
+
+**Evidencia CI head 59fe91d:** ledger-verify run 49070501514 con 606 passed; dotnet-ci push run 49070501521 y pull_request run 49070504490, ambos con 583 de 583 en windows-2025 y windows-11-arm; Publish exe run 49070501509 en success.
 
 ---
 *Informe de la etapa 19 — sección 11 (red y conectividad). Sin cambios en `src/` ni `CommandAllowlist`. Cifras actualizadas con desviación antes→después.*

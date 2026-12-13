@@ -545,6 +545,12 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
 
 }
 
+# Confianza corregida en la etapa 19: la línea 448 no tiene definición precisa
+# en el pin (ver nota en MAPPED_OVERRIDES) y debe quedar en "media".
+CONFIDENCE_OVERRIDES: dict[tuple[int, str], str] = {
+    (13, "448"): "media",
+}
+
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
 # el efecto que anuncia la linea. Se corrigen a `Absent-At-Pin`, con la medicion.
 ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
@@ -850,10 +856,11 @@ def main(argv: list[str] | None = None) -> int:
         # --- E0 correcciones medidas del paso 9 (antes de cualquier heuristica)
         forced = MAPPED_OVERRIDES.get((cur_sec, str(idx)))
         if forced:
+            conf = CONFIDENCE_OVERRIDES.get((cur_sec, str(idx)), "alta")
             rows.append({
                 "seccion": cur_sec, "linea": idx, "fuente_declarada": fuente,
                 "texto": texto[:bc.TEXTO_MAX], "status": "Mapped",
-                "mapped_ids": forced[0], "confidence": "alta",
+                "mapped_ids": forced[0], "confidence": conf,
                 "rationale": forced[1],
             })
             continue

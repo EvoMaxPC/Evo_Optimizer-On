@@ -292,6 +292,7 @@ diff --git a/tests/test_paso9.py b/tests/test_paso9.py
 +    assert "**184**" in text and "**9**" in text
 ```
 10. La línea 448 (Windows Security Configuration) quedó con confianza alta aunque su nota dice que no hay definición precisa en el pin; debía ser media. No se cambió el ledger; queda declarado.
+Corregida en la etapa 19
 11. El archivo chk13c.py (script de trabajo) quedó en la raíz del repositorio por el PR 10; se eliminó en este commit.
 
 ## 8. DEUDAS QUE PASAN A LA ETAPA SIGUIENTE
