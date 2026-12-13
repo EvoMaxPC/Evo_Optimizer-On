@@ -158,7 +158,7 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_wpfchangedns} (WPFchangedns), functions/private/Set-WinUtilDNS.ps1 y config/dns.json",
         ledger_ref="winutil:tweak:WPFchangedns",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
-        variants=[],
+        variants=["WinUtil"],
         technical_note=(
             "Origen: winutil@70c23c8:config/tweaks.json (WPFchangedns), functions/private/Set-WinUtilDNS.ps1 y config/dns.json. "
             "El ítem descubre los adaptadores en estado Up, aplica los servidores con Set-DnsClientServerAddress, registra DoH con Add-DnsClientDohServerAddress y vuelve a DHCP con netsh. "
@@ -178,7 +178,7 @@ def build() -> dict:
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1:{l_filesharing} y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1",
         ledger_ref="atlas:toggle:FileSharing",
         risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
-        variants=[],
+        variants=["Atlas"],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1 y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1. "
             "Dos estados (deshabilitar y habilitar). Modifica los bindings de cada adaptador (ms_msclient, ms_server, ms_lltdio, ms_rspndr), NetBIOS sobre NetBT por interfaz, reglas de firewall por grupo y perfil, y el menú contextual Compartir. "
@@ -197,7 +197,7 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_ipv6dis} (WPFTweaksDisableIPv6)",
         ledger_ref="winutil:tweak:WPFTweaksDisableIPv6",
         risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
-        variants=[],
+        variants=["WinUtil"],
         technical_note=(
             "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksDisableIPv6). Escribe DisabledComponents=255 y ejecuta Disable-NetAdapterBinding -ComponentID ms_tcpip6 (deshacer: Enable-NetAdapterBinding). "
             "El desenlace del protocolo por adaptador no se expresa con las acciones actuales del motor (R1). "
@@ -217,7 +217,7 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_ipv46} (WPFTweaksIPv46)",
         ledger_ref="winutil:tweak:WPFTweaksIPv46",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
-        variants=[],
+        variants=["WinUtil"],
         technical_note=(
             "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksIPv46). Escribe HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\\DisabledComponents=32 (valor original 0). "
             "Comparte el mismo valor con network.ipv6.disable y network.teredo.disable. "
@@ -239,7 +239,7 @@ def build() -> dict:
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1:{l_llmnr}",
         ledger_ref="atlas:manifest:networking/disable-llmnr",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
-        variants=[],
+        variants=["Atlas"],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1. Escribe HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableMulticast=0. "
             "El proyecto de origen no lo aplica en su instalación porque las redes domésticas usan LLMNR para resolver nombres; aplicarlo puede impedir la resolución por nombre de equipos de la red local. "
@@ -261,7 +261,7 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/feature.json:{l_panel} (WPFPanelNetwork)",
         ledger_ref="winutil:feature:WPFPanelNetwork",
         risk="Safe", security_impact="Neutral", privilege="User", restore="None", reversibility="NothingToRestore", confirmation="None", state="Specified",
-        variants=[],
+        variants=["WinUtil"],
         technical_note=(
             "Origen: winutil@70c23c8:config/feature.json (WPFPanelNetwork). Abre ncpa.cpl. No modifica el sistema; queda especificada a la espera de la acción de apertura de paneles. "
             "Línea 379 inventario sección 11."
@@ -278,7 +278,7 @@ def build() -> dict:
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1:{l_smb_acc}",
         ledger_ref="atlas:manifest:networking/shares/restrict-anonymous-access",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
-        variants=[],
+        variants=["Atlas"],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1. Escribe HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\\RestrictNullSessAccess=1. "
             "Justificacion R2: bloquea el acceso de sesiones nulas a los recursos compartidos, una vía conocida de acceso sin credenciales. "
@@ -299,7 +299,7 @@ def build() -> dict:
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1:{l_smb_enum} (referencia STIG V-220930)",
         ledger_ref="atlas:manifest:networking/shares/restrict-anonymous-enumeration",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
-        variants=[],
+        variants=["Atlas"],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1 (referencia STIG V-220930). Escribe HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\RestrictAnonymous=1. "
             "Justificacion R2: impide la enumeración anónima de recursos compartidos sin credenciales. "
@@ -320,7 +320,7 @@ def build() -> dict:
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/disable-smb-bandwidth-throttling.psd1:{l_smb_band}",
         ledger_ref="atlas:manifest:networking/shares/disable-smb-bandwidth-throttling",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
-        variants=[],
+        variants=["Atlas"],
         technical_note=(
             "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/disable-smb-bandwidth-throttling.psd1. Escribe HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\\DisableBandwidthThrottling=1. "
             "Línea 384 inventario sección 11."
@@ -340,7 +340,7 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/feature.json:{l_ssh} (WPFWinUtilSSHServer) y functions/private/Invoke-WinUtilSSHServer.ps1",
         ledger_ref="winutil:feature:WPFWinUtilSSHServer",
         risk="High", security_impact="Reduces", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
-        variants=[],
+        variants=["WinUtil"],
         technical_note=(
             "Origen: winutil@70c23c8:config/feature.json (WPFWinUtilSSHServer) y functions/private/Invoke-WinUtilSSHServer.ps1. Instala la capacidad OpenSSH.Server, deja sshd y ssh-agent en inicio automático, crea la regla de firewall sshd (TCP 22 entrante) y prepara las claves de administradores en ProgramData. "
             "El inicio de sesión SSH de un miembro de Administradores obtiene un token completo sin UAC, por lo que habilitarlo amplía la superficie de acceso remoto. "
@@ -359,7 +359,7 @@ def build() -> dict:
         pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_teredo} (WPFTweaksTeredo)",
         ledger_ref="winutil:tweak:WPFTweaksTeredo",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
-        variants=[],
+        variants=["WinUtil"],
         technical_note=(
             "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksTeredo). Escribe DisabledComponents=1 y ejecuta netsh interface teredo set state disabled (deshacer: netsh interface teredo set state default). "
             "El cambio de estado de Teredo por netsh no tiene reversión automática verificable en el motor (R1). "
