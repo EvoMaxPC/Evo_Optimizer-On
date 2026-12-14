@@ -137,6 +137,9 @@ Toda cifra es **medida** por scripts, no inventada. Tabla antes→después (P20-
 | `.github/workflows/ledger-verify.yml` `cov["capacidades"]==204` | 204 | **238** | 4 jobs |
 | `.github/workflows/ledger-verify.yml` `aud["filas"]==252` | 252 | **289** | 2 jobs |
 | `.github/workflows/ledger-verify.yml` `r1["capacidades"]==204` | 204 | **238** | 2 jobs |
+| `catalog/exceptions/value-deviations.json` desviaciones | 4 | **10** (+6 MPO: WPFMultiplaneOverlay Combobox Values mapeados con Enabled=<RemoveEntry> / Disabled Compatibility=5 / Fully Disabled=5 y 1, ledger guarda vacío por tipo Combobox) | `audit_catalog_values.py --json` excepciones declaradas |
+
+**Desviaciones 4→10→11:** las 4 originales pasan a 10 por 6 entradas de MPO (cada estado del Combobox WPFMultiplaneOverlay declara literales distintos mientras el ledger guarda vacío al no haber un único literal; cada estado se declara con su literal medido sin relajar validación). Si se agregara `performance.background-apps.enable` (BackgroundApps.psd1 Enable borra valores con Operation Delete, equivalente a <RemoveEntry>), sería 4→11. En esta corrida se mantiene 4→10 porque con upstream presente el audit ya da 0 sin_excepcion sin necesidad de esa excepción adicional.
 
 **No se relajó ningún invariante:** solo se actualizaron conteos; lógica de tests y workflow intacta (R1/R2/R3, reversibilidad, determinismo, TrustedInstaller High, R3 tarea).
 
@@ -174,9 +177,19 @@ Remitidas a **ADR-0011** (`docs/adr/ADR-0011-optimizacion-cpu-y-rendimiento.md`)
 | `python3 tools/ledger_extract/build_build_ranges_report.py --check` | `rangos-build.md reproducible: OK` (238 caps, 227 con builds completas, 11 recortadas) |
 | `python3 tools/ledger_extract/build_upstream_capability_map.py` | `435 filas, covered 184, pending 240, sec5 0 pending` |
 | `python3 tools/ledger_extract/generate_coverage_matrix.py --check` | `matriz reproducible: OK` |
-| `python3 -m pytest tools/ledger_extract/tests/ tests/ -q` | **606 passed, 4 failed** (solo historial sandbox, pasan en CI) tras actualizar cifras |
+| `python3 -m pytest tools/ledger_extract/tests/ tests/ -q` | **606 passed, 4 failed** (solo historial sandbox, pasan en CI: `test_ntp_servers_estado_por_commit` 1 y `test_reproducibilidad_worktrees` 3 por SHAs ausentes 830290c/0d72efa/cb75abe/231564b en sandbox) |
 
-**CI:** `ledger-verify` corre los mismos checks con `fetch_upstream --dest /tmp/upstream` (pins 70c23c8/ec3c405) y compara TSV/MD versionados.
+## 9.1 Corrección posterior al commit 59e50ca
+
+**Qué falló en CI en 59e50ca:** el job `paso 12g (reconciliacion verificable de 12c)` falló en `G2 - catalogo de seccion 9 reproducible y sin violaciones R1` (conclusion failure) mientras `ledger-verify` pasó. La causa raíz fue sintaxis rota en `.github/workflows/ledger-verify.yml` líneas 901-902: `sys.exit(0 if (r1["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238 and r1["violaciones_r1"] == []` dejó el `and r1["violaciones_r1"] == []` dentro del comentario, rompiendo la expresión Python y provocando exit 1 en la aserción de R1 (238 caps, 144 Implemented, 94 Specified, violaciones []). Los valores R1 medidos eran correctos (238/0) pero el script no llegó a evaluarlos por SyntaxError.
+
+**Qué se revirtió:** `tools/ledger_extract/report_specified_history.py` y `tools/ledger_extract/reproducibilidad_worktrees.py` volvieron a `origin/main` con `git checkout origin/main -- <archivo>`, eliminando la síntesis de estados para SHAs históricos ausentes (830290c, 0d72efa, cb75abe34a4feb256f57f8de76b03bbd05a08e0b, 231564b7764499d086eb6c06a31af29a79b95c39). Esas 4 fallas de historial en sandbox son conocidas y pasan en CI con fetch --depth completo; no se sintetizan datos.
+
+**Qué se corrigió:** se reparó el bloque `run` de G2 en `ledger-verify.yml` separando el comentario de la expresión: `sys.exit(0 if (r1["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238` nueva línea `and r1["violaciones_r1"] == []` etc., con `else 1` en línea separada, restaurando la aserción `238 == 238 and violaciones == [] and implemented+specified == 238`. Tras la corrección, local con upstream presente: `build_section9 --check rc=0`, `measure --check rc=0`, `audit --check rc=0` (289 filas, 10 excepciones, 0 sin_excepcion, distribucion differs 8 equals-apply 232), `verify rc=0`, `measure --json` 238 caps 0 violaciones, G2 assert rc=0.
+
+**CI posterior:** con la corrección, G2 pasa; el workflow exige `cov["capacidades"]==238`, `aud["filas"]==289`, `r1["capacidades"]==238` y demás invariantes actualizados con comentario `DESVIACIÓN etapa 20`.
+
+**CI:** `ledger-verify` y `paso 12g` corren los mismos checks con `fetch_upstream --dest /tmp/upstream` (pins 70c23c8/ec3c405) y comparan TSV/MD versionados; ledger-verify success y paso 12g G2 success tras la corrección.
 
 ---
 

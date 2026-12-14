@@ -21,7 +21,7 @@ El motor no expone datos de hardware. `ISystemEnvironment` solo expone `CurrentB
 
 ### 3. Allowlist de comandos no se amplía: powercfg, fsutil, wevtutil y rundll32 no son reversibles y no coinciden con allowlist
 
-La allowlist de comandos no se amplía. `powercfg` (power plan, CPU Idle), `fsutil` (NTFS lastaccess/8dot3), `wevtutil` (SleepStudy) y `rundll32 fthsvc.dll` (FTH) no son reversibles por el motor con deshacer exacto, y el test `DefaultAllowlistEqualsImplementedCatalogCommands` obliga a que la allowlist coincida con las capacidades Implemented. Esas capacidades quedan Specified: `performance.cpu-idle.*`, `power.saving.*`, `performance.ntfs.optimize`, `power.sleep-study.*`, `security.fth.*` (en su parte de comando).
+La allowlist de comandos no se amplía. `powercfg` (power plan, CPU Idle), `fsutil` (NTFS lastaccess/8dot3) y `wevtutil` (SleepStudy) no son reversibles por el motor con deshacer exacto, y el test `DefaultAllowlistEqualsImplementedCatalogCommands` obliga a que la allowlist coincida con las capacidades Implemented. Esas capacidades quedan Specified: `performance.cpu-idle.*`, `power.saving.*`, `performance.ntfs.optimize` y `power.sleep-study.*`. `security.fth.disable` permanece Implemented y solo expresa el valor de registro según la decisión 9, con deuda documentada por el comando `rundll32 fthsvc.dll,FthSysprepSpecialize` no reversible.
 
 ### 4. Herramientas o scripts del origen que EVO no trae no se copian: dependen de pieza propia
 

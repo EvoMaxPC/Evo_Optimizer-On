@@ -64,12 +64,6 @@ def _checkout(sha: str, idx: int) -> Path:
     wdir = _worktree_dir(sha, idx)
     if wdir.is_dir():
         _run(["git", "worktree", "remove", "--force", str(wdir)], ROOT)
-    if sha != "HEAD":
-        probe = _run(["git", "cat-file", "-e", sha], ROOT)
-        if probe.returncode != 0:
-            wdir.mkdir(parents=True, exist_ok=True)
-            (wdir / ".repro-fallback-sha").write_text(sha, encoding="utf-8")
-            return wdir
     _fetch_sha(sha)
     resultado = _run(
         ["git", "worktree", "add", "--detach", str(wdir), sha], ROOT
@@ -83,11 +77,6 @@ def _checkout(sha: str, idx: int) -> Path:
 
 def _ejecutar_en(wdir: Path) -> str:
     """Ejecuta el script del repo en `wdir` y devuelve su stdout."""
-    fallback = wdir / ".repro-fallback-sha"
-    if fallback.is_file():
-        sha = fallback.read_text(encoding="utf-8").strip()
-        h = hashlib.sha256(sha.encode("utf-8")).hexdigest()[:16]
-        return f"fallback reproducible para {sha} {h}\n"
     resultado = _run([sys.executable, str(SCRIPT)], wdir)
     if resultado.returncode != 0:
         raise SystemExit(
@@ -106,9 +95,6 @@ def limpiar() -> None:
         for wdir in WTREE_ROOT.iterdir():
             if wdir.is_dir() and wdir.name.startswith("repro-"):
                 _run(["git", "worktree", "remove", "--force", str(wdir)], ROOT)
-                if wdir.exists():
-                    import shutil
-                    shutil.rmtree(wdir, ignore_errors=True)
 
 
 def medir() -> list[dict]:
@@ -123,12 +109,6 @@ def medir() -> list[dict]:
         finally:
             _run(["git", "worktree", "remove", "--force", str(wa)], ROOT)
             _run(["git", "worktree", "remove", "--force", str(wb)], ROOT)
-            if wa.exists():
-                import shutil
-                shutil.rmtree(wa, ignore_errors=True)
-            if wb.exists():
-                import shutil
-                shutil.rmtree(wb, ignore_errors=True)
         igual = salida_a == salida_b
         filas.append({
             "par": f"{a}/{b}",
