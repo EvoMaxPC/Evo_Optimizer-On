@@ -232,6 +232,7 @@ ATLAS_SPECS = [
          risk="Safe", security="Neutral", builds=[]),
     dict(id="ui.visual-effects.minimal", file="Interface/Animation.psd1", state="Disable",
          name="Reducir las animaciones de la interfaz",
+         conflictsWith=["performance.visual-effects.best-performance"],
          desc="Aplica el conjunto de efectos visuales de Atlas: menos animaciones en la "
               "barra de tareas, menús y vistas en miniatura, y Desenfoque/Peek apagados. "
               "Incluye UserPreferencesMask, un binario de 8 bytes que se escribe tal cual "

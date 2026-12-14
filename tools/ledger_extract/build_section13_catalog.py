@@ -190,7 +190,7 @@ def build() -> dict:
         name="Desactivar Fault Tolerant Heap",
         desc="Desactiva Fault Tolerant Heap (FTH) para que no aplique mitigaciones a programas que fallan repetidamente. El sistema deja de intentar estabilizar aplicaciones inestables.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:{l_fth_disable} (estado 'Disable')",
-        ledger_ref="atlas:toggle:FaultTolerantHeap",
+        ledger_ref="atlas:toggle:FaultTolerantHeap, atlas:manifest:performance/disable-fth",
         risk="Medium", security_impact="Reduces", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(
@@ -214,7 +214,7 @@ def build() -> dict:
         name="Activar Fault Tolerant Heap",
         desc="Activa Fault Tolerant Heap para que aplique mitigaciones a programas que fallan repetidamente y mejore su estabilidad. MEJORA la estabilidad: los programas que fallan repetidamente reciben mitigación y no se cuelgan.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:{l_fth_enable} (estado 'Enable')",
-        ledger_ref="atlas:toggle:FaultTolerantHeap",
+        ledger_ref="atlas:toggle:FaultTolerantHeap, atlas:manifest:performance/disable-fth",
         risk="Low", security_impact="Improves", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Evo","Atlas"],
         technical_note=(

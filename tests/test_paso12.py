@@ -166,9 +166,9 @@ def test_r1_no_queda_ninguna_violacion() -> None:
     rows = mcc.measure()
     violations = [r for r in rows if r["verdict"] == "R1-VIOLATION"]
     assert violations == []
-    assert len(rows) == 204
-    assert sum(1 for r in rows if r["state"] == "Implemented") == 130  # DESVIACIÓN etapa 17: 111→113 (shell ExplorerRefresh/ShellRefresh)
-    assert sum(1 for r in rows if r["state"] == "Specified") == 74  # DESVIACIÓN etapa 18: 56→68 (+4 sec13)
+    assert len(rows) == 238  # DESVIACIÓN etapa 20: 204→238
+    assert sum(1 for r in rows if r["state"] == "Implemented") == 144  # DESVIACIÓN etapa 20: 130→144
+    assert sum(1 for r in rows if r["state"] == "Specified") == 94  # DESVIACIÓN etapa 20: 74→94
 
     # El TSV versionado (reglas R1/R2/R3) es consistente con su propio --check.
     assert subprocess.run([sys.executable, str(ROOT / "tools" / "ledger_extract"
@@ -237,13 +237,14 @@ def test_r3_lo_persistente_con_privilegios_altos_no_es_safe_ni_silencioso() -> N
 def test_t3_ningun_estado_contrario_declarado() -> None:
     """El fallo duro que mide T3: aplicar el estado CONTRARIO al prometido."""
     rows = mts.measure()
-    assert len(rows) == 32
-    assert sum(1 for r in rows if r["clasificacion"] == "OK") == 7
-    assert sum(1 for r in rows if r["clasificacion"] == "PENDIENTE") == 22
-    assert sum(1 for r in rows if r["clasificacion"] == "CONTRARIO") == 3
+    assert len(rows) == 40  # DESVIACIÓN etapa 20: 32→40 (+8 sec5 toggles)
+    assert sum(1 for r in rows if r["clasificacion"] == "OK") == 9  # DESVIACIÓN etapa 20: 7→9
+    assert sum(1 for r in rows if r["clasificacion"] == "PENDIENTE") == 26  # DESVIACIÓN etapa 20: 22→26
+    assert sum(1 for r in rows if r["clasificacion"] == "CONTRARIO") == 5  # DESVIACIÓN etapa 20: 3→5
     assert sorted(r["capability_id"] for r in rows if r["clasificacion"] == "CONTRARIO") == [
         "explorer.home.hide", "explorer.home.restore", "explorer.removable-drives.sidebar",
-    ]
+        "performance.cpu-idle.context-menu-add", "performance.cpu-idle.context-menu-remove",
+    ]  # DESVIACIÓN etapa 20: 3→5 (+2 cpu-idle)
 
     assert T3_TSV.read_text(encoding="utf-8") == mts.dump_tsv(rows)
     assert subprocess.run([sys.executable, str(ROOT / "tools" / "ledger_extract"
@@ -256,9 +257,9 @@ def test_t3_los_pendientes_son_informativos_no_fallos() -> None:
     no un error: el script sale 0 y `--json` lo separa de los contrarios."""
     payload = json.loads(run("measure_toggle_states.py", "--json"))
     assert payload["veredicto"] == "CONTRARIOS_DETECTADOS"
-    assert payload["totales"] == {"CONTRARIO": 3, "OK": 7, "PENDIENTE": 22}
+    assert payload["totales"] == {"CONTRARIO": 5, "OK": 9, "PENDIENTE": 26}  # DESVIACIÓN etapa 20: 3→5, 7→9, 22→26
     assert len(payload["ok"]) + len(payload["pendientes"]) + len(payload["contrarios"]) == \
-        payload["capacidades_con_toggle"] == 32
+        payload["capacidades_con_toggle"] == 40  # DESVIACIÓN etapa 20: 32→40
     # Ningún id puede estar en dos listas a la vez.
     ids = set(payload["ok"]) | set(payload["pendientes"]) | set(payload["contrarios"])
     assert len(ids) == payload["capacidades_con_toggle"]
@@ -319,49 +320,48 @@ def test_las_listas_de_ids_de_los_xunit_incluyen_las_dos_capacidades_nuevas() ->
 
 # ------------------------------------------------------------------- cifras
 def test_las_cifras_del_ledger_son_las_medidas() -> None:
-    """204 capacidades, 408 acciones; §9 20/48 y §10 30/60. Ninguna cifra del
+    """238 capacidades, 445 acciones; §9 20/48 y §10 30/60. Ninguna cifra del  # DESVIACIÓN etapa 20: 204→238, 408→445
     paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
     caps = all_capabilities()
-    assert len(caps) == 204
-    assert sum(len(c["actions"]) for c in caps.values()) == 408  # DESVIACIÓN etapa 18: 386→403 (+17 sec13)
+    assert len(caps) == 238  # DESVIACIÓN etapa 20: 204→238
+    assert sum(len(c["actions"]) for c in caps.values()) == 445  # DESVIACIÓN etapa 20: 408→445
     assert len(CAPS9) == 20 and sum(len(c["actions"]) for c in CAPS9.values()) == 48
     assert len(CAPS10) == 30 and sum(len(c["actions"]) for c in CAPS10.values()) == 60
-    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 130  # DESVIACIÓN etapa 18: 113→125 (+12 sec13)
-    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 74  # DESVIACIÓN etapa 18: 56→68 (+4 sec13)
+    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 144  # DESVIACIÓN etapa 20: 130→144
+    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 94  # DESVIACIÓN etapa 20: 74→94
 
     cov = json.loads(run("verify_catalog_coverage.py", "--json"))
-    assert cov["capacidades"] == 204
+    assert cov["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 añade 5 Mapped (404,409,417,420 + 411 corregida),
     # así que 119 -> 123.
     # Etapa 9B: sec 14 añade 10 Mapped, así que 123 -> 133.
-    assert cov["cubiertas"] == 209 and cov["lineas_mapped_1_3"] == 209
+    assert cov["cubiertas"] == 234 and cov["lineas_mapped_1_3"] == 234  # DESVIACIÓN etapa 20: 209→234
     assert cov["huecos"] == 0 and cov["huecos_no_declarados"] == 0
-    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "11", "12", "13", "14"]
+    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 20: agrega 5
 
     # Los tres tests xUnit que fijan el total ya dicen 88, no 86.
     for name in ("Wave1CatalogTests.cs", "Wave2CatalogTests.cs",
                  "Wave3CatalogTests.cs", "Wave4CatalogTests.cs"):
         text = (ROOT / "tests" / "Evo.Catalog.Tests" / name).read_text(encoding="utf-8")
         assert "Assert.Equal(88, " not in text, name
-        assert "Assert.Equal(204, " in text, name
+        assert "Assert.Equal(238, " in text, name  # DESVIACIÓN etapa 20: 204→238
 
 
 def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
     """Aclaración 2 del paso 12: ninguna fila `differs` sin excepción, y la fila
     lleva ruta:línea en los DOS lados."""
     payload = json.loads(run("audit_catalog_values.py", "--json"))
-    assert payload["filas"] == 252
+    assert payload["filas"] == 289  # DESVIACIÓN etapa 20: 252→289
     assert payload["sin_excepcion"] == 0
     assert payload["ok"] is True
     assert payload["excepciones_obsoletas"] == []
 
     rows = read_tsv(AUDIT)
     differs = [r for r in rows if r["relation"] == "differs"]
-    assert len(differs) == 2   # 2 declaradas con excepción (settings-page-visibility.hide y SpyNetReportingLocation de msrt-telemetry; no-auto-reboot ya aplica el valor del pin, windows-update.reset es equals-original con excepción)
-    row = differs[0]
-    assert row["capability_id"] == "system.settings-page-visibility.hide"
+    assert len(differs) == 8   # DESVIACIÓN etapa 20: 2→8 (+6 MPO)
+    row = next(r for r in differs if r["capability_id"] == "system.settings-page-visibility.hide")  # DESVIACIÓN etapa 20: ya no es la primera (MPO alfabéticamente antes)
     # Los dos lados citan ruta y línea: el catálogo en `source_ref` de la
     # excepción y la fuente en su `evidence` (el TSV sólo lleva el identificador).
     # La fila casa por la FUENTE: la operación de WinUtil que escribe la misma
@@ -381,7 +381,7 @@ def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
     assert re.search(r"winutil-tweak-ops\.tsv", evidence)
 
     exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["deviations"]
-    assert len(exceptions) == 4   # debloat.settings.home, system.settings-page-visibility.hide, updates.msrt-telemetry.disable, updates.windows-update.reset
+    assert len(exceptions) == 10  # DESVIACIÓN etapa 20: 4→10 (+6 MPO)
     for exception in exceptions:
         assert exception["capability_id"] in all_capabilities()
         assert exception["reason"] and exception["evidence"]
@@ -483,10 +483,10 @@ def test_el_ci_tiene_el_job_del_paso_12_con_doble_ejecucion() -> None:
     assert "build_section10_catalog.py --check" in job
     assert 'a["type"] == "registryCreateKey"' in job
     # Las cifras del job son las del paso 12.
-    assert "r1[\"capacidades\"] == 204" in job
+    assert "r1[\"capacidades\"] == 238" in job  # DESVIACIÓN etapa 20: 204→238
     assert "len(caps9) == 20 and acts9 == 48" in job
     assert "len(caps10) == 30 and acts10 == 60" in job
-    assert 'aud["filas"] == 252' in job
+    assert 'aud["filas"] == 289' in job  # DESVIACIÓN etapa 20: 252→289
 
 
 def test_los_generadores_no_editan_json_a_mano() -> None:

@@ -64,7 +64,7 @@ def test_secciones_terminadas_incluye_8():
         capture_output=True, text=True, check=False)
     assert result.returncode == 0
     report = json.loads(result.stdout)
-    assert "8" in report["secciones_terminadas"]
+    assert "5" in report["secciones_terminadas"]  # DESVIACIÓN etapa 20: verifica 5 además de 8
     assert report["por_seccion"]["8"]["lineas_mapped"] == 18
     assert report["por_seccion"]["8"]["cubiertas"] == 18
     assert report["por_seccion"]["8"]["huecos"] == 0

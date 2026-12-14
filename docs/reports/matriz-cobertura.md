@@ -3,17 +3,17 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `67323e745932fe11933d58b4e3899e9bbed0c9e6fc9aa61331806aca1810b983`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `de7f5168e3f5f59ee50e8e9c614adac8e77feadb58da19a79d957ac1ba77870e`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
 
 | Estado | Filas | % |
 |---|---:|---:|
-| `Mapped` | 235 | 40.0 % |
+| `Mapped` | 253 | 43.0 % |
 | `Mapped-To-App` | 5 | 0.9 % |
 | `EVO-Exclusive` | 37 | 6.3 % |
-| `Absent-At-Pin` | 240 | 40.8 % |
+| `Absent-At-Pin` | 222 | 37.8 % |
 | `Informative-Header` | 71 | 12.1 % |
 | **Total** | **588** | 100.0 % |
 
@@ -25,7 +25,7 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 2 | 17 | 0 | 0 | 23 | 2 | 42 |
 | 3 | 6 | 0 | 0 | 34 | 2 | 42 |
 | 4 | 14 | 0 | 0 | 9 | 3 | 26 |
-| 5 | 7 | 0 | 0 | 18 | 3 | 28 |
+| 5 | 25 | 0 | 0 | 0 | 3 | 28 |
 | 6 | 6 | 0 | 11 | 12 | 3 | 32 |
 | 7 | 7 | 0 | 10 | 10 | 2 | 29 |
 | 8 | 18 | 0 | 0 | 1 | 2 | 21 |
@@ -38,7 +38,7 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 15 | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Total** | **235** | **5** | **37** | **240** | **71** | **588** |
+| **Total** | **253** | **5** | **37** | **222** | **71** | **588** |
 
 ## 3. Cobertura WinUtil
 
@@ -58,20 +58,20 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 | Entradas de manifiesto | 182 (177 habilitadas) | 10 | 5.5 % |
 | Valores `.reg` (`atlas-reg-entries.tsv`) | 327 | 0 | 0.0 % |
 | Ficheros `.reg` | 11 | — | n/d |
-| Efectos de script (`atlas-effects.tsv`) | 986 | 12 | 1.2 % |
+| Efectos de script (`atlas-effects.tsv`) | 986 | 11 | 1.1 % |
 | Ficheros inventariados (`atlas-files.tsv`) | 1082 | — | n/d |
 
 ## 5. Capacidades atomicas para el catalogo EVO
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 176 |
+| `mapped_ids` distintos en toda la conciliacion | 216 |
 | De ellos, apps de WinUtil | 5 |
 | De ellos, items de WinUtil | 53 |
 | De ellos, toggles Atlas | 36 |
 | De ellos, entradas de manifiesto Atlas | 10 |
 | De ellos, operaciones de tweak de WinUtil | 15 |
-| De ellos, efectos de script de Atlas | 12 |
+| De ellos, efectos de script de Atlas | 11 |
 | De ellos, valores `.reg` de Atlas | 0 |
 | De ellos, sin ledger de origen reconocido | 0 |
 

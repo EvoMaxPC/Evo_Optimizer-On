@@ -316,9 +316,15 @@ def test_las_desviaciones_declaradas_siguen_siendo_las_que_hay() -> None:
     deviations = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["deviations"]
     # Paso 10: la sección 9 añade una desviación de VALOR, no de significado
     # (SettingsPageVisibility la escriben Atlas y WinUtil con listas distintas).
+    # Etapa 20: MPO añade 6 desviaciones de tipo Combobox (cada estado declara valores
+    # distintos mientras el ledger guarda vacío por ser mapa de Values).
     assert [d["capability_id"] for d in deviations] == [
-        "debloat.settings.home", "system.settings-page-visibility.hide",
-        "updates.windows-update.reset", "updates.msrt-telemetry.disable"]
+        "debloat.settings.home",
+        "graphics.mpo.disable-compat", "graphics.mpo.disable-compat",
+        "graphics.mpo.disable-full", "graphics.mpo.disable-full",
+        "graphics.mpo.enable", "graphics.mpo.enable",
+        "system.settings-page-visibility.hide",
+        "updates.msrt-telemetry.disable", "updates.windows-update.reset"]
     kinds = {d["deviation_kind"] for d in deviations}
     assert kinds <= {"value", "switch-meaning"}
     assert all(d["reason"].strip() for d in deviations)
@@ -333,7 +339,7 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
         [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
          "--json"], capture_output=True, text=True, check=False).stdout)
     # Paso 10 suma la sección 9 y sus 18 capacidades al mismo verificador.
-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "8", "9", "10", "11", "12", "13", "14"]
+    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "8", "9", "10", "11", "12", "13", "14"]
     assert report["por_seccion"]["10"]["lineas_mapped"] == 29
     assert report["por_seccion"]["10"]["cubiertas"] == 29
     assert report["por_seccion"]["10"]["huecos"] == 0
@@ -341,10 +347,11 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
     # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
-    assert report["capacidades"] == 204
+    assert report["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing 19).
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 18 + 31 + 29 + 20 + 24 + 20 + 27
+    # DESVIACIÓN etapa 20: 209→234 (sec5: 0→25, sec4 13→14)
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 31 + 29 + 20 + 24 + 20 + 27
 
 
 def test_la_seccion_10_del_ledger_tiene_29_mapped_y_ninguna_queda_absente() -> None:
@@ -432,8 +439,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     assert result.returncode == 0, result.stderr
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
-    assert "**204** capacidades, 130 `Implemented` y 74 `Specified`" in text  # DESVIACIÓN etapa 17: 111→113
-    assert "**195**" in text and "**9**" in text
+    assert "**238** capacidades, 144 `Implemented` y 94 `Specified`" in text  # DESVIACIÓN etapa 20: 204→238, 130→144, 74→94
+    assert "**227**" in text and "**11**" in text  # DESVIACIÓN etapa 20: 195→227, 9→11
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",

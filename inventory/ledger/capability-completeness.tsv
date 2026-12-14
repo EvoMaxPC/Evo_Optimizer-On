@@ -158,6 +158,40 @@ services.winutil.mapsbroker	4	Implemented	winutil	config/tweaks.json:WPFTweaksSe
 services.winutil.sharedaccess	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
 services.winutil.storsvc	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
 services.winutil.svchostsplit	4	Specified	winutil	config/tweaks.json:WPFTweaksSvcHostSplitting	0	0	0		0	si	OK
+graphics.mpo.disable-compat	5	Implemented	winutil	config/tweaks.json:1589	2	2	0		0	no	OK
+graphics.mpo.disable-full	5	Implemented	winutil	config/tweaks.json:1589	2	2	0		0	no	OK
+graphics.mpo.enable	5	Implemented	winutil	config/tweaks.json:1589	2	2	0		0	no	OK
+performance.background-apps.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-background-apps.psd1:8	2	2	0		0	no	OK
+performance.background-apps.disable-winutil	5	Implemented	winutil	config/tweaks.json:1288	1	1	0		0	no	OK
+performance.background-apps.enable	5	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/BackgroundApps.psd1:18	2	2	0		0	no	OK
+performance.cpu-idle.context-menu-add	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2	12	0	12	unexpressed	0	no	OK
+performance.cpu-idle.context-menu-remove	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2	0	0	0		0	no	OK
+performance.cpu-idle.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2	0	0	3	command,machine-action	0	no	OK
+performance.cpu-idle.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2	0	0	1	machine-action	0	no	OK
+performance.folder-discovery.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-auto-folder-discovery.psd1:5-5.	0	2	0		0	no	OK
+performance.fso-game-bar.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2	1	0	4	command,machine-action,unexpressed,user-action	0	no	OK
+performance.fso-game-bar.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2	1	0	4	command,machine-action,unexpressed,user-action	0	no	OK
+performance.game-bar.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-game-bar.psd1:6.	0	8	0		0	no	OK
+performance.maintenance.no-wake	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/config-automatic-maintenance.psd1:6.	0	1	0		0	no	OK
+performance.mmcss.responsiveness	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/config-mmcss.psd1:9.	0	1	0		0	no	OK
+performance.ntfs.optimize	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1:2.	0	0	0		0	no	OK
+performance.priority-separation.foreground	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/system/win32-priority-separation.psd1:3.	0	1	0		0	no	OK
+performance.run-with-priority.add	5	Specified	atlas	package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2	0	0	2	command,machine-action	0	no	OK
+performance.run-with-priority.remove	5	Specified	atlas	package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2	0	0	2	command,machine-action	0	no	OK
+performance.search-power-modes.respect	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/respect-power-modes-search.psd1:5.	0	1	0		0	no	OK
+performance.svchost-split.disable	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1:2	0	0	0		0	no	OK
+performance.timer-resolution.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+performance.timer-resolution.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+performance.visual-effects.best-performance	5	Implemented	winutil	config/tweaks.json:795	10	11	0		0	no	OK
+power.fast-startup.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/scripts/set-power-settings.psd1:6.	0	1	0		0	no	OK
+power.hibernation.disable	5	Specified	winutil	config/tweaks.json:32	2	0	3	machine-action,unexpressed	0	no	OK
+power.hibernation.enable	5	Specified	winutil	config/tweaks.json:32	2	0	3	machine-action,unexpressed	0	no	OK
+power.panel.power-options	5	Specified	winutil	config/feature.json:226	0	0	0		0	no	OK
+power.plan-file-association.add	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1:2.	0	0	0		0	no	OK
+power.saving.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2	0	0	3	command,machine-action	0	no	OK
+power.saving.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2	0	0	1	machine-action	0	no	OK
+power.sleep-study.disable	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+power.sleep-study.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
 boot.advanced-options.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1.	0	0	0		0	no	OK
 boot.advanced-options.enable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1.	0	0	0		0	no	OK
 boot.automatic-repair.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1.	0	0	0		0	no	OK

@@ -17,17 +17,17 @@ atlas:manifest:networking/disable-llmnr	atlas-manifest	networking/disable-llmnr	
 atlas:manifest:networking/shares/disable-smb-bandwidth-throttling	atlas-manifest	networking/shares/disable-smb-bandwidth-throttling	11	category	network.smb.bandwidth-throttling.disable	covered	cubierta por network.smb.bandwidth-throttling.disable (ledger_refs de su provenance)
 atlas:manifest:networking/shares/restrict-anonymous-access	atlas-manifest	networking/shares/restrict-anonymous-access	11	category	network.smb.anonymous-access.restrict	covered	cubierta por network.smb.anonymous-access.restrict (ledger_refs de su provenance)
 atlas:manifest:networking/shares/restrict-anonymous-enumeration	atlas-manifest	networking/shares/restrict-anonymous-enumeration	11	category	network.smb.anonymous-enumeration.restrict	covered	cubierta por network.smb.anonymous-enumeration.restrict (ledger_refs de su provenance)
-atlas:manifest:performance/config-automatic-maintenance	atlas-manifest	performance/config-automatic-maintenance	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/config-mmcss	atlas-manifest	performance/config-mmcss	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/disable-auto-folder-discovery	atlas-manifest	performance/disable-auto-folder-discovery	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/disable-background-apps	atlas-manifest	performance/disable-background-apps	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/disable-fth	atlas-manifest	performance/disable-fth	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/disable-game-bar	atlas-manifest	performance/disable-game-bar	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/disable-sleep-study	atlas-manifest	performance/disable-sleep-study	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/respect-power-modes-search	atlas-manifest	performance/respect-power-modes-search	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/system/disable-service-host-split	atlas-manifest	performance/system/disable-service-host-split	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/system/optimize-ntfs	atlas-manifest	performance/system/optimize-ntfs	5	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:performance/system/win32-priority-separation	atlas-manifest	performance/system/win32-priority-separation	5	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:performance/config-automatic-maintenance	atlas-manifest	performance/config-automatic-maintenance	5	category	performance.maintenance.no-wake	covered	cubierta por performance.maintenance.no-wake (ledger_refs de su provenance)
+atlas:manifest:performance/config-mmcss	atlas-manifest	performance/config-mmcss	5	category	performance.mmcss.responsiveness	covered	cubierta por performance.mmcss.responsiveness (ledger_refs de su provenance)
+atlas:manifest:performance/disable-auto-folder-discovery	atlas-manifest	performance/disable-auto-folder-discovery	5	category	performance.folder-discovery.disable	covered	cubierta por performance.folder-discovery.disable (ledger_refs de su provenance)
+atlas:manifest:performance/disable-background-apps	atlas-manifest	performance/disable-background-apps	5	category	performance.background-apps.disable	covered	cubierta por performance.background-apps.disable (ledger_refs de su provenance)
+atlas:manifest:performance/disable-fth	atlas-manifest	performance/disable-fth	5	category	security.fth.disable	covered	cubierta por security.fth.disable (ledger_refs de su provenance)
+atlas:manifest:performance/disable-game-bar	atlas-manifest	performance/disable-game-bar	5	category	performance.game-bar.disable	covered	cubierta por performance.game-bar.disable (ledger_refs de su provenance)
+atlas:manifest:performance/disable-sleep-study	atlas-manifest	performance/disable-sleep-study	5	category	power.sleep-study.disable	covered	cubierta por power.sleep-study.disable (ledger_refs de su provenance)
+atlas:manifest:performance/respect-power-modes-search	atlas-manifest	performance/respect-power-modes-search	5	category	performance.search-power-modes.respect	covered	cubierta por performance.search-power-modes.respect (ledger_refs de su provenance)
+atlas:manifest:performance/system/disable-service-host-split	atlas-manifest	performance/system/disable-service-host-split	5	category	performance.svchost-split.disable	covered	cubierta por performance.svchost-split.disable (ledger_refs de su provenance)
+atlas:manifest:performance/system/optimize-ntfs	atlas-manifest	performance/system/optimize-ntfs	5	category	performance.ntfs.optimize	covered	cubierta por performance.ntfs.optimize (ledger_refs de su provenance)
+atlas:manifest:performance/system/win32-priority-separation	atlas-manifest	performance/system/win32-priority-separation	5	category	performance.priority-separation.foreground	covered	cubierta por performance.priority-separation.foreground (ledger_refs de su provenance)
 atlas:manifest:privacy/advertising/disable-advertising-info	atlas-manifest	privacy/advertising/disable-advertising-info	3	category	privacy.advertising.id	covered	cubierta por privacy.advertising.id (ledger_refs de su provenance)
 atlas:manifest:privacy/advertising/disable-sync-provider-notifs	atlas-manifest	privacy/advertising/disable-sync-provider-notifs	3	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:privacy/apply-privacy-toggle-defaults	atlas-manifest	privacy/apply-privacy-toggle-defaults	3	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -112,7 +112,7 @@ atlas:manifest:qol/explorer/dont-show-office-files	atlas-manifest	qol/explorer/d
 atlas:manifest:qol/explorer/enable-long-paths	atlas-manifest	qol/explorer/enable-long-paths	10	category	explorer.long-paths.enable	covered	cubierta por explorer.long-paths.enable (ledger_refs de su provenance)
 atlas:manifest:qol/explorer/full-context-on-more-than-15-items	atlas-manifest	qol/explorer/full-context-on-more-than-15-items	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/explorer/hide-frequently-used-items	atlas-manifest	qol/explorer/hide-frequently-used-items	10	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:qol/explorer/import-power-plan	atlas-manifest	qol/explorer/import-power-plan	10	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:qol/explorer/import-power-plan	atlas-manifest	qol/explorer/import-power-plan	10	category	power.plan-file-association.add	covered	cubierta por power.plan-file-association.add (ledger_refs de su provenance)
 atlas:manifest:qol/explorer/minimize-mouse-hover-time	atlas-manifest	qol/explorer/minimize-mouse-hover-time	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/explorer/no-internet-open-with	atlas-manifest	qol/explorer/no-internet-open-with	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/explorer/open-to-this-pc	atlas-manifest	qol/explorer/open-to-this-pc	10	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -175,7 +175,7 @@ atlas:manifest:scripts/disable-core-isolation	atlas-manifest	scripts/disable-cor
 atlas:manifest:scripts/disable-mitigations	atlas-manifest	scripts/disable-mitigations	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:scripts/disable-pnp	atlas-manifest	scripts/disable-pnp		none		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:scripts/set-file-associations	atlas-manifest	scripts/set-file-associations	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:scripts/set-power-settings	atlas-manifest	scripts/set-power-settings	5	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:scripts/set-power-settings	atlas-manifest	scripts/set-power-settings	5	item-effect	power.fast-startup.disable	covered	cubierta por power.fast-startup.disable (ledger_refs de su provenance)
 atlas:manifest:scripts/set-profile-pictures	atlas-manifest	scripts/set-profile-pictures		none		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:scripts/update-client-cbs	atlas-manifest	scripts/update-client-cbs	12	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:security/block-anonymous-enum-sam	atlas-manifest	security/block-anonymous-enum-sam	13	category	security.sam-anonymous.block	covered	cubierta por security.sam-anonymous.block (ledger_refs de su provenance)
@@ -189,7 +189,7 @@ atlas:toggle:AtlasHealth	atlas-toggle	AtlasHealth	14	category	repair.system-heal
 atlas:toggle:AutomaticFolderDiscovery	atlas-toggle	AutomaticFolderDiscovery	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:AutomaticRepair	atlas-toggle	AutomaticRepair	8	category	boot.automatic-repair.disable	covered	cubierta por boot.automatic-repair.disable (ledger_refs de su provenance)
 atlas:toggle:AutomaticUpdates	atlas-toggle	AutomaticUpdates	12	item-effect		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:BackgroundApps	atlas-toggle	BackgroundApps	10	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:BackgroundApps	atlas-toggle	BackgroundApps	10	item-effect	performance.background-apps.enable	covered	cubierta por performance.background-apps.enable (ledger_refs de su provenance)
 atlas:toggle:Bluetooth	atlas-toggle	Bluetooth	4	category	services.atlas.bluetooth	covered	cubierta por services.atlas.bluetooth (ledger_refs de su provenance)
 atlas:toggle:BootLogo	atlas-toggle	BootLogo	8	category	boot.logo.hide	covered	cubierta por boot.logo.hide (ledger_refs de su provenance)
 atlas:toggle:ClickToDo	atlas-toggle	ClickToDo	2	item-effect		pending	ninguna capacidad del catalogo la cita todavia
@@ -197,13 +197,13 @@ atlas:toggle:CompactView	atlas-toggle	CompactView	10	category	explorer.compact-v
 atlas:toggle:ConfigVBS	atlas-toggle	ConfigVBS	13	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ContextMenuTerminals	atlas-toggle	ContextMenuTerminals	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:Copilot	atlas-toggle	Copilot	2	item-name-rule	debloat.copilot.remove	covered	cubierta por debloat.copilot.remove (ledger_refs de su provenance)
-atlas:toggle:CpuIdle	atlas-toggle	CpuIdle	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:CpuIdleContextMenu	atlas-toggle	CpuIdleContextMenu	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:CpuIdle	atlas-toggle	CpuIdle	5	item-name-rule	performance.cpu-idle.context-menu-add	covered	cubierta por performance.cpu-idle.context-menu-add (ledger_refs de su provenance)
+atlas:toggle:CpuIdleContextMenu	atlas-toggle	CpuIdleContextMenu	5	item-name-rule	performance.cpu-idle.context-menu-add	covered	cubierta por performance.cpu-idle.context-menu-add (ledger_refs de su provenance)
 atlas:toggle:DefaultAtlasNetwork	atlas-toggle	DefaultAtlasNetwork	14	category	repair.network-adapter-defaults	covered	cubierta por repair.network-adapter-defaults (ledger_refs de su provenance)
 atlas:toggle:DeliveryOptimisation	atlas-toggle	DeliveryOptimisation	12	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:EdgeSwipe	atlas-toggle	EdgeSwipe	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ExtractContextMenu	atlas-toggle	ExtractContextMenu	10	category	explorer.extract-context-menu.add	covered	cubierta por explorer.extract-context-menu.add (ledger_refs de su provenance)
-atlas:toggle:FSOGameBar	atlas-toggle	FSOGameBar	6	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:FSOGameBar	atlas-toggle	FSOGameBar	6	item-name-rule	performance.fso-game-bar.disable	covered	cubierta por performance.fso-game-bar.disable (ledger_refs de su provenance)
 atlas:toggle:FaultTolerantHeap	atlas-toggle	FaultTolerantHeap	13	category	security.fth.disable	covered	cubierta por security.fth.disable (ledger_refs de su provenance)
 atlas:toggle:FileSharing	atlas-toggle	FileSharing	11	item-name-rule	network.file-sharing	covered	cubierta por network.file-sharing (ledger_refs de su provenance)
 atlas:toggle:FixErrors2502and2503	atlas-toggle	FixErrors2502and2503	14	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -235,7 +235,7 @@ atlas:toggle:NewBootMenu	atlas-toggle	NewBootMenu	8	category	boot.menu.legacy	co
 atlas:toggle:OldContextMenu	atlas-toggle	OldContextMenu	10	category	ui.context-menu.classic	covered	cubierta por ui.context-menu.classic (ledger_refs de su provenance)
 atlas:toggle:PauseUpdates	atlas-toggle	PauseUpdates	12	item-effect	updates.pause-updates	covered	cubierta por updates.pause-updates (ledger_refs de su provenance)
 atlas:toggle:PhoneLink	atlas-toggle	PhoneLink	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:PowerSaving	atlas-toggle	PowerSaving	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:PowerSaving	atlas-toggle	PowerSaving	5	item-name-rule	power.saving.disable	covered	cubierta por power.saving.disable (ledger_refs de su provenance)
 atlas:toggle:Printing	atlas-toggle	Printing	4	category	services.atlas.printing	covered	cubierta por services.atlas.printing (ledger_refs de su provenance)
 atlas:toggle:ProcessExplorer	atlas-toggle	ProcessExplorer	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:QuickAccess	atlas-toggle	QuickAccess	10	category	explorer.quick-access.hide	covered	cubierta por explorer.quick-access.hide (ledger_refs de su provenance)
@@ -246,21 +246,21 @@ atlas:toggle:RemoveEdge	atlas-toggle	RemoveEdge	15	category		pending	ninguna cap
 atlas:toggle:RemovePythonStorePrompt	atlas-toggle	RemovePythonStorePrompt	15	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RepairWindowsComponents	atlas-toggle	RepairWindowsComponents	14	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RestartExplorer	atlas-toggle	RestartExplorer	10	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:RunWithPriority	atlas-toggle	RunWithPriority	10	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:RunWithPriority	atlas-toggle	RunWithPriority	10	category	performance.run-with-priority.add	covered	cubierta por performance.run-with-priority.add (ledger_refs de su provenance)
 atlas:toggle:SafeMode	atlas-toggle	SafeMode	14	category	security.recovery.safe-mode	covered	cubierta por security.recovery.safe-mode (ledger_refs de su provenance)
 atlas:toggle:SecurityHealthTray	atlas-toggle	SecurityHealthTray	13	category	security.security-health-tray.add	covered	cubierta por security.security-health-tray.add (ledger_refs de su provenance)
 atlas:toggle:SendToContextMenu	atlas-toggle	SendToContextMenu	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ShortcutIcon	atlas-toggle	ShortcutIcon	10	category	explorer.shortcut-icon.classic	covered	cubierta por explorer.shortcut-icon.classic (ledger_refs de su provenance)
 atlas:toggle:ShortcutText	atlas-toggle	ShortcutText	10	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:Sleep	atlas-toggle	Sleep	7	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:SleepStudy	atlas-toggle	SleepStudy	7	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:Sleep	atlas-toggle	Sleep	7	item-name-rule	power.sleep-study.disable	covered	cubierta por power.sleep-study.disable (ledger_refs de su provenance)
+atlas:toggle:SleepStudy	atlas-toggle	SleepStudy	7	item-name-rule	power.sleep-study.disable	covered	cubierta por power.sleep-study.disable (ledger_refs de su provenance)
 atlas:toggle:SnapLayouts	atlas-toggle	SnapLayouts	10	category	ui.snap-layouts.disable	covered	cubierta por ui.snap-layouts.disable (ledger_refs de su provenance)
 atlas:toggle:SpinningAnimations	atlas-toggle	SpinningAnimations	8	category	boot.spinning-animation.hide	covered	cubierta por boot.spinning-animation.hide (ledger_refs de su provenance)
 atlas:toggle:SuperFetch	atlas-toggle	SuperFetch	4	category	services.atlas.superfetch	covered	cubierta por services.atlas.superfetch (ledger_refs de su provenance)
 atlas:toggle:SystemRestore	atlas-toggle	SystemRestore	14	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:TakeOwnership	atlas-toggle	TakeOwnership	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:TelemetryComponents	atlas-toggle	TelemetryComponents	14	category	privacy.telemetry.no-telemetry-package	covered	cubierta por privacy.telemetry.no-telemetry-package (ledger_refs de su provenance)
-atlas:toggle:TimerResolution	atlas-toggle	TimerResolution	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:TimerResolution	atlas-toggle	TimerResolution	5	item-name-rule	performance.timer-resolution.disable	covered	cubierta por performance.timer-resolution.disable (ledger_refs de su provenance)
 atlas:toggle:ToggleDefender	atlas-toggle	ToggleDefender	13	category	security.defender.disable	covered	cubierta por security.defender.disable (ledger_refs de su provenance)
 atlas:toggle:ToggleWindowsUpdates	atlas-toggle	ToggleWindowsUpdates	12	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:UpdateDrivers	atlas-toggle	UpdateDrivers	12	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
@@ -335,7 +335,7 @@ winutil:feature:WPFPanelDISM	winutil	System Corruption Scan - Run	14	item-name-r
 winutil:feature:WPFPanelFirewall	winutil	Windows Defender Firewall	13	item-name-rule	security.panel.firewall.open	covered	cubierta por security.panel.firewall.open (ledger_refs de su provenance)
 winutil:feature:WPFPanelMouse	winutil	Mouse Properties	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelNetwork	winutil	Network Connections	11	item-name-rule	network.panel.connections	covered	cubierta por network.panel.connections (ledger_refs de su provenance)
-winutil:feature:WPFPanelPower	winutil	Power Panel	5	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:feature:WPFPanelPower	winutil	Power Panel	5	item-name-rule	power.panel.power-options	covered	cubierta por power.panel.power-options (ledger_refs de su provenance)
 winutil:feature:WPFPanelPrinter	winutil	Printer Panel		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelPrograms	winutil	Programs and Features		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFPanelRegion	winutil	Region		none		pending	ninguna capacidad del catalogo la cita todavia
@@ -366,7 +366,7 @@ winutil:theme:Dark	winutil		10	category		pending	ninguna capacidad del catalogo 
 winutil:theme:Light	winutil		10	category		pending	ninguna capacidad del catalogo la cita todavia
 winutil:theme:shared	winutil		10	category		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFAddUltPerf	winutil	Ultimate Performance Profile - Enable	5	category	power.ultimate-performance.enable	covered	cubierta por power.ultimate-performance.enable (ledger_refs de su provenance)
-winutil:tweak:WPFMultiplaneOverlay	winutil	Multiplane Overlay	10	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFMultiplaneOverlay	winutil	Multiplane Overlay	10	item-effect	graphics.mpo.disable-compat	covered	cubierta por graphics.mpo.disable-compat (ledger_refs de su provenance)
 winutil:tweak:WPFOOSUbutton	winutil	O&O ShutUp10++ - Run		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:tweak:WPFRemoveUltPerf	winutil	Ultimate Performance Profile - Disable	5	category	power.ultimate-performance.disable	covered	cubierta por power.ultimate-performance.disable (ledger_refs de su provenance)
 winutil:tweak:WPFToggleBatteryPercentage	winutil	System Tray Battery Percentage	10	item-effect	system.tray.battery-percentage	covered	cubierta por system.tray.battery-percentage (ledger_refs de su provenance)
@@ -399,7 +399,7 @@ winutil:tweak:WPFTweaksBraveDebloat	winutil	Brave Browser - Debloat	2	item-name-
 winutil:tweak:WPFTweaksConsumerFeatures	winutil	ConsumerFeatures - Disable	3	item-effect	debloat.content.delivery	covered	cubierta por debloat.content.delivery (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDeleteTempFiles	winutil	Temporary Files - Remove	1	item-effect	cleanup.temp.user	covered	cubierta por cleanup.temp.user (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDeliveryOptimization	winutil	Delivery Optimization - Disable	12	item-effect	updates.delivery-optimization	covered	cubierta por updates.delivery-optimization (ledger_refs de su provenance)
-winutil:tweak:WPFTweaksDisableBGapps	winutil	Background Apps - Disable	7	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksDisableBGapps	winutil	Background Apps - Disable	7	item-name-rule	performance.background-apps.disable-winutil	covered	cubierta por performance.background-apps.disable-winutil (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableBitLocker	winutil	BitLocker - Disable	13	item-name-rule	security.bitlocker.disable	covered	cubierta por security.bitlocker.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableExplorerAutoDiscovery	winutil	File Explorer Automatic Folder Discovery - Disable	10	item-name-rule	debloat.explorer.auto-folder-discovery	covered	cubierta por debloat.explorer.auto-folder-discovery (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableIPv6	winutil	IPv6 - Disable	11	item-effect	network.ipv6.disable	covered	cubierta por network.ipv6.disable (ledger_refs de su provenance)
@@ -408,10 +408,10 @@ winutil:tweak:WPFTweaksDisableSearchIndexing	winutil	Windows Search Indexing - D
 winutil:tweak:WPFTweaksDisableStoreSearch	winutil	Microsoft Store Recommended Search Results - Disable	15	item-name-rule	debloat.store.search	covered	cubierta por debloat.store.search (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDisableWarningForUnsignedRdp	winutil	RDP Unsigned File Warnings - Disable	11	item-name-rule	security.rdp-unsigned-warnings.disable	covered	cubierta por security.rdp-unsigned-warnings.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksDiskCleanup	winutil	Disk Cleanup - Run	1	item-name-rule	cleanup.winsxs.resetbase	covered	cubierta por cleanup.winsxs.resetbase (ledger_refs de su provenance)
-winutil:tweak:WPFTweaksDisplay	winutil	Visual Effects - Set to Best Performance	10	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksDisplay	winutil	Visual Effects - Set to Best Performance	10	item-effect	performance.visual-effects.best-performance	covered	cubierta por performance.visual-effects.best-performance (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksEdgeDebloat	winutil	Microsoft Edge - Debloat	10	item-effect	debloat.edge.policies	covered	cubierta por debloat.edge.policies (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksEndTaskOnTaskbar	winutil	End Task With Right Click - Enable	10	item-effect	ui.taskbar.end-task	covered	cubierta por ui.taskbar.end-task (ledger_refs de su provenance)
-winutil:tweak:WPFTweaksHiber	winutil	Hibernation - Disable	5	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksHiber	winutil	Hibernation - Disable	5	item-effect	power.hibernation.disable	covered	cubierta por power.hibernation.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksIPv46	winutil	IPv6 - Set IPv4 as Preferred	11	item-name-rule	network.ipv6.prefer-ipv4	covered	cubierta por network.ipv6.prefer-ipv4 (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksLocation	winutil	Location Tracking - Disable	3	item-name-rule	privacy.location.sensors	covered	cubierta por privacy.location.sensors (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksLogiBlock	winutil	Logitech Download Assistant Auto-Install - Disable	2	item-name-rule	debloat.drivers.logitech	covered	cubierta por debloat.drivers.logitech (ledger_refs de su provenance)
