@@ -920,7 +920,8 @@ jobs:
           sys.exit(0 if (t3["veredicto"] == "CONTRARIOS_DETECTADOS"
                         and t3["totales"]["OK"] == 9  # DESVIACIÓN etapa 20: 7→9
                         and t3["totales"]["PENDIENTE"] == 26  # DESVIACIÓN etapa 20: 22→26
-                        and t3["totales"]["CONTRARIO"] == 5  # DESVIACIÓN etapa 20: 3→5) else 1)
+                        and t3["totales"]["CONTRARIO"] == 5)  # DESVIACIÓN etapa 20: 3→5
+                else 1)
           PYEOF
 
       - name: G4 - reproducibilidad con worktrees temporales
