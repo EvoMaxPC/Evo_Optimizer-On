@@ -278,7 +278,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12 (estado 'Disable'). ledger_refs: atlas:toggle:FaultTolerantHeap. Línea 439 inventario sección 13. Valores tomados: Enabled=0 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12 (estado 'Disable'). ledger_refs: atlas:toggle:FaultTolerantHeap, atlas:manifest:performance/disable-fth. Línea 439 inventario sección 13. Valores tomados: Enabled=0 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
          "technicalNote": "Desactiva FTH: HKLM\\SOFTWARE\\Microsoft\\FTH, Enabled=0 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12 (estado 'Disable', Registry Enabled=0). Valores tomados del bloque Registry del pin: Enabled=0. Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint; el motor guarda el valor previo. Línea 439 inventario sección 13.",
          "actions": [
             {
@@ -321,7 +321,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21 (estado 'Enable'). ledger_refs: atlas:toggle:FaultTolerantHeap. Línea 439 inventario sección 13. Valores tomados: Enabled=1 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21 (estado 'Enable'). ledger_refs: atlas:toggle:FaultTolerantHeap, atlas:manifest:performance/disable-fth. Línea 439 inventario sección 13. Valores tomados: Enabled=1 (HKLM\\SOFTWARE\\Microsoft\\FTH).",
          "technicalNote": "Activa FTH: HKLM\\SOFTWARE\\Microsoft\\FTH, Enabled=1 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21 (estado 'Enable', Registry Enabled=1). Valores tomados del bloque Registry del pin: Enabled=1. Reversibilidad (ADR-0003): Reversible — el motor guarda el valor previo. Justificacion R2: MEJORA la estabilidad al aplicar mitigaciones a programas inestables, evitando cuelgues repetidos. Línea 439 inventario sección 13.",
          "actions": [
             {

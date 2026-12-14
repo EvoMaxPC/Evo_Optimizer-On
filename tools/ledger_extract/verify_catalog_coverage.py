@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "8", "9", "10", "11", "12", "13", "14")
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "8", "9", "10", "11", "12", "13", "14")
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -169,6 +169,32 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("11", "385"): "network.smb.anonymous-access.restrict",
     ("11", "386"): "network.smb.anonymous-enumeration.restrict",
     ("11", "387"): "network.file-sharing",
+    # Etapa 20 — sección 5 (Optimización de CPU y Rendimiento): mapeos forzados.
+    ("5", "148"): "services.winutil.svchostsplit",
+    ("5", "149"): "power.ultimate-performance.enable",
+    ("5", "150"): "power.ultimate-performance.disable",
+    ("5", "151"): "system.game-mode.enable",
+    ("5", "152"): ("graphics.mpo.enable", "graphics.mpo.disable-compat", "graphics.mpo.disable-full"),
+    ("5", "153"): "performance.visual-effects.best-performance",
+    ("5", "154"): ("power.panel.power-options", "power.hibernation.disable", "power.hibernation.enable"),
+    ("5", "155"): "ui.taskbar.end-task",
+    ("5", "157"): ("performance.cpu-idle.disable", "performance.cpu-idle.enable", "performance.cpu-idle.context-menu-add", "performance.cpu-idle.context-menu-remove"),
+    ("5", "158"): ("power.saving.disable", "power.saving.enable"),
+    ("5", "159"): "performance.mmcss.responsiveness",
+    ("5", "160"): "performance.priority-separation.foreground",
+    ("5", "161"): "performance.svchost-split.disable",
+    ("5", "162"): "performance.ntfs.optimize",
+    ("5", "163"): "performance.maintenance.no-wake",
+    ("5", "164"): ("security.fth.disable", "security.fth.enable"),
+    ("5", "165"): ("power.sleep-study.disable", "power.sleep-study.enable"),
+    ("5", "166"): ("performance.timer-resolution.enable", "performance.timer-resolution.disable"),
+    ("5", "167"): ("performance.run-with-priority.add", "performance.run-with-priority.remove"),
+    ("5", "168"): ("performance.background-apps.disable", "performance.background-apps.enable", "performance.background-apps.disable-winutil"),
+    ("5", "169"): "performance.game-bar.disable",
+    ("5", "170"): ("performance.fso-game-bar.disable", "performance.fso-game-bar.enable"),
+    ("5", "171"): ("power.fast-startup.disable", "power.plan-file-association.add"),
+    ("5", "172"): "performance.search-power-modes.respect",
+    ("5", "173"): "performance.folder-discovery.disable",
 }
 
 

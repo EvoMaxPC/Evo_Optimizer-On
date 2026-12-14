@@ -1392,7 +1392,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2 y package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Disable). ledger_refs: atlas:manifest:performance/disable-sleep-study. Línea 165 inventario sección 5. Valores tomados: tarea AnalyzeSystem deshabilitada y wevtutil /e:false en 3 canales (disable-sleep-study Disable).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2 y package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Disable). ledger_refs: atlas:manifest:performance/disable-sleep-study, atlas:toggle:SleepStudy. Línea 165 inventario sección 5. Valores tomados: tarea AnalyzeSystem deshabilitada y wevtutil /e:false en 3 canales (disable-sleep-study Disable).",
          "technicalNote": "Línea 165 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2 (ScheduledTasks Disable \\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem puede no existir, wevtutil set-log /e:false para Microsoft-Windows-SleepStudy/Diagnostic, Microsoft-Windows-Kernel-Processor-Power/Diagnostic, Microsoft-Windows-UserModePowerService/Diagnostic omite canales ausentes) y Toggles/General/SleepStudy.psd1:2 (Disable, ScheduledTasks Disable, MachineAction Set-AtlasSleepStudyEventLogState con wevtutil sl y /e:false). Condición de hardware/versión: ninguna declarada por el origen; la tarea puede no existir según el equipo.",
          "actions": []
       },
@@ -1422,7 +1422,7 @@
             26100,
             26200
          ],
-         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Enable: /e:true y tarea habilitada). ledger_refs: atlas:manifest:performance/disable-sleep-study. Línea 165 inventario sección 5. Valores tomados: wevtutil /e:true y tarea habilitada (SleepStudy Enable).",
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Enable: /e:true y tarea habilitada). ledger_refs: atlas:manifest:performance/disable-sleep-study, atlas:toggle:SleepStudy. Línea 165 inventario sección 5. Valores tomados: wevtutil /e:true y tarea habilitada (SleepStudy Enable).",
          "technicalNote": "Línea 165 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Enable, StateValue 1, Launcher Enable Sleep Study, ScheduledTasks Enable, MachineAction Set-AtlasSleepStudyEventLogState /e:true). Condición de hardware/versión: ninguna declarada por el origen.",
          "actions": []
       }

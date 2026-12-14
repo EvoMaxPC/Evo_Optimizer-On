@@ -829,7 +829,7 @@ def build() -> dict:
         name="Desactivar los registros de diagnóstico de suspensión",
         desc="Apaga los registros que analizan cómo duerme el equipo y la tarea que los recoge. Deja de acumular datos de diagnóstico de reposo.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:{l_sleep_manifest} y package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:{l_sleep_toggle} (Disable)",
-        ledger_ref="atlas:manifest:performance/disable-sleep-study",
+        ledger_ref="atlas:manifest:performance/disable-sleep-study, atlas:toggle:SleepStudy",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
         variants=["Atlas", "Evo"],
         technical_note=(
@@ -848,7 +848,7 @@ def build() -> dict:
         name="Activar los registros de diagnóstico de suspensión",
         desc="Vuelve a activar los registros que analizan la suspensión y la tarea que los recoge.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:{l_sleep_toggle} (Enable: /e:true y tarea habilitada)",
-        ledger_ref="atlas:manifest:performance/disable-sleep-study",
+        ledger_ref="atlas:manifest:performance/disable-sleep-study, atlas:toggle:SleepStudy",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
         variants=["Atlas", "Evo"],
         technical_note=(

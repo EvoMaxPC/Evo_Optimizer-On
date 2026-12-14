@@ -59,6 +59,9 @@ explorer.recent-items.disable	10	Specified	Reversible	Low	Improves	Admin	SimpleC
 explorer.removable-drives.sidebar	10	Implemented	Reversible	Safe	Neutral	Admin	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 explorer.shortcut-icon.classic	10	Implemented	Reversible	Safe	Neutral	Admin	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 explorer.shortcut-text.hide	10	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+graphics.mpo.disable-compat	5	Implemented	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
+graphics.mpo.disable-full	5	Implemented	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
+graphics.mpo.enable	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 network.dns.servers	11	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 network.file-sharing	11	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
 network.ipv6.disable	11	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
@@ -70,6 +73,37 @@ network.smb.anonymous-enumeration.restrict	11	Implemented	Reversible	Low	Improve
 network.smb.bandwidth-throttling.disable	11	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 network.ssh-server.enable	11	Specified	Reversible	High	Reduces	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
 network.teredo.disable	11	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+performance.background-apps.disable	5	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.background-apps.disable-winutil	5	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.background-apps.enable	5	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.cpu-idle.context-menu-add	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+performance.cpu-idle.context-menu-remove	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+performance.cpu-idle.disable	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+performance.cpu-idle.enable	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+performance.folder-discovery.disable	5	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry,registryDeleteKey	si	si	no	-
+performance.fso-game-bar.disable	5	Specified	Reversible	High	Neutral	TrustedInstaller	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
+performance.fso-game-bar.enable	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+performance.game-bar.disable	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.maintenance.no-wake	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.mmcss.responsiveness	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.ntfs.optimize	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+performance.priority-separation.foreground	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.run-with-priority.add	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+performance.run-with-priority.remove	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+performance.search-power-modes.respect	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+performance.svchost-split.disable	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+performance.timer-resolution.disable	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	22631,26100,26200		si	si	no	-
+performance.timer-resolution.enable	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	22631,26100,26200		si	si	no	-
+performance.visual-effects.best-performance	5	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+power.fast-startup.disable	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+power.hibernation.disable	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+power.hibernation.enable	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+power.panel.power-options	5	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+power.plan-file-association.add	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+power.saving.disable	5	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+power.saving.enable	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+power.sleep-study.disable	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+power.sleep-study.enable	5	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 power.ultimate-performance.disable	8	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
 power.ultimate-performance.enable	8	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 privacy.activity.history	3	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
