@@ -50,3 +50,25 @@ def test_tabla_ids():
         "memory.ram.gaming-prepare","memory.session.restore"
     ])
     assert evo_ids == expected
+
+def test_section7_no_absent_excepto_declarado():
+    import csv
+    recon = ROOT / "inventory" / "ledger" / "inventory-reconciliation.tsv"
+    rows = list(csv.DictReader(open(recon, encoding="utf-8"), delimiter="\t"))
+    sec7 = [r for r in rows if r["seccion"] == "7"]
+    # Solo 227 debe quedar Absent-At-Pin con justificación TOTAL=17
+    absent = [r for r in sec7 if r["status"] == "Absent-At-Pin"]
+    assert len(absent) == 1, f"esperado 1 Absent-At-Pin en sec7, hay {len(absent)}: {[r['linea'] for r in absent]}"
+    assert absent[0]["linea"] == "227"
+    assert "TOTAL = 17" in absent[0]["rationale"] or "TOTAL = 17" in absent[0].get("confidence","") or "17" in absent[0]["rationale"]
+
+def test_section7_mapped_cubiertas():
+    import json, sys
+    sys.path.insert(0, str(ROOT / "tools" / "ledger_extract"))
+    import verify_catalog_coverage as vcc
+    caps = vcc.load_capabilities()
+    rows = vcc.load_rows()
+    sec7_mapped = [r for r in rows if r["seccion"] == "7" and r["status"].startswith("Mapped")]
+    for r in sec7_mapped:
+        supporters = vcc.supporters_of_row(r, caps)
+        assert supporters, f"línea 7:{r['linea']} Mapped sin cobertura: {r['mapped_ids']}"

@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**238** capacidades, 144 `Implemented` y 94 `Specified`" in text  # DESVIACIÓN etapa 20: 204→238, 130→144, 74→94
+    assert "**253** capacidades, 146 `Implemented` y 107 `Specified`" in text  # DESVIACIÓN P21-5: 238→253, 144→146, 94→107
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -182,11 +182,11 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     # Etapa 12: +3 Implemented en sec14 (network-reset, store-reset, ntp-fix) y 8 acciones nuevas -> 94/50 y 366.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
     # Etapa 9C v6: sec 14 contiene 24 capacidades (21 Specified tras etapa12 -> 18 tras stage10).
-    assert total == 238  # DESVIACIÓN etapa 20: 204→238
+    assert total == 253  # DESVIACIÓN P21-5: 238→253 (sec7 reconciliation)
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
-    assert actions == 445  # DESVIACIÓN etapa 20: 408→445 (+37 sec5)
+    assert actions == 447  # DESVIACIÓN P21-5: 445→447 (9 EVO sec7 sin actions)
 
 
 def test_la_copia_de_seguridad_lleva_registro_y_tarea() -> None:
@@ -280,7 +280,7 @@ def test_la_auditoria_incluye_el_borrado_de_clave_con_su_fuente() -> None:
     # 194 del paso 10 + la fila del DeleteKey de Inicio (195) + los dos valores
     # de explorer.home.restore (197) + la fila de bateria seccion 9 (198)
     # + 21 acciones de registro de la seccion 12 (etapa 8) = 219.
-    assert report["filas"] == 289  # DESVIACIÓN etapa 20: 252→289
+    assert report["filas"] == 291  # DESVIACIÓN P21-5: 289→291 (sec7 2 audit rows)
     assert report["por_seccion"]["9"] == 34
     assert report["por_seccion"]["10"] == 59
     assert report["por_seccion"]["13"] == 16
@@ -299,18 +299,18 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     report = json.loads(subprocess.run(
         [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
          "--json"], capture_output=True, text=True, check=False).stdout)
-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 20: agrega 5
+    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN P21-5: agrega 7
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing),
     # así que 119 -> 123.
-    assert report["lineas_mapped_1_3"] == 234  # DESVIACIÓN etapa 20: 209→234
-    assert report["cubiertas"] == 234  # DESVIACIÓN etapa 20: 209→234
+    assert report["lineas_mapped_1_3"] == 250  # DESVIACIÓN P21-5: 234→250 (sec7 +8 Mapped)
+    assert report["cubiertas"] == 250  # DESVIACIÓN P21-5: 234→250
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 sec 12 = 120.
     # Etapa 9C v6 deja 24 capacidades Specified en sección 14 = 144 totales.
-    assert report["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238
+    assert report["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253
     for section in ("1", "2", "3", "9", "10"):
         assert report["por_seccion"][section]["huecos"] == 0, section
 
@@ -336,7 +336,7 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # Etapa 12: 88 -> 144 sigue pero 91/53 -> 94/50 por los 3 nuevos Implemented en sec14.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
     # Etapa 9C v6: sección 14 contiene 24 capacidades (6 Implemented tras etapa12).
-    assert "**238** capacidades, 144 `Implemented` y 94 `Specified`" in text  # DESVIACIÓN etapa 20: 204→238, 130→144, 74→94
+    assert "**253** capacidades, 146 `Implemented` y 107 `Specified`" in text  # DESVIACIÓN P21-5: 238→253, 144→146, 94→107
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
@@ -344,7 +344,7 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # La seccion 9 del mapa de upstream no pierde sus filas covered.
     rows = [r for r in read_tsv(MAP) if r["section_guess"] == "9"]
     covered = [r for r in rows if r["status"] == "covered"]
-    assert len(covered) == 8, [r["upstream_id"] for r in covered]
+    assert len(covered) == 9, [r["upstream_id"] for r in covered]  # DESVIACIÓN P21-5: 8→9 (+Indexing sec7)
 
 
 def test_no_se_rompe_la_reconciliacion_de_las_secciones_cerradas() -> None:
@@ -397,7 +397,7 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
     # Hay un barrido de TODO el catálogo que no depende de listas de ids.
     sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
     assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
-    assert "Assert.Equal(238, all.Count)" in sweep  # DESVIACIÓN etapa 20: 204→238
+    assert "Assert.Equal(253, all.Count)" in sweep  # DESVIACIÓN P21-5: 238→253
 
 
 # --------------------------------------------------------------------- ADR-0005

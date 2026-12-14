@@ -84,7 +84,7 @@ test; el validador nunca ve el valor por defecto.
 
 ## Anexo v6 — razones basadas en los pins para las capacidades irreversibles y sección 14
 
-Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **16 capacidades `Irreversible`**. La tabla siguiente identifica el efecto no recuperable y el hecho fijado que lo sustenta; las 24 capacidades de sección 14 están detalladas después, sin excepción. `Irreversible` se reserva para cambios persistentes cuyo estado anterior no puede capturarse y para los que el pin no declara operación inversa. Si existe inverso explícito o estado anterior capturable, la clasificación es `Reversible`, con los mínimos de Restore y Confirmation de esta ADR. Las consultas y las acciones transitorias sin estado persistente se declaran `NothingToRestore`.
+Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **17 capacidades `Irreversible`**.  # DESVIACIÓN P21-5: 16→17 (+debloat.widgets.remove sec7) La tabla siguiente identifica el efecto no recuperable y el hecho fijado que lo sustenta; las 24 capacidades de sección 14 están detalladas después, sin excepción. `Irreversible` se reserva para cambios persistentes cuyo estado anterior no puede capturarse y para los que el pin no declara operación inversa. Si existe inverso explícito o estado anterior capturable, la clasificación es `Reversible`, con los mínimos de Restore y Confirmation de esta ADR. Las consultas y las acciones transitorias sin estado persistente se declaran `NothingToRestore`.
 
 ### Capacidades irreversibles fuera de sección 14
 
@@ -103,6 +103,7 @@ Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **16 capacidade
 | `debloat.drivers.razer` | Además de escribir políticas, el pin elimina `%SystemRoot%\Installer\Razer\*`; los instaladores borrados no se restauran desde el diario. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksRazerBlock`. |
 | `debloat.drivers.logitech` | El pin detiene el asistente y elimina su directorio bajo `Program Files`; no guarda una copia para restaurar los binarios. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksLogiBlock`. |
 | `debloat.network.adobe-blocklist` | El pin añade contenido remoto a `hosts`; no guarda las líneas exactas que añadió para deshacerlas después. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksBlockAdobeNet`. |
+| `debloat.widgets.remove` | El pin elimina paquetes Appx de widgets (WidgetsPlatformRuntime y Client.WebExperience) y detiene procesos Widget; no declara reinstalación. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksWidget`. |  # DESVIACIÓN P21-5: sec7 Widgets Remove
 
 ### Las 24 capacidades de sección 14: clasificación y evidencia del pin
 

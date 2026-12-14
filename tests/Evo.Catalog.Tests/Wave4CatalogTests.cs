@@ -381,7 +381,7 @@ public sealed class Wave4CatalogTests
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
     {
         var all = LoadAll();
-        Assert.Equal(244, all.Count);  // DESVIACIÓN etapa 21: 238→244
+        Assert.Equal(253, all.Count);  // DESVIACIÓN P21-5: 244→253
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();

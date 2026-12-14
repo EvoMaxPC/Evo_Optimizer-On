@@ -266,7 +266,7 @@ def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
     # Etapa 9C v6: 24 capacidades en sección 14 (todas Specified) = 144.
-    assert report["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238
+    assert report["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253
 
 
 def test_las_correcciones_medidas_del_paso_10_estan_en_el_ledger() -> None:
@@ -302,13 +302,14 @@ def test_el_mapa_upstream_marca_cubiertos_los_items_de_la_seccion_9() -> None:
         "atlas:manifest:qol/set-keyboard-switching",
         "atlas:manifest:qol/system/crash-control-qol",
         "atlas:manifest:qol/system/disable-wpbt",
+        "atlas:toggle:Indexing",
         "winutil:feature:WPFFeatureRegBackup",
         "winutil:tweak:WPFTweaksDisableSearchIndexing",
         "winutil:tweak:WPFTweaksUTC",
-    }
+    }  # DESVIACIÓN P21-5: +Indexing (sec7 lo cubre pero section_guess=9 por el mapa)
     pending = {r["upstream_id"] for r in rows if r["status"] == "pending"}
-    assert pending == {"atlas:toggle:Indexing", "atlas:toggle:Workplace",
-                       "winutil:feature:WPFPanelTimedate"}
+    assert pending == {"atlas:toggle:Workplace",
+                       "winutil:feature:WPFPanelTimedate"}  # DESVIACIÓN P21-5: Indexing  pending→covered
 
 
 def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> None:
@@ -320,11 +321,11 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
         assert result.returncode == 0, (script, result.stderr)
     plan = PLAN.read_text(encoding="utf-8")
     assert "oleada 3, cerrada en el catálogo (30 de 30" in plan
-    assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |" in plan   # fila de §9
+    assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 2 |" in plan  # DESVIACIÓN P21-5: pending 3→2 (Indexing cubierto)
     ranges = RANGES.read_text(encoding="utf-8")
     # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14 + 8 acciones).
-    assert "**238** capacidades, 144 `Implemented` y 94 `Specified`" in ranges  # DESVIACIÓN etapa 20: 204→238, 130→144, 74→94
+    assert "**253** capacidades, 146 `Implemented` y 107 `Specified`" in ranges  # DESVIACIÓN P21-5: 238→253
     assert "`system.hibernation.hide`" in ranges
 
 

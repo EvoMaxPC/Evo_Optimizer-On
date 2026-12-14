@@ -170,14 +170,18 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("11", "386"): "network.smb.anonymous-enumeration.restrict",
     ("11", "387"): "network.file-sharing",
     # Etapa 21 — sección 7 (Memoria y Aplicaciones en Segundo Plano): mapeos forzados.
-    # 211 Widgets → debloat.widgets.remove (winutil:tweak:WPFTweaksWidget) ya casa por prefijo,
-    # pero se declara explícito para que verify cubra la línea aunque la provenance use el pin con línea.
-    # 221 App Store Archiving → background.store-archiving.* (Atlas AppStoreArchiving)
-    # 223 Windows Search Indexing → background.search-indexing.* (Atlas Indexing, 3 estados)
-    # Las líneas 210,213,214,216,219 ya están cubiertas por capacidades de otras secciones (perf/background-apps, debloat, svchost, etc.).
     ("7", "211"): "debloat.widgets.remove",
+    ("7", "212"): "debloat.content.delivery",
+    ("7", "215"): ("services.winutil.cscservice", "services.winutil.diagtrack", "services.winutil.mapsbroker", "services.winutil.sharedaccess", "services.winutil.storsvc"),
+    ("7", "218"): ("performance.background-apps.disable", "performance.background-apps.enable", "performance.background-apps.disable-winutil"),
+    ("7", "219"): ("performance.cpu-idle.disable", "performance.cpu-idle.enable", "performance.cpu-idle.context-menu-add", "performance.cpu-idle.context-menu-remove"),
+    ("7", "220"): ("power.sleep-study.disable", "power.sleep-study.enable"),
     ("7", "221"): ("background.store-archiving.disable", "background.store-archiving.enable"),
+    ("7", "222"): "performance.maintenance.no-wake",
     ("7", "223"): ("background.search-indexing.disable", "background.search-indexing.minimal", "background.search-indexing.full", "system.search-indexing.disable"),
+    ("7", "224"): "performance.svchost-split.disable",
+    ("7", "225"): "privacy.ceip.tasks",
+    ("7", "226"): "startup.startup-delay.disable",
     # Etapa 20 — sección 5 (Optimización de CPU y Rendimiento): mapeos forzados.
     ("5", "148"): "services.winutil.svchostsplit",
     ("5", "149"): "power.ultimate-performance.enable",
