@@ -1,60 +1,32 @@
-Build started 12/14/2026 7:08:43 PM.
+Build started 12/14/2026 9:08:47 PM.
 Test run for D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\bin\Release\net10.0-windows\Evo.Catalog.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
 [xUnit.net 00:00:00.11]   Discovering: Evo.Catalog.Tests
 [xUnit.net 00:00:00.19]   Discovered:  Evo.Catalog.Tests
 [xUnit.net 00:00:00.20]   Starting:    Evo.Catalog.Tests
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.ContractProjectionKeepsEveryField [214 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.SafeMode_SigueSpecifiedSinAcciones [223 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [227 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.UnknownEnumValueThrows [6 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingSecurityImpactThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingIdThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsAllActionTypesAndMetadata [7 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.InvalidJsonThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsFromStreamAndFile [7 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingNameThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingDirectoryThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.DanglingDependencyFailsValidation [1 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.StoreReset_TieneWsresetConTimeoutDe300 [31 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy..telemetry") [2 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry.") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry/DiagTrack") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: ".privacy.telemetry") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "Privacy.Telemetry.DiagTrack") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy telemetry") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry_diagtrack") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCyclicDependency_FailsValidation [4 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.SymmetricConflictPassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.ThrowIfInvalidLanzaConDetalle [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.SelfDependencyIsACycle [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.DuplicateIdsFailValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_LoadsAndIndexes [1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [42 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.InsufficientRestoreForReversibleRiskFails [6 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.ValidIdWithDashesPassesThePattern [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.ExplorerRestart_AhoraImplementedConShell [21 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.IrreversibleHighWithNoneIsValidUnderAdr0003 [6 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.UnknownBuildIsAWarningNotAnError [1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.CriticalRiskWithTypeOperationNamePasses [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_PassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.AcyclicDependencyChainPassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCriticalRiskWithoutTypeConfirmation_FailsValidation [1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestAsymmetricConflict_FailsValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.MissingReversibilityFailsValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ElementoFueraDePolitica_ProduceRBcdPolicy [2 ms]
-[xUnit.net 00:00:00.62]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.62]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.62]       Stack Trace:
-[xUnit.net 00:00:00.62]         /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs(99,0): at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd()
-[xUnit.net 00:00:00.62]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.62]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_Valido_NoProduceRBcdPolicy [1 ms]
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionInexistente_ProduceRShellOperation [1 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NetworkReset_TieneLosDosComandosExactos [48 ms]
-  Failed Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [44 ms]
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ElementoFueraDePolitica_ProduceRBcdPolicy [207 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.DefaultAllowlistEqualsImplementedCatalogCommands [207 ms]
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_Valido_NoProduceRBcdPolicy [5 ms]
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionInexistente_ProduceRShellOperation [3 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [8 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.dism-restore-health", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.sfc-scan", fileName: "cmd.exe", arg1: "/c", arg2: "whoami", arg3: "") [1 ms]
+[xUnit.net 00:00:00.57]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.57]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.57]     Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [FAIL]
+[xUnit.net 00:00:00.57]       Stack Trace:
+[xUnit.net 00:00:00.57]         /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs(99,0): at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd()
+[xUnit.net 00:00:00.57]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.57]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.SafeMode_SigueSpecifiedSinAcciones [228 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithOutOfRangeTimeoutIsRejected [2 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithEmptyExitCodeListIsRejected [2 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.sfc-scan", fileName: "sfc.exe", argumentText: "/scannow", successExitCodes: "0", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [31 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.StoreReset_TieneWsresetConTimeoutDe300 [34 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.disk-check", fileName: "chkdsk.exe", argumentText: "/scan /perf", successExitCodes: "0,1,2", state: Implemented, risk: Safe, confirmation: None) [1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.dism-restore-health", fileName: "dism.exe", argumentText: "/online /cleanup-image /restorehealth", successExitCodes: "0,3010", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [1 ms]
+  Failed Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [30 ms]
   Error Message:
    [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
 [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
@@ -62,81 +34,38 @@ A total of 1 test files matched the specified pattern.
      at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd() in /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs:line 99
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.59]     Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [FAIL]
+[xUnit.net 00:00:00.59]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.59]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.59]       Stack Trace:
+[xUnit.net 00:00:00.59]         /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs(24,0): at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist()
+[xUnit.net 00:00:00.59]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.59]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
   Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionMinusculas_ProduceRShellOperation [< 1 ms]
   Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_ExplorerRefresh_ValidaSinErrores [< 1 ms]
   Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ValorFueraDePolitica_ProduceRBcdPolicy [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFix_EstadoYAccionesCoinciden [24 ms]
-[xUnit.net 00:00:00.62]       Assert.Equal() Failure: Collections differ
-[xUnit.net 00:00:00.62]                             ↓ (pos 5)
-[xUnit.net 00:00:00.62]       Expected: [···, 4, 5, 8, 9, 10, ···]
-[xUnit.net 00:00:00.62]       Actual:   [···, 4, 5, 7, 8, 9, ···]
-[xUnit.net 00:00:00.62]                             ↑ (pos 5)
-[xUnit.net 00:00:00.62]       Stack Trace:
-[xUnit.net 00:00:00.62]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(388,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
-[xUnit.net 00:00:00.62]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.62]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-[xUnit.net 00:00:00.62]     Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [FAIL]
-[xUnit.net 00:00:00.62]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [FAIL]
-  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [72 ms]
-  Error Message:
-   Assert.Equal() Failure: Collections differ
-                      ↓ (pos 5)
-Expected: [···, 4, 5, 8, 9, 10, ···]
-Actual:   [···, 4, 5, 7, 8, 9, ···]
-                      ↑ (pos 5)
-  Stack Trace:
-     at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 388
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NewActionTypesRoundTripThroughTheLoader [5 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_CadaParTieneExactamenteDosCapacidadesEnConflictoMutuo [32 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands [17 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NingunaNotaTecnicaDicePendienteDeAdr0005 [33 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "execute") [1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "trigger") [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "runLevel") [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "userId") [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "taskName") [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_ConflictsWithSimetrico [17 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_TimeServersStartTheServiceAndSayWhatIsLeftOut [16 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_BatteryPercentageImplemented [19 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsBadTriggersAndTimes [1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorKeepsServiceOperationsSeparate [2 ms]
-[xUnit.net 00:00:00.72]     Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [FAIL]
-[xUnit.net 00:00:00.72]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.72]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.72]       Stack Trace:
-[xUnit.net 00:00:00.72]         /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs(89,0): at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares()
-[xUnit.net 00:00:00.72]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.72]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.LosComandosNuevosEstanEnLaListaPermitida [53 ms]
-  Failed Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [59 ms]
+  Failed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [20 ms]
   Error Message:
    [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
 [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
   Stack Trace:
-     at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares() in /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs:line 89
+     at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 24
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_SpecifiedTienenActionsVaciasYNotaNoExpresableOVerificado [17 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFixYNtpServersEstanEnConflictoSimetrico [57 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyDeletions [86 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_BcdActionsCumplenPolicy [46 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_Carga25CapacidadesConIdsExactos [21 ms]
-[xUnit.net 00:00:00.83]     Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [FAIL]
-[xUnit.net 00:00:00.83]       Assert.Equal() Failure: Collections differ
-[xUnit.net 00:00:00.83]                  ↓ (pos 0)
-[xUnit.net 00:00:00.83]       Expected: ["cleanup.delivery.optimization", "cleanup.memory.dumps", "cleanup.recycle.bin", "cleanup.temp.system", "cleanup.temp.user", ···]
-[xUnit.net 00:00:00.83]       Actual:   ["background.search-indexing.disable", "background.search-indexing.full", "background.search-indexing.minimal", "background.store-archiving.disable", "background.store-archiving.enable", ···]
-[xUnit.net 00:00:00.83]                  ↑ (pos 0)
-[xUnit.net 00:00:00.83]       Stack Trace:
-[xUnit.net 00:00:00.83]         /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs(130,0): at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates()
-[xUnit.net 00:00:00.83]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.83]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NetworkLocationWizardCoversItsManifestLine [43 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_SinEntry_CargaConCurrent [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [66 ms]
-  Failed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [23 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.ExplorerRestart_AhoraImplementedConShell [31 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities [13 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NetworkReset_TieneLosDosComandosExactos [18 ms]
+[xUnit.net 00:00:00.59]     Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:00.59]       Assert.Equal() Failure: Collections differ
+[xUnit.net 00:00:00.59]                  ↓ (pos 0)
+[xUnit.net 00:00:00.59]       Expected: ["cleanup.delivery.optimization", "cleanup.memory.dumps", "cleanup.recycle.bin", "cleanup.temp.system", "cleanup.temp.user", ···]
+[xUnit.net 00:00:00.59]       Actual:   ["background.search-indexing.disable", "background.search-indexing.full", "background.search-indexing.minimal", "background.store-archiving.disable", "background.store-archiving.enable", ···]
+[xUnit.net 00:00:00.59]                  ↑ (pos 0)
+[xUnit.net 00:00:00.59]       Stack Trace:
+[xUnit.net 00:00:00.59]         /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs(130,0): at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates()
+[xUnit.net 00:00:00.59]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.60]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [47 ms]
   Error Message:
    Assert.Equal() Failure: Collections differ
            ↓ (pos 0)
@@ -147,20 +76,73 @@ Actual:   ["background.search-indexing.disable", "background.search-indexing.ful
      at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 130
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_RegistryBackupDeclaresItsTaskAndStaysSpecified [26 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LoaderReadsKeyCreationActions [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_IdsAreUniqueAndActionsAreSupported [36 ms]
-[xUnit.net 00:00:00.90]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [FAIL]
-[xUnit.net 00:00:00.90]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.90]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.90]       Stack Trace:
-[xUnit.net 00:00:00.90]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(126,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates()
-[xUnit.net 00:00:00.90]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.90]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_HomeRestoreIsTheExactInverseOfHomeHide [42 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_ConEntry_GlobalSettings_CargaConEsaEntrada [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.AccionBcd_SeLeeDelCatalogoJson [< 1 ms]
-  Failed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [26 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFix_EstadoYAccionesCoinciden [37 ms]
+  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_IdsAreUniqueAndActionsAreSupported [47 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [72 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NingunaNotaTecnicaDicePendienteDeAdr0005 [30 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_CadaParTieneExactamenteDosCapacidadesEnConflictoMutuo [18 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_ConflictsWithSimetrico [18 ms]
+[xUnit.net 00:00:00.69]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [FAIL]
+[xUnit.net 00:00:00.69]       Assert.Equal() Failure: Collections differ
+[xUnit.net 00:00:00.69]                             ↓ (pos 5)
+[xUnit.net 00:00:00.69]       Expected: [···, 4, 5, 8, 9, 10, ···]
+[xUnit.net 00:00:00.69]       Actual:   [···, 4, 5, 7, 8, 9, ···]
+[xUnit.net 00:00:00.69]                             ↑ (pos 5)
+[xUnit.net 00:00:00.69]       Stack Trace:
+[xUnit.net 00:00:00.69]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(388,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
+[xUnit.net 00:00:00.69]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.69]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.72]     Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [FAIL]
+[xUnit.net 00:00:00.72]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.72]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.72]       Stack Trace:
+[xUnit.net 00:00:00.72]         /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs(89,0): at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares()
+[xUnit.net 00:00:00.72]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.72]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [37 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.LosComandosNuevosEstanEnLaListaPermitida [49 ms]
+  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [20 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                      ↓ (pos 5)
+Expected: [···, 4, 5, 8, 9, 10, ···]
+Actual:   [···, 4, 5, 7, 8, 9, ···]
+                      ↑ (pos 5)
+  Stack Trace:
+     at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 388
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NewActionTypesRoundTripThroughTheLoader [8 ms]
+  Failed Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [44 ms]
+  Error Message:
+   [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
+[R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
+  Stack Trace:
+     at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares() in /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs:line 89
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands [17 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "execute") [1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "trigger") [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "runLevel") [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "userId") [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "taskName") [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_SpecifiedTienenActionsVaciasYNotaNoExpresableOVerificado [17 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFixYNtpServersEstanEnConflictoSimetrico [49 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_TimeServersStartTheServiceAndSayWhatIsLeftOut [20 ms]
+[xUnit.net 00:00:00.80]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:00.80]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.80]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
+[xUnit.net 00:00:00.80]       Stack Trace:
+[xUnit.net 00:00:00.80]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(126,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates()
+[xUnit.net 00:00:00.80]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.80]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_BcdActionsCumplenPolicy [22 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_BatteryPercentageImplemented [20 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsBadTriggersAndTimes [1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorKeepsServiceOperationsSeparate [2 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_Carga25CapacidadesConIdsExactos [16 ms]
+  Failed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [25 ms]
   Error Message:
    [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
 [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
@@ -168,49 +150,68 @@ Actual:   ["background.search-indexing.disable", "background.search-indexing.ful
      at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 126
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.DefaultAllowlistEqualsImplementedCatalogCommands [31 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [3 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.dism-restore-health", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.sfc-scan", fileName: "cmd.exe", arg1: "/c", arg2: "whoami", arg3: "") [1 ms]
-[xUnit.net 00:00:00.97]     Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [FAIL]
-[xUnit.net 00:00:00.97]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.97]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
-[xUnit.net 00:00:00.97]       Stack Trace:
-[xUnit.net 00:00:00.97]         /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs(24,0): at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist()
-[xUnit.net 00:00:00.97]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.97]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithOutOfRangeTimeoutIsRejected [2 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithEmptyExitCodeListIsRejected [2 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.sfc-scan", fileName: "sfc.exe", argumentText: "/scannow", successExitCodes: "0", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [2 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.disk-check", fileName: "chkdsk.exe", argumentText: "/scan /perf", successExitCodes: "0,1,2", state: Implemented, risk: Safe, confirmation: None) [1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.dism-restore-health", fileName: "dism.exe", argumentText: "/online /cleanup-image /restorehealth", successExitCodes: "0,3010", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [47 ms]
-  Failed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [19 ms]
-  Error Message:
-   [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
-[R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
-  Stack Trace:
-     at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 24
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities [1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [34 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EveryActionTouchesExactlyOneValue [31 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ClassicContextMenuIsWindows11Only [23 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [216 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EngineContractIsClean [16 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [65 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyDeletions [73 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [50 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NetworkLocationWizardCoversItsManifestLine [20 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_SinEntry_CargaConCurrent [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_RegistryBackupDeclaresItsTaskAndStaysSpecified [22 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LoaderReadsKeyCreationActions [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [53 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_HomeRestoreIsTheExactInverseOfHomeHide [37 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_ConEntry_GlobalSettings_CargaConEsaEntrada [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.AccionBcd_SeLeeDelCatalogoJson [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.ContractProjectionKeepsEveryField [3 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EveryActionTouchesExactlyOneValue [45 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.UnknownEnumValueThrows [3 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingSecurityImpactThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingIdThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsAllActionTypesAndMetadata [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.InvalidJsonThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsFromStreamAndFile [4 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingNameThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingDirectoryThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.DanglingDependencyFailsValidation [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy..telemetry") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry.") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry/DiagTrack") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: ".privacy.telemetry") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "Privacy.Telemetry.DiagTrack") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy telemetry") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry_diagtrack") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCyclicDependency_FailsValidation [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.SymmetricConflictPassesValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.ThrowIfInvalidLanzaConDetalle [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.SelfDependencyIsACycle [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.DuplicateIdsFailValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_LoadsAndIndexes [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.InsufficientRestoreForReversibleRiskFails [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.ValidIdWithDashesPassesThePattern [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.IrreversibleHighWithNoneIsValidUnderAdr0003 [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.UnknownBuildIsAWarningNotAnError [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.CriticalRiskWithTypeOperationNamePasses [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_PassesValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.AcyclicDependencyChainPassesValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCriticalRiskWithoutTypeConfirmation_FailsValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestAsymmetricConflict_FailsValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.MissingReversibilityFailsValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ClassicContextMenuIsWindows11Only [46 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EngineContractIsClean [17 ms]
   Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_IdsFollowTheContract [32 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_AtlasCapabilitiesQuoteTheirState [17 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ValueDeviationsAreDeclared [16 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ValuesAreCopiedFromThePinLiterally [80 ms]
-[xUnit.net 00:00:01.15]     Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [FAIL]
-[xUnit.net 00:00:01.15]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
-[xUnit.net 00:00:01.15]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
-[xUnit.net 00:00:01.15]       Stack Trace:
-[xUnit.net 00:00:01.15]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(100,0): at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates()
-[xUnit.net 00:00:01.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:01.15]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Failed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [27 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [254 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_AtlasCapabilitiesQuoteTheirState [19 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ValueDeviationsAreDeclared [17 ms]
+[xUnit.net 00:00:01.17]     Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:01.17]       [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
+[xUnit.net 00:00:01.17]       [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
+[xUnit.net 00:00:01.17]       Stack Trace:
+[xUnit.net 00:00:01.17]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(100,0): at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates()
+[xUnit.net 00:00:01.17]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.17]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_UndoRestoresPreviousValuesExactly [56 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ValuesAreCopiedFromThePinLiterally [91 ms]
+  Failed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [18 ms]
   Error Message:
    [R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.
 [R-SYMMETRY] background.search-indexing.minimal: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.minimal': el conflicto debe ser simétrico.
@@ -218,27 +219,26 @@ Actual:   ["background.search-indexing.disable", "background.search-indexing.ful
      at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 100
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_UndoRestoresPreviousValuesExactly [25 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_UndoRestoresPreviousValuesExactly [55 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ProvenanceQuotesPinAndToggleState [38 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EveryRegistryActionTouchesExactlyOneValue [20 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EngineContractIsClean [16 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SecurityReductionIsDeclaredAndBounded [71 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SupportedBuildsAreExplicitAndJustified [182 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceActionsCarryTheStartupType [81 ms]
-[xUnit.net 00:00:01.60]   Finished:    Evo.Catalog.Tests
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_PrivilegeMatchesWhatItTouches [44 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceUndoRestoresTheStartupType [16 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SettingsPageVisibilityIsTheWholePinList [16 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SupportedBuildsAreExplicitAndJustified [82 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_IdsFollowTheContract [32 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_UndoRestoresPreviousValuesExactly [23 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ProvenanceQuotesPinAndToggleState [34 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EveryRegistryActionTouchesExactlyOneValue [17 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EngineContractIsClean [17 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SupportedBuildsAreExplicitAndJustified [163 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SecurityReductionIsDeclaredAndBounded [60 ms]
+[xUnit.net 00:00:01.62]   Finished:    Evo.Catalog.Tests
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceActionsCarryTheStartupType [71 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_PrivilegeMatchesWhatItTouches [52 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceUndoRestoresTheStartupType [23 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SettingsPageVisibilityIsTheWholePinList [17 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SupportedBuildsAreExplicitAndJustified [89 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_IdsFollowTheContract [34 ms]
 Results File: D:\a\Evo_Optimizer-On\Evo_Optimizer-On\ci-out\test-results\Evo.Catalog.Tests\Evo.Catalog.Tests.trx
 
 Test Run Failed.
 Total tests: 116
      Passed: 109
      Failed: 7
- Total time: 2.1599 Seconds
+ Total time: 2.1704 Seconds
      1>Project "D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\Evo.Catalog.Tests.csproj" on node 1 (VSTest target(s)).
      1>_VSTestConsole:
          MSB4181: The "VSTestTask" task returned false but did not log an error.
@@ -248,4 +248,4 @@ Build FAILED.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.98
+Time Elapsed 00:00:02.95
