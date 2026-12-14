@@ -939,7 +939,7 @@ def build() -> dict:
     capabilities.sort(key=lambda c: c["id"])
     for c in capabilities:
         if c["id"] == "system.hibernation.hide":
-            c["conflictsWith"] = ["power.hibernation.enable"]
+            c["conflictsWith"] = ["power.hibernation.disable", "power.hibernation.enable"]
         if c["id"] == "system.time.ntp-servers":
             c["conflictsWith"] = ["repair.ntp-fix"]
         if c["id"] == "system.mitigations.disable":

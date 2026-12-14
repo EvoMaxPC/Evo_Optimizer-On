@@ -524,6 +524,7 @@ def build() -> dict:
             f"Condición de hardware/versión: ninguna declarada por el origen. El manifiesto en tweaks.manifest.psd1:{l_manifest_gamebar} excluye este ajuste en el modo Fresh porque la captura y superposiciones siguen compatibles, incluidas dependencias de la app Xbox (Reason: 'Game Bar capture and overlays remain supported, including Xbox app dependencies.')."
         ),
         provenance_extra=f"Línea 169 inventario sección 5. Valores tomados: 8 valores DWord (disable-game-bar). Manifiesto tweaks.manifest.psd1:{l_manifest_gamebar} lo excluye en Disabled con motivo Game Bar.",
+        conflicts=["performance.fso-game-bar.disable", "performance.fso-game-bar.enable"],
         actions=[
             {"type": "registry", "order": 1, "description": "GameDVR_Enabled en HKCU", "hive": "CurrentUser", "keyPath": "System\\GameConfigStore", "valueName": "GameDVR_Enabled", "value": "0", "valueType": "DWord", "operation": "Set"},
             {"type": "registry", "order": 2, "description": "AppCaptureEnabled en HKCU", "hive": "CurrentUser", "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "valueName": "AppCaptureEnabled", "value": "0", "valueType": "DWord", "operation": "Set"},
