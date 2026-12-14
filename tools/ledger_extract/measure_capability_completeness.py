@@ -120,7 +120,8 @@ def winutil_registry_pairs(entry: dict) -> set[tuple[str, str, str]]:
     pairs = set()
     for item in entry.get("registry") or []:
         hive, key = normalize_path(item["Path"])
-        pairs.add((hive, key, item["Name"]))
+        # Windows registry value names are case-insensitive; normalize to lower for comparison (VerboseStatus vs verbosestatus)
+        pairs.add((hive, key.lower(), item["Name"].lower()))
     return pairs
 
 
@@ -178,7 +179,7 @@ def catalog_pairs(capability: dict) -> tuple[set, set, set]:
         kind = action["type"]
         if kind == "registry":
             registry.add((HIVE_FROM_CATALOG.get(action["hive"], action["hive"]),
-                          action["keyPath"], action["valueName"]))
+                          action["keyPath"].lower(), action["valueName"].lower()))
         elif kind in ("registryDeleteKey", "registryCreateKey"):
             keys.add((HIVE_FROM_CATALOG.get(action["hive"], action["hive"]),
                       action["keyPath"], kind))
@@ -274,7 +275,7 @@ def atlas_registry_pairs_for_capability(text: str, capability: dict) -> set:
         if entry["op"] in ("DeleteKey", "AddKey"):
             continue
         hive, key = b10.split_path(entry["path"]) if hasattr(b10, "split_path") else normalize_path(entry["path"])
-        pairs.add((hive, key, entry["name"] or ""))
+        pairs.add((hive, key.lower(), (entry["name"] or "").lower()))
     return pairs
 
 

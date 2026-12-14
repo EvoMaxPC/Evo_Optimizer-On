@@ -232,6 +232,7 @@ ATLAS_SPECS = [
          risk="Safe", security="Neutral", builds=[]),
     dict(id="ui.visual-effects.minimal", file="Interface/Animation.psd1", state="Disable",
          name="Reducir las animaciones de la interfaz",
+         conflictsWith=["performance.visual-effects.best-performance"],
          desc="Aplica el conjunto de efectos visuales de Atlas: menos animaciones en la "
               "barra de tareas, menús y vistas en miniatura, y Desenfoque/Peek apagados. "
               "Incluye UserPreferencesMask, un binario de 8 bytes que se escribe tal cual "
@@ -312,7 +313,12 @@ ATLAS_SPECS = [
          name="Mostrar mensajes detallados durante el arranque y el apagado",
          desc="Pone verbosestatus=1 en la directiva del sistema: en vez de «Espere…» se ve "
               "qué está haciendo Windows. Sólo informa; no cambia el arranque.",
-         risk="Safe", security="Neutral", builds=[]),
+         risk="Safe", security="Neutral", builds=[],
+         variants=["Evo", "Atlas", "WinUtil"],
+         extra_provenance=(
+             " Variante WinUtil: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1511"
+             " (#WPFToggleVerboseLogon, Type=Toggle). Valores tomados de la fuente: VerboseStatus=1. ledger_refs: winutil:tweak:WPFToggleVerboseLogon"
+         )),
     dict(id="explorer.quick-access.hide", file="Interface/QuickAccess.psd1", state="Disable",
          name="Quitar Acceso rápido del Explorador",
          desc="Pone HubMode=1 en HKLM para que el panel de navegación no muestre Acceso "

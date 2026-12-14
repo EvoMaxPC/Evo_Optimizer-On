@@ -113,8 +113,13 @@ public sealed record CommandAction : CapabilityAction
     /// <summary>Si es true, un código de salida distinto de 0 no aborta.</summary>
     public bool IgnoreExitCode { get; init; }
 
-    /// <summary>Códigos de salida aceptados (por defecto solo 0).</summary>
+    /// <summary>Códigos de salida aceptados (JSON: successExitCodes; por defecto solo 0).</summary>
+    [JsonPropertyName("successExitCodes")]
     public IReadOnlyList<int> AllowedExitCodes { get; init; } = [0];
+
+    /// <summary>Tiempo máximo de ejecución; si no se declara, se limita a 600 segundos.</summary>
+    [JsonPropertyName("timeoutSeconds")]
+    public int TimeoutSeconds { get; init; } = 600;
 
     [JsonIgnore]
     public string CommandLine => Arguments.Count == 0
@@ -228,4 +233,39 @@ public sealed record RegistryCreateKeyAction : CapabilityAction
     public required string KeyPath { get; init; }
 
     protected override string Fingerprint => $"{Hive}\\{KeyPath}";
+}
+/// <summary>Operación sobre la entrada de arranque BCD.</summary>
+public enum BcdOperation
+{
+    Set = 0,
+    Delete = 1,
+}
+
+/// <summary>Entrada de arranque BCD (bcdedit).</summary>
+public sealed record BcdAction : CapabilityAction
+{
+    public override ActionKind Kind => ActionKind.Bcd;
+
+    [JsonPropertyName("entry")]
+    public string Entry { get; init; } = "{current}";
+
+    public required string Element { get; init; }
+
+    public required BcdOperation Operation { get; init; }
+
+    public string? Value { get; init; }
+
+    protected override string Fingerprint => $"{Entry}:{Element}:{Operation}:{Value}";
+}
+
+
+/// <summary>Refresco del shell de Windows (paso 17).</summary>
+public sealed record ShellAction : CapabilityAction
+{
+    public override ActionKind Kind => ActionKind.Shell;
+
+    [JsonPropertyName("operation")]
+    public required string Operation { get; init; }
+
+    protected override string Fingerprint => Operation;
 }

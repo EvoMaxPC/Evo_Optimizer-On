@@ -431,6 +431,188 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en el paso 9C: Invoke-AtlasResetServices envía la operación "
                   "ResetServices al broker TrustedInstaller (atlas/package/Executables/"
                   "AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112)."),
+    # ===================== Etapa 16 — sección 8 (Administración de Inicio y Apagado) ===
+    # Líneas con evidencia real en el pin (medido con greps y cat -n sobre /tmp/upstream).
+    (8, "241"): ("winutil:feature:WPFPanelAutologin",
+                 "AutoLogon existe en el pin como botón Fix: config/feature.json:137-145 WPFPanelAutologin ejecuta Autologon.exe de Sysinternals con /accepteula."),
+    (8, "245"): ("atlas:manifest:qol/startup-shutdown/disable-startup-delay",
+                 "Disable Startup Delay existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5 pone StartupDelayInMSec=0."),
+    (8, "246"): ("atlas:manifest:qol/startup-shutdown/decrease-shutdown-time",
+                 "Decrease Shutdown Time existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5-6 acorta HungAppTimeout y WaitToKillAppTimeOut a 2000."),
+    (8, "247"): ("atlas:toggle:VerboseMessages",
+                 "Enable Verbose Messages corresponde al toggle VerboseMessages: Toggles/Interface/VerboseMessages.psd1:11 pone verbosestatus=1 en HKLM."),
+    (8, "248"): ("atlas:manifest:qol/startup-shutdown/force-end-shutdown-apps",
+                 "Force End Shutdown Apps existe en el pin aunque desactivado: Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6 pone AutoEndTasks=1."),
+    (8, "249"): ("atlas:toggle:AdvancedBootOptions",
+                 "Advanced Boot Options corresponde al toggle de arranque: Toggles/Boot/AdvancedBootOptions.ps1 pone advancedoptions true en {globalsettings}."),
+    (8, "250"): ("atlas:toggle:AutomaticRepair",
+                 "Automatic Repair es el toggle de arranque que escribe bootstatuspolicy en {current}: Toggles/Boot/AutomaticRepair.ps1."),
+    (8, "251"): ("atlas:toggle:BootLogo",
+                 "Boot Logo corresponde al toggle que oculta/muestra el logo: Toggles/Boot/BootLogo.ps1 escribe custom:16000067 en {globalsettings}."),
+    (8, "252"): ("atlas:toggle:HighestMode",
+                 "Highest Mode es el toggle de arranque que escribe highestmode en {globalsettings}: Toggles/Boot/HighestMode.ps1."),
+    (8, "253"): ("atlas:toggle:KernelParameters",
+                 "Kernel Parameters es el toggle que permite editar parámetros del núcleo: Toggles/Boot/KernelParameters.ps1 escribe optionsedit en {globalsettings}."),
+    (8, "254"): ("atlas:toggle:NewBootMenu|winutil:feature:WPFFeatureEnableLegacyRecovery|winutil:feature:WPFFeatureDisableLegacyRecovery",
+                 "New Boot Menu combina el toggle gráfico/clásico de Atlas y los dos botones de WinUtil que ponen bootmenupolicy legacy/standard en {current}."),
+    (8, "255"): ("atlas:toggle:SpinningAnimations",
+                 "Spinning Animations es el toggle que oculta/muestra la animación: Toggles/Boot/SpinningAnimations.ps1 escribe custom:16000069 en {globalsettings}."),
+    (8, "256"): ("atlas:toggle:ViewCurrentValues",
+                 "View Current Boot Values es la consulta de solo lectura del arranque: Toggles/Boot/ViewCurrentValues.ps1 hace bcdedit /enum {current}."),
+    (8, "257"): ("atlas:manifest:misc/add-newUser-script",
+                 "Initialize New User es el manifiesto que deja RunOnce en el perfil por defecto: Scripts/Tweaks/misc/add-newUser-script.psd1:11."),
+    (8, "258"): ("atlas:manifest:misc/register-user-upgrade",
+                 "User Upgrade es el manifiesto de migración en actualización: Scripts/Tweaks/misc/register-user-upgrade.psd1:6 deja Run AtlasUserUpgrade."),
+    # ===================== Etapa 18 — sección 13 (Seguridad y protección) =========
+    # Líneas con efecto real en el pin (medido en /tmp/upstream pin atlas@ec3c4058).
+    # Sin estas, el validador marca Absent; con ellas, Mapped correcto.
+    (13, "427"): ("winutil:feature:WPFPanelFirewall",
+                  "medido en el paso 13: Windows Defender Firewall corresponde a WPFPanelFirewall (firewall.cpl) en config/feature.json:314. Capacidad security.panel.firewall.open (Specified, Safe, Neutral, User)."),
+    (13, "428"): ("winutil:feature:WPFPanelSecurity",
+                  "medido en el paso 13: Security and Maintenance corresponde a WPFPanelSecurity (wscui.cpl) en config/feature.json:270. Capacidad security.panel.security-maintenance.open (Specified, Safe, Neutral, User)."),
+    (13, "429"): ("winutil:tweak:WPFTweaksRestorePoint",
+                  "medido en el paso 13: System Restore corresponde a WPFTweaksRestorePoint (config/tweaks.json:893), capacidad updates.system-restore-point.create. Reemplaza el mapeo heredado a WPFToggleLoginBlur, que no corresponde."),
+    (13, "435"): ("atlas:toggle:ToggleDefender",
+                  "medido en el paso 13: Defender Toggle corresponde a Toggles/Security/ToggleDefender.psd1 (estados Run/Disable/Enable). Capacidades security.defender.disable y security.defender.enable (Specified). Reemplaza el mapeo heredado a un efecto de tests."),
+    (13, "436"): ("atlas:toggle:VbsState",
+                  "medido en el paso 13: VbsState.psd1:12 Disable y :20 Enable con MachineAction Set-AtlasVbsState y Show-AtlasVbsConfiguration (ConfigVBS.psd1). Capacidades security.vbs.disable/enable (Specified)."),
+    (13, "437"): ("atlas:toggle:VbsState",
+                  "medido en el paso 13: Core Isolation usa el mismo VbsState.psd1 (VBS incluye Core Isolation/Memory Integrity). Capacidades security.vbs.* (Specified)."),
+    (13, "438"): ("atlas:toggle:Mitigations",
+                  "medido en el paso 13: Security Mitigations corresponde a Toggles/Security/Mitigations.psd1. Capacidades security.mitigations.* y system.mitigations.disable (3 estados: Disable, WindowsDefault, Enable)."),
+    (13, "439"): ("atlas:toggle:FaultTolerantHeap",
+                  "medido en el paso 13: FaultTolerantHeap.psd1:8 Disable y :20 Enable."),
+    (13, "440"): ("atlas:toggle:SecurityHealthTray",
+                  "medido en el paso 13: SecurityHealthTray.psd1 con enable.reg SecurityHealth."),
+    (13, "441"): ("atlas:toggle:HideAppBrowserControl",
+                  "medido en el paso 13: HideAppBrowserControl.psd1:12 Disable UILockdown=1."),
+    (13, "442"): ("atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1",
+                  "medido en el paso 13: disable-remote-assistance.psd1:8-9 fAllowFullControl=0 fAllowToGetHelp=0 + netsh advfirewall group=Remote Assistance enable=no. Capacidad security.remote-assistance.disable (Implemented, 2 registros + 1 comando netsh)."),
+    (13, "443"): ("atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1",
+                  "medido en el paso 13: block-anonymous-enum-sam.psd1:8 RestrictAnonymousSAM=1 en HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa. Capacidad security.sam-anonymous.block (Implemented)."),
+    (13, "444"): ("atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1",
+                  "medido en el paso 13: disable-automatic-restart-signon.psd1:8 DisableAutomaticRestartSignOn=1 en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System. Capacidad security.autologon-signon.disable (Implemented)."),
+    (13, "445"): ("atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1",
+                  "medido en el paso 13: disable-uac-secure-desktop.psd1:8 PromptOnSecureDesktop=0 en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System. Capacidad security.uac.secure-desktop.disable (Implemented, Reduces)."),
+    (13, "447"): ("atlas:toggle:SafeMode",
+                  "medido en el paso 13: SafeMode toggle con bcdedit /enum {current} y Winlogon Shell + SafeMode.json (SafeMode.ps1:3-6). Capacidad security.recovery.safe-mode (Specified, bcdedit no expresable como BcdPolicy sin lectura)."),
+    (13, "448"): ("security.windows-security.configuration",
+                  "medido en el paso 13: Windows Security Configuration no tiene definición precisa en el pin; buscado en Toggles/Security/* y Tweaks/security/* sin candidato único. Capacidad security.windows-security.configuration (Specified) documenta la ausencia."),
+
+    (8, "259"): ("atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1",
+                 "User Shell Refresh es el refresco del shell del usuario: Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1 reinicia el shell en la sesión actual."),
+    # ===================== Etapa 19 — sección 11 (Red y Conectividad) =========
+    (11, "370"): ("network.dns.servers",
+                  "sección 11 red y conectividad: WPFchangedns (config/tweaks.json) y Set-WinUtilDNS.ps1 con config/dns.json; capacidad network.dns.servers (Specified, R1)."),
+    (11, "371"): ("repair.dns-benchmark",
+                  "sección 11 red y conectividad: Get-WinUtilDNSBenchmark.ps1 mide latencia DNS; capacidad repair.dns-benchmark (sección 14, reutilizada vía DECLARED_SOURCES)."),
+    (11, "372"): ("network.ipv6.prefer-ipv4",
+                  "sección 11 red y conectividad: WPFTweaksIPv46 escribe DisabledComponents=32 en Tcpip6\\Parameters; capacidad network.ipv6.prefer-ipv4 (Implemented)."),
+    (11, "373"): ("network.ipv6.disable",
+                  "sección 11 red y conectividad: WPFTweaksDisableIPv6 escribe DisabledComponents=255 y Disable-NetAdapterBinding ms_tcpip6; capacidad network.ipv6.disable (Specified, R1)."),
+    (11, "374"): ("network.teredo.disable",
+                  "sección 11 red y conectividad: WPFTweaksTeredo escribe DisabledComponents=1 y netsh interface teredo set state disabled; capacidad network.teredo.disable (Specified, R1)."),
+    (11, "375"): ("repair.network-configuration-reset",
+                  "sección 11 red y conectividad: Invoke-WPFFixesNetwork.ps1 ejecuta netsh winsock reset y netsh int ip reset; capacidad repair.network-configuration-reset (sección 14, reutilizada)."),
+    (11, "376"): ("repair.ntp-fix",
+                  "sección 11 red y conectividad: Invoke-WPFFixesNTPPool.ps1 configura pool.ntp.org con w32tm; capacidad repair.ntp-fix (sección 14, reutilizada)."),
+    (11, "377"): ("repair.winget-reinstall",
+                  "sección 11 red y conectividad: Invoke-WPFFixesWinget.ps1 reinstala winget; capacidad repair.winget-reinstall (sección 14, reutilizada)."),
+    (11, "379"): ("network.panel.connections",
+                  "sección 11 red y conectividad: WPFPanelNetwork abre ncpa.cpl; capacidad network.panel.connections (Specified, panel)."),
+    (11, "380"): ("network.ssh-server.enable",
+                  "sección 11 red y conectividad: WPFWinUtilSSHServer e Invoke-WinUtilSSHServer.ps1 instalan OpenSSH.Server y abren puerto 22; capacidad network.ssh-server.enable (Specified, R1)."),
+    (11, "382"): ("repair.network-adapter-defaults",
+                  "sección 11 red y conectividad: DefaultAtlasNetwork.ps1 y Atlas.Network/Domain/Defaults.ps1 aplican valores predeterminados a adaptadores; capacidad repair.network-adapter-defaults (sección 14, reutilizada)."),
+    (11, "383"): ("network.llmnr.disable",
+                  "sección 11 red y conectividad: disable-llmnr.psd1 escribe EnableMulticast=0 en DNSClient; capacidad network.llmnr.disable (Implemented)."),
+    (11, "384"): ("network.smb.bandwidth-throttling.disable",
+                  "sección 11 red y conectividad: disable-smb-bandwidth-throttling.psd1 escribe DisableBandwidthThrottling=1 en LanmanWorkstation\\Parameters; capacidad network.smb.bandwidth-throttling.disable (Implemented)."),
+    (11, "385"): ("network.smb.anonymous-access.restrict",
+                  "sección 11 red y conectividad: restrict-anonymous-access.psd1 escribe RestrictNullSessAccess=1 en LanManServer\\Parameters; capacidad network.smb.anonymous-access.restrict (Implemented)."),
+    (11, "386"): ("network.smb.anonymous-enumeration.restrict",
+                  "sección 11 red y conectividad: restrict-anonymous-enumeration.psd1 escribe RestrictAnonymous=1 en Lsa; capacidad network.smb.anonymous-enumeration.restrict (Implemented)."),
+    (11, "387"): ("network.file-sharing",
+                  "sección 11 red y conectividad: FileSharing.psd1 y FileSharing.ps1 modifican bindings y NetBT por interfaz; capacidad network.file-sharing (Specified, R1)."),
+    (11, "388"): ("services.atlas.networkdiscovery",
+                  "sección 11 red y conectividad: NetworkDiscovery.psd1 gestiona fdPHost/FDResPub/lmhosts/SSDPSRV; capacidad services.atlas.networkdiscovery (sección 4, reutilizada)."),
+    (11, "389"): ("services.atlas.lanmanworkstation",
+                  "sección 11 red y conectividad: LanmanWorkstation.psd1 gestiona KSecPkg/LanmanServer/LanmanWorkstation/mrxsmb; capacidad services.atlas.lanmanworkstation (sección 4, reutilizada)."),
+    (11, "390"): ("repair.network-adapter-defaults",
+                  "sección 11 red y conectividad: DefaultAtlasNetwork (Windows Default) restablece pilas y dispositivos; capacidad repair.network-adapter-defaults (sección 14, reutilizada)."),
+    (11, "391"): ("repair.network-adapter-defaults",
+                  "sección 11 red y conectividad: Windows Default Network es el inverso explícito del modo Atlas; capacidad repair.network-adapter-defaults (sección 14, reutilizada)."),
+    # ===================== Etapa 20 — sección 5 (Optimización de CPU y Rendimiento) =========
+    (5, "148"): ("services.winutil.svchostsplit",
+                  "sección 5 optimización de CPU y rendimiento: WPFTweaksSvcHostSplitting (config/tweaks.json:180) escribe SvcHostSplitThresholdInKB; capacidad services.winutil.svchostsplit (sección 4, reutilizada, Specified)."),
+    (5, "149"): ("power.ultimate-performance.enable",
+                  "sección 5 optimización de CPU y rendimiento: WPFAddUltPerf agrega plan Ultimate Performance; capacidad power.ultimate-performance.enable (sección 8, reutilizada)."),
+    (5, "150"): ("power.ultimate-performance.disable",
+                  "sección 5 optimización de CPU y rendimiento: WPFRemoveUltPerf quita plan Ultimate Performance; capacidad power.ultimate-performance.disable (sección 8, reutilizada)."),
+    (5, "151"): ("system.game-mode.enable",
+                  "sección 5 optimización de CPU y rendimiento: WPFToggleGameMode (config/tweaks.json) activa modo juego; capacidad system.game-mode.enable (sección 9, reutilizada)."),
+    (5, "152"): ("graphics.mpo.enable|graphics.mpo.disable-compat|graphics.mpo.disable-full",
+                  "sección 5 optimización de CPU y rendimiento: WPFMultiplaneOverlay en config/tweaks.json con 3 estados (Enabled, Disabled Compatibility, Fully Disabled); capacidades graphics.mpo.* (Implemented, sección 5)."),
+    (5, "153"): ("performance.visual-effects.best-performance",
+                  "sección 5 optimización de CPU y rendimiento: WPFTweaksDisplay (config/tweaks.json) aplica 10 valores + UserPreferencesMask binario; capacidad performance.visual-effects.best-performance (Implemented, sección 5)."),
+    (5, "154"): ("power.panel.power-options|power.hibernation.disable|power.hibernation.enable",
+                  "sección 5 optimización de CPU y rendimiento: WPFPanelPower abre powercfg.cpl y WPFTweaksHiber/Hibernation.psd1 gestionan hibernación; capacidades power.panel.power-options, power.hibernation.* (Specified, sección 5)."),
+    (5, "155"): ("ui.taskbar.end-task",
+                  "sección 5 optimización de CPU y rendimiento: WPFTweaksEndTaskOnTaskbar activa finalizar tarea con clic derecho; capacidad ui.taskbar.end-task (sección 10, reutilizada)."),
+    (5, "157"): ("performance.cpu-idle.disable|performance.cpu-idle.enable|performance.cpu-idle.context-menu-add|performance.cpu-idle.context-menu-remove",
+                  "sección 5 optimización de CPU y rendimiento: CpuIdle.psd1/CpuIdle.ps1 con powercfg sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad y CpuIdleContextMenu.psd1; capacidades performance.cpu-idle.* (Specified, sección 5, corrige falso positivo del paso 4e)."),
+    (5, "158"): ("power.saving.disable|power.saving.enable",
+                  "sección 5 optimización de CPU y rendimiento: PowerSaving.psd1/PowerSaving.ps1 con Set-AtlasPowerSavingState y docs/power-saving-policy.md; capacidades power.saving.* (Specified, sección 5, corrige falso positivo del paso 4e)."),
+    (5, "159"): ("performance.mmcss.responsiveness",
+                  "sección 5 optimización de CPU y rendimiento: config-mmcss.psd1 escribe SystemResponsiveness=10; capacidad performance.mmcss.responsiveness (Implemented, sección 5)."),
+    (5, "160"): ("performance.priority-separation.foreground",
+                  "sección 5 optimización de CPU y rendimiento: win32-priority-separation.psd1 escribe Win32PrioritySeparation=38; capacidad performance.priority-separation.foreground (Implemented, sección 5)."),
+    (5, "161"): ("performance.svchost-split.disable",
+                  "sección 5 optimización de CPU y rendimiento: disable-service-host-split.psd1/.ps1 marca SvcHostSplitDisable=1 en servicios svchost; capacidad performance.svchost-split.disable (Specified, sección 5)."),
+    (5, "162"): ("performance.ntfs.optimize",
+                  "sección 5 optimización de CPU y rendimiento: optimize-ntfs.psd1 ejecuta fsutil disablelastaccess 1 y 8dot3name 1; capacidad performance.ntfs.optimize (Specified, sección 5)."),
+    (5, "163"): ("performance.maintenance.no-wake",
+                  "sección 5 optimización de CPU y rendimiento: config-automatic-maintenance.psd1 escribe WakeUp=0; capacidad performance.maintenance.no-wake (Implemented, sección 5)."),
+    (5, "164"): ("security.fth.disable|security.fth.enable",
+                  "sección 5 optimización de CPU y rendimiento: Disable Fault Tolerant Heap en Atlas; capacidades security.fth.* (sección 13, reutilizadas)."),
+    (5, "165"): ("power.sleep-study.disable|power.sleep-study.enable",
+                  "sección 5 optimización de CPU y rendimiento: disable-sleep-study.psd1 y SleepStudy.psd1/.ps1 con wevtutil y tarea AnalyzeSystem; capacidades power.sleep-study.* (Specified, sección 5)."),
+    (5, "166"): ("performance.timer-resolution.enable|performance.timer-resolution.disable",
+                  "sección 5 optimización de CPU y rendimiento: TimerResolution.psd1/.ps1 con GlobalTimerResolutionRequests y tarea Force Timer Resolution; capacidades performance.timer-resolution.* (Specified, sección 5)."),
+    (5, "167"): ("performance.run-with-priority.add|performance.run-with-priority.remove",
+                  "sección 5 optimización de CPU y rendimiento: RunWithPriority.psd1/.ps1 con submenú exefile Shell Priority; capacidades performance.run-with-priority.* (Specified, sección 5)."),
+    (5, "168"): ("performance.background-apps.disable|performance.background-apps.enable|performance.background-apps.disable-winutil",
+                  "sección 5 optimización de CPU y rendimiento: disable-background-apps.psd1 y BackgroundApps.psd1 con GlobalUserDisabled y BackgroundAppGlobalToggle; capacidades performance.background-apps.* (Implemented, sección 5)."),
+    (5, "169"): ("performance.game-bar.disable",
+                  "sección 5 optimización de CPU y rendimiento: disable-game-bar.psd1 con 8 valores GameDVR; capacidad performance.game-bar.disable (Implemented, sección 5)."),
+    (5, "170"): ("performance.fso-game-bar.disable|performance.fso-game-bar.enable",
+                  "sección 5 optimización de CPU y rendimiento: FSOGameBar.psd1/.ps1 con 15 registros y Appx xboxgamingoverlay; capacidades performance.fso-game-bar.* (Specified, sección 5)."),
+    (5, "171"): ("power.fast-startup.disable|power.plan-file-association.add",
+                  "sección 5 optimización de CPU y rendimiento: set-power-settings.psd1 con HiberbootEnabled=0 e import-power-plan.psd1 con .pow; capacidades power.fast-startup.disable, power.plan-file-association.add (Implemented/Specified, sección 5, corrige falso positivo del paso 4e)."),
+    (5, "172"): ("performance.search-power-modes.respect",
+                  "sección 5 optimización de CPU y rendimiento: respect-power-modes-search.psd1 escribe RespectPowerModes=1; capacidad performance.search-power-modes.respect (Implemented, sección 5, corrige falso positivo del paso 4e)."),
+    (5, "173"): ("performance.folder-discovery.disable",
+                  "sección 5 optimización de CPU y rendimiento: disable-auto-folder-discovery.psd1 con DeleteKey Bags y FolderType NotSpecified; capacidad performance.folder-discovery.disable (Implemented, sección 5, corrige falso positivo del paso 4e)."),
+    # ===================== Etapa 21 — sección 7 (Memoria y Aplicaciones en Segundo Plano) =========
+    # 219 CPU Idle estaba mapeado al artefacto de tests (Atlas.InstallState.Tests.ps1), no a producto.
+    # 221 App Store Archiving sí existe en el pin: Toggles/General/AppStoreArchiving.psd1:12
+    # con AllowAutomaticAppArchiving=0/1. El paso 4e no lo casó por el espacio en "App Store".
+    (7, "219"): ("atlas:toggle:CpuIdle|atlas:toggle:CpuIdleContextMenu",
+                  "medido en la Etapa 21: el pin implementa CPU Idle en Toggles/General/CpuIdle.psd1 y "
+                  "CpuIdleContextMenu.psd1; las capacidades performance.cpu-idle.* (sección 5) lo declaran. "
+                  "Corrige mapeo del paso 4e a tests/Atlas.InstallState.Tests.ps1 que no es producto."),
+    (7, "221"): ("atlas:toggle:AppStoreArchiving",
+                  "medido en la Etapa 21: el pin implementa App Store Archiving en "
+                  "Toggles/General/AppStoreArchiving.psd1 (AllowAutomaticAppArchiving DWord 0/1 en "
+                  "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx); las capacidades "
+                  "background.store-archiving.disable/enable lo declaran. Falso negativo del paso 4e."),
+
+}
+
+# Confianza corregida en la etapa 19: la línea 448 no tiene definición precisa
+# en el pin (ver nota en MAPPED_OVERRIDES) y debe quedar en "media".
+CONFIDENCE_OVERRIDES: dict[tuple[int, str], str] = {
+    (13, "448"): "media",
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
@@ -448,6 +630,14 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
     (12, "403"): ("medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' "
                   "en los pins WinUtil y Atlas; sin candidato en los ledgers "
                   "y no es requisito EVO."),
+    # ===================== Sección 13 — líneas sin evidencia en pin (paso 13) ===
+    (13, "431"): ("No hay un ítem llamado Windows Recovery. El único ítem de recuperación del pin es Legacy F8 Boot Recovery (config/feature.json:96-117), ya asignado a la línea 254 (sección 8); no se duplica."),
+    (13, "446"): ("buscado reagentc, winre, rstrui y 'recovery environment' en winutil/config, winutil/functions y atlas/package; no hay operación de WinRE; los otros resultados de 'recovery' son Legacy F8 Boot Recovery (sección 8) y el archivo de recuperación de SafeMode (línea 447). No se mapea sin evidencia."),
+    # ===================== Etapa 19 — sección 11 (Red y Conectividad) =========
+    (11, "378"): ("Sin ítem equivalente en el pin: se buscó Troubleshoot en config/feature.json, config/tweaks.json y functions/ del pin WinUtil; los ítems de red del pin son Reset (WPFFixesNetwork), WinGet (WPFFixesWinget), NTP (WPFFixesNTPPool), panel (WPFPanelNetwork) y SSH (WPFWinUtilSSHServer)."),
+    (11, "392"): ("El pin no tiene un ítem de actualización de drivers de red: el único ítem de drivers es el toggle genérico de AtlasOS en package/Executables/AtlasModules/Toggles/General/UpdateDrivers.psd1 más Scripts/Operations/Update-Drivers.ps1, que no es específico de red."),
+    (11, "393"): ("Sin ítem con ese nombre ni con efecto equivalente: los ajustes de red del pin están individualizados (LLMNR, SMB, uso compartido, descubrimiento, adaptadores, Lanman) y se declaran en las líneas 382 a 391 de esta sección."),
+    (11, "394"): ("Sin ítem de compatibilidad de hotspot: la búsqueda de hotspot, tethering, icssvc y MobileHotspot no tiene coincidencias en todo AtlasModules del pin."),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }
@@ -730,10 +920,11 @@ def main(argv: list[str] | None = None) -> int:
         # --- E0 correcciones medidas del paso 9 (antes de cualquier heuristica)
         forced = MAPPED_OVERRIDES.get((cur_sec, str(idx)))
         if forced:
+            conf = CONFIDENCE_OVERRIDES.get((cur_sec, str(idx)), "alta")
             rows.append({
                 "seccion": cur_sec, "linea": idx, "fuente_declarada": fuente,
                 "texto": texto[:bc.TEXTO_MAX], "status": "Mapped",
-                "mapped_ids": forced[0], "confidence": "alta",
+                "mapped_ids": forced[0], "confidence": conf,
                 "rationale": forced[1],
             })
             continue

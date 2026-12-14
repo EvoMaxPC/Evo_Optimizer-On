@@ -408,7 +408,8 @@ public sealed class ExecutorTests
         var harness = TestHarness.Create();
         harness.Commands.Respond("fltmc.exe filters", exitCode: 1, stdout: "no admin");
 
-        var failing = await new CommandActionExecutor().ExecuteAsync(new CommandAction
+        var failing = await new CommandActionExecutor(new CommandAllowlist([new CommandSpec("fltmc.exe", ["filters"])]))
+            .ExecuteAsync(new CommandAction
         {
             Order = 1,
             Description = "fltmc",
@@ -420,7 +421,8 @@ public sealed class ExecutorTests
         Assert.Contains("devolvió 1", failing.ErrorMessage, StringComparison.Ordinal);
 
         harness.Commands.Respond("fltmc.exe filters", exitCode: 1, stdout: "no admin");
-        var tolerated = await new CommandActionExecutor().ExecuteAsync(new CommandAction
+        var tolerated = await new CommandActionExecutor(new CommandAllowlist([new CommandSpec("fltmc.exe", ["filters"])]))
+            .ExecuteAsync(new CommandAction
         {
             Order = 2,
             Description = "fltmc tolerado",
@@ -438,7 +440,8 @@ public sealed class ExecutorTests
     {
         var harness = TestHarness.Create();
 
-        var result = await new CommandActionExecutor().ExecuteAsync(new CommandAction
+        var result = await new CommandActionExecutor(new CommandAllowlist([new CommandSpec("winget.exe", ["list"])]))
+            .ExecuteAsync(new CommandAction
         {
             Order = 1,
             Description = "winget",

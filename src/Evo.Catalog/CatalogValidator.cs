@@ -235,6 +235,26 @@ public sealed partial class CatalogValidator
                     issues.Add(Error("R-ACTION", definition.Id, "CommandAction sin 'fileName'."));
                     break;
 
+                case Evo.Core.Actions.CommandAction command
+                    when command.TimeoutSeconds is < 1 or > 3600:
+                    issues.Add(Error("R-ACTION", definition.Id,
+                        "CommandAction 'timeoutSeconds' debe estar entre 1 y 3600."));
+                    break;
+
+                case Evo.Core.Actions.CommandAction command
+                    when command.AllowedExitCodes is null || command.AllowedExitCodes.Count == 0
+                         || command.AllowedExitCodes.Any(code => code < 0):
+                    issues.Add(Error("R-ACTION", definition.Id,
+                        "CommandAction 'successExitCodes' debe contener códigos no negativos."));
+                    break;
+
+                case Evo.Core.Actions.CommandAction command
+                    when definition.State == CapabilityState.Implemented
+                         && !Evo.Core.Actions.CommandAllowlist.Default.IsAllowed(command.FileName, command.Arguments):
+                    issues.Add(Error("R-COMMAND-ALLOWLIST", definition.Id,
+                        "CommandAction Implemented no coincide con ningún par ejecutable/argumentos permitido."));
+                    break;
+
                 // Paso 11 (ADR-0005): las acciones nuevas tienen contrato cerrado y
                 // el validador comprueba sus campos obligatorios aquí, no sólo al
                 // deserializar (un JSON con la clave vacía cargaría igual).
@@ -330,6 +350,28 @@ public sealed partial class CatalogValidator
                         "R-ACTION", definition.Id,
                         $"TaskCreateAction con 'runLevel' '{create.RunLevel}': Highest o Limited."));
                     break;
+
+                case Evo.Core.Actions.ShellAction shell:
+                {
+                    var shellError = Evo.Core.System.ShellPolicy.Validate(shell.Operation);
+                    if (shellError is not null)
+                    {
+                        issues.Add(Error("R-SHELL-OPERATION", definition.Id, shellError));
+                    }
+
+                    break;
+                }
+
+                case Evo.Core.Actions.BcdAction bcd:
+                {
+                    var bcdError = Evo.Core.System.BcdPolicy.Validate(bcd.Entry, bcd.Element, bcd.Operation, bcd.Value);
+                    if (bcdError is not null)
+                    {
+                        issues.Add(Error("R-BCD-POLICY", definition.Id, bcdError));
+                    }
+
+                    break;
+                }
             }
         }
     }

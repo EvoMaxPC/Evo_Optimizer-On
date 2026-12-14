@@ -11,6 +11,7 @@ using Evo.Detection.Model;
 using Evo.Testing;
 using Evo.Windows;
 using Microsoft.Win32;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace Evo.Windows.Tests;
@@ -93,7 +94,7 @@ public sealed class UndoRealRegistryTest : IDisposable
 
     /// <summary>Aplicar escribe en HKCU real; Deshacer lo revierte.</summary>
     [Fact]
-    public void AplicarYDeshacer_RegistroReal_RevierteValor()
+    public async Task AplicarYDeshacer_RegistroReal_RevierteValor()
     {
         var registry = _registry;
         var caps = new List<CapabilityDefinition>
@@ -107,11 +108,11 @@ public sealed class UndoRealRegistryTest : IDisposable
         // Antes de aplicar no existe.
         Assert.Null(registry.GetValue(RegistryHive.CurrentUser, _keyPath, "ValorReal"));
 
-        var applied = vm.Apply(cap);
+        var applied = await vm.ApplyAsync(cap);
         Assert.True(applied.HasResults);
         Assert.Equal(42, (int?)registry.GetValue(RegistryHive.CurrentUser, _keyPath, "ValorReal"));
 
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo", undone.ResultsText);
         Assert.DoesNotContain("DryRun", undone.ResultsText);

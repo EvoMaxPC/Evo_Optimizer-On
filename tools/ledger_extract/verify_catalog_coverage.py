@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "9", "10", "12", "14")
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14")
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -134,6 +134,76 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("14", "477"): "repair.winget-trust-verification",
     ("14", "478"): "repair.service-state-backup",
     ("14", "479"): "repair.service-state-restoration",
+    # Etapa 18: mapeos forzados de sección 13 (Seguridad y Protección).
+    # 427/428 son applets wscui.cpl/firewall.cpl sin operación propia: se mapean a
+    # security.windows-security.configuration (documenta la ausencia precisa).
+    # 427/428 son paneles de applet: mapeo a panel caps
+    # 435 Defender Toggle usa R3 (Atlas.Verify) pero la capacidad real es security.defender.disable.
+    # 448 Windows Security Configuration no tiene definición precisa en el pin.
+    ("13", "427"): "security.panel.firewall.open",
+    ("13", "428"): "security.panel.security-maintenance.open",
+    ("13", "429"): "updates.system-restore-point.create",
+    ("13", "435"): "security.defender.disable",
+    ("13", "438"): ("security.mitigations.windows-default", "security.mitigations.enable"),
+    ("13", "448"): "security.windows-security.configuration",
+    # Etapa 19 — sección 11 (Red y Conectividad): mapeos forzados.
+    # Reutilizadas desde otras secciones:
+    ("11", "371"): "repair.dns-benchmark",
+    ("11", "375"): "repair.network-configuration-reset",
+    ("11", "376"): "repair.ntp-fix",
+    ("11", "377"): "repair.winget-reinstall",
+    ("11", "382"): "repair.network-adapter-defaults",
+    ("11", "388"): "services.atlas.networkdiscovery",
+    ("11", "389"): "services.atlas.lanmanworkstation",
+    ("11", "390"): "repair.network-adapter-defaults",
+    ("11", "391"): "repair.network-adapter-defaults",
+    # Nativas de sección 11 (mapped_id es el propio capability id):
+    ("11", "370"): "network.dns.servers",
+    ("11", "372"): "network.ipv6.prefer-ipv4",
+    ("11", "373"): "network.ipv6.disable",
+    ("11", "374"): "network.teredo.disable",
+    ("11", "379"): "network.panel.connections",
+    ("11", "380"): "network.ssh-server.enable",
+    ("11", "383"): "network.llmnr.disable",
+    ("11", "384"): "network.smb.bandwidth-throttling.disable",
+    ("11", "385"): "network.smb.anonymous-access.restrict",
+    ("11", "386"): "network.smb.anonymous-enumeration.restrict",
+    ("11", "387"): "network.file-sharing",
+    # Etapa 21 — sección 7 (Memoria y Aplicaciones en Segundo Plano): mapeos forzados.
+    # 211 Widgets → debloat.widgets.remove (winutil:tweak:WPFTweaksWidget) ya casa por prefijo,
+    # pero se declara explícito para que verify cubra la línea aunque la provenance use el pin con línea.
+    # 221 App Store Archiving → background.store-archiving.* (Atlas AppStoreArchiving)
+    # 223 Windows Search Indexing → background.search-indexing.* (Atlas Indexing, 3 estados)
+    # Las líneas 210,213,214,216,219 ya están cubiertas por capacidades de otras secciones (perf/background-apps, debloat, svchost, etc.).
+    ("7", "211"): "debloat.widgets.remove",
+    ("7", "221"): ("background.store-archiving.disable", "background.store-archiving.enable"),
+    ("7", "223"): ("background.search-indexing.disable", "background.search-indexing.minimal", "background.search-indexing.full", "system.search-indexing.disable"),
+    # Etapa 20 — sección 5 (Optimización de CPU y Rendimiento): mapeos forzados.
+    ("5", "148"): "services.winutil.svchostsplit",
+    ("5", "149"): "power.ultimate-performance.enable",
+    ("5", "150"): "power.ultimate-performance.disable",
+    ("5", "151"): "system.game-mode.enable",
+    ("5", "152"): ("graphics.mpo.enable", "graphics.mpo.disable-compat", "graphics.mpo.disable-full"),
+    ("5", "153"): "performance.visual-effects.best-performance",
+    ("5", "154"): ("power.panel.power-options", "power.hibernation.disable", "power.hibernation.enable"),
+    ("5", "155"): "ui.taskbar.end-task",
+    ("5", "157"): ("performance.cpu-idle.disable", "performance.cpu-idle.enable", "performance.cpu-idle.context-menu-add", "performance.cpu-idle.context-menu-remove"),
+    ("5", "158"): ("power.saving.disable", "power.saving.enable"),
+    ("5", "159"): "performance.mmcss.responsiveness",
+    ("5", "160"): "performance.priority-separation.foreground",
+    ("5", "161"): "performance.svchost-split.disable",
+    ("5", "162"): "performance.ntfs.optimize",
+    ("5", "163"): "performance.maintenance.no-wake",
+    ("5", "164"): ("security.fth.disable", "security.fth.enable"),
+    ("5", "165"): ("power.sleep-study.disable", "power.sleep-study.enable"),
+    ("5", "166"): ("performance.timer-resolution.enable", "performance.timer-resolution.disable"),
+    ("5", "167"): ("performance.run-with-priority.add", "performance.run-with-priority.remove"),
+    ("5", "168"): ("performance.background-apps.disable", "performance.background-apps.enable", "performance.background-apps.disable-winutil"),
+    ("5", "169"): "performance.game-bar.disable",
+    ("5", "170"): ("performance.fso-game-bar.disable", "performance.fso-game-bar.enable"),
+    ("5", "171"): ("power.fast-startup.disable", "power.plan-file-association.add"),
+    ("5", "172"): "performance.search-power-modes.respect",
+    ("5", "173"): "performance.folder-discovery.disable",
 }
 
 

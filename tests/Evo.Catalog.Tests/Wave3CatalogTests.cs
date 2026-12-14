@@ -90,7 +90,7 @@ public sealed class Wave3CatalogTests
         var catalog = LoadAll();
 
         // 68 de las oleadas 1/1b/8c/2 + 18 de la sección 9 = 86, + 2 del paso 12 = 88.
-        Assert.Equal(144, catalog.Count);
+        Assert.Equal(244, catalog.Count);  // DESVIACIÓN etapa 21: 238→244
 
         var wave3 = catalog.Definitions.Where(d => d.SectionId == 9)
             .Select(d => d.Id).OrderBy(i => i, StringComparer.Ordinal).ToList();
@@ -566,11 +566,26 @@ public sealed class Wave3CatalogTests
         var ids = catalog.Definitions.Select(d => d.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var definition in Wave3())
         {
-            Assert.Empty(definition.ConflictsWith);
+            if (definition.Id == "system.time.ntp-servers")
+            {
+                Assert.Equal(new[] { "repair.ntp-fix" }, definition.ConflictsWith);
+            }
+            else if (definition.Id == "system.hibernation.hide")
+            {
+                Assert.Equal(new[] { "power.hibernation.disable", "power.hibernation.enable" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));
+            }
+            else if (definition.Id == "system.mitigations.disable")
+            {
+                Assert.Equal(new[] { "security.mitigations.enable", "security.mitigations.windows-default" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));
+            }
+            else
+            {
+                Assert.Empty(definition.ConflictsWith);
+            }
             Assert.Empty(definition.DependsOn);
         }
 
-        Assert.Equal(144, ids.Count);
+        Assert.Equal(244, ids.Count);  // DESVIACIÓN etapa 21: 238→244
         Assert.All(Wave3(), d => Assert.Contains("system.", d.Id, StringComparison.Ordinal));
     }
 }

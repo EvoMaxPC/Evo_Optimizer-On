@@ -2,7 +2,7 @@
 
 Generado por `tools/ledger_extract/build_build_ranges_report.py` a partir de `catalog/capabilities/*.json`. No editar a mano: CI compara el fichero con el generado.
 
-Catálogo: **144** capacidades, 88 `Implemented` y 56 `Specified`.
+Catálogo: **238** capacidades, 144 `Implemented` y 94 `Specified`.
 
 ## Método
 
@@ -12,11 +12,11 @@ Se agrupa por la tupla exacta de `supportedBuilds` (sin normalizar ni reordenar)
 
 | `supportedBuilds` | Capacidades |
 |---|---:|
-| `[19045, 22631, 26100, 26200]` | 135 |
-| `[22631, 26100, 26200]` | 8 |
+| `[19045, 22631, 26100, 26200]` | 227 |
+| `[22631, 26100, 26200]` | 10 |
 | `[26100, 26200]` | 1 |
 
-Con las cuatro builds del catálogo: **135**. Con rango recortado: **9**.
+Con las cuatro builds del catálogo: **227**. Con rango recortado: **11**.
 
 ## Capacidades con rango recortado
 
@@ -27,6 +27,8 @@ Con las cuatro builds del catálogo: **135**. Con rango recortado: **9**.
 | `explorer.gallery.hide` | `[22631, 26100, 26200]` | Implemented | la Galería del Explorador es una carpeta de Windows 11 (su CLSID {e88865ea-...} no existe en 19045) |
 | `explorer.home.hide` | `[22631, 26100, 26200]` | Implemented | la carpeta Inicio (CLSID {f874310e-...}) y LaunchTo son de Windows 11; 19045 no se declara |
 | `explorer.home.restore` | `[22631, 26100, 26200]` | Implemented | la carpeta Inicio (CLSID {f874310e-...}) y LaunchTo son de Windows 11; 19045 no se declara |
+| `performance.timer-resolution.disable` | `[22631, 26100, 26200]` | Specified | sin nota 'Builds:' en la procedencia — NO VERIFICADO |
+| `performance.timer-resolution.enable` | `[22631, 26100, 26200]` | Specified | sin nota 'Builds:' en la procedencia — NO VERIFICADO |
 | `system.hibernation.hide` | `[22631, 26100, 26200]` | Specified | la clave FlyoutMenuSettings (menú de energía de Windows 11) existe desde 22631; en 19045 Windows no la lee y la entrada del menú no cambia, por eso NO se declara 19045 |
 | `ui.context-menu.classic` | `[22631, 26100, 26200]` | Specified | el CLSID {86ca1aa0-34aa-4e8b-a509-50c905bae2a2} es el del menú contextual de Windows 11; Windows 10 no lo usa |
 | `ui.taskbar.end-task` | `[22631, 26100, 26200]` | Implemented | TaskbarEndTask no existe en 19045 (Windows 10) y en las primeras builds de Windows 11 tampoco; se limita a las builds del catálogo que lo leen (22631, 26100 y 26200) |

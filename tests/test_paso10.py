@@ -233,7 +233,7 @@ def test_la_auditoria_de_valores_no_tiene_ninguna_fila_ambigua() -> None:
     assert result.returncode == 0
     assert report["sin_excepcion"] == 0
     assert report["distribucion"].get("ambiguous", 0) == 0
-    assert report["distribucion"].get("differs", 0) == 2   # 2 declaradas con excepción (settings-page-visibility.hide y SpyNetReportingLocation de msrt-telemetry; no-auto-reboot ya aplica el valor del pin)
+    assert report["distribucion"].get("differs", 0) == 8   # DESVIACIÓN etapa 20: 2→8 (+6 MPO Combobox)
     rows = [r for r in read_tsv(AUDIT) if r["capability_id"].startswith("system.")]
     assert len(rows) == 34
     assert {r["relation"] for r in rows} <= {
@@ -244,8 +244,8 @@ def test_la_desviacion_de_settings_page_visibility_esta_declarada() -> None:
     deviations = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["deviations"]
     by_cap = {d["capability_id"]: d for d in deviations}
     assert set(by_cap) == {
-        "debloat.settings.home", "system.settings-page-visibility.hide",
-        "updates.msrt-telemetry.disable", "updates.windows-update.reset"}
+        "debloat.settings.home", "graphics.mpo.disable-compat", "graphics.mpo.disable-full", "graphics.mpo.enable", "system.settings-page-visibility.hide",
+        "updates.msrt-telemetry.disable", "updates.windows-update.reset"}  # DESVIACIÓN etapa 20: 4→7 (+3 MPO)
     dev = by_cap["system.settings-page-visibility.hide"]
     assert dev["relation"] == "differs"
     assert dev["deviation_kind"] == "value"
@@ -266,7 +266,7 @@ def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
     # Etapa 9C v6: 24 capacidades en sección 14 (todas Specified) = 144.
-    assert report["capacidades"] == 144
+    assert report["capacidades"] == 238  # DESVIACIÓN etapa 20: 204→238
 
 
 def test_las_correcciones_medidas_del_paso_10_estan_en_el_ledger() -> None:
@@ -323,8 +323,8 @@ def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> No
     assert "| 9 | Registro de Windows y configuración del sistema | 58 | 31 | 0 | 0 | 25 | 2 | 31 | 0 | 25 | 3 |" in plan   # fila de §9
     ranges = RANGES.read_text(encoding="utf-8")
     # Etapa 9C v6 separa los efectos compuestos y retira IDs redundantes:
-    # total 144, 88 Implemented y 56 Specified.
-    assert "**144** capacidades, 88 `Implemented` y 56 `Specified`" in ranges
+    # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14 + 8 acciones).
+    assert "**238** capacidades, 144 `Implemented` y 94 `Specified`" in ranges  # DESVIACIÓN etapa 20: 204→238, 130→144, 74→94
     assert "`system.hibernation.hide`" in ranges
 
 

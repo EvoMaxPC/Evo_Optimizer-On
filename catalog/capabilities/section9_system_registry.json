@@ -194,7 +194,10 @@
             "Evo",
             "Atlas"
          ],
-         "conflictsWith": [],
+         "conflictsWith": [
+            "power.hibernation.disable",
+            "power.hibernation.enable"
+         ],
          "dependsOn": [],
          "supportedBuilds": [
             22631,
@@ -412,7 +415,10 @@
             "Evo",
             "Atlas"
          ],
-         "conflictsWith": [],
+         "conflictsWith": [
+            "security.mitigations.windows-default",
+            "security.mitigations.enable"
+         ],
          "dependsOn": [],
          "supportedBuilds": [
             19045,
@@ -934,7 +940,9 @@
             "Evo",
             "Atlas"
          ],
-         "conflictsWith": [],
+         "conflictsWith": [
+            "repair.ntp-fix"
+         ],
          "dependsOn": [],
          "supportedBuilds": [
             19045,

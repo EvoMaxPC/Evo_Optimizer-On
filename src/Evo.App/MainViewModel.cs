@@ -15,6 +15,8 @@ using Evo.Engine.Undo;
 using Evo.Testing;
 using Evo.Windows;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -32,6 +34,8 @@ public sealed class MainViewModel
     private readonly ICommandRunner _commands;
     private readonly IRegistryAccessor? _registry;
     private readonly IServiceAccessor? _services;
+    private readonly IBcdAccessor? _bcd;
+    private readonly IShellAccessor? _shell;
     private readonly IReadOnlyDictionary<ActionKind, IActionExecutor> _executors;
     private readonly IReadOnlyDictionary<string, CapabilityContract> _catalog;
     /// <summary>Un diario por capacidad (indexado por Id), para que el deshacer
@@ -54,7 +58,9 @@ public sealed class MainViewModel
         bool hasResults,
         bool canApplyAny,
         IRegistryAccessor? registry = null,
-        IServiceAccessor? services = null)
+        IServiceAccessor? services = null,
+        IBcdAccessor? bcd = null,
+        IShellAccessor? shell = null)
     {
         _environment = environment;
         _detector = detector;
@@ -78,6 +84,8 @@ public sealed class MainViewModel
 
         _byCapabilityId = capabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
         _services = services;
+        _bcd = bcd;
+        _shell = shell;
     }
 
     /// <summary>Build detectado.</summary>
@@ -110,13 +118,18 @@ public sealed class MainViewModel
     /// <summary>True si se puede aplicar al menos una capacidad.</summary>
     public bool CanApplyAny { get; }
 
+    /// <summary>Indica si hay una operación en curso.</summary>
+    public bool IsBusy { get; private set; }
+
     /// <summary>Crea el ViewModel detectando Windows y cargando el catálogo del disco.</summary>
     public static MainViewModel Create(
         ISystemEnvironment environment,
         IRegistryAccessor registry,
         IConfirmationProvider confirmations,
         IRestorePointService restorePoints,
-        ICommandRunner commands)
+        ICommandRunner commands,
+        IBcdAccessor? bcd = null,
+        IShellAccessor? shell = null)
     {
         var catalogPath = Path.Combine(AppContext.BaseDirectory, "catalog", "windows-releases.json");
         var releaseCatalog = WindowsReleaseCatalog.LoadFromFile(catalogPath);
@@ -132,6 +145,11 @@ public sealed class MainViewModel
             .ThenBy(c => c.Id, StringComparer.Ordinal)
             .ToList();
 
+        var catalogValidation = new CatalogValidator().Validate(
+            new CapabilityCatalog(documents[0].Metadata, capabilities));
+        if (!catalogValidation.IsValid)
+            throw new InvalidDataException("Catálogo inválido: " + catalogValidation.ErrorSummary);
+
         var contracts = capabilities
             .ToDictionary(c => c.Id, c => c.ToContract(), StringComparer.Ordinal);
 
@@ -145,6 +163,8 @@ public sealed class MainViewModel
             new TaskCreateExecutor(),
             new ProcessActionExecutor(),
             new CommandActionExecutor(),
+            new BcdActionExecutor(),
+            new ShellActionExecutor(),
         }.ToDictionary(e => e.Kind, e => e);
 
         var sections = BuildSections(capabilities, compatibility.Build,
@@ -156,7 +176,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny);
+            sections, string.Empty, false, canApplyAny, bcd: bcd, shell: shell);
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -168,7 +188,9 @@ public sealed class MainViewModel
         IRestorePointService restorePoints,
         ICommandRunner commands,
         IRegistryAccessor? registry = null,
-        IServiceAccessor? services = null)
+        IServiceAccessor? services = null,
+        IBcdAccessor? bcd = null,
+        IShellAccessor? shell = null)
     {
         var executors = new IActionExecutor[]
         {
@@ -180,6 +202,8 @@ public sealed class MainViewModel
             new TaskCreateExecutor(),
             new ProcessActionExecutor(),
             new CommandActionExecutor(),
+            new BcdActionExecutor(),
+            new ShellActionExecutor(),
         }.ToDictionary(e => e.Kind, e => e);
 
         var contracts = capabilities
@@ -215,7 +239,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry, services);
+            sections, string.Empty, false, canApplyAny, registry, services, bcd, shell);
     }
 
     private static ObservableCollection<SectionViewModel> BuildSections(
@@ -280,40 +304,107 @@ public sealed class MainViewModel
     }
 
     /// <summary>Simula (DryRun) una capacidad.</summary>
-    public MainViewModel Simulate(CapabilityViewModel capability)
+    public async Task<MainViewModel> SimulateAsync(CapabilityViewModel capability, CancellationToken cancellationToken = default)
     {
         if (!IsWindowsCompatible) return this;
         if (!capability.CanSimulate) return this;
+        if (IsBusy)
+        {
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
+            return this;
+        }
 
-        ExecuteCapability(capability, ExecutionMode.DryRun);
+        IsBusy = true;
+        try
+        {
+            try
+            {
+                var prepared = PrepareExecution(capability, ExecutionMode.DryRun);
+                if (prepared is null)
+                    return this;
+
+                var summary = await Task.Run(async () => await prepared.Coordinator.ExecuteAsync(prepared.Plan, ExecutionMode.DryRun, prepared.Context, cancellationToken));
+                AppendResult(summary);
+            }
+            catch (OperationCanceledException)
+            {
+                AppendResult("Operación cancelada.");
+            }
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
         return this;
     }
 
     /// <summary>Aplica (Execute) una capacidad.</summary>
-    public MainViewModel Apply(CapabilityViewModel capability)
+    public async Task<MainViewModel> ApplyAsync(CapabilityViewModel capability, CancellationToken cancellationToken = default)
     {
         if (!IsWindowsCompatible) return this;
         if (!capability.CanApply) return this;
-
-        // Punto de restauración: fail-closed antes de llamar al motor.
-        bool requiereRestauracion = capability.Restore == RestoreLevel.RestorePoint
-            || ConfirmationLadder.RequiresRestorePoint(capability.Confirmation);
-        if (requiereRestauracion
-            && !_restorePoints.IsAvailableAsync().GetAwaiter().GetResult())
+        if (IsBusy)
         {
-            AppendResult($"Requiere punto de restauración: pendiente ({capability.Id}).");
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
             return this;
         }
 
-        ExecuteCapability(capability, ExecutionMode.Execute);
+        IsBusy = true;
+        try
+        {
+            try
+            {
+                var prepared = PrepareExecution(capability, ExecutionMode.Execute);
+                if (prepared is null)
+                    return this;
+
+                bool requiereRestauracion = capability.Restore == RestoreLevel.RestorePoint
+                    || ConfirmationLadder.RequiresRestorePoint(capability.Confirmation);
+
+                ExecutionSummary? summary = await Task.Run(async () =>
+                {
+                    if (requiereRestauracion)
+                    {
+                        var disponible = await _restorePoints.IsAvailableAsync(cancellationToken);
+                        if (!disponible)
+                            return null;
+                    }
+
+                    return await prepared.Coordinator.ExecuteAsync(prepared.Plan, ExecutionMode.Execute, prepared.Context, cancellationToken);
+                });
+
+                if (summary is null)
+                {
+                    AppendResult($"Requiere punto de restauración y la Protección del sistema no está disponible ({capability.Id}).");
+                    return this;
+                }
+
+                AppendResult(summary);
+            }
+            catch (OperationCanceledException)
+            {
+                AppendResult("Operación cancelada.");
+            }
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
         return this;
     }
 
     /// <summary>Deshace lo aplicado de una sola capacidad (su fila). Revierte
     /// SOLO las entradas de su propio diario, no las de otras capacidades.</summary>
-    public MainViewModel Undo(string capabilityId)
+    public async Task<MainViewModel> UndoAsync(string capabilityId, CancellationToken cancellationToken = default)
     {
         if (!IsWindowsCompatible) return this;
+        if (IsBusy)
+        {
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
+            return this;
+        }
 
         if (!_journals.TryGetValue(capabilityId, out var journal) || journal.IsEmpty)
         {
@@ -321,27 +412,43 @@ public sealed class MainViewModel
             return this;
         }
 
-        var context = new UndoContext(
-            _registry ?? new WindowsRegistryAccessor(),
-            new WindowsServiceAccessor(),
-            new UnavailableTaskAccessor(),
-            new WindowsProcessAccessor(),
-            _commands,
-            dryRun: false);
+        IsBusy = true;
+        try
+        {
+            try
+            {
+                var context = new UndoContext(
+                    _registry ?? new WindowsRegistryAccessor(),
+                    new WindowsServiceAccessor(),
+                    new UnavailableTaskAccessor(),
+                    new WindowsProcessAccessor(),
+                    _commands,
+                    dryRun: false,
+                    bcd: _bcd);
 
-        var report = journal.RollbackAsync(context).GetAwaiter().GetResult();
+                var report = await Task.Run(async () => await journal.RollbackAsync(context));
 
-        if (report.Restored.Count > 0)
-        {
-            AppendResult($"Se deshizo: {report.Restored.Count} cambio(s) de {capabilityId}");
+                if (report.Restored.Count > 0)
+                {
+                    AppendResult($"Se deshizo: {report.Restored.Count} cambio(s) de {capabilityId}");
+                }
+                else if (report.Failed.Count > 0)
+                {
+                    AppendResult($"Fallo al deshacer: {string.Join(" | ", report.Errors)}");
+                }
+                else
+                {
+                    AppendResult("No hay nada para deshacer");
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                AppendResult("Operación cancelada.");
+            }
         }
-        else if (report.Failed.Count > 0)
+        finally
         {
-            AppendResult($"Fallo al deshacer: {string.Join(" | ", report.Errors)}");
-        }
-        else
-        {
-            AppendResult("No hay nada para deshacer");
+            IsBusy = false;
         }
 
         return this;
@@ -359,18 +466,17 @@ public sealed class MainViewModel
         return journal;
     }
 
-    private void ExecuteCapability(CapabilityViewModel capability, ExecutionMode mode)
+    private PreparedExecution? PrepareExecution(CapabilityViewModel capability, ExecutionMode mode)
     {
         if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
-            return;
+            return null;
 
-        // Tareas programadas y comandos externos: no disponibles todavía.
         foreach (var accion in definition.Actions)
         {
-            if (accion is TaskAction or CommandAction)
+            if (accion is TaskAction)
             {
-                AppendResult($"{capability.Name}: no disponible todavía.");
-                return;
+                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
+                return null;
             }
         }
 
@@ -392,7 +498,6 @@ public sealed class MainViewModel
             restorePoints: _restorePoints,
             confirmations: _confirmations);
 
-        // Cada capacidad usa su propio diario (ETAPA 6-I: deshacer por fila).
         var journal = JournalFor(capability.Id);
 
         var context = new ActionContext
@@ -405,12 +510,15 @@ public sealed class MainViewModel
             Mode = mode,
             Journal = journal,
             CapabilityId = capability.Id,
+            Bcd = _bcd,
+            Shell = _shell,
         };
 
-        var summary = coordinator.ExecuteAsync(plan, mode, context).GetAwaiter().GetResult();
-
-        AppendResult(summary);
+        return new PreparedExecution(coordinator, plan, context);
     }
+
+    private sealed record PreparedExecution(EngineCoordinator Coordinator, ExecutionPlan Plan, ActionContext Context);
+
 
     private void AppendResult(ExecutionSummary summary)
     {

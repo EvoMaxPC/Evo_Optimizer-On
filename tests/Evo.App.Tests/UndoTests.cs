@@ -9,6 +9,7 @@ using Evo.Detection;
 using Evo.Detection.Model;
 using Evo.Testing;
 using Microsoft.Win32;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace Evo.App.Tests;
@@ -95,7 +96,7 @@ public class UndoTests
 
     /// <summary>i) Valor ausente antes: aplicar lo crea, deshacer lo elimina.</summary>
     [Fact]
-    public void DespuesDeAplicar_Deshacer_EliminaValorCreado()
+    public async Task DespuesDeAplicar_Deshacer_EliminaValorCreado()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.i", "ValorI", 42) };
@@ -103,11 +104,11 @@ public class UndoTests
 
         var cap = CapacidadDe(vm, "cap.i");
 
-        var applied = vm.Apply(cap);
+        var applied = await vm.ApplyAsync(cap);
         Assert.True(applied.HasResults);
         Assert.Equal(42, LeeDWord(registry, "ValorI"));
 
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo", undone.ResultsText);
         Assert.DoesNotContain("DryRun", undone.ResultsText);
@@ -116,7 +117,7 @@ public class UndoTests
 
     /// <summary>ii) Valor previo distinto: deshacer lo restaura, no lo elimina.</summary>
     [Fact]
-    public void DespuesDeAplicar_Deshacer_RestauraValorPrevio()
+    public async Task DespuesDeAplicar_Deshacer_RestauraValorPrevio()
     {
         var registry = new FakeRegistryAccessor();
         registry.Seed(RegistryHive.CurrentUser, TestKey, "ValorII", 99, RegistryValueKind.DWord);
@@ -125,10 +126,10 @@ public class UndoTests
 
         var cap = CapacidadDe(vm, "cap.ii");
 
-        var applied = vm.Apply(cap);
+        var applied = await vm.ApplyAsync(cap);
         Assert.Equal(42, LeeDWord(registry, "ValorII"));
 
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo", undone.ResultsText);
         Assert.Equal(99, LeeDWord(registry, "ValorII"));
@@ -136,7 +137,7 @@ public class UndoTests
 
     /// <summary>iii) Simular antes de Aplicar no muta; Deshacer tras Aplicar revierte.</summary>
     [Fact]
-    public void Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original()
+    public async Task Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.iii", "ValorIII", 42) };
@@ -145,15 +146,15 @@ public class UndoTests
         var cap = CapacidadDe(vm, "cap.iii");
 
         // Simular no debe mutar.
-        var simulated = vm.Simulate(cap);
+        var simulated = await vm.SimulateAsync(cap);
         Assert.Null(LeeDWord(registry, "ValorIII"));
 
         // Aplicar sí muta.
-        var applied = vm.Apply(cap);
+        var applied = await vm.ApplyAsync(cap);
         Assert.Equal(42, LeeDWord(registry, "ValorIII"));
 
         // Deshacer revierte.
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo", undone.ResultsText);
         Assert.Null(LeeDWord(registry, "ValorIII"));
@@ -161,7 +162,7 @@ public class UndoTests
 
     /// <summary>iv) Deshacer sin haber aplicado nada: honestamente "no hay nada".</summary>
     [Fact]
-    public void DeshacerSinAplicar_Dice_NoHayNada()
+    public async Task DeshacerSinAplicar_Dice_NoHayNada()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.iv", "ValorIV", 42) };
@@ -169,7 +170,7 @@ public class UndoTests
 
         var cap = CapacidadDe(vm, "cap.iv");
 
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("No hay nada para deshacer", undone.ResultsText);
         Assert.DoesNotContain("DryRun", undone.ResultsText);
@@ -178,7 +179,7 @@ public class UndoTests
 
     /// <summary>v) Dos clics seguidos en Deshacer: el segundo dice que no hay nada.</summary>
     [Fact]
-    public void DosClicsEnDeshacer_ElSegundo_DiceNoHayNada()
+    public async Task DosClicsEnDeshacer_ElSegundo_DiceNoHayNada()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.v", "ValorV", 42) };
@@ -186,14 +187,14 @@ public class UndoTests
 
         var cap = CapacidadDe(vm, "cap.v");
 
-        var applied = vm.Apply(cap);
+        var applied = await vm.ApplyAsync(cap);
         Assert.Equal(42, LeeDWord(registry, "ValorV"));
 
-        var primero = vm.Undo(cap.Id);
+        var primero = await vm.UndoAsync(cap.Id);
         Assert.Contains("Se deshizo", primero.ResultsText);
         Assert.Null(LeeDWord(registry, "ValorV"));
 
-        var segundo = vm.Undo(cap.Id);
+        var segundo = await vm.UndoAsync(cap.Id);
         Assert.Contains("No hay nada para deshacer", segundo.ResultsText);
         Assert.Null(LeeDWord(registry, "ValorV"));
     }
@@ -201,7 +202,7 @@ public class UndoTests
     /// <summary>(1) Deshacer por capacidad: aplicar A y B (claves distintas),
     /// deshacer A revierte SOLO A; B queda aplicada. Luego deshacer B revierte B.</summary>
     [Fact]
-    public void DeshacerPorCapacidad_A_No_Afecta_A_B()
+    public async Task DeshacerPorCapacidad_A_No_Afecta_A_B()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition>
@@ -214,16 +215,16 @@ public class UndoTests
         var capA = CapacidadDe(vm, "cap.a");
         var capB = CapacidadDe(vm, "cap.b");
 
-        var appliedA = vm.Apply(capA);
+        var appliedA = await vm.ApplyAsync(capA);
         Assert.True(appliedA.HasResults);
         Assert.Equal(42, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\A", "ValorA"));
 
-        var appliedB = vm.Apply(capB);
+        var appliedB = await vm.ApplyAsync(capB);
         Assert.True(appliedB.HasResults);
         Assert.Equal(77, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\B", "ValorB"));
 
         // Deshacer A: revierte solo A, B queda aplicada.
-        var undoneA = vm.Undo(capA.Id);
+        var undoneA = await vm.UndoAsync(capA.Id);
         Assert.True(undoneA.HasResults);
         Assert.Contains("Se deshizo: 1 cambio(s) de cap.a", undoneA.ResultsText);
         Assert.DoesNotContain("DryRun", undoneA.ResultsText);
@@ -231,7 +232,7 @@ public class UndoTests
         Assert.Equal(77, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\B", "ValorB"));
 
         // Luego deshacer B: revierte B.
-        var undoneB = vm.Undo(capB.Id);
+        var undoneB = await vm.UndoAsync(capB.Id);
         Assert.True(undoneB.HasResults);
         Assert.Contains("Se deshizo: 1 cambio(s) de cap.b", undoneB.ResultsText);
         Assert.Null(registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\B", "ValorB"));
@@ -241,7 +242,7 @@ public class UndoTests
     /// A tiene dos entradas; RollbackAsync las revierte LIFO, dejando el estado
     /// original de antes de la primera aplicación.</summary>
     [Fact]
-    public void AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal()
+    public async Task AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.aux", "ValorAux", 42, @"Software\Evo\Aux") };
@@ -250,21 +251,21 @@ public class UndoTests
         var cap = CapacidadDe(vm, "cap.aux");
 
         // Primera aplicación.
-        vm.Apply(cap);
+        await vm.ApplyAsync(cap);
         Assert.Equal(42, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\Aux", "ValorAux"));
 
         // Segunda aplicación (mismo valor, nueva entrada del journal).
-        vm.Apply(cap);
+        await vm.ApplyAsync(cap);
         Assert.Equal(42, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\Aux", "ValorAux"));
 
         // Un solo deshacer revierte AMBAS entradas del journal de A.
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo: 2 cambio(s) de cap.aux", undone.ResultsText);
         Assert.Null(registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\Aux", "ValorAux"));
 
         // Diario de A vacío tras el deshacer.
-        Assert.True(vm.Undo(cap.Id).ResultsText.Contains("No hay nada para deshacer"));
+        Assert.True((await vm.UndoAsync(cap.Id)).ResultsText.Contains("No hay nada para deshacer"));
     }
 
     /// <summary>Paso 2e: Aplicar X con éxito; el segundo Aplicar de X falla a mitad
@@ -278,7 +279,7 @@ public class UndoTests
     /// El journal de X conserva solo la entrada de la 1ª aplicación.
     /// </summary>
     [Fact]
-    public void DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera()
+    public async Task DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera()
     {
         var registry = new FakeRegistryAccessor();
         var caps = new List<CapabilityDefinition> { SafeCapability("cap.x", "ValorX", 42, @"Software\Evo\X") };
@@ -286,20 +287,20 @@ public class UndoTests
         var cap = CapacidadDe(vm, "cap.x");
 
         // 1ª aplicación: éxito.
-        var applied1 = vm.Apply(cap);
+        var applied1 = await vm.ApplyAsync(cap);
         Assert.True(applied1.HasResults);
         Assert.Equal(42, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\X", "ValorX"));
 
         // 2ª aplicación: SetValue falla en la 1ª llamada (ThrowOnSetValueCall = 1).
         registry.ResetSetValueCounter();
         registry.ThrowOnSetValueCall = 1;
-        var applied2 = vm.Apply(cap);
+        var applied2 = await vm.ApplyAsync(cap);
         Assert.True(applied2.HasResults);
         // ValorX sigue en 42: la 2ª aplicación no mutó (SetValue lanzó antes).
         Assert.Equal(42, (int?)registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\X", "ValorX"));
 
         // Deshacer X revierte la 1ª aplicación: estado original (valor ausente).
-        var undone = vm.Undo(cap.Id);
+        var undone = await vm.UndoAsync(cap.Id);
         Assert.True(undone.HasResults);
         Assert.Contains("Se deshizo: 1 cambio(s) de cap.x", undone.ResultsText);
         Assert.DoesNotContain("DryRun", undone.ResultsText);

@@ -1,6 +1,6 @@
 # ADR-0004 — Puntos de restauración del sistema
 
-- **Estado**: propuesto (paso 8d)
+- **Estado**: Aceptado (etapa 11)
 - **Decide**: cómo se crea el punto de restauración que el motor exige antes de
   mutar, sin que el motor conozca la implementación
 - **Contexto de código**: `src/Evo.Core/Restore/IRestorePointService.cs`,
@@ -117,3 +117,40 @@ Lo único verificado en el repositorio:
   que se ejecutó sin red de seguridad.
 - Queda pendiente decidir si `AcceptNoRestorePoint` debe exigir su propia
   confirmación reforzada (hoy es una opción del contexto, no del diálogo).
+
+## Evidencia de los pines
+
+WinUtil declara el tweak `WPFTweaksRestorePoint` en `/tmp/upstream/winutil/config/tweaks.json:893` con contenido `WPFTweaksRestorePoint`. El valor aplicado de `SystemRestorePointCreationFrequency` es `0` y el valor de reversión es `1440`, registrado en `inventory/ledger/winutil-tweak-ops.tsv:142` (columnas applied/reverted `0` y `1440`, tipo `DWord`). La creación usa los cmdlets `Get-ComputerRestorePoint` (tweaks.json:910 `if (-not (Get-ComputerRestorePoint))`), `Enable-ComputerRestore` (tweaks.json:911 `Enable-ComputerRestore -Drive $Env:SystemDrive`) y `Checkpoint-Computer` con `-RestorePointType MODIFY_SETTINGS` (tweaks.json:914 `Checkpoint-Computer -Description \"System Restore Point created by WinUtil\" -RestorePointType MODIFY_SETTINGS`). WinUtil establece en `/tmp/upstream/winutil/functions/public/Invoke-WPFtweaksbutton.ps1:28` que el punto se toma antes de cualquier otro tweak (`# The restore point has to be taken before anything else changes` y `Step-WinUtilJob -Status \"Creating restore point\"`).
+
+Atlas define el toggle `SystemRestore` en `/tmp/upstream/atlas/package/Executables/AtlasModules/Toggles/General/SystemRestore.psd1` con `SystemRestore.psd1:13` `@{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore'; Name = 'DisableSR'; Type = 'DWord'; Data = 1 }` para deshabilitar y `SystemRestore.psd1:23` `@{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore'; Name = 'DisableSR'; Operation = 'Delete' }` para habilitar. La implementación está en `/tmp/upstream/atlas/package/Executables/AtlasModules/Toggles/General/SystemRestore.ps1:12` con `Enable-ComputerRestore -Drive $windowsVolume -ErrorAction Stop` y la nota `System Protection is on for $windowsVolume. No restore point was created.` que indica que no crea un punto. Atlas también limpia puntos anteriores en `/tmp/upstream/atlas/package/Executables/AtlasModules/Scripts/Install/Tasks/Invoke-DiskCleanup.ps1:173` con `vssadmin delete shadows \"/for=$SystemDrive\" /all /quiet` (`Invoke-DiskCleanup.ps1:173` `vssadmin.exe failed to delete system-volume restore points`), por lo que en un equipo con AtlasOS puede no haber puntos anteriores al instalar.
+
+## Decisión de la etapa 11
+
+1. Backend WMI con el paquete `System.Management` 8.0.0 (clase `SystemRestore`, espacio `root\default`). No se ejecuta `powershell.exe`. Se declara que la allowlist de comandos no cambia.
+2. Tipo de punto `MODIFY_SETTINGS` (valor 12 de la API de Windows) y evento `BEGIN_SYSTEM_CHANGE` (100). Aclarar que el pin usa el nombre `MODIFY_SETTINGS` y que los números son de la API de Windows, no del pin.
+3. Antes de crear, el servicio pone `SystemRestorePointCreationFrequency` en `0`, igual que el pin, y lo restaura en un bloque `finally` (si no existía, lo borra).
+4. El servicio no habilita la Protección del sistema (el pin de WinUtil sí, con `Enable-ComputerRestore`). Si está apagada, `IsAvailable` es `false` y el motor aborta sin mutar.
+5. `IsAvailable` es una verificación rápida: política `DisableSR` distinta de 1 y backend alcanzable. La autoridad real es crear y verificar: tras crear, el servicio consulta los puntos y exige uno nuevo (número de secuencia mayor que el máximo anterior y misma descripción). Si no aparece, `Fail` (fail-closed). Esto cubre el caso en que Windows devuelve éxito sin crear un punto por el límite de frecuencia.
+6. El `Id` devuelto es el `SequenceNumber` como texto.
+7. `AcceptNoRestorePoint` sigue sin estar expuesto en la UI. Exponerlo exige un ADR nuevo con `TypeOperationName`.
+
+## Límites conocidos (NO VERIFICADO)
+
+- Nombres y valores exactos de WMI: clase `SystemRestore` en `root\default`, método `CreateRestorePoint` con parámetros `Description`, `RestorePointType=12`, `EventType=100`; consulta `SELECT SequenceNumber, Description FROM SystemRestore`. Los valores 12 y 100 son de la API de Windows, documentados como `MODIFY_SETTINGS` y `BEGIN_SYSTEM_CHANGE`. No verificados en este repositorio ni en los runners de CI.
+- Comportamiento ante límite de frecuencia: si `SystemRestorePointCreationFrequency` limita la creación, `CreateRestorePoint` puede devolver 0 (éxito) sin crear punto visible; se detecta por verificación posterior. Valores por defecto exactos en 24H2/25H2 no verificados aquí (el pin desactiva el límite poniéndolo en 0).
+- Detección exacta de protección activa en `C:`: se infiere por política `DisableSR` y `IsReachable` del backend WMI; el estado real del proveedor `SystemRestore` por volumen no se consulta directamente. No verificado en Server 2025 ni en ARM.
+- Tiempo de creación: la llamada WMI puede tardar decenas de segundos o minutos; se aplica timeout por defecto de 5 minutos y `CancellationToken`. No verificado en CI.
+- Comportamiento en Windows 10 22H2: la API es la misma pero no se ha probado en VM 22H2; puede diferir en códigos de retorno o en disponibilidad de `SystemRestore`. Todo validado en la VM del usuario, no en CI (los runners son Server 2025 y Enterprise ARM).
+- Todos los puntos anteriores quedan marcados como `NO VERIFICADO` hasta completar la validación en VM del responsable.
+
+## Validación en VM
+
+Pasos para el usuario con snapshot (Windows 11 24H2/25H2 y Windows 10 22H2, Protección del sistema activada):
+1. Crear snapshot de VM limpia.
+2. Abrir `SystemPropertiesProtection` y activar Protección del sistema en `C:` con uso de disco al menos 5%.
+3. Ejecutar `Get-ComputerRestorePoint | Format-Table SequenceNumber, Description, CreationTime` y anotar el máximo `SequenceNumber`.
+4. Abrir EVO CLEAN y aplicar una capacidad `High` (por ejemplo `privacy.*` con `Restore=RestorePoint`): debe crear punto y mostrar `Punto de restauración: <id>` en `ResultsText`.
+5. Ejecutar de nuevo `Get-ComputerRestorePoint` y verificar que aparece uno nuevo con `SequenceNumber` mayor y `Description` igual a `EVO CLEAN — <capability.Id>`.
+6. Restaurar snapshot, desactivar Protección del sistema en `C:` (o establecer política `DisableSR=1`), reiniciar si se requiere.
+7. Aplicar la misma capacidad: la app debe mostrar `Requiere punto de restauración y la Protección del sistema no está disponible (<capability.Id>).` y no mutar nada (verificar con `Undo` vacío y registro sin cambios).
+8. Repetir en Windows 10 22H2 con snapshot equivalente; documentar diferencias de códigos WMI y tiempos.

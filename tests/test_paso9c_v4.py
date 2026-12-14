@@ -249,8 +249,12 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
         assert row[5].split("|") == list(capability_id)
         for cid in capability_id:
             if cid in caps:
-                assert caps[cid]["state"] == "Specified"
-                assert caps[cid]["actions"] == []
+                if cid in {"repair.disk-check", "repair.sfc-scan", "repair.dism-restore-health"}:
+                    assert caps[cid]["state"] == "Implemented"
+                    assert len(caps[cid]["actions"]) == 1
+                else:
+                    assert caps[cid]["state"] == "Specified"
+                    assert caps[cid]["actions"] == []
             else:
                 assert cid == (
                     "atlas:effect:package/Executables/AtlasModules/Scripts/"
@@ -271,9 +275,10 @@ def test_effects_composite_seccion14_separados_por_efecto_real() -> None:
 def test_ntp_fix_no_se_confunde_con_configuracion_ntp_por_registro() -> None:
     caps = _caps(CATALOG14)
     ntp_fix = caps["repair.ntp-fix"]
-    assert ntp_fix["state"] == "Specified"
-    assert ntp_fix["actions"] == []
+    assert ntp_fix["state"] == "Implemented"
+    assert len(ntp_fix["actions"]) == 5
     assert "manualpeerlist" in ntp_fix["technicalNote"]
+    assert "w32tm.exe" in ntp_fix["technicalNote"] or "w32tm" in ntp_fix["technicalNote"]
     section9 = _caps(ROOT / "catalog/capabilities/section9_system_registry.json")
     ntp_servers = section9["system.time.ntp-servers"]
     assert ntp_servers["id"] != ntp_fix["id"]

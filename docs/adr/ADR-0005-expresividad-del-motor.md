@@ -1,6 +1,6 @@
 # ADR-0005 — Expresividad del motor: claves, tareas y servicios
 
-- **Estado**: Propuesto (paso 11; ampliado en el paso 12 con `registryCreateKey`)
+- **Estado**: Aceptado (ampliado en la etapa 10 con ejecución restringida de comandos)
 - **Decide**: qué operaciones del pin puede aplicar el motor sin romper ADR-0003
   (reversibilidad honesta) y cómo se deshacen exactamente
 - **Contexto de código**: `src/Evo.Core/Actions/CapabilityAction.cs`
@@ -157,6 +157,34 @@ Con esto, dos `AddKey` del pin son capacidades: `explorer.home.restore` (§10) y
 `qol/taskbar/config-pins.ps1:11` — sigue declarado como hueco: crea `Taskband`,
 escribe `FavoritesVersion=3` y borra dos valores, todo en una clave que no
 existe de fábrica; publicarlo entero es del siguiente paso, no de este.
+
+### 7. Comandos externos de ejecución restringida
+
+`CommandAction` se ejecuta únicamente si el par exacto (`fileName`, `arguments`
+completos y ordenados) coincide con `CommandAllowlist.Default`, lista compilada
+inmutable. No se permiten comodines, coincidencia parcial ni ejecutables
+suministrados por ruta. `ignoreExitCode` por defecto es `false`; `successExitCodes`
+por defecto es `[0]`; `timeoutSeconds` por defecto es `600` y admite valores de
+1 a 3600. Si `ignoreExitCode` es verdadero, prevalece sobre la lista de códigos.
+La validación del catálogo aplica la allowlist a todas las acciones de
+capacidades `Implemented`; el ejecutor y el runner vuelven a verificarla para
+cerrar el paso de ejecución.
+
+La capacidad `repair.dism-restore-health` ejecuta el vector de WinUtil
+(`/online /cleanup-image /restorehealth`). La variante de Atlas
+`RepairWindowsComponents.ps1:14` agrega `/NoRestart`; esa variante no se expresa
+en el catálogo ni se incluye en la allowlist. Es un límite conocido de la
+expresión del catálogo: no se permite sustituir ni ampliar el vector aprobado.
+
+El runner Windows resuelve el binario desde `System32` (o `Sysnative` cuando
+corresponde), construye `ProcessStartInfo.ArgumentList`, fija
+`UseShellExecute=false`, drena stdout/stderr simultáneamente, limita cada salida
+a 32 Ki caracteres y decodifica como UTF-8 con detección BOM. Nunca construye una
+línea de shell a partir de argumentos. La cancelación y el timeout terminan el
+proceso y sus descendientes; se devuelve error y el coordinador hace rollback de
+las acciones reversibles anteriores. La acción de comando no posee inversa:
+`CommandUndoEntry` informa `NotReversible` y no simula restauración. Un comando
+solo se incorpora a la allowlist tras revisión de su par exacto.
 
 ## Consecuencias
 

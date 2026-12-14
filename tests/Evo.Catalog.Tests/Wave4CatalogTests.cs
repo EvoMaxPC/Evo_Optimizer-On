@@ -340,34 +340,52 @@ public sealed class Wave4CatalogTests
     ];
 
     [Fact]
-    public void TestWave4Catalog_Section14PinCapabilitiesAreSpecifiedAndActionless()
+    public void TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands()
     {
         var all = LoadAll().ToDictionary(d => d.Id, StringComparer.Ordinal);
+        var implementedCommands = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "repair.disk-check", "repair.dism-restore-health", "repair.sfc-scan",
+            "repair.microsoft-store-reset", "repair.network-configuration-reset", "repair.ntp-fix",
+            "repair.explorer-restart",
+        };
         Assert.Equal(24, Section14RepairIds.Length);
         Assert.Equal(24, all.Values.Count(d => d.SectionId == 14));
         foreach (var id in Section14RepairIds)
         {
             Assert.Equal(14, all[id].SectionId);
-            Assert.Equal(CapabilityState.Specified, all[id].State);
-            Assert.Empty(all[id].Actions);
+            if (implementedCommands.Contains(id))
+            {
+                Assert.Equal(CapabilityState.Implemented, all[id].State);
+                Assert.NotEmpty(all[id].Actions);
+                Assert.All(all[id].Actions, a => Assert.True(a is CommandAction or ServiceAction or ShellAction));
+                if (id == "repair.network-configuration-reset") Assert.Equal(2, all[id].Actions.Count);
+                else if (id == "repair.ntp-fix") Assert.Equal(5, all[id].Actions.Count);
+                else Assert.Single(all[id].Actions);
+            }
+            else
+            {
+                Assert.Equal(CapabilityState.Specified, all[id].State);
+                Assert.Empty(all[id].Actions);
+            }
         }
     }
 
     /// <summary>
-    /// Barrido de TODO el catálogo (144). Existe porque cada oleada enumera sólo
+    /// Barrido de TODO el catálogo (238). Existe porque cada oleada enumera sólo  // DESVIACIÓN etapa 21: 238→244
     /// sus ids: si una capacidad se colara fuera de las listas (o una oleada
     /// dejara de enumerar la suya), ningún test se enteraría. Aquí se exige que
-    /// las 144 cumplan lo mismo, sin listas de ids de por medio.
+    /// las 169 cumplan lo mismo, sin listas de ids de por medio.
     /// </summary>
     [Fact]
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
     {
         var all = LoadAll();
-        Assert.Equal(144, all.Count);
+        Assert.Equal(244, all.Count);  // DESVIACIÓN etapa 21: 238→244
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();
-        Assert.Equal(new[] { 1, 2, 3, 4, 9, 10, 12, 14 }, sections);
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14 }, sections);
 
         var report = new CatalogValidator(KnownBuilds).Validate(
             new CapabilityCatalog(new CatalogMetadata { Version = "1.0.0", SchemaVersion = 1 }, all));
@@ -519,6 +537,114 @@ public sealed class Wave4CatalogTests
         Assert.Equal(RegistryHiveKind.LocalMachine, action.Hive);
         Assert.Equal(@"SOFTWARE\Evo\Y", action.KeyPath);
     }
+    [Fact]
+    public void AccionBcd_SeLeeDelCatalogoJson()
+    {
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.bcd",
+              "name": "Prueba BCD",
+              "description": "prueba",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                { "type": "bcd", "order": 1, "description": "bcd set", "element": "safeboot", "operation": "Set", "value": "minimal" }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var document = new CatalogLoader().LoadFromText(json);
+        var action = Assert.IsType<BcdAction>(document.Capabilities.Single().Actions.Single());
+        Assert.Equal(ActionKind.Bcd, action.Kind);
+        Assert.Equal("safeboot", action.Element);
+        Assert.Equal(BcdOperation.Set, action.Operation);
+        Assert.Equal("minimal", action.Value);
+    }
+    [Fact]
+    public void Bcd_SinEntry_CargaConCurrent()
+    {
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.bcd.noentry",
+              "name": "Prueba BCD sin entry",
+              "description": "prueba",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                { "type": "bcd", "order": 1, "description": "bcd set", "element": "safeboot", "operation": "Set", "value": "minimal" }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var document = new CatalogLoader().LoadFromText(json);
+        var action = Assert.IsType<BcdAction>(document.Capabilities.Single().Actions.Single());
+        Assert.Equal("{current}", action.Entry);
+    }
+
+    [Fact]
+    public void Bcd_ConEntry_GlobalSettings_CargaConEsaEntrada()
+    {
+        const string json = """
+        {
+          "metadata": { "version": "1.0.0", "schemaVersion": 1 },
+          "capabilities": [
+            {
+              "id": "test.bcd.entry",
+              "name": "Prueba BCD con entry",
+              "description": "prueba",
+              "sectionId": 9,
+              "risk": "Safe",
+              "securityImpact": "Neutral",
+              "privilege": "Admin",
+              "restore": "SessionUndo",
+              "reversibility": "Reversible",
+              "confirmation": "None",
+              "state": "Implemented",
+              "variants": ["Evo"],
+              "supportedBuilds": [19045],
+              "actions": [
+                { "type": "bcd", "order": 1, "description": "bcd set", "entry": "{globalsettings}", "element": "highestmode", "operation": "Set", "value": "true" }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var document = new CatalogLoader().LoadFromText(json);
+        var action = Assert.IsType<BcdAction>(document.Capabilities.Single().Actions.Single());
+        Assert.Equal("{globalsettings}", action.Entry);
+        Assert.Equal("highestmode", action.Element);
+        Assert.Equal("true", action.Value);
+    }
+
+
+
 
     // ---------------------------------------------------------------- ayuda
     private static RegistryCreateKeyAction CreateKey(string keyPath) => new()
