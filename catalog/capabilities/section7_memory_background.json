@@ -55,8 +55,7 @@
          ],
          "conflictsWith": [
             "background.search-indexing.disable",
-            "background.search-indexing.minimal",
-            "system.search-indexing.disable"
+            "background.search-indexing.minimal"
          ],
          "dependsOn": [],
          "supportedBuilds": [
@@ -72,7 +71,7 @@
       {
          "id": "background.search-indexing.minimal",
          "name": "Indexación de búsqueda mínima",
-         "description": "Mantiene la indexación solo para el menú Inicio y la carpeta Atlas, excluyendo la carpeta de usuarios, con el modo de energía respetado.",
+         "description": "Mantiene la indexación solo para el menú Inicio y rutas de programas del sistema, excluyendo la carpeta de usuarios, con el modo de energía respetado.",
          "sectionId": 7,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -87,8 +86,7 @@
          ],
          "conflictsWith": [
             "background.search-indexing.disable",
-            "background.search-indexing.full",
-            "system.search-indexing.disable"
+            "background.search-indexing.full"
          ],
          "dependsOn": [],
          "supportedBuilds": [

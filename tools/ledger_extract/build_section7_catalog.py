@@ -242,11 +242,11 @@ def build() -> dict:
     )
     capabilities.append(c)
 
-    # background.search-indexing.minimal (default de Atlas)
+    # background.search-indexing.minimal
     c = _base(
         id_="background.search-indexing.minimal",
         name="Indexación de búsqueda mínima",
-        desc="Mantiene la indexación solo para el menú Inicio y la carpeta Atlas, excluyendo la carpeta de usuarios, con el modo de energía respetado.",
+        desc="Mantiene la indexación solo para el menú Inicio y rutas de programas del sistema, excluyendo la carpeta de usuarios, con el modo de energía respetado.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_minimal} (estado Minimal) y {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:{l_machine} (Minimal)",
         ledger_ref="atlas:toggle:Indexing",
         risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
@@ -259,7 +259,7 @@ def build() -> dict:
         ),
         provenance_extra="Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Minimal (CleanPolicies, Include Programs/AtlasDesktop, Exclude Users, RespectPowerModes 1).",
         actions=[],
-        conflicts=["background.search-indexing.disable", "background.search-indexing.full", "system.search-indexing.disable"],
+        conflicts=["background.search-indexing.disable", "background.search-indexing.full"],
     )
     capabilities.append(c)
 
@@ -279,7 +279,7 @@ def build() -> dict:
         ),
         provenance_extra="Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Full con RespectPowerModes variable (Enable + internos).",
         actions=[],
-        conflicts=["background.search-indexing.disable", "background.search-indexing.minimal", "system.search-indexing.disable"],
+        conflicts=["background.search-indexing.disable", "background.search-indexing.minimal"],
     )
     capabilities.append(c)
 
