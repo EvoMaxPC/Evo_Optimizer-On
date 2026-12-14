@@ -22,8 +22,8 @@ __________ test_la_auditoria_de_valores_no_tiene_ninguna_fila_ambigua __________
 >       assert report["distribucion"].get("differs", 0) == 2   # 2 declaradas con excepción (settings-page-visibility.hide y SpyNetReportingLocation de msrt-telemetry; no-auto-reboot ya aplica el valor del pin)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       AssertionError: assert 8 == 2
-E        +  where 8 = <built-in method get of dict object at 0x79895c37a040>('differs', 0)
-E        +    where <built-in method get of dict object at 0x79895c37a040> = {'differs': 8, 'equals-apply': 232, 'equals-off': 1, 'equals-on': 20, ...}.get
+E        +  where 8 = <built-in method get of dict object at 0x71bfb915a2c0>('differs', 0)
+E        +    where <built-in method get of dict object at 0x71bfb915a2c0> = {'differs': 8, 'equals-apply': 232, 'equals-off': 1, 'equals-on': 20, ...}.get
 
 tests/test_paso10.py:236: AssertionError
 ________ test_la_desviacion_de_settings_page_visibility_esta_declarada _________
@@ -66,11 +66,11 @@ ________ test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9 ________
         # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
         # Etapa 9C v6: 24 capacidades en sección 14 (todas Specified) = 144.
 >       assert report["capacidades"] == 204
-E       assert 218 == 204
+E       assert 238 == 204
 
 tests/test_paso10.py:269: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-capacidades del catalogo : 218
+capacidades del catalogo : 238
 lineas Mapped 1+2+3+4+8+9+10+11+12+13+14   : 209
   cubiertas             : 209
   huecos declarados     : 0 (de 0 declarados)
@@ -115,14 +115,34 @@ lineas Mapped 1+2+3+4+8+9+10+11+12+13+14   : 209
   performance.background-apps.disable
   performance.background-apps.disable-winutil
   performance.background-apps.enable
+  performance.cpu-idle.context-menu-add
+  performance.cpu-idle.context-menu-remove
+  performance.cpu-idle.disable
+  performance.cpu-idle.enable
   performance.folder-discovery.disable
+  performance.fso-game-bar.disable
+  performance.fso-game-bar.enable
   performance.game-bar.disable
   performance.maintenance.no-wake
   performance.mmcss.responsiveness
+  performance.ntfs.optimize
   performance.priority-separation.foreground
+  performance.run-with-priority.add
+  performance.run-with-priority.remove
   performance.search-power-modes.respect
+  performance.svchost-split.disable
+  performance.timer-resolution.disable
+  performance.timer-resolution.enable
   performance.visual-effects.best-performance
   power.fast-startup.disable
+  power.hibernation.disable
+  power.hibernation.enable
+  power.panel.power-options
+  power.plan-file-association.add
+  power.saving.disable
+  power.saving.enable
+  power.sleep-study.disable
+  power.sleep-study.enable
   privacy.advertising.id
   privacy.ceip.tasks
   privacy.feedback.frequency
@@ -179,7 +199,7 @@ _________ test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano _________
         # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
         # Etapa 9C v6: sec 14 contiene 24 capacidades (21 Specified tras etapa12 -> 18 tras stage10).
 >       assert total == 204
-E       assert 218 == 204
+E       assert 238 == 204
 
 tests/test_paso11.py:185: AssertionError
 _________ test_la_auditoria_incluye_el_borrado_de_clave_con_su_fuente __________
@@ -217,11 +237,11 @@ ________________ test_la_cobertura_sigue_en_85_de_85_sin_huecos ________________
         # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 sec 12 = 120.
         # Etapa 9C v6 deja 24 capacidades Specified en sección 14 = 144 totales.
 >       assert report["capacidades"] == 204
-E       assert 218 == 204
+E       assert 238 == 204
 
 tests/test_paso11.py:313: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-capacidades del catalogo : 218
+capacidades del catalogo : 238
 lineas Mapped 1+2+3+4+8+9+10+11+12+13+14   : 209
   cubiertas             : 209
   huecos declarados     : 0 (de 0 declarados)
@@ -266,14 +286,34 @@ lineas Mapped 1+2+3+4+8+9+10+11+12+13+14   : 209
   performance.background-apps.disable
   performance.background-apps.disable-winutil
   performance.background-apps.enable
+  performance.cpu-idle.context-menu-add
+  performance.cpu-idle.context-menu-remove
+  performance.cpu-idle.disable
+  performance.cpu-idle.enable
   performance.folder-discovery.disable
+  performance.fso-game-bar.disable
+  performance.fso-game-bar.enable
   performance.game-bar.disable
   performance.maintenance.no-wake
   performance.mmcss.responsiveness
+  performance.ntfs.optimize
   performance.priority-separation.foreground
+  performance.run-with-priority.add
+  performance.run-with-priority.remove
   performance.search-power-modes.respect
+  performance.svchost-split.disable
+  performance.timer-resolution.disable
+  performance.timer-resolution.enable
   performance.visual-effects.best-performance
   power.fast-startup.disable
+  power.hibernation.disable
+  power.hibernation.enable
+  power.panel.power-options
+  power.plan-file-association.add
+  power.saving.disable
+  power.saving.enable
+  power.sleep-study.disable
+  power.sleep-study.enable
   privacy.advertising.id
   privacy.ceip.tasks
   privacy.feedback.frequency
@@ -313,8 +353,8 @@ ______________________ test_r1_no_queda_ninguna_violacion ______________________
         violations = [r for r in rows if r["verdict"] == "R1-VIOLATION"]
         assert violations == []
 >       assert len(rows) == 204
-E       AssertionError: assert 218 == 204
-E        +  where 218 = len([{'capability_id': 'explorer.app-icon-thumbnails.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ........}, {'capability_id': 'explorer.gallery.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ...}, ...])
+E       AssertionError: assert 238 == 204
+E        +  where 238 = len([{'capability_id': 'explorer.app-icon-thumbnails.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ........}, {'capability_id': 'explorer.gallery.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ...}, ...])
 
 tests/test_paso12.py:169: AssertionError
 __________________ test_t3_ningun_estado_contrario_declarado ___________________
@@ -323,8 +363,8 @@ __________________ test_t3_ningun_estado_contrario_declarado ___________________
         """El fallo duro que mide T3: aplicar el estado CONTRARIO al prometido."""
         rows = mts.measure()
 >       assert len(rows) == 32
-E       AssertionError: assert 34 == 32
-E        +  where 34 = len([{'capability_id': 'debloat.copilot.remove', 'section': '2', 'toggle': 'Copilot', 'estado_aplicado': 'Disable', ...}, ...capability_id': 'explorer.gallery.hide', 'section': '10', 'toggle': 'Gallery', 'estado_aplicado': 'Disable', ...}, ...])
+E       AssertionError: assert 40 == 32
+E        +  where 40 = len([{'capability_id': 'debloat.copilot.remove', 'section': '2', 'toggle': 'Copilot', 'estado_aplicado': 'Disable', ...}, ...capability_id': 'explorer.gallery.hide', 'section': '10', 'toggle': 'Gallery', 'estado_aplicado': 'Disable', ...}, ...])
 
 tests/test_paso12.py:240: AssertionError
 ______________ test_t3_los_pendientes_son_informativos_no_fallos _______________
@@ -335,19 +375,26 @@ ______________ test_t3_los_pendientes_son_informativos_no_fallos _______________
         payload = json.loads(run("measure_toggle_states.py", "--json"))
         assert payload["veredicto"] == "CONTRARIOS_DETECTADOS"
 >       assert payload["totales"] == {"CONTRARIO": 3, "OK": 7, "PENDIENTE": 22}
-E       AssertionError: assert {'CONTRARIO':...ENDIENTE': 24} == {'CONTRARIO':...ENDIENTE': 22}
+E       AssertionError: assert {'CONTRARIO':...ENDIENTE': 26} == {'CONTRARIO':...ENDIENTE': 22}
 E         
-E         Omitting 2 identical items, use -vv to show
 E         Differing items:
-E         {'PENDIENTE': 24} != {'PENDIENTE': 22}
+E         {'CONTRARIO': 5} != {'CONTRARIO': 3}
+E         {'OK': 9} != {'OK': 7}
+E         {'PENDIENTE': 26} != {'PENDIENTE': 22}
 E         
 E         Full diff: (-: missing in left side, +: extra in left side)
 E           {
-E               'CONTRARIO': 3,
-E               'OK': 7,
+E         -     'CONTRARIO': 3,
+E         ?                  ^
+E         +     'CONTRARIO': 5,
+E         ?                  ^
+E         -     'OK': 7,
+E         ?           ^
+E         +     'OK': 9,
+E         ?           ^
 E         -     'PENDIENTE': 22,
 E         ?                   ^
-E         +     'PENDIENTE': 24,
+E         +     'PENDIENTE': 26,
 E         ?                   ^
 E           }
 
@@ -359,8 +406,8 @@ __________________ test_las_cifras_del_ledger_son_las_medidas __________________
         paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
         caps = all_capabilities()
 >       assert len(caps) == 204
-E       assert 218 == 204
-E        +  where 218 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
+E       assert 238 == 204
+E        +  where 238 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
 
 tests/test_paso12.py:325: AssertionError
 ___________ test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion ____________
@@ -402,8 +449,8 @@ ___ test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada ___
         # Etapa 8 Parte B: +4 seccion 12 (2 Implemented + 2 Specified) = 120.
         # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
 >       assert len(implemented) + len(specified) == len(caps) == 204
-E       assert 218 == 204
-E        +  where 218 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
+E       assert 238 == 204
+E        +  where 238 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
 
 tests/test_paso8b.py:217: AssertionError
 _______ test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones _______
@@ -411,8 +458,8 @@ _______ test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones _______
     def test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones() -> None:
 >       assert bwp.main(["--check"]) == 0
 E       AssertionError: assert 1 == 0
-E        +  where 1 = <function main at 0x79895c5ef5e0>(['--check'])
-E        +    where <function main at 0x79895c5ef5e0> = bwp.main
+E        +  where 1 = <function main at 0x71bfb8ed35e0>(['--check'])
+E        +    where <function main at 0x71bfb8ed35e0> = bwp.main
 
 tests/test_paso8c.py:266: AssertionError
 ----------------------------- Captured stderr call -----------------------------
@@ -464,11 +511,11 @@ _______ test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 ________
         # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
         # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
 >       assert report["capacidades"] == 204
-E       assert 218 == 204
+E       assert 238 == 204
 
 tests/test_paso9.py:344: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-capacidades del catalogo : 218
+capacidades del catalogo : 238
 lineas Mapped 1+2+3+4+8+9+10+11+12+13+14   : 209
   cubiertas             : 209
   huecos declarados     : 0 (de 0 declarados)
@@ -513,14 +560,34 @@ lineas Mapped 1+2+3+4+8+9+10+11+12+13+14   : 209
   performance.background-apps.disable
   performance.background-apps.disable-winutil
   performance.background-apps.enable
+  performance.cpu-idle.context-menu-add
+  performance.cpu-idle.context-menu-remove
+  performance.cpu-idle.disable
+  performance.cpu-idle.enable
   performance.folder-discovery.disable
+  performance.fso-game-bar.disable
+  performance.fso-game-bar.enable
   performance.game-bar.disable
   performance.maintenance.no-wake
   performance.mmcss.responsiveness
+  performance.ntfs.optimize
   performance.priority-separation.foreground
+  performance.run-with-priority.add
+  performance.run-with-priority.remove
   performance.search-power-modes.respect
+  performance.svchost-split.disable
+  performance.timer-resolution.disable
+  performance.timer-resolution.enable
   performance.visual-effects.best-performance
   power.fast-startup.disable
+  power.hibernation.disable
+  power.hibernation.enable
+  power.panel.power-options
+  power.plan-file-association.add
+  power.saving.disable
+  power.saving.enable
+  power.sleep-study.disable
+  power.sleep-study.enable
   privacy.advertising.id
   privacy.ceip.tasks
   privacy.feedback.frequency
@@ -576,8 +643,8 @@ tools/ledger_extract/build_section10_catalog.py:381
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 FAILED tests/test_paso10.py::test_la_auditoria_de_valores_no_tiene_ninguna_fila_ambigua - AssertionError: assert 8 == 2
- +  where 8 = <built-in method get of dict object at 0x79895c37a040>('differs', 0)
- +    where <built-in method get of dict object at 0x79895c37a040> = {'differs': 8, 'equals-apply': 232, 'equals-off': 1, 'equals-on': 20, ...}.get
+ +  where 8 = <built-in method get of dict object at 0x71bfb915a2c0>('differs', 0)
+ +    where <built-in method get of dict object at 0x71bfb915a2c0> = {'differs': 8, 'equals-apply': 232, 'equals-off': 1, 'equals-on': 20, ...}.get
 FAILED tests/test_paso10.py::test_la_desviacion_de_settings_page_visibility_esta_declarada - AssertionError: assert {'debloat.set...disable', ...} == {'debloat.set...update.reset'}
   
   Extra items in the left set:
@@ -595,45 +662,52 @@ FAILED tests/test_paso10.py::test_la_desviacion_de_settings_page_visibility_esta
         'updates.msrt-telemetry.disable',
         'updates.windows-update.reset',
     }
-FAILED tests/test_paso10.py::test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9 - assert 218 == 204
+FAILED tests/test_paso10.py::test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9 - assert 238 == 204
 FAILED tests/test_paso10.py::test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 - AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
   ')
 assert 1 == 0
  +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-FAILED tests/test_paso11.py::test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano - assert 218 == 204
+FAILED tests/test_paso11.py::test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano - assert 238 == 204
 FAILED tests/test_paso11.py::test_la_auditoria_incluye_el_borrado_de_clave_con_su_fuente - assert 10 == 4
-FAILED tests/test_paso11.py::test_la_cobertura_sigue_en_85_de_85_sin_huecos - assert 218 == 204
+FAILED tests/test_paso11.py::test_la_cobertura_sigue_en_85_de_85_sin_huecos - assert 238 == 204
 FAILED tests/test_paso11.py::test_las_cifras_de_los_informes_generados_estan_al_dia - AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
   ')
 assert 1 == 0
  +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-FAILED tests/test_paso12.py::test_r1_no_queda_ninguna_violacion - AssertionError: assert 218 == 204
- +  where 218 = len([{'capability_id': 'explorer.app-icon-thumbnails.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ........}, {'capability_id': 'explorer.gallery.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ...}, ...])
-FAILED tests/test_paso12.py::test_t3_ningun_estado_contrario_declarado - AssertionError: assert 34 == 32
- +  where 34 = len([{'capability_id': 'debloat.copilot.remove', 'section': '2', 'toggle': 'Copilot', 'estado_aplicado': 'Disable', ...}, ...capability_id': 'explorer.gallery.hide', 'section': '10', 'toggle': 'Gallery', 'estado_aplicado': 'Disable', ...}, ...])
-FAILED tests/test_paso12.py::test_t3_los_pendientes_son_informativos_no_fallos - AssertionError: assert {'CONTRARIO':...ENDIENTE': 24} == {'CONTRARIO':...ENDIENTE': 22}
+FAILED tests/test_paso12.py::test_r1_no_queda_ninguna_violacion - AssertionError: assert 238 == 204
+ +  where 238 = len([{'capability_id': 'explorer.app-icon-thumbnails.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ........}, {'capability_id': 'explorer.gallery.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ...}, ...])
+FAILED tests/test_paso12.py::test_t3_ningun_estado_contrario_declarado - AssertionError: assert 40 == 32
+ +  where 40 = len([{'capability_id': 'debloat.copilot.remove', 'section': '2', 'toggle': 'Copilot', 'estado_aplicado': 'Disable', ...}, ...capability_id': 'explorer.gallery.hide', 'section': '10', 'toggle': 'Gallery', 'estado_aplicado': 'Disable', ...}, ...])
+FAILED tests/test_paso12.py::test_t3_los_pendientes_son_informativos_no_fallos - AssertionError: assert {'CONTRARIO':...ENDIENTE': 26} == {'CONTRARIO':...ENDIENTE': 22}
   
-  Omitting 2 identical items, use -vv to show
   Differing items:
-  {'PENDIENTE': 24} != {'PENDIENTE': 22}
+  {'CONTRARIO': 5} != {'CONTRARIO': 3}
+  {'OK': 9} != {'OK': 7}
+  {'PENDIENTE': 26} != {'PENDIENTE': 22}
   
   Full diff: (-: missing in left side, +: extra in left side)
     {
-        'CONTRARIO': 3,
-        'OK': 7,
+  -     'CONTRARIO': 3,
+  ?                  ^
+  +     'CONTRARIO': 5,
+  ?                  ^
+  -     'OK': 7,
+  ?           ^
+  +     'OK': 9,
+  ?           ^
   -     'PENDIENTE': 22,
   ?                   ^
-  +     'PENDIENTE': 24,
+  +     'PENDIENTE': 26,
   ?                   ^
     }
-FAILED tests/test_paso12.py::test_las_cifras_del_ledger_son_las_medidas - assert 218 == 204
- +  where 218 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
+FAILED tests/test_paso12.py::test_las_cifras_del_ledger_son_las_medidas - assert 238 == 204
+ +  where 238 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
 FAILED tests/test_paso12.py::test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion - assert 289 == 252
-FAILED tests/test_paso8b.py::test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada - assert 218 == 204
- +  where 218 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
+FAILED tests/test_paso8b.py::test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada - assert 238 == 204
+ +  where 238 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
 FAILED tests/test_paso8c.py::test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones - AssertionError: assert 1 == 0
- +  where 1 = <function main at 0x79895c5ef5e0>(['--check'])
- +    where <function main at 0x79895c5ef5e0> = bwp.main
+ +  where 1 = <function main at 0x71bfb8ed35e0>(['--check'])
+ +    where <function main at 0x71bfb8ed35e0> = bwp.main
 FAILED tests/test_paso9.py::test_las_desviaciones_declaradas_siguen_siendo_las_que_hay - AssertionError: assert ['debloat.set....enable', ...] == ['debloat.set...etry.disable']
   
   At index 1 diff: 'graphics.mpo.disable-compat' != 'system.settings-page-visibility.hide'
@@ -653,7 +727,7 @@ FAILED tests/test_paso9.py::test_las_desviaciones_declaradas_siguen_siendo_las_q
         'updates.windows-update.reset',
   -     'updates.msrt-telemetry.disable',
     ]
-FAILED tests/test_paso9.py::test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 - assert 218 == 204
+FAILED tests/test_paso9.py::test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 - assert 238 == 204
 FAILED tests/test_paso9.py::test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada - AssertionError: plan-oleadas.md NO reproducible: el fichero del disco difiere
   
 assert 1 == 0
@@ -662,5 +736,5 @@ FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_
   
 assert 1 == 0
  +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
-19 failed, 587 passed, 2 warnings in 51.41s
+19 failed, 587 passed, 2 warnings in 63.37s (0:01:03)
 pytest_exit=1
