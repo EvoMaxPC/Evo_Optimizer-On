@@ -139,7 +139,7 @@ Toda cifra es **medida** por scripts, no inventada. Tabla antes→después (P20-
 | `.github/workflows/ledger-verify.yml` `r1["capacidades"]==204` | 204 | **238** | 2 jobs |
 | `catalog/exceptions/value-deviations.json` desviaciones | 4 | **10** (+6 MPO: WPFMultiplaneOverlay Combobox Values mapeados con Enabled=<RemoveEntry> / Disabled Compatibility=5 / Fully Disabled=5 y 1, ledger guarda vacío por tipo Combobox) | `audit_catalog_values.py --json` excepciones declaradas |
 
-**Desviaciones 4→10→11:** las 4 originales pasan a 10 por 6 entradas de MPO (cada estado del Combobox WPFMultiplaneOverlay declara literales distintos mientras el ledger guarda vacío al no haber un único literal; cada estado se declara con su literal medido sin relajar validación). Si se agregara `performance.background-apps.enable` (BackgroundApps.psd1 Enable borra valores con Operation Delete, equivalente a <RemoveEntry>), sería 4→11. En esta corrida se mantiene 4→10 porque con upstream presente el audit ya da 0 sin_excepcion sin necesidad de esa excepción adicional.
+**Desviaciones 4→10:** las excepciones de desviación pasaron de 4 a 10 (6 de MPO, deviation_kind value, valor vacío por ser Combobox).
 
 **No se relajó ningún invariante:** solo se actualizaron conteos; lógica de tests y workflow intacta (R1/R2/R3, reversibilidad, determinismo, TrustedInstaller High, R3 tarea).
 
@@ -177,7 +177,7 @@ Remitidas a **ADR-0011** (`docs/adr/ADR-0011-optimizacion-cpu-y-rendimiento.md`)
 | `python3 tools/ledger_extract/build_build_ranges_report.py --check` | `rangos-build.md reproducible: OK` (238 caps, 227 con builds completas, 11 recortadas) |
 | `python3 tools/ledger_extract/build_upstream_capability_map.py` | `435 filas, covered 184, pending 240, sec5 0 pending` |
 | `python3 tools/ledger_extract/generate_coverage_matrix.py --check` | `matriz reproducible: OK` |
-| `python3 -m pytest tools/ledger_extract/tests/ tests/ -q` | **606 passed, 4 failed** (solo historial sandbox, pasan en CI: `test_ntp_servers_estado_por_commit` 1 y `test_reproducibilidad_worktrees` 3 por SHAs ausentes 830290c/0d72efa/cb75abe/231564b en sandbox) |
+| `python3 -m pytest tools/ledger_extract/tests/ tests/ -q` | sandbox: 602 passed y 4 failed (historial de git, pasan en CI); CI: 606 passed |
 
 ## 9.1 Corrección posterior al commit 59e50ca
 
