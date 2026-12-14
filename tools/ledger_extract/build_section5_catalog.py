@@ -146,6 +146,21 @@ def build() -> dict:
         (folder_psd1, "DeleteKey", "disable-auto-folder-discovery debe contener DeleteKey"),
         (folder_psd1, "FolderType", "disable-auto-folder-discovery debe contener FolderType"),
         (manifest_psd1, "performance/disable-game-bar", "tweaks.manifest debe documentar disable-game-bar"),
+        (resolve_winutil("config/feature.json"), "WPFPanelPower", "feature.json debe contener WPFPanelPower"),
+        (resolve_winutil("config/tweaks.json"), "WPFTweaksHiber", "tweaks.json debe contener WPFTweaksHiber"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/Hibernation.psd1"), "Hibernation", "Hibernation.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1"), "CpuIdle", "CpuIdle.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1"), "CpuIdleContextMenu", "CpuIdleContextMenu.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1"), "PowerSaving", "PowerSaving.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1"), "Disable Service Host Splitting", "disable-service-host-split debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1"), "Optimize NTFS", "optimize-ntfs debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1"), "Disable Modern Standby", "disable-sleep-study debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1"), "SleepStudy", "SleepStudy.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1"), "TimerResolution", "TimerResolution.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1"), "RunWithPriority", "RunWithPriority.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1"), "FSOGameBar", "FSOGameBar.psd1 debe existir"),
+        (resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1"), "Add Power Plan File Association", "import-power-plan debe existir"),
+
     ]:
         assert_pin(p, needle, hint)
 
@@ -166,6 +181,49 @@ def build() -> dict:
     l_folder_del = rel_line(folder_psd1, "DeleteKey")
     l_folder_type = rel_line(folder_psd1, "FolderType")
     l_manifest_gamebar = rel_line(manifest_psd1, "performance/disable-game-bar")
+    # New pins for P20-2
+    feature_json = resolve_winutil("config/feature.json")
+    hiber_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/Hibernation.psd1")
+    hiber_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/Hibernation.ps1")
+    cpu_idle_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1")
+    cpu_idle_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/CpuIdle.ps1")
+    cpu_idle_cm_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1")
+    power_saving_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1")
+    power_saving_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/PowerSaving.ps1")
+    power_hw_ps1 = resolve_atlas("package/Executables/AtlasModules/Scripts/Modules/Atlas.Hardware/Domain/Power.ps1")
+    power_policy_md = resolve_atlas("docs/power-saving-policy.md")
+    svchost_psd1 = resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1")
+    svchost_ps1 = resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.ps1")
+    ntfs_psd1 = resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1")
+    sleep_study_manifest_psd1 = resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1")
+    sleep_study_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1")
+    sleep_study_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/SleepStudy.ps1")
+    timer_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1")
+    timer_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/TimerResolution.ps1")
+    timer_xml = resolve_atlas("package/Executables/AtlasModules/Other/Force Timer Resolution.xml")
+    runprio_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1")
+    runprio_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.ps1")
+    runprio_launch = resolve_atlas("package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasPriorityLaunch.ps1")
+    fso_psd1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1")
+    fso_ps1 = resolve_atlas("package/Executables/AtlasModules/Toggles/General/FSOGameBar.ps1")
+    import_plan_psd1 = resolve_atlas("package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1")
+
+    l_panel = rel_line(feature_json, "WPFPanelPower")
+    l_hiber = rel_line(tweaks_json, "WPFTweaksHiber")
+    l_hiber_toggle = rel_line(hiber_psd1, "Hibernation")
+    l_cpu_idle = rel_line(cpu_idle_psd1, "CpuIdle")
+    l_cpu_idle_cm = rel_line(cpu_idle_cm_psd1, "CpuIdleContextMenu")
+    l_power_saving = rel_line(power_saving_psd1, "PowerSaving")
+    l_power_hw = rel_line(power_hw_ps1, "function Set-AtlasPowerSavingState")
+    l_svchost = rel_line(svchost_psd1, "Disable Service Host")
+    l_ntfs = rel_line(ntfs_psd1, "Optimize NTFS")
+    l_sleep_manifest = rel_line(sleep_study_manifest_psd1, "Disable Modern Standby")
+    l_sleep_toggle = rel_line(sleep_study_psd1, "SleepStudy")
+    l_timer = rel_line(timer_psd1, "TimerResolution")
+    l_runprio = rel_line(runprio_psd1, "RunWithPriority")
+    l_fso = rel_line(fso_psd1, "FSOGameBar")
+    l_import = rel_line(import_plan_psd1, "Add Power Plan")
+
 
     # H5 UserPreferencesMask bytes
     # Leído de WPFTweaksDisplay InvokeScript
@@ -546,6 +604,407 @@ def build() -> dict:
     )
     capabilities.append(c)
 
+
+    # ===== P20-2: 20 capacidades Specified (0 acciones) =====
+    # 1 power.panel.power-options
+    c = _base(
+        id_="power.panel.power-options",
+        name="Abrir las opciones de energía",
+        desc="Abre las opciones de energía de Windows. No cambia nada por sí misma; solo lleva a la pantalla donde se eligen los planes de energía.",
+        pin_ref=f"{WINUTIL_PIN}:config/feature.json:{l_panel} (WPFPanelPower)",
+        ledger_ref="winutil:feature:WPFPanelPower",
+        risk="Safe", security_impact="Neutral", privilege="User", restore="None", reversibility="NothingToRestore", confirmation="None", state="Specified",
+        variants=["Evo", "WinUtil"],
+        technical_note=(
+            f"Línea 154 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:{l_panel} (WPFPanelPower). "
+            "Abre powercfg.cpl. No modifica el sistema; queda especificada a la espera de la acción de apertura de paneles. "
+            "Valores del pin: Content='Power Panel', category='Legacy Windows Panels', panel='2', Type='Button', ButtonWidth='300', InvokeScript=['powercfg.cpl'], link winutil.christitus.com/code-reference/features/legacy-windows-panels/power. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 154 inventario sección 5. Valores tomados: powercfg.cpl en WPFPanelPower.",
+        actions=[],
+    )
+    capabilities.append(c)
+
+    # 2 power.hibernation.disable
+    c = _base(
+        id_="power.hibernation.disable",
+        name="Desactivar la hibernación",
+        desc="Desactiva la hibernación del equipo. El archivo de hibernación desaparece y ya no se puede hibernar hasta volver a activarla.",
+        pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_hiber} (WPFTweaksHiber) y {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:{l_hiber_toggle} (estado Disable)",
+        ledger_ref="winutil:tweak:WPFTweaksHiber",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Evo", "WinUtil", "Atlas"],
+        technical_note=(
+            f"Línea 149 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:{l_hiber} (WPFTweaksHiber) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:{l_hiber_toggle} (estado Disable) y Hibernation.ps1. "
+            "Escribe los valores: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power HibernateEnabled=0 DWord y HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings ShowHibernateOption=0 DWord; comando powercfg.exe /hibernate off (WinUtil InvokeScript) y MachineAction Set-AtlasHibernationPowerState que ejecuta powercfg /h off (Atlas Hibernation.ps1). "
+            "El origen avisa que apagar la hibernación también deja el disco accesible fuera de Windows (Atlas Manager Your choices). "
+            "Condición de hardware/versión: portátiles necesitan hibernar; el origen recomienda mantenerla en portátiles. NO VERIFICADO: estado exacto de hiberfil.sys tras el cambio sin reinicio."
+        ),
+        provenance_extra="Línea 149 inventario sección 5. Valores tomados: HibernateEnabled=0 y ShowHibernateOption=0; powercfg /hibernate off (WPFTweaksHiber + Hibernation Disable).",
+        actions=[],
+        conflicts=["power.hibernation.enable", "system.hibernation.hide"],
+    )
+    capabilities.append(c)
+
+    # 3 power.hibernation.enable
+    c = _base(
+        id_="power.hibernation.enable",
+        name="Activar la hibernación",
+        desc="Vuelve a activar la hibernación. El equipo puede guardar lo que hay en memoria y apagarse del todo para retomar después.",
+        pin_ref=f"{WINUTIL_PIN}:config/tweaks.json:{l_hiber} (WPFTweaksHiber Undo) y {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:{l_hiber_toggle} (estado Enable)",
+        ledger_ref="winutil:tweak:WPFTweaksHiber",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Evo", "WinUtil", "Atlas"],
+        technical_note=(
+            f"Línea 149 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:{l_hiber} (WPFTweaksHiber UndoScript powercfg.exe /hibernate on) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:{l_hiber_toggle} (estado Enable, ShowHibernateOption=1, MachineAction Set-AtlasHibernationPowerState powercfg /h on). "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 149 inventario sección 5. Valores tomados: ShowHibernateOption=1 y powercfg /hibernate on (WPFTweaksHiber + Hibernation Enable).",
+        actions=[],
+        conflicts=["power.hibernation.disable", "system.hibernation.hide"],
+    )
+    capabilities.append(c)
+
+    # 4 performance.cpu-idle.disable
+    c = _base(
+        id_="performance.cpu-idle.disable",
+        name="Desactivar los estados de reposo del procesador",
+        desc="Desactiva los estados de reposo del procesador mientras el equipo está enchufado. El equipo consume más y se calienta más; deshacerlo vuelve a la normalidad.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:{l_cpu_idle} y CpuIdle.ps1 (Disable-AtlasCpuIdle)",
+        ledger_ref="atlas:toggle:CpuIdle",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:{l_cpu_idle} (estado Disable, StateValue 0, Launcher Disable Idle.cmd, MachineAction Disable-AtlasCpuIdle) y CpuIdle.ps1: powercfg /setacvalueindex scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 1 y /setactive scheme_current; Test-AtlasCpuIdleDisableSupported rechaza si NumberOfLogicalProcessors > NumberOfCores (Hyper-Threading/SMT) y el origen dice que empeora el rendimiento, sube consumo y calor, solo en corriente alterna, muestra aviso con Task Manager engañoso. "
+            "Condición de hardware/versión: hardware sin SMT/Hyper-Threading; el origen rechaza aplicarlo si el procesador tiene más lógicos que núcleos. NO VERIFICADO: comportamiento exacto con todos los modelos de CPU."
+        ),
+        provenance_extra="Línea 157 inventario sección 5. Valores tomados: powercfg sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 1 y Test-AtlasCpuIdleDisableSupported (CpuIdle Disable).",
+        actions=[],
+        conflicts=["performance.cpu-idle.enable"],
+    )
+    capabilities.append(c)
+
+    # 5 performance.cpu-idle.enable
+    c = _base(
+        id_="performance.cpu-idle.enable",
+        name="Restaurar los estados de reposo del procesador",
+        desc="Vuelve a activar los estados de reposo del procesador. El equipo vuelve a ahorrar energía cuando no hace nada.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:{l_cpu_idle} (estado Enable, valor 0)",
+        ledger_ref="atlas:toggle:CpuIdle",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:{l_cpu_idle} (estado Enable, StateValue 1, MachineAction Enable-AtlasCpuIdle) y CpuIdle.ps1: powercfg /setacvalueindex scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 0. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 157 inventario sección 5. Valores tomados: powercfg sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 0 (CpuIdle Enable).",
+        actions=[],
+        conflicts=["performance.cpu-idle.disable"],
+    )
+    capabilities.append(c)
+
+    # 6 performance.cpu-idle.context-menu-add
+    c = _base(
+        id_="performance.cpu-idle.context-menu-add",
+        name="Agregar el acceso de CPU Idle al menú del escritorio",
+        desc="Agrega una entrada de CPU Idle al menú del escritorio para cambiar el reposo del procesador sin buscar los archivos. No cambia el reposo por sí misma.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:{l_cpu_idle_cm} (estado Enable)",
+        ledger_ref="atlas:toggle:CpuIdleContextMenu",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:{l_cpu_idle_cm} (estado Enable, StateValue 1, Launcher Add Idle Toggle in Desktop Context Menu.cmd). "
+            "Escribe claves HKCR\\DesktopBackground\\Shell\\CpuIdle y subclaves: Icon=powercpl.dll, SubCommands='', Position=Bottom, MUIVerb=CPU Idle, Shell\\Disable Idle MUIVerb=Disable Idle con HasLUAShield y Command cmd /c \"%windir%\\AtlasDesktop\\...\\Disable Idle.cmd\" y Shell\\Enable Idle análogo. "
+            "Los comandos del origen ejecutan lanzadores .cmd propios del origen que EVO no trae, por eso hace falta un lanzador propio de EVO. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 157 inventario sección 5. Valores tomados: HKCR DesktopBackground Shell CpuIdle y subclaves (CpuIdleContextMenu Enable).",
+        actions=[],
+        conflicts=["performance.cpu-idle.context-menu-remove"],
+    )
+    capabilities.append(c)
+
+    # 7 performance.cpu-idle.context-menu-remove
+    c = _base(
+        id_="performance.cpu-idle.context-menu-remove",
+        name="Quitar el acceso de CPU Idle del menú del escritorio",
+        desc="Quita la entrada de CPU Idle del menú del escritorio. Los ajustes de reposo siguen donde estaban.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:{l_cpu_idle_cm} (estado Disable: borrar clave HKCR DesktopBackground Shell CpuIdle)",
+        ledger_ref="atlas:toggle:CpuIdleContextMenu",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:{l_cpu_idle_cm} (estado Disable, StateValue 0, Launcher Remove Idle Toggle... , Registry Operation DeleteKey HKCR\\DesktopBackground\\Shell\\CpuIdle). "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 157 inventario sección 5. Valores tomados: DeleteKey HKCR DesktopBackground Shell CpuIdle (CpuIdleContextMenu Disable).",
+        actions=[],
+        conflicts=["performance.cpu-idle.context-menu-add"],
+    )
+    capabilities.append(c)
+
+    # 8 power.saving.disable
+    c = _base(
+        id_="power.saving.disable",
+        name="Aplicar el plan de energía de alto rendimiento en corriente alterna",
+        desc="Aplica un plan de energía que prioriza el rendimiento cuando el equipo está enchufado. Gasta más batería y genera más calor; al deshacerlo vuelve al plan anterior.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:{l_power_saving} y Modules/Atlas.Hardware/Domain/Power.ps1:{l_power_hw} y docs/power-saving-policy.md",
+        ledger_ref="atlas:toggle:PowerSaving",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 158 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:{l_power_saving} (estado Disable, StateValue 0, MachineAction Invoke-AtlasPowerSavingToggle -> Set-AtlasPowerSavingState Mode Atlas) y Power.ps1:{l_power_hw} function Set-AtlasPowerSavingState y docs/power-saving-policy.md. "
+            "Copia del plan Equilibrado con GUID 11111111-1111-1111-1111-111111111111 y 4 valores en corriente alterna: NVMe NOPPME (subgrupo 0012ee47-9041-4b5d-9b77-535fba8b1442, ajuste fc7372b6-ab2d-43ee-8797-15e9841f2cca)=0; Allow Throttle States (54533251-82be-4824-96c1-47b60b740d00, 3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb)=0; apagar pantalla (7516b95f-f776-4464-8c53-06167f40cc99, 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e)=0; intervalo de chequeo de rendimiento (54533251-82be-4824-96c1-47b60b740d00, 4d2b0152-7d5c-498b-88e2-34345392a2c5)=200; valores de batería sin tocar; aplica de nuevo las elecciones registradas de CPU Idle y Sleep. "
+            "El origen dice que su comportamiento depende del hardware y que puede subir consumo y calor. "
+            "Condición de hardware/versión: depende del hardware, firmware y controladores; solo corriente alterna; batería queda como Equilibrado."
+        ),
+        provenance_extra="Línea 158 inventario sección 5. Valores tomados: GUID 11111111-1111-1111-1111-111111111111 y 4 valores AC (PowerSaving Disable).",
+        actions=[],
+        conflicts=["power.saving.enable"],
+    )
+    capabilities.append(c)
+
+    # 9 power.saving.enable
+    c = _base(
+        id_="power.saving.enable",
+        name="Restaurar el plan de energía anterior",
+        desc="Vuelve al plan de energía que había antes. Si no había uno guardado, deja el Equilibrado y borra el plan copiado.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:{l_power_saving} (estado Enable)",
+        ledger_ref="atlas:toggle:PowerSaving",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 158 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:{l_power_saving} (estado Enable, StateValue 1, Launcher Default Power-saving) y Power.ps1: restaura el plan anterior o Equilibrado (381b4222-f694-41f0-9685-ff5bb260df2e) si no había uno guardado y elimina el plan copiado; nunca usa /restoredefaultschemes; verifica que el plan activo sea el esperado. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 158 inventario sección 5. Valores tomados: restaura plan anterior o Equilibrado 381b4222-... y elimina plan copiado (PowerSaving Enable).",
+        actions=[],
+        conflicts=["power.saving.disable"],
+    )
+    capabilities.append(c)
+
+    # 10 performance.svchost-split.disable
+    c = _base(
+        id_="performance.svchost-split.disable",
+        name="Agrupar servicios en menos procesos de servicio",
+        desc="Agrupa servicios en menos procesos para que haya menos programas del sistema en ejecución. Si un servicio falla, puede arrastrar a los que comparten su proceso.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1:{l_svchost} y disable-service-host-split.ps1",
+        ledger_ref="atlas:manifest:performance/system/disable-service-host-split",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 161 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1:{l_svchost} y .ps1. "
+            "Marca SvcHostSplitDisable=1 DWord en cada servicio de HKLM:\\SYSTEM\\CurrentControlSet\\Services cuyo ImagePath contiene svchost.exe, excepto nombres con Xbl o Xbox; recorrido dinámico de servicios; el origen dice que baja de unos 70 a unos 20 procesos y que un servicio que falla puede arrastrar a los de su proceso. "
+            "Registrá la contradicción entre orígenes: el origen de WinUtil recomienda este ajuste para equipos con 12 GB de RAM o menos; el de Atlas lo describe para equipos con mucha memoria; EVO no resuelve eso. Relacionada pero distinta de services.winutil.svchostsplit (otro mecanismo: umbral en KB). "
+            "Condición de hardware/versión: depende de servicios presentes; necesita reinicio. NO VERIFICADO: lista exacta de servicios que el recorrido encuentra en cada equipo; el origen no la fija."
+        ),
+        provenance_extra="Línea 161 inventario sección 5. Valores tomados: SvcHostSplitDisable=1 en servicios con svchost.exe excepto Xbl/Xbox (disable-service-host-split).",
+        actions=[],
+    )
+    capabilities.append(c)
+
+    # 11 performance.ntfs.optimize
+    c = _base(
+        id_="performance.ntfs.optimize",
+        name="Reducir escrituras de NTFS en disco",
+        desc="Deja de anotar cada vez que se abre un archivo y no crea nombres cortos, así el disco escribe menos. Algunos programas de copia pueden necesitar esos datos.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1:{l_ntfs}",
+        ledger_ref="atlas:manifest:performance/system/optimize-ntfs",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 162 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1:{l_ntfs}. "
+            "Ejecuta fsutil behavior set disablelastaccess 1 y fsutil 8dot3name set 1; el origen avisa que software de respaldo que usa la fecha de último acceso puede verse afectado; la allowlist no permite fsutil. "
+            "Condición de hardware/versión: depende del tipo de disco y del software instalado. NO VERIFICADO: el valor anterior se lee con fsutil behavior query (no figura en el origen) y la lectura no está expresada en el pin."
+        ),
+        provenance_extra="Línea 162 inventario sección 5. Valores tomados: fsutil disablelastaccess 1 y 8dot3name 1 (optimize-ntfs).",
+        actions=[],
+    )
+    capabilities.append(c)
+
+    # 12 power.sleep-study.disable
+    c = _base(
+        id_="power.sleep-study.disable",
+        name="Desactivar los registros de diagnóstico de suspensión",
+        desc="Apaga los registros que analizan cómo duerme el equipo y la tarea que los recoge. Deja de acumular datos de diagnóstico de reposo.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:{l_sleep_manifest} y package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:{l_sleep_toggle} (Disable)",
+        ledger_ref="atlas:manifest:performance/disable-sleep-study",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 165 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:{l_sleep_manifest} (ScheduledTasks Disable \Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem puede no existir, wevtutil set-log /e:false para Microsoft-Windows-SleepStudy/Diagnostic, Microsoft-Windows-Kernel-Processor-Power/Diagnostic, Microsoft-Windows-UserModePowerService/Diagnostic omite canales ausentes) y Toggles/General/SleepStudy.psd1:{l_sleep_toggle} (Disable, ScheduledTasks Disable, MachineAction Set-AtlasSleepStudyEventLogState con wevtutil sl y /e:false). "
+            "Condición de hardware/versión: ninguna declarada por el origen; la tarea puede no existir según el equipo."
+        ),
+        provenance_extra="Línea 165 inventario sección 5. Valores tomados: tarea AnalyzeSystem deshabilitada y wevtutil /e:false en 3 canales (disable-sleep-study Disable).",
+        actions=[],
+        conflicts=["power.sleep-study.enable"],
+    )
+    capabilities.append(c)
+
+    # 13 power.sleep-study.enable
+    c = _base(
+        id_="power.sleep-study.enable",
+        name="Activar los registros de diagnóstico de suspensión",
+        desc="Vuelve a activar los registros que analizan la suspensión y la tarea que los recoge.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:{l_sleep_toggle} (Enable: /e:true y tarea habilitada)",
+        ledger_ref="atlas:manifest:performance/disable-sleep-study",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 165 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:{l_sleep_toggle} (Enable, StateValue 1, Launcher Enable Sleep Study, ScheduledTasks Enable, MachineAction Set-AtlasSleepStudyEventLogState /e:true). "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 165 inventario sección 5. Valores tomados: wevtutil /e:true y tarea habilitada (SleepStudy Enable).",
+        actions=[],
+        conflicts=["power.sleep-study.disable"],
+    )
+    capabilities.append(c)
+
+    # 14 performance.timer-resolution.enable
+    c = _base(
+        id_="performance.timer-resolution.enable",
+        name="Forzar una resolución de temporizador alta",
+        desc="Pide al sistema un temporizador más preciso para que los juegos y programas de ritmo funcionen con menos tirones. Gasta más batería y el efecto depende de cada equipo.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:{l_timer} y Other/Force Timer Resolution.xml (UTF-16)",
+        ledger_ref="atlas:toggle:TimerResolution",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 166 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:{l_timer} (Enable, Reboot Recommend, Registry HKLM SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel GlobalTimerResolutionRequests=1 DWord, MachineAction Register-AtlasTimerResolutionTask) y TimerResolution.ps1 y Other/Force Timer Resolution.xml (UTF-16, Task \'Force Timer Resolution\' en raíz, disparador LogonTrigger, usuario S-1-5-18, RunLevel HighestAvailable, sin límite PT0S, Priority 7, que ejecuta SetTimerResolution.exe --resolution 5060 --no-console (0,506 ms)). "
+            "Esa herramienta es del origen y no está en EVO; EVO necesitaría una herramienta propia o de fuente oficial, NO VERIFICADO su licencia; el origen avisa que sube el consumo y que el beneficio de latencia depende de la carga; pide reinicio. "
+            "Condición de hardware/versión: supportedBuilds [22631, 26100, 26200] y NO VERIFICADO si 19045 respeta GlobalTimerResolutionRequests."
+        ),
+        provenance_extra="Línea 166 inventario sección 5. Valores tomados: GlobalTimerResolutionRequests=1 y tarea Force Timer Resolution (TimerResolution Enable).",
+        actions=[],
+        conflicts=["performance.timer-resolution.disable"],
+    )
+    c["supportedBuilds"] = [22631, 26100, 26200]
+    capabilities.append(c)
+
+    # 15 performance.timer-resolution.disable
+    c = _base(
+        id_="performance.timer-resolution.disable",
+        name="Volver a la resolución de temporizador por defecto",
+        desc="Quita la tarea que fuerza el temporizador y deja el valor por defecto del sistema.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:{l_timer} (Disable: borrar valor y eliminar tarea)",
+        ledger_ref="atlas:toggle:TimerResolution",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 166 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:{l_timer} (Disable, Registry Operation Delete GlobalTimerResolutionRequests, MachineAction Unregister-AtlasTimerResolutionTask). "
+            "Condición de hardware/versión: ninguna declarada por el origen; supportedBuilds igual a la anterior [22631, 26100, 26200] y NO VERIFICADO si 19045 aplica."
+        ),
+        provenance_extra="Línea 166 inventario sección 5. Valores tomados: borrar GlobalTimerResolutionRequests y eliminar tarea (TimerResolution Disable).",
+        actions=[],
+        conflicts=["performance.timer-resolution.enable"],
+    )
+    c["supportedBuilds"] = [22631, 26100, 26200]
+    capabilities.append(c)
+
+    # 16 performance.run-with-priority.add
+    c = _base(
+        id_="performance.run-with-priority.add",
+        name="Agregar &quot;Ejecutar con prioridad&quot; al menú de los programas",
+        desc="Agrega un submenú para iniciar programas con una prioridad elegida. La prioridad alta puede hacer que el sistema se sienta lento si se usa mal.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:{l_runprio} (Enable) y Scripts/Operations/Invoke-AtlasPriorityLaunch.ps1",
+        ledger_ref="atlas:toggle:RunWithPriority",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 167 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:{l_runprio} (Enable, StateValue 1, Launcher Add Run With Priority In Context Menu.cmd, MachineAction Add-AtlasRunWithPriorityContextMenu) y RunWithPriority.ps1: submenú en HKLM SOFTWARE\\Classes\\exefile\\Shell\\Priority con seis entradas (Realtime, High, Above normal, Normal, Below normal, Low) cada una con comando powershell.exe -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%SystemRoot%\\AtlasModules\\Scripts\\Operations\\Invoke-AtlasPriorityLaunch.ps1\" -Priority {{0}} -TargetPath \"%1\" (ExpandString). "
+            "Cada una ejecuta un script del origen que crea el programa suspendido, fija la clase de prioridad y lo reanuda; Realtime y programas que piden administrador pasan por UAC; EVO necesita su propio lanzador; avisar que Tiempo real puede dejar el equipo sin respuesta. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 167 inventario sección 5. Valores tomados: HKLM exefile Shell Priority con 6 entradas y comandos Invoke-AtlasPriorityLaunch.ps1 (RunWithPriority Enable).",
+        actions=[],
+        conflicts=["performance.run-with-priority.remove"],
+    )
+    capabilities.append(c)
+
+    # 17 performance.run-with-priority.remove
+    c = _base(
+        id_="performance.run-with-priority.remove",
+        name="Quitar &quot;Ejecutar con prioridad&quot; del menú de los programas",
+        desc="Quita el submenú que permite iniciar programas con prioridad. Los programas vuelven a iniciarse de forma normal.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:{l_runprio} (Disable: borrar HKLM SOFTWARE\\Classes\\exefile\\Shell\\Priority)",
+        ledger_ref="atlas:toggle:RunWithPriority",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 167 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:{l_runprio} (Disable, StateValue 0, Launcher Remove Run With Priority In Context Menu (default).cmd, Registry Operation DeleteKey HKLM:\\SOFTWARE\\Classes\\exefile\\Shell\\Priority). "
+            "Specified porque el borrado es de un subárbol (no se declara acción). "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 167 inventario sección 5. Valores tomados: DeleteKey HKLM exefile Shell Priority (RunWithPriority Disable).",
+        actions=[],
+        conflicts=["performance.run-with-priority.add"],
+    )
+    capabilities.append(c)
+
+    # 18 performance.fso-game-bar.disable
+    c = _base(
+        id_="performance.fso-game-bar.disable",
+        name="Desactivar optimizaciones de pantalla completa y Game Bar",
+        desc="Desactiva las optimizaciones de pantalla completa junto con la barra de juegos. Sin esto no funcionan los atajos de la barra ni la grabación de pantalla.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:{l_fso} (Disable)",
+        ledger_ref="atlas:toggle:FSOGameBar",
+        risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 170 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:{l_fso} (Disable, StateValue 0, Launcher Disable FSO and Game Bar Support.cmd, Elevation TrustedInstaller, Warning cambia servicios y paquetes). "
+            "Escribe todos los valores del estado Disable: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment __COMPAT_LAYER='~ DISABLEDXMAXIMIZEDWINDOWEDMODE' String; HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter ActivationType=0 DWord; HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR AllowGameDVR=0 DWord; HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR value=0 DWord; HKCU\\System\\GameConfigStore GameDVR_DSEBehavior=2 DWord, GameDVR_DXGIHonorFSEWindowsCompatible=1 DWord, GameDVR_EFSEFeatureFlags=0 DWord, GameDVR_FSEBehavior=2 DWord, GameDVR_FSEBehaviorMode=2 DWord, GameDVR_HonorUserFSEBehaviorMode=1 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar GamePanelStartupTipIndex=3 DWord, ShowStartupPanel=0 DWord, UseNexusForGameBarEnabled=0 DWord; HKCU\\System\\GameConfigStore GameDVR_Enabled=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR AppCaptureEnabled=0 DWord; y MachineAction Remove-AtlasGameBarOverlayPackage que ejecuta Get-AppxPackage -AllUsers '*xboxgamingoverlay*' | Remove-AppxPackage -AllUsers como TrustedInstaller. "
+            "El origen avisa que sin esto no hay accesos directos de Game Bar, grabación ni optimizaciones de pantalla completa. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 170 inventario sección 5. Valores tomados: 15 valores de registro + Remove-AppxPackage xboxgamingoverlay (FSOGameBar Disable).",
+        actions=[],
+        conflicts=["performance.fso-game-bar.enable", "performance.game-bar.disable"],
+    )
+    capabilities.append(c)
+
+    # 19 performance.fso-game-bar.enable
+    c = _base(
+        id_="performance.fso-game-bar.enable",
+        name="Activar optimizaciones de pantalla completa y Game Bar",
+        desc="Vuelve a activar las optimizaciones de pantalla completa y la barra de juegos. La grabación y los atajos vuelven a funcionar.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:{l_fso} (Enable)",
+        ledger_ref="atlas:toggle:FSOGameBar",
+        risk="Medium", security_impact="Neutral", privilege="Admin", restore="RestorePoint", reversibility="Reversible", confirmation="Summary", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 170 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:{l_fso} (Enable, StateValue 1, Launcher Enable FSO and Game Bar Support (default).cmd). "
+            "Escribe valores del estado Enable: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment __COMPAT_LAYER Operation Delete; HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter ActivationType=1 DWord; HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR Operation DeleteKey; HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR value=1 DWord; HKCU\\System\\GameConfigStore GameDVR_DSEBehavior Operation Delete, GameDVR_DXGIHonorFSEWindowsCompatible=0 DWord, GameDVR_EFSEFeatureFlags=0 DWord, GameDVR_FSEBehavior Operation Delete, GameDVR_FSEBehaviorMode=2 DWord, GameDVR_HonorUserFSEBehaviorMode=0 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar GamePanelStartupTipIndex Operation Delete, ShowStartupPanel Operation Delete, UseNexusForGameBarEnabled Operation Delete; HKCU\\System\\GameConfigStore GameDVR_Enabled=1 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR AppCaptureEnabled Operation Delete; y UserAction Install-AtlasGameBarPackage que reinstala el paquete de Game Bar para una cuenta. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 170 inventario sección 5. Valores tomados: valores de registro Enable + Install-AtlasGameBarPackage (FSOGameBar Enable).",
+        actions=[],
+        conflicts=["performance.fso-game-bar.disable", "performance.game-bar.disable"],
+    )
+    capabilities.append(c)
+
+    # 20 power.plan-file-association.add
+    c = _base(
+        id_="power.plan-file-association.add",
+        name="Permitir importar planes de energía abriendo el archivo .pow",
+        desc="Permite importar un plan de energía haciendo doble clic en un archivo .pow. Pide permiso de administrador para cargarlo.",
+        pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1:{l_import}",
+        ledger_ref="atlas:manifest:qol/explorer/import-power-plan",
+        risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Specified",
+        variants=["Atlas", "Evo"],
+        technical_note=(
+            f"Línea 171 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1:{l_import}. "
+            "Escribe claves HKCR\\.pow (predeterminado=powerscheme String, FriendlyTypeName=Power Scheme String) y HKCR\\powerscheme\\DefaultIcon (predeterminado=%windir%\\System32\\powercpl.dll,1 String), HKCR\\powerscheme\\Shell\\open HasLUAShield String (vacío, muestra escudo UAC) y HKCR\\powerscheme\\Shell\\open\\command (predeterminado ExpandString \"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"%SystemRoot%\\AtlasModules\\Scripts\\Entry\\Import-PowerPlanFile.ps1\" -PowerPlanPath \"%1\"). "
+            "El comando ejecuta un script del origen (Entry\\Import-PowerPlanFile.ps1) que valida un único .pow absoluto y eleva solo powercfg; ese script no está en EVO. "
+            "Condición de hardware/versión: ninguna declarada por el origen."
+        ),
+        provenance_extra="Línea 171 inventario sección 5. Valores tomados: HKCR .pow y powerscheme con verbo open y escudo (import-power-plan).",
+        actions=[],
+    )
+    capabilities.append(c)
+
+    # ordenar por id y validar
+    capabilities.sort(key=lambda c: c["id"])
     # ordenar por id y validar
     capabilities.sort(key=lambda c: c["id"])
     import re
@@ -556,10 +1015,10 @@ def build() -> dict:
             sys.exit(2)
     # validar conflicts simétricos entre MPO
     id_set = {c["id"] for c in capabilities}
+    allowed_external = {"ui.visual-effects.minimal", "system.hibernation.hide"}
     for cap in capabilities:
         for other in cap["conflictsWith"]:
-            if other not in id_set and other != "ui.visual-effects.minimal":
-                # ui.visual-effects.minimal está fuera de esta sección, se permite como externo
+            if other not in id_set and other not in allowed_external:
                 print(f"ERROR: conflictsWith desconocido {other} en {cap['id']}", file=sys.stderr)
                 sys.exit(2)
     m = {c["id"]: set(c["conflictsWith"]) for c in capabilities if c["id"].startswith("graphics.mpo")}
