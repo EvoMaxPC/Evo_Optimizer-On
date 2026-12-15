@@ -1,4 +1,9 @@
 capability_id	section	toggle	estado_aplicado	operaciones_contrarias_no_reproducidas	clasificacion
+background.search-indexing.disable	7	Indexing	Disable		OK
+background.search-indexing.full	7	Indexing	Enable		OK
+background.search-indexing.minimal	7	Indexing	Minimal		OK
+background.store-archiving.disable	7	AppStoreArchiving	Disable	Set HKLM:SOFTWARE\Policies\Microsoft\Windows\Appx AllowAutomaticAppArchiving=1	PENDIENTE
+background.store-archiving.enable	7	AppStoreArchiving	Enable	Set HKLM:SOFTWARE\Policies\Microsoft\Windows\Appx AllowAutomaticAppArchiving=0	PENDIENTE
 debloat.copilot.remove	2	Copilot	Disable		OK
 debloat.widgets.disable	2	Widgets	Disable		OK
 explorer.app-icon-thumbnails.hide	10	AppIconThumbnail	Disable	Set HKCU:Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced ShowTypeOverlay=1	PENDIENTE

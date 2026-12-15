@@ -184,7 +184,7 @@ atlas:manifest:security/disable-remote-assistance	atlas-manifest	security/disabl
 atlas:toggle:AdvancedBootOptions	atlas-toggle	AdvancedBootOptions	8	category	boot.advanced-options.disable	covered	cubierta por boot.advanced-options.disable (ledger_refs de su provenance)
 atlas:toggle:Animation	atlas-toggle	Animation	10	category	ui.visual-effects.minimal	covered	cubierta por ui.visual-effects.minimal (ledger_refs de su provenance)
 atlas:toggle:AppIconThumbnail	atlas-toggle	AppIconThumbnail	10	category	explorer.app-icon-thumbnails.hide	covered	cubierta por explorer.app-icon-thumbnails.hide (ledger_refs de su provenance)
-atlas:toggle:AppStoreArchiving	atlas-toggle	AppStoreArchiving	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:AppStoreArchiving	atlas-toggle	AppStoreArchiving	15	item-name-rule	background.store-archiving.disable	covered	cubierta por background.store-archiving.disable (ledger_refs de su provenance)
 atlas:toggle:AtlasHealth	atlas-toggle	AtlasHealth	14	category	repair.system-health-check	covered	cubierta por repair.system-health-check (ledger_refs de su provenance)
 atlas:toggle:AutomaticFolderDiscovery	atlas-toggle	AutomaticFolderDiscovery	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:AutomaticRepair	atlas-toggle	AutomaticRepair	8	category	boot.automatic-repair.disable	covered	cubierta por boot.automatic-repair.disable (ledger_refs de su provenance)
@@ -215,7 +215,7 @@ atlas:toggle:Hibernation	atlas-toggle	Hibernation	10	item-effect	system.hibernat
 atlas:toggle:HideAppBrowserControl	atlas-toggle	HideAppBrowserControl	13	category	security.app-browser-control.hide	covered	cubierta por security.app-browser-control.hide (ledger_refs de su provenance)
 atlas:toggle:HighestMode	atlas-toggle	HighestMode	8	category	boot.highest-mode.disable	covered	cubierta por boot.highest-mode.disable (ledger_refs de su provenance)
 atlas:toggle:Home	atlas-toggle	Home	10	category	explorer.home.hide	covered	cubierta por explorer.home.hide (ledger_refs de su provenance)
-atlas:toggle:Indexing	atlas-toggle	Indexing	9	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:Indexing	atlas-toggle	Indexing	9	item-name-rule	background.search-indexing.disable	covered	cubierta por background.search-indexing.disable (ledger_refs de su provenance)
 atlas:toggle:InstallSoftware	atlas-toggle	InstallSoftware	15	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:KernelParameters	atlas-toggle	KernelParameters	8	category	boot.kernel-parameters.disable	covered	cubierta por boot.kernel-parameters.disable (ledger_refs de su provenance)
 atlas:toggle:KeyboardShortcuts	atlas-toggle	KeyboardShortcuts	10	category	system.keyboard-shortcuts.disable	covered	cubierta por system.keyboard-shortcuts.disable (ledger_refs de su provenance)
@@ -431,6 +431,6 @@ winutil:tweak:WPFTweaksTelemetry	winutil	Telemetry - Disable	3	item-name-rule	de
 winutil:tweak:WPFTweaksTeredo	winutil	Teredo - Disable	11	item-effect	network.teredo.disable	covered	cubierta por network.teredo.disable (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksUTC	winutil	Date & Time - Set Time to UTC	9	item-name-rule	system.time.utc-rtc	covered	cubierta por system.time.utc-rtc (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksWPBT	winutil	Windows Platform Binary Table (WPBT) - Disable	13	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-winutil:tweak:WPFTweaksWidget	winutil	Widgets - Remove	15	item-effect		pending	ninguna capacidad del catalogo la cita todavia
+winutil:tweak:WPFTweaksWidget	winutil	Widgets - Remove	15	item-effect	debloat.widgets.remove	covered	cubierta por debloat.widgets.remove (ledger_refs de su provenance)
 winutil:tweak:WPFTweaksWindowsAI	winutil	Windows AI - Disable And Remove	2	item-name-rule	debloat.windows.ai.recall	covered	cubierta por debloat.windows.ai.recall (ledger_refs de su provenance)
 winutil:tweak:WPFchangedns	winutil	DNS - Set to:	11	item-name-rule	network.dns.servers	covered	cubierta por network.dns.servers (ledger_refs de su provenance)

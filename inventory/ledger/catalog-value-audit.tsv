@@ -1,4 +1,6 @@
 capability_id	hive	key	name	catalog_value	source	source_ref	source_apply_value	source_original_value	source_tweak_type	relation
+background.store-archiving.disable	HKLM	software\policies\microsoft\windows\appx	AllowAutomaticAppArchiving	0	atlas-toggle	atlas@ec3c4058:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:Disable	0			equals-apply
+background.store-archiving.enable	HKLM	software\policies\microsoft\windows\appx	AllowAutomaticAppArchiving	1	atlas-toggle	atlas@ec3c4058:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:Enable	1			equals-apply
 cleanup.delivery.optimization	HKLM	software\policies\microsoft\windows\deliveryoptimization	DODownloadMode	0	atlas	atlas@ec3c4058:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-delivery-optimization.psd1:5	0			equals-apply
 cleanup.recycle.bin	HKLM	software\microsoft\windows\currentversion\explorer\volumecaches\recycle bin	StateFlags0064	2						no-source
 cleanup.wer.reports	HKLM	software\microsoft\windows\currentversion\explorer\volumecaches\windows error reporting files	StateFlags0064	2						no-source

@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "8", "9", "10", "11", "12", "13", "14")
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14")
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -169,6 +169,19 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("11", "385"): "network.smb.anonymous-access.restrict",
     ("11", "386"): "network.smb.anonymous-enumeration.restrict",
     ("11", "387"): "network.file-sharing",
+    # Etapa 21 — sección 7 (Memoria y Aplicaciones en Segundo Plano): mapeos forzados.
+    ("7", "211"): "debloat.widgets.remove",
+    ("7", "212"): "debloat.content.delivery",
+    ("7", "215"): ("services.winutil.cscservice", "services.winutil.diagtrack", "services.winutil.mapsbroker", "services.winutil.sharedaccess", "services.winutil.storsvc"),
+    ("7", "218"): ("performance.background-apps.disable", "performance.background-apps.enable", "performance.background-apps.disable-winutil"),
+    ("7", "219"): ("performance.cpu-idle.disable", "performance.cpu-idle.enable", "performance.cpu-idle.context-menu-add", "performance.cpu-idle.context-menu-remove"),
+    ("7", "220"): ("power.sleep-study.disable", "power.sleep-study.enable"),
+    ("7", "221"): ("background.store-archiving.disable", "background.store-archiving.enable"),
+    ("7", "222"): "performance.maintenance.no-wake",
+    ("7", "223"): ("background.search-indexing.disable", "background.search-indexing.minimal", "background.search-indexing.full", "system.search-indexing.disable"),
+    ("7", "224"): "performance.svchost-split.disable",
+    ("7", "225"): "privacy.ceip.tasks",
+    ("7", "226"): "startup.startup-delay.disable",
     # Etapa 20 — sección 5 (Optimización de CPU y Rendimiento): mapeos forzados.
     ("5", "148"): "services.winutil.svchostsplit",
     ("5", "149"): "power.ultimate-performance.enable",

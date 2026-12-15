@@ -90,7 +90,7 @@ public sealed class Wave3CatalogTests
         var catalog = LoadAll();
 
         // 68 de las oleadas 1/1b/8c/2 + 18 de la sección 9 = 86, + 2 del paso 12 = 88.
-        Assert.Equal(238, catalog.Count);  // DESVIACIÓN etapa 20: 204→238
+        Assert.Equal(253, catalog.Count);  // DESVIACIÓN P21-5: 238→253 (sec7 reconciliation 9 Mapped +250 coverage)
 
         var wave3 = catalog.Definitions.Where(d => d.SectionId == 9)
             .Select(d => d.Id).OrderBy(i => i, StringComparer.Ordinal).ToList();
@@ -578,6 +578,10 @@ public sealed class Wave3CatalogTests
             {
                 Assert.Equal(new[] { "security.mitigations.enable", "security.mitigations.windows-default" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));
             }
+            else if (definition.Id == "system.search-indexing.disable")
+            {
+                Assert.Equal(new[] { "background.search-indexing.full", "background.search-indexing.minimal" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));  // DESVIACIÓN etapa 21: vacío→2 (simetría con Atlas Indexing)
+            }
             else
             {
                 Assert.Empty(definition.ConflictsWith);
@@ -585,7 +589,7 @@ public sealed class Wave3CatalogTests
             Assert.Empty(definition.DependsOn);
         }
 
-        Assert.Equal(238, ids.Count);  // DESVIACIÓN etapa 20: 204→238
+        Assert.Equal(253, ids.Count);  // DESVIACIÓN P21-5: 238→253
         Assert.All(Wave3(), d => Assert.Contains("system.", d.Id, StringComparison.Ordinal));
     }
 }

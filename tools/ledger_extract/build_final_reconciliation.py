@@ -593,6 +593,36 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "sección 5 optimización de CPU y rendimiento: respect-power-modes-search.psd1 escribe RespectPowerModes=1; capacidad performance.search-power-modes.respect (Implemented, sección 5, corrige falso positivo del paso 4e)."),
     (5, "173"): ("performance.folder-discovery.disable",
                   "sección 5 optimización de CPU y rendimiento: disable-auto-folder-discovery.psd1 con DeleteKey Bags y FolderType NotSpecified; capacidad performance.folder-discovery.disable (Implemented, sección 5, corrige falso positivo del paso 4e)."),
+    # ===================== Etapa 21 — sección 7 (Memoria y Aplicaciones en Segundo Plano) =========
+    (7, "211"): ("winutil:tweak:WPFTweaksWidget",
+                  "línea 211 Widgets — Remove del bloque WinUtil: WPFTweaksWidget en config/tweaks.json:61 elimina Microsoft.WidgetsPlatformRuntime y MicrosoftWindows.Client.WebExperience; capacidad debloat.widgets.remove (Specified)"),
+    (7, "212"): ("winutil:tweak:WPFTweaksConsumerFeatures",
+                  "línea 212 Consumer Features — Disable del bloque WinUtil: WPFTweaksConsumerFeatures en config/tweaks.json:444 cubierto por debloat.content.delivery (Specified)"),
+    (7, "215"): ("winutil:tweak:WPFTweaksServices",
+                  "línea 215 Service Management del bloque WinUtil: WPFTweaksServices en config/tweaks.json:146 cubierto por services.winutil.* (5 servicios, Specified)"),
+    (7, "218"): ("atlas:toggle:BackgroundApps",
+                  "línea 218 Background Apps del bloque AtlasOS: atlas:toggle:BackgroundApps en Toggles/General; capacidades performance.background-apps.* (Implemented)"),
+    (7, "219"): ("atlas:toggle:CpuIdle|atlas:toggle:CpuIdleContextMenu",
+                  "medido en la Etapa 21: el pin implementa CPU Idle en Toggles/General/CpuIdle.psd1 y "
+                  "CpuIdleContextMenu.psd1; las capacidades performance.cpu-idle.* (sección 5) lo declaran. "
+                  "Corrige mapeo del paso 4e a tests/Atlas.InstallState.Tests.ps1 que no es producto."),
+    (7, "220"): ("atlas:toggle:SleepStudy",
+                  "línea 220 Sleep Study del bloque AtlasOS: atlas:toggle:SleepStudy en Toggles/General; capacidades power.sleep-study.* (Specified)"),
+    (7, "221"): ("atlas:toggle:AppStoreArchiving",
+                  "medido en la Etapa 21: el pin implementa App Store Archiving en "
+                  "Toggles/General/AppStoreArchiving.psd1 (AllowAutomaticAppArchiving DWord 0/1 en "
+                  "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx); las capacidades "
+                  "background.store-archiving.disable/enable lo declaran. Falso negativo del paso 4e."),
+    (7, "222"): ("atlas:manifest:performance/config-automatic-maintenance",
+                  "línea 222 Automatic Maintenance del bloque AtlasOS: atlas:manifest:performance/config-automatic-maintenance en Scripts/Tweaks/performance/config-automatic-maintenance.psd1; capacidad performance.maintenance.no-wake (Implemented)"),
+    (7, "223"): ("winutil:tweak:WPFTweaksDisableSearchIndexing|atlas:toggle:Indexing",
+                  "línea 223 Windows Search Indexing: winutil:tweak:WPFTweaksDisableSearchIndexing y atlas:toggle:Indexing en Toggles/General/Indexing.psd1; capacidades system.search-indexing.disable y background.search-indexing.*"),
+    (7, "224"): ("atlas:manifest:performance/system/disable-service-host-split",
+                  "línea 224 Service Host Splitting del bloque AtlasOS: atlas:manifest:performance/system/disable-service-host-split en Scripts/Tweaks/performance/system/disable-service-host-split.psd1; capacidad performance.svchost-split.disable (Specified)"),
+    (7, "225"): ("atlas:manifest:debloat/disable-scheduled-tasks",
+                  "línea 225 Scheduled Tasks seleccionadas del bloque AtlasOS: atlas:manifest:debloat/disable-scheduled-tasks en Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1; capacidad privacy.ceip.tasks (Implemented, CITA_MANIFIESTO)"),
+    (7, "226"): ("atlas:manifest:qol/startup-shutdown/disable-startup-delay",
+                  "línea 226 Startup Delay del bloque AtlasOS: atlas:manifest:qol/startup-shutdown/disable-startup-delay en Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1; capacidad startup.startup-delay.disable (Implemented)"),
 
 }
 
@@ -600,6 +630,7 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
 # en el pin (ver nota en MAPPED_OVERRIDES) y debe quedar en "media".
 CONFIDENCE_OVERRIDES: dict[tuple[int, str], str] = {
     (13, "448"): "media",
+    (7, "216"): "media",
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
@@ -626,6 +657,8 @@ ABSENT_OVERRIDES: dict[tuple[int, str], str] = {
     (11, "393"): ("Sin ítem con ese nombre ni con efecto equivalente: los ajustes de red del pin están individualizados (LLMNR, SMB, uso compartido, descubrimiento, adaptadores, Lanman) y se declaran en las líneas 382 a 391 de esta sección."),
     (11, "394"): ("Sin ítem de compatibilidad de hotspot: la búsqueda de hotspot, tethering, icssvc y MobileHotspot no tiene coincidencias en todo AtlasModules del pin."),
     # ===================== Etapa 9C — sección 14 (Reparación y Diagnóstico) ====
+        (7, "227"): ("búsqueda en todo el pin de Atlas sin coincidencias (TOTAL = 17) para Application Startup Configuration: ninguna de las 17 coincidencias de regex startup|StartupApproved|CurrentVersion\\Run en Atlas corresponde a configuración de aplicaciones al inicio del usuario",
+                  "medido en P21-3 2h: búsqueda exhaustiva en pin Atlas con regex CurrentVersion\\Run|StartupApproved|startup = 17 coincidencias (6 en Initialize-NewUser, etc.) pero ninguna es configuración de aplicaciones al inicio del usuario (ver 2h walk)"),
     # Líneas sin efecto real en el pin (medido en Etapa 9C con greps reales):
 }
 
@@ -928,12 +961,14 @@ def main(argv: list[str] | None = None) -> int:
 
         # --- E2 EVO
         if in_evo or fuente == "evo":
+            evo_map = {229: "memory.ram.scan", 230: "memory.ram.ranking", 231: "memory.processes.detect-unneeded", 232: "memory.processes.detect-resident", 233: "memory.startup-apps.manage", 234: "memory.background-apps.manage", 235: "memory.ram.release", 236: "memory.ram.gaming-prepare", 237: "memory.session.restore"}
+            suffix = f"; capacidad {evo_map[idx]} (Specified)" if idx in evo_map else ""
             rows.append({
                 "seccion": cur_sec, "linea": idx, "fuente_declarada": fuente,
                 "texto": texto[:bc.TEXTO_MAX], "status": "EVO-Exclusive",
                 "mapped_ids": "", "confidence": "alta",
-                "rationale": ("bloque 'EVO CLEAN' del inventario: requisito propio"
-                              if in_evo else "linea marcada como capacidad EVO"),
+                "rationale": (("bloque 'EVO CLEAN' del inventario: requisito propio"
+                              if in_evo else "linea marcada como capacidad EVO") + suffix),
             })
             continue
 

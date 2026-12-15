@@ -192,6 +192,21 @@ power.saving.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/
 power.saving.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2	0	0	1	machine-action	0	no	OK
 power.sleep-study.disable	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
 power.sleep-study.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+background.search-indexing.disable	7	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Indexing.psd1:10	0	0	1	machine-action	0	no	OK
+background.search-indexing.full	7	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Indexing.psd1:24	0	0	1	machine-action	0	no	OK
+background.search-indexing.minimal	7	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17	0	0	1	machine-action	0	no	OK
+background.store-archiving.disable	7	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:12	1	1	0		0	no	OK
+background.store-archiving.enable	7	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:21	1	1	0		0	no	OK
+debloat.widgets.remove	7	Specified	winutil	config/tweaks.json:61	0	0	5	command	1	no	OK
+memory.background-apps.manage	7	Specified	atlas		0	0	0		0	no	OK
+memory.processes.detect-resident	7	Specified	atlas		0	0	0		0	no	OK
+memory.processes.detect-unneeded	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.gaming-prepare	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.ranking	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.release	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.scan	7	Specified	atlas		0	0	0		0	no	OK
+memory.session.restore	7	Specified	atlas		0	0	0		0	no	OK
+memory.startup-apps.manage	7	Specified	atlas		0	0	0		0	no	OK
 boot.advanced-options.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1.	0	0	0		0	no	OK
 boot.advanced-options.enable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1.	0	0	0		0	no	OK
 boot.automatic-repair.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1.	0	0	0		0	no	OK

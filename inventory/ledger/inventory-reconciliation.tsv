@@ -200,33 +200,33 @@ seccion	linea	fuente_declarada	texto	status	mapped_ids	confidence	rationale
 6	207	general	Estas últimas capacidades son requisitos de EVO, no afirmaciones de que ambos proyectos las implementen todas.	Informative-Header		alta	nota metodologica (regla d del conteo)
 7	209	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
 7	210	winutil	Background Apps — Disable.	Mapped	winutil:tweak:WPFTweaksDisableBGapps	alta	regla R1 del paso 4e: coincide con el ledger
-7	211	winutil	Widgets — Remove.	Mapped	winutil:tweak:WPFTweaksWidget	alta	regla R1 del paso 4e: coincide con el ledger
-7	212	winutil	Consumer Features — Disable.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+7	211	winutil	Widgets — Remove.	Mapped	winutil:tweak:WPFTweaksWidget	alta	línea 211 Widgets — Remove del bloque WinUtil: WPFTweaksWidget en config/tweaks.json:61 elimina Microsoft.WidgetsPlatformRuntime y MicrosoftWindows.Client.WebExperience; capacidad debloat.widgets.remove (Specified)
+7	212	winutil	Consumer Features — Disable.	Mapped	winutil:tweak:WPFTweaksConsumerFeatures	alta	línea 212 Consumer Features — Disable del bloque WinUtil: WPFTweaksConsumerFeatures en config/tweaks.json:444 cubierto por debloat.content.delivery (Specified)
 7	213	winutil	Windows AI — Disable and Remove.	Mapped	winutil:tweak:WPFTweaksWindowsAI	alta	regla R1 del paso 4e: coincide con el ledger
 7	214	winutil	svchost.exe Splitting — Disable.	Mapped	winutil:tweak:WPFTweaksSvcHostSplitting	alta	regla R1 del paso 4e: coincide con el ledger
-7	215	winutil	Service Management.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+7	215	winutil	Service Management.	Mapped	winutil:tweak:WPFTweaksServices	alta	línea 215 Service Management del bloque WinUtil: WPFTweaksServices en config/tweaks.json:146 cubierto por services.winutil.* (5 servicios, Specified)
 7	216	winutil	Startup-related system configuration.	Mapped	winutil:tweak-op:WPFToggleLoginBlur:registry:0	media	regla R3 del paso 4e: coincide con el ledger
 7	217	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
-7	218	atlas	Background Apps.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	219	atlas	CPU Idle.	Mapped	atlas:effect:tests/Atlas.InstallState.Tests.ps1::<top>#10	media	regla R3 del paso 4e: coincide con el ledger
-7	220	atlas	Sleep Study.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	221	atlas	App Store Archiving.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	222	atlas	Automatic Maintenance.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	223	atlas	Windows Search Indexing.	Mapped	winutil:tweak:WPFTweaksDisableSearchIndexing	alta	regla R2 del paso 4e: coincide con el ledger
-7	224	atlas	Service Host Splitting.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	225	atlas	Scheduled Tasks seleccionadas.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	226	atlas	Startup Delay.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
-7	227	atlas	Application Startup Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+7	218	atlas	Background Apps.	Mapped	atlas:toggle:BackgroundApps	alta	línea 218 Background Apps del bloque AtlasOS: atlas:toggle:BackgroundApps en Toggles/General; capacidades performance.background-apps.* (Implemented)
+7	219	atlas	CPU Idle.	Mapped	atlas:toggle:CpuIdle|atlas:toggle:CpuIdleContextMenu	alta	medido en la Etapa 21: el pin implementa CPU Idle en Toggles/General/CpuIdle.psd1 y CpuIdleContextMenu.psd1; las capacidades performance.cpu-idle.* (sección 5) lo declaran. Corrige mapeo del paso 4e a tests/Atlas.InstallState.Tests.ps1 que no es producto.
+7	220	atlas	Sleep Study.	Mapped	atlas:toggle:SleepStudy	alta	línea 220 Sleep Study del bloque AtlasOS: atlas:toggle:SleepStudy en Toggles/General; capacidades power.sleep-study.* (Specified)
+7	221	atlas	App Store Archiving.	Mapped	atlas:toggle:AppStoreArchiving	alta	medido en la Etapa 21: el pin implementa App Store Archiving en Toggles/General/AppStoreArchiving.psd1 (AllowAutomaticAppArchiving DWord 0/1 en HKLM\SOFTWARE\Policies\Microsoft\Windows\Appx); las capacidades background.store-archiving.disable/enable lo declaran. Falso negativo del paso 4e.
+7	222	atlas	Automatic Maintenance.	Mapped	atlas:manifest:performance/config-automatic-maintenance	alta	línea 222 Automatic Maintenance del bloque AtlasOS: atlas:manifest:performance/config-automatic-maintenance en Scripts/Tweaks/performance/config-automatic-maintenance.psd1; capacidad performance.maintenance.no-wake (Implemented)
+7	223	atlas	Windows Search Indexing.	Mapped	winutil:tweak:WPFTweaksDisableSearchIndexing|atlas:toggle:Indexing	alta	línea 223 Windows Search Indexing: winutil:tweak:WPFTweaksDisableSearchIndexing y atlas:toggle:Indexing en Toggles/General/Indexing.psd1; capacidades system.search-indexing.disable y background.search-indexing.*
+7	224	atlas	Service Host Splitting.	Mapped	atlas:manifest:performance/system/disable-service-host-split	alta	línea 224 Service Host Splitting del bloque AtlasOS: atlas:manifest:performance/system/disable-service-host-split en Scripts/Tweaks/performance/system/disable-service-host-split.psd1; capacidad performance.svchost-split.disable (Specified)
+7	225	atlas	Scheduled Tasks seleccionadas.	Mapped	atlas:manifest:debloat/disable-scheduled-tasks	alta	línea 225 Scheduled Tasks seleccionadas del bloque AtlasOS: atlas:manifest:debloat/disable-scheduled-tasks en Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1; capacidad privacy.ceip.tasks (Implemented, CITA_MANIFIESTO)
+7	226	atlas	Startup Delay.	Mapped	atlas:manifest:qol/startup-shutdown/disable-startup-delay	alta	línea 226 Startup Delay del bloque AtlasOS: atlas:manifest:qol/startup-shutdown/disable-startup-delay en Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1; capacidad startup.startup-delay.disable (Implemented)
+7	227	atlas	Application Startup Configuration.	Absent-At-Pin		alta	('búsqueda en todo el pin de Atlas sin coincidencias (TOTAL = 17) para Application Startup Configuration: ninguna de las 17 coincidencias de regex startup|StartupApproved|CurrentVersion\\Run en Atlas corresponde a configuración de aplicaciones al inicio del usuario', 'medido en P21-3 2h: búsqueda exhaustiva en pin Atlas con regex CurrentVersion\\Run|StartupApproved|startup = 17 coincidencias (6 en
 7	228	evo	EVO CLEAN	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	229	evo	Escaneo de consumo de RAM.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	230	evo	Ranking de aplicaciones por memoria.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	231	evo	Detección de procesos innecesarios.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	232	evo	Detección de aplicaciones residentes.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	233	evo	Gestión de aplicaciones de inicio.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	234	evo	Gestión de aplicaciones en segundo plano.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	235	evo	Liberación de memoria mediante mecanismos apropiados.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	236	evo	Preparación de RAM para gaming.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
-7	237	evo	Restauración de procesos y configuraciones temporales.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
+7	229	evo	Escaneo de consumo de RAM.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.scan (Specified)
+7	230	evo	Ranking de aplicaciones por memoria.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.ranking (Specified)
+7	231	evo	Detección de procesos innecesarios.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.processes.detect-unneeded (Specified)
+7	232	evo	Detección de aplicaciones residentes.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.processes.detect-resident (Specified)
+7	233	evo	Gestión de aplicaciones de inicio.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.startup-apps.manage (Specified)
+7	234	evo	Gestión de aplicaciones en segundo plano.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.background-apps.manage (Specified)
+7	235	evo	Liberación de memoria mediante mecanismos apropiados.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.release (Specified)
+7	236	evo	Preparación de RAM para gaming.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.gaming-prepare (Specified)
+7	237	evo	Restauración de procesos y configuraciones temporales.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.session.restore (Specified)
 8	239	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
 8	240	winutil	Ultimate Performance Profile.	Mapped	winutil:tweak:WPFAddUltPerf|winutil:tweak:WPFRemoveUltPerf	media	regla R2 del paso 4e: coincide con el ledger
 8	241	winutil	AutoLogon.	Mapped	winutil:feature:WPFPanelAutologin	alta	AutoLogon existe en el pin como botón Fix: config/feature.json:137-145 WPFPanelAutologin ejecuta Autologon.exe de Sysinternals con /accepteula.
