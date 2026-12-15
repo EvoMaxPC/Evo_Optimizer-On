@@ -578,6 +578,10 @@ public sealed class Wave3CatalogTests
             {
                 Assert.Equal(new[] { "security.mitigations.enable", "security.mitigations.windows-default" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));
             }
+            else if (definition.Id == "system.search-indexing.disable")
+            {
+                Assert.Equal(new[] { "background.search-indexing.full", "background.search-indexing.minimal" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x));  // DESVIACIÓN etapa 21: vacío→2 (simetría con Atlas Indexing)
+            }
             else
             {
                 Assert.Empty(definition.ConflictsWith);
