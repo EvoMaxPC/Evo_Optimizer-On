@@ -72,7 +72,7 @@
       {
          "id": "background.search-indexing.minimal",
          "name": "Indexación de búsqueda mínima",
-         "description": "Mantiene la indexación solo para el menú Inicio y la carpeta de configuración del sistema, excluyendo la carpeta de usuarios, con la pausa por ahorro de energía activada.",
+         "description": "Reinicia las directivas de indexación, indexa la carpeta de programas del menú Inicio común a todos los usuarios, excluye la carpeta Usuarios y activa el valor RespectPowerModes de la búsqueda de Windows.",
          "sectionId": 7,
          "risk": "High",
          "securityImpact": "Neutral",
@@ -98,7 +98,7 @@
             26200
          ],
          "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17 (estado Minimal) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Minimal). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Minimal (CleanPolicies, Include Programs/AtlasDesktop, Exclude Users, RespectPowerModes 1).",
-         "technicalNote": "Línea 223 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17 (estado Minimal, StateValue 1, Elevation TrustedInstaller, MachineAction Set-AtlasMinimalSearchIndexing) y MachineState.ps1:4 (Minimal: Stop, CleanPolicies, Include ProgramsPath y AtlasDesktopPath, Exclude UsersPath, RespectPowerModes=1, Start). Incluye configuración de alcance de rastreo vía Atlas.Search (Add-AtlasIndexPath, Complete-AtlasIndexScope) y servicio WSearch en Running. Es el estado por defecto de Atlas. Condición de hardware/versión: ninguna declarada.",
+         "technicalNote": "Línea 223 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17 (estado Minimal, StateValue 1, Elevation TrustedInstaller, MachineAction Set-AtlasMinimalSearchIndexing) y MachineState.ps1:4 (Minimal: Stop, CleanPolicies, Include ProgramsPath y AtlasDesktopPath, Exclude UsersPath, RespectPowerModes=1, Start). Efectos del pin (MachineState.ps1:65-94, estado Minimal): detiene la indexación, ejecuta CleanPolicies, incluye %ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs y <Windows>\\AtlasDesktop (carpeta de accesos del propio pin; EVO CLEAN no la crea, su equivalente queda NO VERIFICADO), excluye <raíz>\\Users, inicia la indexación y escribe RespectPowerModes=1 DWord en HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex (mismo valor que respect-power-modes-search.psd1:5). Qué hace Windows con ese valor NO VERIFICADO. Condición de hardware/versión: ninguna declarada.",
          "actions": []
       },
       {
