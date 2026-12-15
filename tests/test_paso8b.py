@@ -214,7 +214,7 @@ def test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada() -
     # Specified, y ninguna en otro estado.
     # Etapa 8 Parte B: +4 seccion 12 (2 Implemented + 2 Specified) = 120.
     # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
-    assert len(implemented) + len(specified) == len(caps) == 253  # DESVIACIÓN P21-5: 238→253 (sec7)
+    assert len(implemented) + len(specified) == len(caps) == 265  # DESVIACIÓN P21-5: 238→265 (sec7)  # DESVIACIÓN etapa 22: 253→265
 
 
 def test_winsxs_resetbase_es_irreversible_y_conflicta_con_la_variante_sin_resetbase() -> None:

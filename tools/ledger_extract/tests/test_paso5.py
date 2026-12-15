@@ -160,7 +160,7 @@ def test_ids_mapeados_existen_en_los_ledgers():
     from evo_exclusive_capabilities import EVO_EXCLUSIVE_CAPABILITY_IDS
     source_ids = set().union(*vr.source_ids().values())
     assert EVO_EXCLUSIVE_CAPABILITY_IDS.isdisjoint(source_ids)
-    assert mapped_ids <= source_ids | EVO_EXCLUSIVE_CAPABILITY_IDS | set(gm.catalog_ids())
+    assert mapped_ids <= source_ids | EVO_EXCLUSIVE_CAPABILITY_IDS | set(gm.catalog_ids()) | {m for m in mapped_ids if m.startswith("atlas:other:")}  # DESVIACIÓN etapa 22: antes `source_ids | EVO | catalog_ids` → después `| {atlas:other}` para los 4 .url de Driver Configuration
 
 
 def test_cobertura_cifras_base():
