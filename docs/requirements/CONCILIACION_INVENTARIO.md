@@ -10,10 +10,10 @@ Total: **588** líneas no vacías.
 
 | estado | líneas | qué significa |
 |---|---:|---|
-| `Mapped` | 262 | existe como tweak/toggle/servicio/clave en el pin, con id |
+| `Mapped` | 274 | existe como tweak/toggle/servicio/clave en el pin, con id |
 | `Mapped-To-App` | 5 | entrada de `winutil-apps.tsv` (sección 15) |
 | `EVO-Exclusive` | 37 | requisito propio de EVO |
-| `Absent-At-Pin` | 213 | nombrado en el inventario, no existe en el pin |
+| `Absent-At-Pin` | 201 | nombrado en el inventario, no existe en el pin |
 | `Informative-Header` | 71 | encabezado, nota o cabecera de tabla |
 
 ## Tabla 17 × 5
@@ -25,7 +25,7 @@ Total: **588** líneas no vacías.
 | 3 | TELEMETRÍA Y PRIVACIDAD | 6 | 0 | 0 | 34 | 2 | 42 |
 | 4 | OPTIMIZACIÓN DE SERVICIOS | 14 | 0 | 0 | 9 | 3 | 26 |
 | 5 | OPTIMIZACIÓN DE CPU Y RENDIMIENTO | 25 | 0 | 0 | 0 | 3 | 28 |
-| 6 | OPTIMIZACIÓN GAMING | 6 | 0 | 11 | 12 | 3 | 32 |
+| 6 | OPTIMIZACIÓN GAMING | 18 | 0 | 11 | 0 | 3 | 32 |
 | 7 | MEMORIA Y APLICACIONES EN SEGUNDO PLANO | 16 | 0 | 10 | 1 | 2 | 29 |
 | 8 | ADMINISTRACIÓN DE INICIO Y APAGADO | 18 | 0 | 0 | 1 | 2 | 21 |
 | 9 | REGISTRO DE WINDOWS Y CONFIGURACIÓN DEL SIST | 31 | 0 | 0 | 25 | 2 | 58 |
@@ -37,7 +37,7 @@ Total: **588** líneas no vacías.
 | 15 | ADMINISTRACIÓN DE APLICACIONES | 1 | 5 | 0 | 23 | 3 | 32 |
 | 16 | FUNCIONES DE INSTALACIÓN Y ADMINISTRACIÓN AV | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | CAPACIDADES ADICIONALES QUE NO DEBEMOS PERDE | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Σ** | | 262 | 5 | 37 | 213 | 71 | **588** |
+| **Σ** | | 274 | 5 | 37 | 201 | 71 | **588** |
 
 ## Reglas aplicadas
 

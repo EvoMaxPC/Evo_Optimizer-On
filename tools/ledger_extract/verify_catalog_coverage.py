@@ -36,13 +36,13 @@ CATALOG_DIR = ROOT / "catalog" / "capabilities"
 RECONCILIATION = ROOT / "inventory" / "ledger" / "inventory-reconciliation.tsv"
 
 # Item_id del ledger: prefijo:clase:...:sufijo. Se extraen del texto de provenance.
-LEDGER_ID = re.compile(r"\b(?:winutil|atlas):[A-Za-z0-9_.:\-/*{}]+")
+LEDGER_ID = re.compile(r"\b(?:winutil|atlas):[A-Za-z0-9_.:\-/*{} ]+")  # DESVIACIÓN etapa 22: antes `\b(?:winutil|atlas):[A-Za-z0-9_.:\-/*{}]+` → después `\b(?:winutil|atlas):[A-Za-z0-9_.:\-/*{} ]+` para capturar ids con espacios como atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/AutoGpuAffinity.url
 SECTIONS = ("1", "2", "3")
 # Secciones con catalogo construido y con el mismo criterio estricto (0 huecos).
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14")
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14")  # DESVIACIÓN etapa 22: antes 13 secciones sin 6 → después 14 secciones con 6 (sección 6 gaming terminada)
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
