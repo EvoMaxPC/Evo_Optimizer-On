@@ -246,7 +246,7 @@ def build() -> dict:
     c = _base(
         id_="background.search-indexing.minimal",
         name="Indexación de búsqueda mínima",
-        desc="Mantiene la indexación solo para el menú Inicio y rutas de programas del sistema, excluyendo la carpeta de usuarios, con el modo de energía respetado.",
+        desc="Mantiene la indexación solo para el menú Inicio y la carpeta de configuración del sistema, excluyendo la carpeta de usuarios, con la pausa por ahorro de energía activada.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_minimal} (estado Minimal) y {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:{l_machine} (Minimal)",
         ledger_ref="atlas:toggle:Indexing",
         risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
