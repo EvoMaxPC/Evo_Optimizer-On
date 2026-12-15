@@ -259,7 +259,7 @@ def build() -> dict:
         ),
         provenance_extra="Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Minimal (CleanPolicies, Include Programs/AtlasDesktop, Exclude Users, RespectPowerModes 1).",
         actions=[],
-        conflicts=["background.search-indexing.disable", "background.search-indexing.full"],
+        conflicts=["background.search-indexing.disable", "background.search-indexing.full", "system.search-indexing.disable"],
     )
     capabilities.append(c)
 
@@ -279,7 +279,7 @@ def build() -> dict:
         ),
         provenance_extra="Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Full con RespectPowerModes variable (Enable + internos).",
         actions=[],
-        conflicts=["background.search-indexing.disable", "background.search-indexing.minimal"],
+        conflicts=["background.search-indexing.disable", "background.search-indexing.minimal", "system.search-indexing.disable"],
     )
     capabilities.append(c)
 

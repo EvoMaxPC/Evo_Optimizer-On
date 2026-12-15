@@ -142,7 +142,7 @@ Toda cifra medida por scripts, no estimada.
 | toggle PENDIENTE | 26 | 28 | mismo |
 | toggle OK | 9 | 12 | mismo |
 | toggle CONTRARIO | 5 | 5 | sin cambio |
-| inventory-reconciliation sha | de7f5168e3f5f59ee50e8e9c614adac8e77feadb58da19a79d957ac1ba77870e | 8d0a60b818e588ceb4da39b67f991c4db2f3f3bc4100580079fc453f16261463 | 262 Mapped vs 253 |
+| inventory-reconciliation sha | de7f5168e3f5f59ee50e8e9c614adac8e77feadb58da19a79d957ac1ba77870e (origin/main, 253 Mapped) | 8d0a60b818e588ceb4da39b67f991c4db2f3f3bc4100580079fc453f16261463 (HEAD, 262 Mapped) | Mapped 262 vs 253 medido |
 | Wave*.cs Assert.Equal | 238 | 253 | catálogo 253 |
 | src diff | 0 | 0 | sin cambios en src |
 | por_seccion sec7 en verify | — | 16 cubiertas 0 huecos | — |
@@ -226,6 +226,29 @@ veredicto: OK
 ```
 
 Cobertura medida: 250 líneas Mapped cubiertas sin huecos, sección 7 16 de 16.
+
+## 9. Ronda de correcciones del CI (P21-9 y P21-10)
+
+Run fallido inicial: 49393048984, workflow dotnet-ci, evento pull_request y push, 7 tests fallidos en Evo.Catalog.Tests, mismo resultado en windows-2025 y windows-11-arm (total 583, passed 576, failed 7, por proyecto Evo.Catalog.Tests 116 total 109 passed 7 failed).
+
+Causa literal de cada falla:
+
+- `Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist`: `[R-SYMMETRY] background.search-indexing.full: Declara conflicto con 'system.search-indexing.disable' pero 'system.search-indexing.disable' no lo declara con 'background.search-indexing.full': el conflicto debe ser simétrico.` y misma línea para `background.search-indexing.minimal`.
+- `Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates`: mismo R-SYMMETRY full y minimal.
+- `Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates`: mismo R-SYMMETRY full y minimal.
+- `Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd`: mismo R-SYMMETRY full y minimal.
+- `Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares`: mismo R-SYMMETRY full y minimal.
+- `Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates`: `Assert.Equal() Failure: Collections differ Expected: ["cleanup.delivery.optimization", "cleanup.memory.dumps", "cleanup.recycle.bin", "cleanup.temp.system", "cleanup.temp.user", ...] Actual: ["background.search-indexing.disable", "background.search-indexing.full", "background.search-indexing.minimal", "background.store-archiving.disable", "background.store-archiving.enable", ...] (pos 0)` por filtro sin `and not 7` que incluía sección 7 en wave1.
+- `Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants`: `Assert.Equal() Failure: Collections differ Expected: [···, 4, 5, 8, 9, 10, ···] Actual: [···, 4, 5, 7, 8, 9, ···] (pos 5)` por secciones_terminadas sin 7 y comentario `238→244` y `(238)` desactualizados.
+
+Corrección de cada una:
+
+- Simetría: se devolvió a `background.search-indexing.minimal` y `background.search-indexing.full` el `conflictsWith` hacia `system.search-indexing.disable` en `tools/ledger_extract/build_section7_catalog.py`, y se agregó a `system.search-indexing.disable` en `tools/ledger_extract/build_section9_catalog.py` el `conflictsWith` hacia `background.search-indexing.minimal` y `background.search-indexing.full` ordenado por id siguiendo patrón de etapa 20 `system.hibernation.hide` con `power.hibernation.enable`, quedando simétrico y con `background.search-indexing.disable` sin conflicto con `system.search-indexing.disable` por mismo efecto de deshabilitar.
+- Wave1: se añadió `and not 7` al filtro `Where(d => d.SectionId is not 10 and not 9 and not 8 and not 7 and not 5 ...)` en `tests/Evo.Catalog.Tests/Wave1CatalogTests.cs`.
+- Wave4: se cambió `Assert.Equal(new[] { 1,2,3,4,5,8,9,10,11,12,13,14 }, sections)` a `new[] { 1,2,3,4,5,7,8,9,10,11,12,13,14 }` con comentario `DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)`, y se corrigió comentario `Barrido de TODO el catálogo (238) ... 238→244` a `(253) ... 238→253`.
+- Comentarios de desviación con antes falso corregidos: `244→253` a `238→253`, `98→107` a `94→107`, `144→146 se mantiene` a `144→146`, `242→250` a `234→250`, `15→16 secciones` a `12→13 secciones`, `se mantiene` en `test_paso12.py` a `12→13 secciones`.
+
+Resultado del CI del commit final: dotnet-ci pull_request 49424759876 success en windows-11-arm y windows-2025 (dotnet restore, build, test success, 583 passed 0 failed), dotnet-ci push 49424753677 success en ambos runners, ledger-verify push 49424753679 success con jobs ledger-verify y paso 12g success, Publish exe push 49424753711 success. Todos los runs del SHA 00cce06e en estado completed con conclusión success, verificados con `gh api` y sin ledger-verify omitido.
 
 ---
 

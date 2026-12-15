@@ -940,6 +940,8 @@ def build() -> dict:
     for c in capabilities:
         if c["id"] == "system.hibernation.hide":
             c["conflictsWith"] = ["power.hibernation.disable", "power.hibernation.enable"]
+        if c["id"] == "system.search-indexing.disable":
+            c["conflictsWith"] = ["background.search-indexing.full", "background.search-indexing.minimal"]
         if c["id"] == "system.time.ntp-servers":
             c["conflictsWith"] = ["repair.ntp-fix"]
         if c["id"] == "system.mitigations.disable":
