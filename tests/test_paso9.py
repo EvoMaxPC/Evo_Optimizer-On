@@ -339,14 +339,14 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
         [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
          "--json"], capture_output=True, text=True, check=False).stdout)
     # Paso 10 suma la sección 9 y sus 18 capacidades al mismo verificador.
-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN P21-5: agrega 7
+    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN P21-5: agrega 7  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
     assert report["por_seccion"]["10"]["lineas_mapped"] == 29
     assert report["por_seccion"]["10"]["cubiertas"] == 29
     assert report["por_seccion"]["10"]["huecos"] == 0
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
-    assert report["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27  # DESVIACIÓN P21-5: 234→250 (+16 sec7)
+    assert report["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)
 
 
 def test_la_seccion_10_del_ledger_tiene_29_mapped_y_ninguna_queda_absente() -> None:
@@ -434,8 +434,8 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     assert result.returncode == 0, result.stderr
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
-    assert "**253** capacidades, 146 `Implemented` y 107 `Specified`" in text  # DESVIACIÓN P21-5: 238→253, 144→146, 94→107
-    assert "**241**" in text and "**12**" in text  # DESVIACIÓN P21-5: 227→241, 11→12 (+widgets recortado)
+    assert "**265** capacidades, 146 `Implemented` y 119 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119
+    assert "**253**" in text and "**12**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",

@@ -623,6 +623,37 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "línea 225 Scheduled Tasks seleccionadas del bloque AtlasOS: atlas:manifest:debloat/disable-scheduled-tasks en Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1; capacidad privacy.ceip.tasks (Implemented, CITA_MANIFIESTO)"),
     (7, "226"): ("atlas:manifest:qol/startup-shutdown/disable-startup-delay",
                   "línea 226 Startup Delay del bloque AtlasOS: atlas:manifest:qol/startup-shutdown/disable-startup-delay en Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1; capacidad startup.startup-delay.disable (Implemented)"),
+    # ===================== Etapa 22 — sección 6 (Optimización Gaming) =========
+    (6, "178"): ("winutil:tweak:WPFMultiplaneOverlay",
+                  "línea 178 MPO del bloque WinUtil: winutil:tweak:WPFMultiplaneOverlay en config/tweaks.json con 3 estados (Enabled, Disabled Compatibility, Fully Disabled); capacidades graphics.mpo.disable-compat, graphics.mpo.disable-full, graphics.mpo.enable (Implemented, sección 5)"),
+    (6, "180"): ("winutil:tweak:WPFTweaksDisplay",
+                  "línea 180 Visual Effects del bloque WinUtil: winutil:tweak:WPFTweaksDisplay en config/tweaks.json aplica 10 valores + UserPreferencesMask; capacidad performance.visual-effects.best-performance (Implemented, sección 5)"),
+    (6, "181"): ("winutil:tweak:WPFTweaksSvcHostSplitting",
+                  "línea 181 Service Host Splitting del bloque WinUtil: winutil:tweak:WPFTweaksSvcHostSplitting en config/tweaks.json:180 escribe SvcHostSplitThresholdInKB; capacidad services.winutil.svchostsplit (Specified, sección 4)"),
+    (6, "184"): ("atlas:toggle:FSOGameBar",
+                  "línea 184 Fullscreen Optimizations del bloque AtlasOS: atlas:toggle:FSOGameBar en Toggles/Gaming/FSOGameBar.psd1/.ps1 con 15 registros y Appx xboxgamingoverlay; capacidades performance.fso-game-bar.disable, performance.fso-game-bar.enable (Specified, sección 5)"),
+    (6, "185"): ("atlas:manifest:performance/disable-game-bar",
+                  "línea 185 Game Bar del bloque AtlasOS: atlas:manifest:performance/disable-game-bar en Scripts/Tweaks/performance/disable-game-bar.psd1 con GameDVR_Enabled=0, AppCaptureEnabled=0 y AllowGameDVR=0; capacidad performance.game-bar.disable (Implemented, sección 5)"),
+    (6, "186"): ("atlas:manifest:performance/disable-game-bar|atlas:toggle:FSOGameBar",
+                  "línea 186 Game DVR del bloque AtlasOS: atlas:manifest:performance/disable-game-bar en Scripts/Tweaks/performance/disable-game-bar.psd1 escribe GameDVR_Enabled=0, AppCaptureEnabled=0 y AllowGameDVR=0 y atlas:toggle:FSOGameBar en Toggles/Gaming/FSOGameBar.psd1; capacidades performance.game-bar.disable y performance.fso-game-bar.* (disable-game-bar.psd1 y FSOGameBar.psd1, sección 5)"),
+    (6, "187"): ("atlas:toggle:CpuIdle|atlas:toggle:CpuIdleContextMenu",
+                  "línea 187 CPU Idle del bloque AtlasOS: atlas:toggle:CpuIdle en Toggles/General/CpuIdle.psd1 y atlas:toggle:CpuIdleContextMenu en Toggles/General/CpuIdleContextMenu.psd1; capacidades performance.cpu-idle.disable, performance.cpu-idle.enable, performance.cpu-idle.context-menu-add, performance.cpu-idle.context-menu-remove (Specified, sección 5). Corrige el mapeo al test Atlas.InstallState.Tests.ps1"),
+    (6, "188"): ("atlas:toggle:TimerResolution",
+                  "línea 188 Timer Resolution del bloque AtlasOS: atlas:toggle:TimerResolution en Toggles/Gaming/TimerResolution.psd1/.ps1 con GlobalTimerResolutionRequests; capacidades performance.timer-resolution.disable, performance.timer-resolution.enable (Specified, sección 5)"),
+    (6, "189"): ("atlas:manifest:performance/config-mmcss",
+                  "línea 189 MMCSS del bloque AtlasOS: atlas:manifest:performance/config-mmcss en Scripts/Tweaks/performance/config-mmcss.psd1 escribe SystemResponsiveness=10; capacidad performance.mmcss.responsiveness (Implemented, sección 5)"),
+    (6, "190"): ("atlas:manifest:performance/system/win32-priority-separation|atlas:toggle:RunWithPriority",
+                  "línea 190 Process Priority del bloque AtlasOS: atlas:manifest:performance/system/win32-priority-separation en Scripts/Tweaks/performance/system/win32-priority-separation.psd1 escribe Win32PrioritySeparation=38 y atlas:toggle:RunWithPriority en Toggles/General/RunWithPriority.psd1 con submenú exefile; capacidades performance.priority-separation.foreground y performance.run-with-priority.add, performance.run-with-priority.remove (Implemented/Specified, sección 5)"),
+    (6, "191"): ("atlas:toggle:PowerSaving",
+                  "línea 191 Power Saving del bloque AtlasOS: atlas:toggle:PowerSaving en Toggles/Power/PowerSaving.psd1/.ps1 con Set-AtlasPowerSavingState; capacidades power.saving.disable, power.saving.enable (Specified, sección 5). Corrige el mapeo a WPFToggleS3Sleep, que es de WinUtil"),
+    (6, "192"): ("atlas:toggle:BackgroundApps",
+                  "línea 192 Windows Background Apps del bloque AtlasOS: atlas:toggle:BackgroundApps en Toggles/General/BackgroundApps.psd1; capacidades performance.background-apps.disable, performance.background-apps.enable, performance.background-apps.disable-winutil (Implemented, sección 5)"),
+    (6, "193"): ("atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/AutoGpuAffinity.url|atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/GoInterruptPolicy.url|atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/Interrupt Affinity Tool.url|atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/MSI Utility V3.url",
+                  "línea 193 Driver Configuration del bloque AtlasOS: 4 accesos directos .url en package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/ (AutoGpuAffinity.url, GoInterruptPolicy.url, Interrupt Affinity Tool.url, MSI Utility V3.url) con URLs a herramientas de terceros; capacidad gaming.driver-tools.links (Specified, sección 6)"),
+    (6, "194"): ("atlas:toggle:NVidiaDisplayContainer|atlas:toggle:NVidiaDisplayContainerContextMenu",
+                  "línea 194 NVIDIA Display Container del bloque AtlasOS: atlas:toggle:NVidiaDisplayContainer en Toggles/Services/NVidiaDisplayContainer.psd1 y atlas:toggle:NVidiaDisplayContainerContextMenu en Context Menu; capacidad services.atlas.nvidiadisplaycontainer (Specified, sección 4)"),
+    (6, "195"): ("atlas:toggle:ProcessExplorer",
+                  "línea 195 Process Explorer del bloque AtlasOS: atlas:toggle:ProcessExplorer en Toggles/Advanced/ProcessExplorer.psd1 con Enable/Disable y MachineAction Install-AtlasProcessExplorer/Uninstall-AtlasProcessExplorer; capacidad repair.process-explorer-install-removal (Specified, sección 14). Caso (c) aplicado: la provenance original citaba atlas:effect:ProcessExplorer-Package.ps1 sin toggle; se agregó atlas:toggle:ProcessExplorer a los ledger_refs"),
 
 }
 
@@ -631,6 +662,7 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
 CONFIDENCE_OVERRIDES: dict[tuple[int, str], str] = {
     (13, "448"): "media",
     (7, "216"): "media",
+    (6, "190"): "media",
 }
 
 # Lineas que el paso 4e dejo en `Mapped` por la regla R3 y que en el pin NO tienen
@@ -961,8 +993,11 @@ def main(argv: list[str] | None = None) -> int:
 
         # --- E2 EVO
         if in_evo or fuente == "evo":
-            evo_map = {229: "memory.ram.scan", 230: "memory.ram.ranking", 231: "memory.processes.detect-unneeded", 232: "memory.processes.detect-resident", 233: "memory.startup-apps.manage", 234: "memory.background-apps.manage", 235: "memory.ram.release", 236: "memory.ram.gaming-prepare", 237: "memory.session.restore"}
-            suffix = f"; capacidad {evo_map[idx]} (Specified)" if idx in evo_map else ""
+            evo_map = {229: "memory.ram.scan", 230: "memory.ram.ranking", 231: "memory.processes.detect-unneeded", 232: "memory.processes.detect-resident", 233: "memory.startup-apps.manage", 234: "memory.background-apps.manage", 235: "memory.ram.release", 236: "memory.ram.gaming-prepare", 237: "memory.session.restore", 197: "gaming.prepare.auto", 198: "gaming.profile.enable", 199: "gaming.game.detect", 200: "gaming.secondary-apps.reduce", 201: "gaming.background-processes.control", 202: "gaming.services.suspend", 203: "gaming.session.restore", 204: "gaming.profile.per-game", 205: "gaming.fps.log", 206: "gaming.fps.compare"}
+            if idx == 198:
+                suffix = "; capacidad gaming.profile.enable (Specified), gaming.profile.disable (Specified)"
+            else:
+                suffix = f"; capacidad {evo_map[idx]} (Specified)" if idx in evo_map else ""
             rows.append({
                 "seccion": cur_sec, "linea": idx, "fuente_declarada": fuente,
                 "texto": texto[:bc.TEXTO_MAX], "status": "EVO-Exclusive",

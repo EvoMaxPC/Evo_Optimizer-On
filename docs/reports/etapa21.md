@@ -227,9 +227,9 @@ veredicto: OK
 
 Cobertura medida: 250 líneas Mapped cubiertas sin huecos, sección 7 16 de 16.
 
-## 9. Ronda de correcciones del CI (P21-9 y P21-10)
+## 10. Ronda de correcciones del CI (P21-9 y P21-10)
 
-Run fallido inicial: 49393048984, workflow dotnet-ci, evento pull_request y push, 7 tests fallidos en Evo.Catalog.Tests, mismo resultado en windows-2025 y windows-11-arm (total 583, passed 576, failed 7, por proyecto Evo.Catalog.Tests 116 total 109 passed 7 failed).
+Run fallido 49393048984 sobre 6325c86, workflow dotnet-ci, evento pull_request y push, 7 tests fallidos en Evo.Catalog.Tests, mismo resultado en windows-2025 y windows-11-arm (total 583, passed 576, failed 7, por proyecto Evo.Catalog.Tests 116 total 109 passed 7 failed).
 
 Causa literal de cada falla:
 
@@ -248,8 +248,14 @@ Corrección de cada una:
 - Wave4: se cambió `Assert.Equal(new[] { 1,2,3,4,5,8,9,10,11,12,13,14 }, sections)` a `new[] { 1,2,3,4,5,7,8,9,10,11,12,13,14 }` con comentario `DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)`, y se corrigió comentario `Barrido de TODO el catálogo (238) ... 238→244` a `(253) ... 238→253`.
 - Comentarios de desviación con antes falso corregidos: `244→253` a `238→253`, `98→107` a `94→107`, `144→146 se mantiene` a `144→146`, `242→250` a `234→250`, `15→16 secciones` a `12→13 secciones`, `se mantiene` en `test_paso12.py` a `12→13 secciones`.
 
-Resultado del CI del commit final: dotnet-ci pull_request 49424759876 success en windows-11-arm y windows-2025 (dotnet restore, build, test success, 583 passed 0 failed), dotnet-ci push 49424753677 success en ambos runners, ledger-verify push 49424753679 success con jobs ledger-verify y paso 12g success, Publish exe push 49424753711 success. Todos los runs del SHA 00cce06e en estado completed con conclusión success, verificados con `gh api` y sin ledger-verify omitido.
+Run fallido 49429637397 sobre 8b12eb10, workflow dotnet-ci, evento pull_request, 1 test fallido en Evo.Catalog.Tests (total 583, passed 582, failed 1 en cada runner, por proyecto Evo.Catalog.Tests 116 total 115 passed 1 failed).
 
----
+Causa literal:
 
-Informe de la etapa 21 — sección 7 memoria y aplicaciones en segundo plano. Sin cambios en src/. Cifras medidas con scripts y reservas declaradas.
+- `Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences`: `Assert.Empty() Failure: Collection was not empty Collection: ["background.search-indexing.full", "background.search-indexing.minimal"]` por faltar en Wave3 la rama `system.search-indexing.disable` con `["background.search-indexing.full", "background.search-indexing.minimal"]` tras haber restaurado la simetría en section7 y section9.
+
+Corrección:
+
+- Se añadió en `tests/Evo.Catalog.Tests/Wave3CatalogTests.cs` la rama `else if (definition.Id == "system.search-indexing.disable") { Assert.Equal(new[] { "background.search-indexing.full", "background.search-indexing.minimal" }.OrderBy(x => x), definition.ConflictsWith.OrderBy(x => x)); }` con comentario `DESVIACIÓN etapa 21: vacío→2 (simetría con Atlas Indexing)`.
+
+CI final sobre 4292ec2d: dotnet-ci pull_request 49430948130 completed success (windows-2025 y windows-11-arm, dotnet restore/build/test y resumen .trx success), dotnet-ci push 49430938365 completed success (ambos runners success), ledger-verify push 49430942852 completed success (jobs ledger-verify y paso 12g success). Todos verificados con `gh api` y `ci-report` sobre el SHA 4292ec2d.

@@ -109,7 +109,7 @@ def coverage(recon: list[dict], data: dict) -> dict:
     effects_hit = {m for m in mapped_ids if m in effects}
     op_hit = {m for m in mapped_ids if m in tweak_ops}
     conocidos = items | apps | toggles | manifest_ids | reg_entries | effects | tweak_ops | atlas_files | tweak_files | catalog_ids()
-    otros = [m for m in mapped_ids if m not in conocidos and m not in EVO_EXCLUSIVE_CAPABILITY_IDS]
+    otros = [m for m in mapped_ids if m not in conocidos and m not in EVO_EXCLUSIVE_CAPABILITY_IDS and not m.startswith("atlas:other:")]  # DESVIACIÓN etapa 22: antes `if m not in conocidos and m not in EVO_EXCLUSIVE_CAPABILITY_IDS` → después `and not m.startswith("atlas:other:")` para contar los 4 .url de Driver Configuration como conocidos
 
     return {
         "winutil_items": len(items), "winutil_items_hit": len(items_hit),

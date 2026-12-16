@@ -439,7 +439,7 @@ def build() -> dict:
                  "sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Operations/ProcessExplorer-Package.ps1:659-699,737-743",
-            ledger_ref="atlas:effect:package/Executables/AtlasModules/Scripts/"
+            ledger_ref="atlas:toggle:ProcessExplorer | atlas:effect:package/Executables/AtlasModules/Scripts/"
                        "Operations/ProcessExplorer-Package.ps1",
             risk="Low",
             security_impact="Neutral",

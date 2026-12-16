@@ -116,7 +116,7 @@ public sealed class Wave2CatalogTests
 
         // 39 de las oleadas 1/1b/8c + 29 de la sección 10 + 18 de la sección 9
         // (paso 10) = 86, + 2 del paso 12 = 88. Lo que este test protege sigue siendo la sección 10.
-        Assert.Equal(253, catalog.Count);  // DESVIACIÓN P21-5: 238→253 (sec7 reconciliation 9 Mapped +250 coverage)
+        Assert.Equal(265, catalog.Count);  // DESVIACIÓN P21-5: 238→265 (sec7 reconciliation 9 Mapped +250 coverage) // DESVIACIÓN etapa 22: 253→265
 
         var wave2 = catalog.Definitions.Where(d => d.SectionId == 10)
             .Select(d => d.Id).OrderBy(i => i, StringComparer.Ordinal).ToList();

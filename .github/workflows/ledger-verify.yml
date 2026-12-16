@@ -555,6 +555,7 @@ jobs:
           fi
           echo "determinismo paso 10: OK (mismos sha256 en dos ejecuciones)" \
             | tee ci-out/paso10-determinism.txt
+          python3 tools/ledger_extract/build_section6_catalog.py --check
           python3 tools/ledger_extract/build_section7_catalog.py --check
           python3 tools/ledger_extract/build_section9_catalog.py --check
           python3 tools/ledger_extract/build_wave_plan.py --check
@@ -580,8 +581,8 @@ jobs:
           # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +12 seccion 12 = 116. (+12 seccion 4, +1 bateria seccion 9).
           # Secciones terminadas: [1, 2, 3, 4, 9, 10, 12]. Seccion 9: 31 lineas mapped
           # (278 ahora Mapped con WPFToggleBatteryPercentage).
-          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)
-                and cov["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253 (sec7 reconciliation)
+          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
+                and cov["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265 (sec7 reconciliation)  # DESVIACIÓN etapa 22: 253→265
                 and sec9["lineas_mapped"] == 31
                 and sec9["cubiertas"] == 31
                 and sec9["huecos"] == 0
@@ -630,6 +631,7 @@ jobs:
           sha256sum catalog/capabilities/section9_system_registry.json \
                     catalog/capabilities/section10_explorer_ui.json \
             > ci-out/paso11-sha.json.txt
+          python3 tools/ledger_extract/build_section6_catalog.py --check
           python3 tools/ledger_extract/build_section7_catalog.py --check
           python3 tools/ledger_extract/build_section9_catalog.py --check
           python3 tools/ledger_extract/build_section10_catalog.py --check
@@ -669,10 +671,10 @@ jobs:
           loc = [(a.get("serviceName"), a["operation"])
                  for a in caps9["system.location.consent-deny"]["actions"]
                  if a["type"] == "service"]
-          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)
+          ok = (cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
                 # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +12 seccion 12 = 116. (+12 seccion 4, +1 bateria seccion 9).
                 # Seccion 9: 20 caps / 48 acciones (+1 bateria). Specified: 6 (lista cerrada).
-                and cov["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253 (sec7 reconciliation)
+                and cov["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265 (sec7 reconciliation)  # DESVIACIÓN etapa 22: 253→265
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
                 and len(caps9) == 20 and acts9 == 48
@@ -769,15 +771,15 @@ jobs:
           print("seccion 9:", len(caps9), "caps /", acts9, "acciones |",
                 "seccion 10:", len(caps10), "caps /", acts10, "acciones")
           print("registryCreateKey:", sorted(creates))
-          ok = (r1["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253
+          ok = (r1["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
                 and r1["violaciones_r1"] == []
-                and r1["implemented"] + r1["specified"] == 253  # DESVIACIÓN P21-5: 238→253
+                and r1["implemented"] + r1["specified"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
                 and t3["veredicto"] == "CONTRARIOS_DETECTADOS"
                 and t3["contrarios"] == ["explorer.home.hide", "explorer.home.restore", "explorer.removable-drives.sidebar", "performance.cpu-idle.context-menu-add", "performance.cpu-idle.context-menu-remove"]  # DESVIACIÓN etapa 20: 3→5 contrarios (+2 cpu-idle)
                 and t3["totales"]["CONTRARIO"] == 5  # DESVIACIÓN etapa 20: 3→5
                 and t3["totales"]["OK"] == 12  # DESVIACIÓN etapa 21: 9→12
                 and t3["totales"]["PENDIENTE"] == 28  # DESVIACIÓN etapa 21: 26→28
-                and cov["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253 (sec7 reconciliation)
+                and cov["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265 (sec7 reconciliation)  # DESVIACIÓN etapa 22: 253→265
                 and cov["huecos"] == 0
                 and cov["huecos_no_declarados"] == 0
                 and aud["filas"] == 291  # DESVIACIÓN etapa 21: 289→291
@@ -887,6 +889,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ci-out
+          python3 tools/ledger_extract/build_section6_catalog.py --check
           python3 tools/ledger_extract/build_section7_catalog.py --check
           python3 tools/ledger_extract/build_section9_catalog.py --check
           python3 tools/ledger_extract/measure_capability_completeness.py --check
@@ -901,9 +904,9 @@ jobs:
           r1 = json.load(open("ci-out/paso12g-r1.json", encoding="utf-8"))
           print("R1:", r1["capacidades"], "caps | Implemented", r1["implemented"],
                 "| Specified", r1["specified"], "| violaciones", r1["violaciones_r1"])
-          sys.exit(0 if (r1["capacidades"] == 253  # DESVIACIÓN P21-5: 238→253
+          sys.exit(0 if (r1["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
                          and r1["violaciones_r1"] == []
-                         and r1["implemented"] + r1["specified"] == 253)  # DESVIACIÓN P21-5: 238→253
+                         and r1["implemented"] + r1["specified"] == 265)  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
                 else 1)
           PYEOF
 

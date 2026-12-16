@@ -246,15 +246,14 @@ def build() -> dict:
     c = _base(
         id_="background.search-indexing.minimal",
         name="Indexación de búsqueda mínima",
-        desc="Mantiene la indexación solo para el menú Inicio y rutas de programas del sistema, excluyendo la carpeta de usuarios, con el modo de energía respetado.",
+        desc="Reinicia las directivas de indexación, indexa la carpeta de programas del menú Inicio común a todos los usuarios, excluye la carpeta Usuarios y activa el valor RespectPowerModes de la búsqueda de Windows.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_minimal} (estado Minimal) y {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:{l_machine} (Minimal)",
         ledger_ref="atlas:toggle:Indexing",
         risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Atlas", "Evo"],
         technical_note=(
             f"Línea 223 inventario sección 7. Origen: {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_minimal} (estado Minimal, StateValue 1, Elevation TrustedInstaller, MachineAction Set-AtlasMinimalSearchIndexing) y MachineState.ps1:{l_machine} (Minimal: Stop, CleanPolicies, Include ProgramsPath y AtlasDesktopPath, Exclude UsersPath, RespectPowerModes=1, Start). "
-            "Incluye configuración de alcance de rastreo vía Atlas.Search (Add-AtlasIndexPath, Complete-AtlasIndexScope) y servicio WSearch en Running. "
-            "Es el estado por defecto de Atlas. "
+            "Efectos del pin (MachineState.ps1:65-94, estado Minimal): detiene la indexación, ejecuta CleanPolicies, incluye %ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs y <Windows>\\AtlasDesktop (carpeta de accesos del propio pin; EVO CLEAN no la crea, su equivalente queda NO VERIFICADO), excluye <raíz>\\Users, inicia la indexación y escribe RespectPowerModes=1 DWord en HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex (mismo valor que respect-power-modes-search.psd1:5). Qué hace Windows con ese valor NO VERIFICADO. "
             "Condición de hardware/versión: ninguna declarada."
         ),
         provenance_extra="Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Minimal (CleanPolicies, Include Programs/AtlasDesktop, Exclude Users, RespectPowerModes 1).",
