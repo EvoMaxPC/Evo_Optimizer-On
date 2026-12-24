@@ -1,163 +1,13 @@
 ........................................................................ [ 11%]
-........................................................................ [ 23%]
-..............................................FFF.FF.................... [ 34%]
-..........................F..F........F......FF.........F.......F....... [ 46%]
+........................................................................ [ 22%]
+................................................F....................... [ 34%]
+..................................................F...F................. [ 45%]
 ........................................................................ [ 57%]
-........................................................................ [ 69%]
-................................................................F....... [ 81%]
-..................F..............F..........F.F......................... [ 92%]
-..................F....FF.....................                           [100%]
+........................................................................ [ 68%]
+.....................................................................F.. [ 80%]
+......................................F................................. [ 91%]
+.......................F.....F.....................                      [100%]
 =================================== FAILURES ===================================
-___________________________ test_matriz_md_generada ____________________________
-
-    def test_matriz_md_generada():
-        assert MATRIX.is_file()
-        txt = MATRIX.read_text(encoding="utf-8")
-        for s in STATUSES:
-            assert s in txt
-        assert txt.count("| **Total** |") >= 2
-        sha = hashlib.sha256(RECON.read_bytes()).hexdigest()
->       assert sha in txt
-E       AssertionError: assert '09f4b0f91fdade6451a6dee80efa209c164e8ff656554570bb11fc38813da31b' in '# Matriz de cobertura maestra — paso 5\n\nGenerado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar ...s `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.\n\n'
-
-tools/ledger_extract/tests/test_paso5.py:140: AssertionError
-_________________________ test_matriz_es_reproducible __________________________
-
-tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_matriz_es_reproducible0')
-
-    def test_matriz_es_reproducible(tmp_path):
-        out = tmp_path / "m.md"
-        res = subprocess.run(
-            [sys.executable,
-             str(ROOT / "tools" / "ledger_extract" / "generate_coverage_matrix.py"),
-             "--report", str(out)], capture_output=True, text=True)
-        assert res.returncode == 0, res.stderr
->       assert out.read_text(encoding="utf-8") == MATRIX.read_text(encoding="utf-8")
-E       AssertionError: assert '# Matriz de ...los pins.\n\n' == '# Matriz de ...los pins.\n\n'
-E         
-E         Skipping 208 identical leading characters in diff, use -v to show
-E         Skipping 127 identical trailing characters in diff, use -v to show
-E         - ` sha256 `e62caf5677280a04aadb80de6bcc0363a601c710d0404417992583b9951c6866`
-E         + ` sha256 `09f4b0f91fdade6451a6dee80efa209c164e8ff656554570bb11fc38813da31b`
-E           - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
-E           
-E           ## 1. Totales por estado
-E           
-E           | Estado | Filas | % |
-E           |---|---:|---:|
-E         - | `Mapped` | 274 | 46.6 % |
-E         ?              ^^^   ^^ ^
-E         + | `Mapped` | 300 | 51.0 % |
-E         ?              ^^^   ^^ ^
-E         - | `Mapped-To-App` | 5 | 0.9 % |
-E         ?                     ^     ^
-E         + | `Mapped-To-App` | 1 | 0.2 % |
-E         ?                     ^     ^
-E           | `EVO-Exclusive` | 37 | 6.3 % |
-E         - | `Absent-At-Pin` | 201 | 34.2 % |
-E         ?                     ^ ^^^^^ --
-E         + | `Absent-At-Pin` | 179 | 30.4 % |
-E         ?                     ^^^^^^^ ^
-E           | `Informative-Header` | 71 | 12.1 % |
-E           | **Total** | **588** | 100.0 % |
-E           
-E           ## 2. Tabla cruzada seccion x estado
-E           
-E           | Sec | Mapped | M-App | EVO | Ausente | Info | Total |
-E           |---|---:|---:|---:|---:|---:|---:|
-E           | 1 | 3 | 0 | 1 | 23 | 2 | 29 |
-E           | 2 | 17 | 0 | 0 | 23 | 2 | 42 |
-E           | 3 | 6 | 0 | 0 | 34 | 2 | 42 |
-E           | 4 | 14 | 0 | 0 | 9 | 3 | 26 |
-E           | 5 | 25 | 0 | 0 | 0 | 3 | 28 |
-E           | 6 | 18 | 0 | 11 | 0 | 3 | 32 |
-E           | 7 | 16 | 0 | 10 | 1 | 2 | 29 |
-E           | 8 | 18 | 0 | 0 | 1 | 2 | 21 |
-E           | 9 | 31 | 0 | 0 | 25 | 2 | 58 |
-E           | 10 | 29 | 0 | 0 | 17 | 2 | 48 |
-E           | 11 | 20 | 0 | 0 | 4 | 2 | 26 |
-E           | 12 | 24 | 0 | 0 | 2 | 2 | 28 |
-E           | 13 | 20 | 0 | 0 | 2 | 3 | 25 |
-E           | 14 | 27 | 0 | 0 | 0 | 2 | 29 |
-E         - | 15 | 1 | 5 | 0 | 23 | 3 | 32 |
-E         ?            ^   ^   -   ----
-E         + | 15 | 27 | 1 | 0 | 1 | 3 | 32 |
-E         ?        +++++    ^   ^
-E           | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
-E           | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-E         - | **Total** | **274** | **5** | **37** | **201** | **71** | **588** |
-E         ?                 ^^^       ^                --
-E         + | **Total** | **300** | **1** | **37** | **179** | **71** | **588** |
-E         ?                 ^^^       ^                 ++
-E           
-E           ## 3. Cobertura WinUtil
-E           
-E           | Conjunto | Total | Mapeados | Cobertura |
-E           |---|---:|---:|---:|
-E         - | Items de WinUtil | 162 | 56 | 34.6 % |
-E         ?                            -     ^ ^
-E         + | Items de WinUtil | 162 | 61 | 37.7 % |
-E         ?                             +    ^ ^
-E           | Operaciones de tweak de WinUtil | 179 | 14 | 7.8 % |
-E         - | Apps de WinUtil | 239 | 5 | 2.1 % |
-E         ?                           ^   ^ ^
-E         + | Apps de WinUtil | 239 | 2 | 0.8 % |
-E         ?                           ^   ^ ^
-E           
-E           Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; los items con `winutil:item:*` / `winutil:tweak-op:*` / `winutil:feature:*`.
-E           
-E           ## 4. Cobertura Atlas
-E           
-E           | Conjunto | Total | Mapeados | Cobertura |
-E           |---|---:|---:|---:|
-E         - | Toggles | 91 | 48 | 52.7 % |
-E         ?                  ^^    ^ ^
-E         + | Toggles | 91 | 51 | 56.0 % |
-E         ?                  ^^    ^ ^
-E         - | Entradas de manifiesto | 182 (177 habilitadas) | 16 | 8.8 % |
-E         ?                                                     ^   ^ ^
-E         + | Entradas de manifiesto | 182 (177 habilitadas) | 17 | 9.3 % |
-E         ?                                                     ^   ^ ^
-E           | Valores `.reg` (`atlas-reg-entries.tsv`) | 327 | 0 | 0.0 % |
-E           | Ficheros `.reg` | 11 | — | n/d |
-E           | Efectos de script (`atlas-effects.tsv`) | 986 | 10 | 1.0 % |
-E           | Ficheros inventariados (`atlas-files.tsv`) | 1082 | — | n/d |
-E           
-E           ## 5. Capacidades atomicas para el catalogo EVO
-E           
-E           | Concepto | Valor |
-E           |---|---:|
-E         - | `mapped_ids` distintos en toda la conciliacion | 239 |
-E         ?                                                     ^^
-E         + | `mapped_ids` distintos en toda la conciliacion | 258 |
-E         ?                                                     ^^
-E         - | De ellos, apps de WinUtil | 5 |
-E         ?                               ^
-E         + | De ellos, apps de WinUtil | 2 |
-E         ?                               ^
-E         - | De ellos, items de WinUtil | 56 |
-E         ?                                -
-E         + | De ellos, items de WinUtil | 61 |
-E         ?                                 +
-E         - | De ellos, toggles Atlas | 48 |
-E         ?                             ^^
-E         + | De ellos, toggles Atlas | 51 |
-E         ?                             ^^
-E         - | De ellos, entradas de manifiesto Atlas | 16 |
-E         ?                                             ^
-E         + | De ellos, entradas de manifiesto Atlas | 17 |
-E         ?                                             ^
-E           | De ellos, operaciones de tweak de WinUtil | 14 |
-E           | De ellos, efectos de script de Atlas | 10 |
-E           | De ellos, valores `.reg` de Atlas | 0 |
-E         - | De ellos, sin ledger de origen reconocido | 0 |
-E         ?                                               ^
-E         + | De ellos, sin ledger de origen reconocido | 1 |
-E         ?                                               ^
-E           
-E           Adema
-
-tools/ledger_extract/tests/test_paso5.py:150: AssertionError
 ___________________ test_ids_mapeados_existen_en_los_ledgers ___________________
 
     def test_ids_mapeados_existen_en_los_ledgers():
@@ -167,183 +17,6 @@ ___________________ test_ids_mapeados_existen_en_los_ledgers ___________________
 E       assert 1 == 0
 
 tools/ledger_extract/tests/test_paso5.py:156: AssertionError
-____________________________ test_validador_exit_0 _____________________________
-
-    def test_validador_exit_0():
-        res = subprocess.run(
-            [sys.executable,
-             str(ROOT / "tools" / "ledger_extract" / "validate_reconciliation.py"),
-             "--skip-determinism"], capture_output=True, text=True)
->       assert res.returncode == 0, res.stdout + res.stderr
-E       AssertionError: filas      : 588
-E           Mapped               300
-E           Mapped-To-App        1
-E           EVO-Exclusive        37
-E           Absent-At-Pin        179
-E           Informative-Header   71
-E         determinismo: OK  sha256=09f4b0f91fdade64…
-E         FALLOS:
-E           - linea 223: id inexistente atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1
-E         
-E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/v...stente atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1\n').returncode
-
-tools/ledger_extract/tests/test_paso5.py:182: AssertionError
-________________________ test_validador_detecta_errores ________________________
-
-    def test_validador_detecta_errores():
-        rows = _rows()
-        ids = vr.source_ids()
->       assert vr.check(rows, ids) == []
-E       AssertionError: assert ['linea 223: ...rch-box.psd1'] == []
-E         
-E         Left contains one more item: 'linea 223: id inexistente atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1'
-E         
-E         Full diff: (-: missing in left side, +: extra in left side)
-E         - []
-E         + [
-E         +     'linea 223: id inexistente '
-E         +     'atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1',
-E         + ]
-
-tools/ledger_extract/tests/test_paso5.py:188: AssertionError
-________ test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9 ________
-
-    def test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9() -> None:
-        assert vcc.main([]) == 0
-        report = coverage_json()
-        assert "9" in report["secciones_terminadas"]
-        assert report["por_seccion"]["9"] == {"lineas_mapped": 31, "cubiertas": 31,
-                                             "huecos": 0}
-        assert report["huecos"] == 0
-        assert report["huecos_no_declarados"] == 0
-        # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 seccion 12 = 120.
-        # Etapa 9C v6: 24 capacidades en sección 14 (todas Specified) = 144.
->       assert report["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       assert 286 == 265
-
-tests/test_paso10.py:269: AssertionError
------------------------------ Captured stdout call -----------------------------
-capacidades del catalogo : 286
-lineas Mapped 1+2+3+4+5+6+7+8+9+10+11+12+13+14+15   : 296
-  cubiertas             : 296
-  huecos declarados     : 0 (de 0 declarados)
-  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
-  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
-  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
-  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
-  seccion 5: 25 Mapped, 25 cubiertas, 0 huecos
-  seccion 6: 18 Mapped, 18 cubiertas, 0 huecos
-  seccion 7: 16 Mapped, 16 cubiertas, 0 huecos
-  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
-  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
-  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
-  seccion 11: 20 Mapped, 20 cubiertas, 0 huecos
-  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
-  seccion 13: 20 Mapped, 20 cubiertas, 0 huecos
-  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
-  seccion 15: 28 Mapped, 28 cubiertas, 0 huecos
-
-(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
-  boot.configuration.tune
-  cleanup.delivery.optimization
-  cleanup.memory.dumps
-  cleanup.recycle.bin
-  cleanup.temp.system
-  cleanup.temp.user
-  cleanup.wer.reports
-  cleanup.winsxs.component
-  cleanup.winsxs.resetbase
-  debloat.appx.consumer
-  debloat.cortana.remove
-  debloat.telemetry.appx
-  explorer.check-boxes.disable
-  explorer.long-paths.enable
-  explorer.quick-access.hide
-  explorer.recent-items.disable
-  explorer.removable-drives.sidebar
-  explorer.shortcut-icon.classic
-  explorer.shortcut-text.hide
-  gaming.background-processes.control
-  gaming.fps.compare
-  gaming.fps.log
-  gaming.game.detect
-  gaming.prepare.auto
-  gaming.profile.disable
-  gaming.profile.enable
-  gaming.profile.per-game
-  gaming.secondary-apps.reduce
-  gaming.services.suspend
-  gaming.session.restore
-  memory.background-apps.manage
-  memory.processes.detect-resident
-  memory.processes.detect-unneeded
-  memory.ram.gaming-prepare
-  memory.ram.ranking
-  memory.ram.release
-  memory.ram.scan
-  memory.session.restore
-  memory.startup-apps.manage
-  privacy.advertising.id
-  privacy.feedback.frequency
-  privacy.kms.activation.telemetry
-  privacy.telemetry.diagtrack
-  privacy.telemetry.dmwappush
-  security.windows-security.hide-unused-pages
-  system.error-reporting.crash-control
-  system.menu-delay.disable
-  system.network.location-wizard.disable
-  system.time.ntp-servers
-  system.time.utc-rtc
-  ui.snap-layouts.disable
-  updates.defer-quality-updates
-
-veredicto: OK
-_____ test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 _____
-
-    def test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3() -> None:
-        for script in ("build_section9_catalog.py", "build_wave_plan.py",
-                       "build_build_ranges_report.py"):
-            result = subprocess.run(
-                [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
-                capture_output=True, text=True, check=False)
->           assert result.returncode == 0, (script, result.stderr)
-E           AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
-E             ')
-E           assert 1 == 0
-E            +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-
-tests/test_paso10.py:321: AssertionError
-_________ test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano _________
-
-    def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
-        """73/13 -> 75/11: dos capacidades de §9 dejan de ser Specified.
-    
-        Se comprueba contra el informe generado (no contra un literal suelto) y
-        contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
-        """
-        text = RANGES.read_text(encoding="utf-8")
-        assert "**265** capacidades, 146 `Implemented` y 119 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119
-        for path in sorted(CATALOG.glob("*.json")):
-            document = json.loads(path.read_text(encoding="utf-8"))
-            for cap in document["capabilities"]:
-                assert cap["state"] in ("Implemented", "Specified"), cap["id"]
-    
-        total = sum(len(json.loads(p.read_text(encoding="utf-8"))["capabilities"])
-                    for p in sorted(CATALOG.glob("*.json")))
-        # Paso 12: 86 -> 88 capacidades y 238 -> 243 acciones. Las cinco de más son
-        # Explorer y sistema: 3 de `explorer.home.restore` (crear la clave + 2 valores),
-        # 1 `ServiceAction Stop` de WSearch y 1 `registryCreateKey` de
-        # `system.network.location-wizard.disable`.
-        # Etapa 12: +3 Implemented en sec14 (network-reset, store-reset, ntp-fix) y 8 acciones nuevas -> 94/50 y 366.
-        # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
-        # Etapa 9C v6: sec 14 contiene 24 capacidades (21 Specified tras etapa12 -> 18 tras stage10).
->       assert total == 265  # DESVIACIÓN P21-5: 238→265 (sec7 reconciliation)  # DESVIACIÓN etapa 22: 253→265
-        ^^^^^^^^^^^^^^^^^^^
-E       assert 286 == 265
-
-tests/test_paso11.py:185: AssertionError
 ________________ test_la_cobertura_sigue_en_85_de_85_sin_huecos ________________
 
     def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
@@ -453,46 +126,34 @@ lineas Mapped 1+2+3+4+5+6+7+8+9+10+11+12+13+14+15   : 296
   updates.defer-quality-updates
 
 veredicto: OK
-____________ test_las_cifras_de_los_informes_generados_estan_al_dia ____________
+_________________ test_las_relajaciones_del_ci_estan_reparadas _________________
 
-    def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
-        for script in ("build_wave_plan.py", "build_build_ranges_report.py"):
-            result = subprocess.run(
-                [sys.executable, str(ROOT / "tools" / "ledger_extract" / script), "--check"],
-                capture_output=True, text=True, check=False)
->           assert result.returncode == 0, (script, result.stderr)
-E           AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
-E             ')
-E           assert 1 == 0
-E            +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
+    def test_las_relajaciones_del_ci_estan_reparadas() -> None:
+        """El job «Paso 9» ya no acepta `capacidades >= 68`: comprueba §10 por
+        invariantes propias. Y ninguna prueba de catálogo deja de enumerar una
+        sección sin sustituirlo por algo más estricto."""
+        workflow = (ROOT / ".github" / "workflows" / "ledger-verify.yml").read_text(encoding="utf-8")
+        assert 'cov["capacidades"] >= 68' not in workflow
+        # Paso 12: la sección 10 creció a 30 capacidades / 60 acciones y el job del
+        # paso 9 se actualizó con ella; lo que este test protege es que la
+        # comprobación sea por invariantes del fichero, no un umbral flojo.
+        assert 'len(caps10) == 30' in workflow
+        assert 'acts10 == 60' in workflow
+    
+        wave1 = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave1CatalogTests.cs").read_text(encoding="utf-8")
+        assert "SectionId is not 10 and not 9" in wave1
+        # Paso 12: la sección 9 creció a 19 capacidades; lo que el test protege es
+        # que la sección se enumere por su cuenta, no el número de aquel día.
+        assert "catalog.Definitions.Count(d => d.SectionId == 9)" in wave1
+    
+        # Hay un barrido de TODO el catálogo que no depende de listas de ids.
+        sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
+        assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
+>       assert "Assert.Equal(265, all.Count)" in sweep  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 'Assert.Equal(265, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
 
-tests/test_paso11.py:323: AssertionError
-______________________ test_r1_no_queda_ninguna_violacion ______________________
-
-    def test_r1_no_queda_ninguna_violacion() -> None:
-        """`Implemented` sólo si la capacidad expresa TODO el efecto del pin. El
-        medidor es el que manda: se ejecuta de verdad, no se lee el TSV a ciegas."""
-        rows = mcc.measure()
-        violations = [r for r in rows if r["verdict"] == "R1-VIOLATION"]
-        assert violations == []
->       assert len(rows) == 265  # DESVIACIÓN P21-5: 238→265 (sec7 9 Mapped)  # DESVIACIÓN etapa 22: 253→265
-        ^^^^^^^^^^^^^^^^^^^^^^^
-E       AssertionError: assert 286 == 265
-E        +  where 286 = len([{'capability_id': 'explorer.app-icon-thumbnails.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ........}, {'capability_id': 'explorer.gallery.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ...}, ...])
-
-tests/test_paso12.py:169: AssertionError
-__________________ test_las_cifras_del_ledger_son_las_medidas __________________
-
-    def test_las_cifras_del_ledger_son_las_medidas() -> None:
-        """265 capacidades, 447 acciones; §9 20/48 y §10 30/60. Ninguna cifra del  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
-        paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
-        caps = all_capabilities()
->       assert len(caps) == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
-        ^^^^^^^^^^^^^^^^^^^^^^^
-E       assert 286 == 265
-E        +  where 286 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
-
-tests/test_paso12.py:326: AssertionError
+tests/test_paso11.py:400: AssertionError
 ___________ test_conflictos_simetricos_y_sin_conflicto_consigo_misma ___________
 
     def test_conflictos_simetricos_y_sin_conflicto_consigo_misma() -> None:
@@ -504,40 +165,6 @@ E               AssertionError: debloat.copilot.remove: conflicto desconocido ap
 E               assert 'apps.copilot.install' in {'cleanup.temp.user': {'id': 'cleanup.temp.user', 'name': 'Limpiar la carpeta TEMP del usuario', 'description': 'Vacía...s. No desactiva Windows Error Reporting: solo borra los informes acumulados. Irreversible.", 'sectionId': 1, ...}, ...}
 
 tests/test_paso8.py:224: AssertionError
-___ test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada ___
-
-    def test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada() -> None:
-        caps = {c["id"]: c for c in catalog_capabilities()}
-        # dmwappush: única fuente no verificada como tweak -> Specified.
-        assert caps["privacy.telemetry.dmwappush"]["state"] == "Specified"
-        assert "NO VERIFICADO" in caps["privacy.telemetry.dmwappush"]["provenance"]
-        # Las que solo existen como script en el pin -> Specified.
-        for capability_id in ("cleanup.winsxs.resetbase", "debloat.windows.ai.recall", "debloat.edge.remove",
-                              "debloat.store.search", "debloat.explorer.auto-folder-discovery",
-                              "debloat.drivers.razer", "debloat.drivers.logitech",
-                              "debloat.network.adobe-blocklist", "debloat.start.layout"):
-            assert caps[capability_id]["state"] == "Specified", capability_id
-    
-        implemented = [c for c in caps.values() if c["state"] == "Implemented"]
-        specified = [c for c in caps.values() if c["state"] == "Specified"]
-        # Paso 8d: Copilot baja a Specified porque el pin no fija el rango de su
-        # política por build (RANGO NO VERIFICADO).
-        assert caps["debloat.copilot.remove"]["state"] == "Specified"
-        assert "RANGO NO VERIFICADO" in caps["debloat.copilot.remove"]["provenance"]
-    
-        # Paso 9 (oleada 2) llevó el catálogo de 39 a 68 capacidades con la sección 10
-        # y el paso 10 (oleada 3) a 86 con las 18 de la sección 9. El paso 12 suma dos
-        # (88): `explorer.home.restore` y `system.network.location-wizard.disable`. El
-        # resto de la comprobación no cambia: toda capacidad está en Implemented o en
-        # Specified, y ninguna en otro estado.
-        # Etapa 8 Parte B: +4 seccion 12 (2 Implemented + 2 Specified) = 120.
-        # Etapa 9C v6: 24 capacidades Specified en sección 14 = 144 totales.
->       assert len(implemented) + len(specified) == len(caps) == 265  # DESVIACIÓN P21-5: 238→265 (sec7)  # DESVIACIÓN etapa 22: 253→265
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       assert 286 == 265
-E        +  where 286 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
-
-tests/test_paso8b.py:217: AssertionError
 _____________ test_el_adr_0003_tiene_el_anexo_de_las_irreversibles _____________
 
     def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
@@ -550,110 +177,6 @@ E       AssertionError: assert 21 == 17
 E        +  where 21 = len([{'id': 'repair.dism-restore-health', 'name': 'Reparación de imagen de Windows con DISM', 'description': 'Repara la im...o quita Microsoft Edge mediante un asistente interactivo en una ventana de administrador.', 'sectionId': 15, ...}, ...])
 
 tests/test_paso8c.py:122: AssertionError
-_______ test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones _______
-
-    def test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones() -> None:
->       assert bwp.main(["--check"]) == 0
-E       AssertionError: assert 1 == 0
-E        +  where 1 = <function main at 0x7ffbd1b6e610>(['--check'])
-E        +    where <function main at 0x7ffbd1b6e610> = bwp.main
-
-tests/test_paso8c.py:266: AssertionError
------------------------------ Captured stderr call -----------------------------
-plan-oleadas.md NO reproducible: el fichero del disco difiere
-_________________ test_la_cobertura_1_3_sigue_siendo_26_de_26 __________________
-
-    def test_la_cobertura_1_3_sigue_siendo_26_de_26() -> None:
-        assert vcc.main([]) == 0
-        report = json.loads(subprocess.run(
-            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
-             "--json"], capture_output=True, text=True, check=False).stdout)
-        # Paso 9 sumó la sección 10 (26 de 1-3 + 29) y el paso 10 la sección 9
-        # (30 Mapped tras las seis correcciones medidas), así que el campo vale 82.
-        # Lo que este test protege sigue siendo lo mismo: que 1+2+3 no pierdan ni
-        # una línea Mapped al añadir secciones al verificador.
-        # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
->       assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       assert 296 == (((((((((((((3 + 17) + 6) + 14) + 25) + 18) + 16) + 18) + 31) + 29) + 20) + 24) + 20) + 27)
-
-tests/test_paso8c.py:291: AssertionError
------------------------------ Captured stdout call -----------------------------
-capacidades del catalogo : 286
-lineas Mapped 1+2+3+4+5+6+7+8+9+10+11+12+13+14+15   : 296
-  cubiertas             : 296
-  huecos declarados     : 0 (de 0 declarados)
-  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
-  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
-  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
-  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
-  seccion 5: 25 Mapped, 25 cubiertas, 0 huecos
-  seccion 6: 18 Mapped, 18 cubiertas, 0 huecos
-  seccion 7: 16 Mapped, 16 cubiertas, 0 huecos
-  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
-  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
-  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
-  seccion 11: 20 Mapped, 20 cubiertas, 0 huecos
-  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
-  seccion 13: 20 Mapped, 20 cubiertas, 0 huecos
-  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
-  seccion 15: 28 Mapped, 28 cubiertas, 0 huecos
-
-(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
-  boot.configuration.tune
-  cleanup.delivery.optimization
-  cleanup.memory.dumps
-  cleanup.recycle.bin
-  cleanup.temp.system
-  cleanup.temp.user
-  cleanup.wer.reports
-  cleanup.winsxs.component
-  cleanup.winsxs.resetbase
-  debloat.appx.consumer
-  debloat.cortana.remove
-  debloat.telemetry.appx
-  explorer.check-boxes.disable
-  explorer.long-paths.enable
-  explorer.quick-access.hide
-  explorer.recent-items.disable
-  explorer.removable-drives.sidebar
-  explorer.shortcut-icon.classic
-  explorer.shortcut-text.hide
-  gaming.background-processes.control
-  gaming.fps.compare
-  gaming.fps.log
-  gaming.game.detect
-  gaming.prepare.auto
-  gaming.profile.disable
-  gaming.profile.enable
-  gaming.profile.per-game
-  gaming.secondary-apps.reduce
-  gaming.services.suspend
-  gaming.session.restore
-  memory.background-apps.manage
-  memory.processes.detect-resident
-  memory.processes.detect-unneeded
-  memory.ram.gaming-prepare
-  memory.ram.ranking
-  memory.ram.release
-  memory.ram.scan
-  memory.session.restore
-  memory.startup-apps.manage
-  privacy.advertising.id
-  privacy.feedback.frequency
-  privacy.kms.activation.telemetry
-  privacy.telemetry.diagtrack
-  privacy.telemetry.dmwappush
-  security.windows-security.hide-unused-pages
-  system.error-reporting.crash-control
-  system.menu-delay.disable
-  system.network.location-wizard.disable
-  system.time.ntp-servers
-  system.time.utc-rtc
-  ui.snap-layouts.disable
-  updates.defer-quality-updates
-
-veredicto: OK
 _______ test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 ________
 
     def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
@@ -764,19 +287,6 @@ lineas Mapped 1+2+3+4+5+6+7+8+9+10+11+12+13+14+15   : 296
   updates.defer-quality-updates
 
 veredicto: OK
-___________ test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada ___________
-
-    def test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada() -> None:
-        result = subprocess.run(
-            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "build_wave_plan.py"), "--check"],
-            capture_output=True, text=True, check=False)
->       assert result.returncode == 0, result.stderr
-E       AssertionError: plan-oleadas.md NO reproducible: el fichero del disco difiere
-E         
-E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-
-tests/test_paso9.py:418: AssertionError
 __________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
 
     def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
@@ -784,13 +294,15 @@ __________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
             [sys.executable, str(ROOT / "tools" / "ledger_extract"
                                  / "build_build_ranges_report.py"), "--check"],
             capture_output=True, text=True, check=False)
->       assert result.returncode == 0, result.stderr
-E       AssertionError: rangos-build.md NO reproducible: el fichero del disco difiere
-E         
-E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
+        assert result.returncode == 0, result.stderr
+        text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
+        assert "**286** capacidades, 146 `Implemented` y 140 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140
+>       assert "**253**" in text and "**12**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('**253**' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n')
 
-tests/test_paso9.py:434: AssertionError
+tests/test_paso9.py:438: AssertionError
 =============================== warnings summary ===============================
 tools/ledger_extract/build_section10_catalog.py:258
   /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:258: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
@@ -802,159 +314,7 @@ tools/ledger_extract/build_section10_catalog.py:381
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-FAILED tools/ledger_extract/tests/test_paso5.py::test_matriz_md_generada - AssertionError: assert '09f4b0f91fdade6451a6dee80efa209c164e8ff656554570bb11fc38813da31b' in '# Matriz de cobertura maestra — paso 5\n\nGenerado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar ...s `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.\n\n'
-FAILED tools/ledger_extract/tests/test_paso5.py::test_matriz_es_reproducible - AssertionError: assert '# Matriz de ...los pins.\n\n' == '# Matriz de ...los pins.\n\n'
-  
-  Skipping 208 identical leading characters in diff, use -v to show
-  Skipping 127 identical trailing characters in diff, use -v to show
-  - ` sha256 `e62caf5677280a04aadb80de6bcc0363a601c710d0404417992583b9951c6866`
-  + ` sha256 `09f4b0f91fdade6451a6dee80efa209c164e8ff656554570bb11fc38813da31b`
-    - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
-    
-    ## 1. Totales por estado
-    
-    | Estado | Filas | % |
-    |---|---:|---:|
-  - | `Mapped` | 274 | 46.6 % |
-  ?              ^^^   ^^ ^
-  + | `Mapped` | 300 | 51.0 % |
-  ?              ^^^   ^^ ^
-  - | `Mapped-To-App` | 5 | 0.9 % |
-  ?                     ^     ^
-  + | `Mapped-To-App` | 1 | 0.2 % |
-  ?                     ^     ^
-    | `EVO-Exclusive` | 37 | 6.3 % |
-  - | `Absent-At-Pin` | 201 | 34.2 % |
-  ?                     ^ ^^^^^ --
-  + | `Absent-At-Pin` | 179 | 30.4 % |
-  ?                     ^^^^^^^ ^
-    | `Informative-Header` | 71 | 12.1 % |
-    | **Total** | **588** | 100.0 % |
-    
-    ## 2. Tabla cruzada seccion x estado
-    
-    | Sec | Mapped | M-App | EVO | Ausente | Info | Total |
-    |---|---:|---:|---:|---:|---:|---:|
-    | 1 | 3 | 0 | 1 | 23 | 2 | 29 |
-    | 2 | 17 | 0 | 0 | 23 | 2 | 42 |
-    | 3 | 6 | 0 | 0 | 34 | 2 | 42 |
-    | 4 | 14 | 0 | 0 | 9 | 3 | 26 |
-    | 5 | 25 | 0 | 0 | 0 | 3 | 28 |
-    | 6 | 18 | 0 | 11 | 0 | 3 | 32 |
-    | 7 | 16 | 0 | 10 | 1 | 2 | 29 |
-    | 8 | 18 | 0 | 0 | 1 | 2 | 21 |
-    | 9 | 31 | 0 | 0 | 25 | 2 | 58 |
-    | 10 | 29 | 0 | 0 | 17 | 2 | 48 |
-    | 11 | 20 | 0 | 0 | 4 | 2 | 26 |
-    | 12 | 24 | 0 | 0 | 2 | 2 | 28 |
-    | 13 | 20 | 0 | 0 | 2 | 3 | 25 |
-    | 14 | 27 | 0 | 0 | 0 | 2 | 29 |
-  - | 15 | 1 | 5 | 0 | 23 | 3 | 32 |
-  ?            ^   ^   -   ----
-  + | 15 | 27 | 1 | 0 | 1 | 3 | 32 |
-  ?        +++++    ^   ^
-    | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
-    | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-  - | **Total** | **274** | **5** | **37** | **201** | **71** | **588** |
-  ?                 ^^^       ^                --
-  + | **Total** | **300** | **1** | **37** | **179** | **71** | **588** |
-  ?                 ^^^       ^                 ++
-    
-    ## 3. Cobertura WinUtil
-    
-    | Conjunto | Total | Mapeados | Cobertura |
-    |---|---:|---:|---:|
-  - | Items de WinUtil | 162 | 56 | 34.6 % |
-  ?                            -     ^ ^
-  + | Items de WinUtil | 162 | 61 | 37.7 % |
-  ?                             +    ^ ^
-    | Operaciones de tweak de WinUtil | 179 | 14 | 7.8 % |
-  - | Apps de WinUtil | 239 | 5 | 2.1 % |
-  ?                           ^   ^ ^
-  + | Apps de WinUtil | 239 | 2 | 0.8 % |
-  ?                           ^   ^ ^
-    
-    Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; los items con `winutil:item:*` / `winutil:tweak-op:*` / `winutil:feature:*`.
-    
-    ## 4. Cobertura Atlas
-    
-    | Conjunto | Total | Mapeados | Cobertura |
-    |---|---:|---:|---:|
-  - | Toggles | 91 | 48 | 52.7 % |
-  ?                  ^^    ^ ^
-  + | Toggles | 91 | 51 | 56.0 % |
-  ?                  ^^    ^ ^
-  - | Entradas de manifiesto | 182 (177 habilitadas) | 16 | 8.8 % |
-  ?                                                     ^   ^ ^
-  + | Entradas de manifiesto | 182 (177 habilitadas) | 17 | 9.3 % |
-  ?                                                     ^   ^ ^
-    | Valores `.reg` (`atlas-reg-entries.tsv`) | 327 | 0 | 0.0 % |
-    | Ficheros `.reg` | 11 | — | n/d |
-    | Efectos de script (`atlas-effects.tsv`) | 986 | 10 | 1.0 % |
-    | Ficheros inventariados (`atlas-files.tsv`) | 1082 | — | n/d |
-    
-    ## 5. Capacidades atomicas para el catalogo EVO
-    
-    | Concepto | Valor |
-    |---|---:|
-  - | `mapped_ids` distintos en toda la conciliacion | 239 |
-  ?                                                     ^^
-  + | `mapped_ids` distintos en toda la conciliacion | 258 |
-  ?                                                     ^^
-  - | De ellos, apps de WinUtil | 5 |
-  ?                               ^
-  + | De ellos, apps de WinUtil | 2 |
-  ?                               ^
-  - | De ellos, items de WinUtil | 56 |
-  ?                                -
-  + | De ellos, items de WinUtil | 61 |
-  ?                                 +
-  - | De ellos, toggles Atlas | 48 |
-  ?                             ^^
-  + | De ellos, toggles Atlas | 51 |
-  ?                             ^^
-  - | De ellos, entradas de manifiesto Atlas | 16 |
-  ?                                             ^
-  + | De ellos, entradas de manifiesto Atlas | 17 |
-  ?                                             ^
-    | De ellos, operaciones de tweak de WinUtil | 14 |
-    | De ellos, efectos de script de Atlas | 10 |
-    | De ellos, valores `.reg` de Atlas | 0 |
-  - | De ellos, sin ledger de origen reconocido | 0 |
-  ?                                               ^
-  + | De ellos, sin ledger de origen reconocido | 1 |
-  ?                                               ^
-    
-    Adema
 FAILED tools/ledger_extract/tests/test_paso5.py::test_ids_mapeados_existen_en_los_ledgers - assert 1 == 0
-FAILED tools/ledger_extract/tests/test_paso5.py::test_validador_exit_0 - AssertionError: filas      : 588
-    Mapped               300
-    Mapped-To-App        1
-    EVO-Exclusive        37
-    Absent-At-Pin        179
-    Informative-Header   71
-  determinismo: OK  sha256=09f4b0f91fdade64…
-  FALLOS:
-    - linea 223: id inexistente atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1
-  
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/v...stente atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1\n').returncode
-FAILED tools/ledger_extract/tests/test_paso5.py::test_validador_detecta_errores - AssertionError: assert ['linea 223: ...rch-box.psd1'] == []
-  
-  Left contains one more item: 'linea 223: id inexistente atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1'
-  
-  Full diff: (-: missing in left side, +: extra in left side)
-  - []
-  + [
-  +     'linea 223: id inexistente '
-  +     'atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1',
-  + ]
-FAILED tests/test_paso10.py::test_el_verificador_cubre_las_27_lineas_mapped_de_la_seccion_9 - assert 286 == 265
-FAILED tests/test_paso10.py::test_los_informes_derivados_son_reproducibles_y_reflejan_la_oleada_3 - AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
-  ')
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-FAILED tests/test_paso11.py::test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano - assert 286 == 265
 FAILED tests/test_paso11.py::test_la_cobertura_sigue_en_85_de_85_sin_huecos - AssertionError: assert ['1', '2', '3...'5', '6', ...] == ['1', '2', '3...'5', '6', ...]
   
   Left contains one more item: '15'
@@ -977,24 +337,11 @@ FAILED tests/test_paso11.py::test_la_cobertura_sigue_en_85_de_85_sin_huecos - As
         '14',
   +     '15',
     ]
-FAILED tests/test_paso11.py::test_las_cifras_de_los_informes_generados_estan_al_dia - AssertionError: ('build_wave_plan.py', 'plan-oleadas.md NO reproducible: el fichero del disco difiere
-  ')
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-FAILED tests/test_paso12.py::test_r1_no_queda_ninguna_violacion - AssertionError: assert 286 == 265
- +  where 286 = len([{'capability_id': 'explorer.app-icon-thumbnails.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ........}, {'capability_id': 'explorer.gallery.hide', 'section': '10', 'state': 'Implemented', 'source': 'atlas', ...}, ...])
-FAILED tests/test_paso12.py::test_las_cifras_del_ledger_son_las_medidas - assert 286 == 265
- +  where 286 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
+FAILED tests/test_paso11.py::test_las_relajaciones_del_ci_estan_reparadas - assert 'Assert.Equal(265, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
 FAILED tests/test_paso8.py::test_conflictos_simetricos_y_sin_conflicto_consigo_misma - AssertionError: debloat.copilot.remove: conflicto desconocido apps.copilot.install
 assert 'apps.copilot.install' in {'cleanup.temp.user': {'id': 'cleanup.temp.user', 'name': 'Limpiar la carpeta TEMP del usuario', 'description': 'Vacía...s. No desactiva Windows Error Reporting: solo borra los informes acumulados. Irreversible.", 'sectionId': 1, ...}, ...}
-FAILED tests/test_paso8b.py::test_implemented_solo_si_el_motor_la_ejecuta_y_la_fuente_esta_verificada - assert 286 == 265
- +  where 286 = len({'explorer.app-icon-thumbnails.hide': {'id': 'explorer.app-icon-thumbnails.hide', 'name': 'Quitar el icono de la aplic...lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.", 'sectionId': 10, ...}, ...})
 FAILED tests/test_paso8c.py::test_el_adr_0003_tiene_el_anexo_de_las_irreversibles - AssertionError: assert 21 == 17
  +  where 21 = len([{'id': 'repair.dism-restore-health', 'name': 'Reparación de imagen de Windows con DISM', 'description': 'Repara la im...o quita Microsoft Edge mediante un asistente interactivo en una ventana de administrador.', 'sectionId': 15, ...}, ...])
-FAILED tests/test_paso8c.py::test_el_plan_de_oleadas_es_reproducible_y_cubre_las_17_secciones - AssertionError: assert 1 == 0
- +  where 1 = <function main at 0x7ffbd1b6e610>(['--check'])
- +    where <function main at 0x7ffbd1b6e610> = bwp.main
-FAILED tests/test_paso8c.py::test_la_cobertura_1_3_sigue_siendo_26_de_26 - assert 296 == (((((((((((((3 + 17) + 6) + 14) + 25) + 18) + 16) + 18) + 31) + 29) + 20) + 24) + 20) + 27)
 FAILED tests/test_paso9.py::test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 - AssertionError: assert ['1', '2', '3...'5', '6', ...] == ['1', '2', '3...'5', '6', ...]
   
   Left contains one more item: '15'
@@ -1017,13 +364,6 @@ FAILED tests/test_paso9.py::test_el_verificador_cubre_las_29_lineas_mapped_de_la
         '14',
   +     '15',
     ]
-FAILED tests/test_paso9.py::test_el_plan_de_oleadas_marca_la_seccion_10_como_cerrada - AssertionError: plan-oleadas.md NO reproducible: el fichero del disco difiere
-  
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...lan.py', '--check'], returncode=1, stdout='', stderr='plan-oleadas.md NO reproducible: el fichero del disco difiere\n').returncode
-FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: rangos-build.md NO reproducible: el fichero del disco difiere
-  
-assert 1 == 0
- +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/b...ort.py', '--check'], returncode=1, stdout='', stderr='rangos-build.md NO reproducible: el fichero del disco difiere\n').returncode
-20 failed, 602 passed, 2 warnings in 115.93s (0:01:55)
+FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: assert ('**253**' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n')
+7 failed, 620 passed, 2 warnings in 175.88s (0:02:55)
 pytest_exit=1
