@@ -152,10 +152,10 @@ def build() -> dict:
             confirmation="None",
             variants=["Evo", "WinUtil"],
             technical_note=(
-                "Línea 452 inventario sección 14: System Corruption Scan incluye el paso "
-                "chkdsk /scan /perf (archivo:línea "
-                "winutil/functions/public/Invoke-WPFSystemRepair.ps1:19). La fila también "
-                "mapea por separado los otros pasos del flujo a repair.sfc-scan y "
+                "Línea 452 inventario sección 14: System Corruption Scan incluye chkdsk "
+                "/scan /perf (archivo:línea winutil/functions/public/Invoke-WPFSystemRepair.ps1:19). "
+                "EVO ejecuta chkdsk /scan /perf y captura su salida para informar al usuario; "
+                "los otros pasos del flujo se mapean por separado a repair.sfc-scan y "
                 "repair.dism-restore-health."
             ),
             provenance_extra="Línea 452 inventario sección 14.",
@@ -170,7 +170,7 @@ def build() -> dict:
                  "del sistema que no se expresa como operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:34 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:14",
-            ledger_ref="winutil:feature:WPFPanelDISM",
+            ledger_ref="winutil:feature:WPFPanelDISM | atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
@@ -202,7 +202,7 @@ def build() -> dict:
                  "operación del sistema.",
             pin_ref=f"{WINUTIL_PIN}:functions/public/Invoke-WPFSystemRepair.ps1:29 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1:21",
-            ledger_ref="winutil:feature:WPFPanelDISM",
+            ledger_ref="winutil:feature:WPFPanelDISM | atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1",
             risk="High",
             security_impact="Neutral",
             privilege="Admin",
