@@ -1,0 +1,369 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+................................................F....................... [ 34%]
+..................................................F...F................. [ 45%]
+........................................................................ [ 57%]
+........................................................................ [ 68%]
+.....................................................................F.. [ 80%]
+......................................F................................. [ 91%]
+.......................F.....F.....................                      [100%]
+=================================== FAILURES ===================================
+___________________ test_ids_mapeados_existen_en_los_ledgers ___________________
+
+    def test_ids_mapeados_existen_en_los_ledgers():
+        data = gm.load()
+        cov = gm.coverage(data["recon"], data)
+>       assert cov["ids_otros"] == 0
+E       assert 1 == 0
+
+tools/ledger_extract/tests/test_paso5.py:156: AssertionError
+________________ test_la_cobertura_sigue_en_85_de_85_sin_huecos ________________
+
+    def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
+        assert vcc.main([]) == 0
+        report = json.loads(subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
+             "--json"], capture_output=True, text=True, check=False).stdout)
+>       assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN P21-5: agrega 7  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['1', '2', '3...'5', '6', ...] == ['1', '2', '3...'5', '6', ...]
+E         
+E         Left contains one more item: '15'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               '1',
+E               '2',
+E               '3',
+E               '4',
+E               '5',
+E               '6',
+E               '7',
+E               '8',
+E               '9',
+E               '10',
+E               '11',
+E               '12',
+E               '13',
+E               '14',
+E         +     '15',
+E           ]
+
+tests/test_paso11.py:302: AssertionError
+----------------------------- Captured stdout call -----------------------------
+capacidades del catalogo : 286
+lineas Mapped 1+2+3+4+5+6+7+8+9+10+11+12+13+14+15   : 296
+  cubiertas             : 296
+  huecos declarados     : 0 (de 0 declarados)
+  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
+  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
+  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
+  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
+  seccion 5: 25 Mapped, 25 cubiertas, 0 huecos
+  seccion 6: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 7: 16 Mapped, 16 cubiertas, 0 huecos
+  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
+  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
+  seccion 11: 20 Mapped, 20 cubiertas, 0 huecos
+  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
+  seccion 13: 20 Mapped, 20 cubiertas, 0 huecos
+  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
+  seccion 15: 28 Mapped, 28 cubiertas, 0 huecos
+
+(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
+  boot.configuration.tune
+  cleanup.delivery.optimization
+  cleanup.memory.dumps
+  cleanup.recycle.bin
+  cleanup.temp.system
+  cleanup.temp.user
+  cleanup.wer.reports
+  cleanup.winsxs.component
+  cleanup.winsxs.resetbase
+  debloat.appx.consumer
+  debloat.cortana.remove
+  debloat.telemetry.appx
+  explorer.check-boxes.disable
+  explorer.long-paths.enable
+  explorer.quick-access.hide
+  explorer.recent-items.disable
+  explorer.removable-drives.sidebar
+  explorer.shortcut-icon.classic
+  explorer.shortcut-text.hide
+  gaming.background-processes.control
+  gaming.fps.compare
+  gaming.fps.log
+  gaming.game.detect
+  gaming.prepare.auto
+  gaming.profile.disable
+  gaming.profile.enable
+  gaming.profile.per-game
+  gaming.secondary-apps.reduce
+  gaming.services.suspend
+  gaming.session.restore
+  memory.background-apps.manage
+  memory.processes.detect-resident
+  memory.processes.detect-unneeded
+  memory.ram.gaming-prepare
+  memory.ram.ranking
+  memory.ram.release
+  memory.ram.scan
+  memory.session.restore
+  memory.startup-apps.manage
+  privacy.advertising.id
+  privacy.feedback.frequency
+  privacy.kms.activation.telemetry
+  privacy.telemetry.diagtrack
+  privacy.telemetry.dmwappush
+  security.windows-security.hide-unused-pages
+  system.error-reporting.crash-control
+  system.menu-delay.disable
+  system.network.location-wizard.disable
+  system.time.ntp-servers
+  system.time.utc-rtc
+  ui.snap-layouts.disable
+  updates.defer-quality-updates
+
+veredicto: OK
+_________________ test_las_relajaciones_del_ci_estan_reparadas _________________
+
+    def test_las_relajaciones_del_ci_estan_reparadas() -> None:
+        """El job «Paso 9» ya no acepta `capacidades >= 68`: comprueba §10 por
+        invariantes propias. Y ninguna prueba de catálogo deja de enumerar una
+        sección sin sustituirlo por algo más estricto."""
+        workflow = (ROOT / ".github" / "workflows" / "ledger-verify.yml").read_text(encoding="utf-8")
+        assert 'cov["capacidades"] >= 68' not in workflow
+        # Paso 12: la sección 10 creció a 30 capacidades / 60 acciones y el job del
+        # paso 9 se actualizó con ella; lo que este test protege es que la
+        # comprobación sea por invariantes del fichero, no un umbral flojo.
+        assert 'len(caps10) == 30' in workflow
+        assert 'acts10 == 60' in workflow
+    
+        wave1 = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave1CatalogTests.cs").read_text(encoding="utf-8")
+        assert "SectionId is not 10 and not 9" in wave1
+        # Paso 12: la sección 9 creció a 19 capacidades; lo que el test protege es
+        # que la sección se enumere por su cuenta, no el número de aquel día.
+        assert "catalog.Definitions.Count(d => d.SectionId == 9)" in wave1
+    
+        # Hay un barrido de TODO el catálogo que no depende de listas de ids.
+        sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
+        assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
+>       assert "Assert.Equal(265, all.Count)" in sweep  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 'Assert.Equal(265, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
+
+tests/test_paso11.py:400: AssertionError
+___________ test_conflictos_simetricos_y_sin_conflicto_consigo_misma ___________
+
+    def test_conflictos_simetricos_y_sin_conflicto_consigo_misma() -> None:
+        capabilities = by_id()
+        for capability in capabilities.values():
+            for conflict in capability["conflictsWith"]:
+>               assert conflict in capabilities, f"{capability['id']}: conflicto desconocido {conflict}"
+E               AssertionError: debloat.copilot.remove: conflicto desconocido apps.copilot.install
+E               assert 'apps.copilot.install' in {'cleanup.temp.user': {'id': 'cleanup.temp.user', 'name': 'Limpiar la carpeta TEMP del usuario', 'description': 'Vacía...s. No desactiva Windows Error Reporting: solo borra los informes acumulados. Irreversible.", 'sectionId': 1, ...}, ...}
+
+tests/test_paso8.py:224: AssertionError
+_____________ test_el_adr_0003_tiene_el_anexo_de_las_irreversibles _____________
+
+    def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
+        adr = (ROOT / "docs" / "adr" / "ADR-0003-reversibilidad-y-restauracion.md").read_text(
+            encoding="utf-8")
+        irreversibles = [c for c in capabilities() if c["reversibility"] == "Irreversible"]
+>       assert len(irreversibles) == 17  # DESVIACIÓN P21-5: 16→17 (+debloat.widgets.remove sec7)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 21 == 17
+E        +  where 21 = len([{'id': 'repair.dism-restore-health', 'name': 'Reparación de imagen de Windows con DISM', 'description': 'Repara la im...o quita Microsoft Edge mediante un asistente interactivo en una ventana de administrador.', 'sectionId': 15, ...}, ...])
+
+tests/test_paso8c.py:122: AssertionError
+_______ test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 ________
+
+    def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
+        assert vcc.main([]) == 0
+        report = json.loads(subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
+             "--json"], capture_output=True, text=True, check=False).stdout)
+        # Paso 10 suma la sección 9 y sus 18 capacidades al mismo verificador.
+>       assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN P21-5: agrega 7  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['1', '2', '3...'5', '6', ...] == ['1', '2', '3...'5', '6', ...]
+E         
+E         Left contains one more item: '15'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               '1',
+E               '2',
+E               '3',
+E               '4',
+E               '5',
+E               '6',
+E               '7',
+E               '8',
+E               '9',
+E               '10',
+E               '11',
+E               '12',
+E               '13',
+E               '14',
+E         +     '15',
+E           ]
+
+tests/test_paso9.py:342: AssertionError
+----------------------------- Captured stdout call -----------------------------
+capacidades del catalogo : 286
+lineas Mapped 1+2+3+4+5+6+7+8+9+10+11+12+13+14+15   : 296
+  cubiertas             : 296
+  huecos declarados     : 0 (de 0 declarados)
+  seccion 1: 3 Mapped, 3 cubiertas, 0 huecos
+  seccion 2: 17 Mapped, 17 cubiertas, 0 huecos
+  seccion 3: 6 Mapped, 6 cubiertas, 0 huecos
+  seccion 4: 14 Mapped, 14 cubiertas, 0 huecos
+  seccion 5: 25 Mapped, 25 cubiertas, 0 huecos
+  seccion 6: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 7: 16 Mapped, 16 cubiertas, 0 huecos
+  seccion 8: 18 Mapped, 18 cubiertas, 0 huecos
+  seccion 9: 31 Mapped, 31 cubiertas, 0 huecos
+  seccion 10: 29 Mapped, 29 cubiertas, 0 huecos
+  seccion 11: 20 Mapped, 20 cubiertas, 0 huecos
+  seccion 12: 24 Mapped, 24 cubiertas, 0 huecos
+  seccion 13: 20 Mapped, 20 cubiertas, 0 huecos
+  seccion 14: 27 Mapped, 27 cubiertas, 0 huecos
+  seccion 15: 28 Mapped, 28 cubiertas, 0 huecos
+
+(cifra informativa) capacidades que no respaldan ninguna linea Mapped:
+  boot.configuration.tune
+  cleanup.delivery.optimization
+  cleanup.memory.dumps
+  cleanup.recycle.bin
+  cleanup.temp.system
+  cleanup.temp.user
+  cleanup.wer.reports
+  cleanup.winsxs.component
+  cleanup.winsxs.resetbase
+  debloat.appx.consumer
+  debloat.cortana.remove
+  debloat.telemetry.appx
+  explorer.check-boxes.disable
+  explorer.long-paths.enable
+  explorer.quick-access.hide
+  explorer.recent-items.disable
+  explorer.removable-drives.sidebar
+  explorer.shortcut-icon.classic
+  explorer.shortcut-text.hide
+  gaming.background-processes.control
+  gaming.fps.compare
+  gaming.fps.log
+  gaming.game.detect
+  gaming.prepare.auto
+  gaming.profile.disable
+  gaming.profile.enable
+  gaming.profile.per-game
+  gaming.secondary-apps.reduce
+  gaming.services.suspend
+  gaming.session.restore
+  memory.background-apps.manage
+  memory.processes.detect-resident
+  memory.processes.detect-unneeded
+  memory.ram.gaming-prepare
+  memory.ram.ranking
+  memory.ram.release
+  memory.ram.scan
+  memory.session.restore
+  memory.startup-apps.manage
+  privacy.advertising.id
+  privacy.feedback.frequency
+  privacy.kms.activation.telemetry
+  privacy.telemetry.diagtrack
+  privacy.telemetry.dmwappush
+  security.windows-security.hide-unused-pages
+  system.error-reporting.crash-control
+  system.menu-delay.disable
+  system.network.location-wizard.disable
+  system.time.ntp-servers
+  system.time.utc-rtc
+  ui.snap-layouts.disable
+  updates.defer-quality-updates
+
+veredicto: OK
+__________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
+
+    def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract"
+                                 / "build_build_ranges_report.py"), "--check"],
+            capture_output=True, text=True, check=False)
+        assert result.returncode == 0, result.stderr
+        text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
+        assert "**286** capacidades, 146 `Implemented` y 140 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140
+>       assert "**253**" in text and "**12**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('**253**' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n')
+
+tests/test_paso9.py:438: AssertionError
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:258
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:258: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:381
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:381: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ledger_extract/tests/test_paso5.py::test_ids_mapeados_existen_en_los_ledgers - assert 1 == 0
+FAILED tests/test_paso11.py::test_la_cobertura_sigue_en_85_de_85_sin_huecos - AssertionError: assert ['1', '2', '3...'5', '6', ...] == ['1', '2', '3...'5', '6', ...]
+  
+  Left contains one more item: '15'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        '1',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6',
+        '7',
+        '8',
+        '9',
+        '10',
+        '11',
+        '12',
+        '13',
+        '14',
+  +     '15',
+    ]
+FAILED tests/test_paso11.py::test_las_relajaciones_del_ci_estan_reparadas - assert 'Assert.Equal(265, all.Count)' in 'using Evo.Catalog;\nusing Evo.Catalog.Model;\nusing Evo.Core.Actions;\nusing Evo.Core.Enums;\nusing Evo.Core.Models;\...igger = "Daily",\n        TriggerAt = "00:30",\n        UserId = "System",\n        RunLevel = "Highest",\n    };\n}\n'
+FAILED tests/test_paso8.py::test_conflictos_simetricos_y_sin_conflicto_consigo_misma - AssertionError: debloat.copilot.remove: conflicto desconocido apps.copilot.install
+assert 'apps.copilot.install' in {'cleanup.temp.user': {'id': 'cleanup.temp.user', 'name': 'Limpiar la carpeta TEMP del usuario', 'description': 'Vacía...s. No desactiva Windows Error Reporting: solo borra los informes acumulados. Irreversible.", 'sectionId': 1, ...}, ...}
+FAILED tests/test_paso8c.py::test_el_adr_0003_tiene_el_anexo_de_las_irreversibles - AssertionError: assert 21 == 17
+ +  where 21 = len([{'id': 'repair.dism-restore-health', 'name': 'Reparación de imagen de Windows con DISM', 'description': 'Repara la im...o quita Microsoft Edge mediante un asistente interactivo en una ventana de administrador.', 'sectionId': 15, ...}, ...])
+FAILED tests/test_paso9.py::test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10 - AssertionError: assert ['1', '2', '3...'5', '6', ...] == ['1', '2', '3...'5', '6', ...]
+  
+  Left contains one more item: '15'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        '1',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6',
+        '7',
+        '8',
+        '9',
+        '10',
+        '11',
+        '12',
+        '13',
+        '14',
+  +     '15',
+    ]
+FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: assert ('**253**' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n')
+7 failed, 620 passed, 2 warnings in 97.23s (0:01:37)
+pytest_exit=1
