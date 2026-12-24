@@ -133,7 +133,7 @@ def check(rows: list[dict], ids: dict[str, set[str]]) -> list[str]:
                 m.startswith("winutil:catalog-entry:") for m in mids):
             errors.append(f"linea {r['linea']}: Mapped-To-App con id que no es app")
         for m in mids:
-            if m not in all_ids and not m.startswith("atlas:other:") and m != "atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1":  # DESVIACIÓN etapa 22: antes `if m not in all_ids` → después `if m not in all_ids and not m.startswith("atlas:other:")` para permitir los 4 ids de Driver Configuration (accesos .url, no son items de ledger)  # DESVIACIÓN etapa 23: antes sin excepción → después con excepción para turn-off-windows-search-box.psd1
+            if m not in all_ids and not m.startswith("atlas:other:"):  # DESVIACIÓN etapa 22: antes `if m not in all_ids` → después `if m not in all_ids and not m.startswith("atlas:other:")` para permitir los 4 ids de Driver Configuration (accesos .url, no son items de ledger)
                 errors.append(f"linea {r['linea']}: id inexistente {m}")
 
     return errors

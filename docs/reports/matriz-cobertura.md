@@ -3,7 +3,7 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `09f4b0f91fdade6451a6dee80efa209c164e8ff656554570bb11fc38813da31b`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `bc60822554c0547f4e455c24e9927876ec5e568becee9c60df526d1421e78943`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
@@ -65,7 +65,7 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 258 |
+| `mapped_ids` distintos en toda la conciliacion | 257 |
 | De ellos, apps de WinUtil | 2 |
 | De ellos, items de WinUtil | 61 |
 | De ellos, toggles Atlas | 51 |
@@ -73,7 +73,7 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 | De ellos, operaciones de tweak de WinUtil | 14 |
 | De ellos, efectos de script de Atlas | 10 |
 | De ellos, valores `.reg` de Atlas | 0 |
-| De ellos, sin ledger de origen reconocido | 1 |
+| De ellos, sin ledger de origen reconocido | 0 |
 
 Ademas, las filas `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.
 

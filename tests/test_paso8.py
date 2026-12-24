@@ -94,7 +94,11 @@ def all_capabilities() -> list[dict]:
 
 
 def by_id() -> dict[str, dict]:
-    return {cap["id"]: cap for cap in all_capabilities()}
+    caps = {cap["id"]: cap for cap in all_capabilities()}
+    # sección 15 para conflicto simétrico apps.copilot.install
+    sec15 = json.loads((CAPABILITIES / "section15_applications.json").read_text(encoding="utf-8"))["capabilities"]
+    caps.update({c["id"]: c for c in sec15})
+    return caps
 
 
 # --------------------------------------------------------------------------- T1

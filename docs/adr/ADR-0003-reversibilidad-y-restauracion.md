@@ -84,7 +84,7 @@ test; el validador nunca ve el valor por defecto.
 
 ## Anexo v6 — razones basadas en los pins para las capacidades irreversibles y sección 14
 
-Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **17 capacidades `Irreversible`** (antes 16; +1 por `debloat.widgets.remove`, etapa 21). La tabla siguiente identifica el efecto no recuperable y el hecho fijado que lo sustenta; las 24 capacidades de sección 14 están detalladas después, sin excepción. `Irreversible` se reserva para cambios persistentes cuyo estado anterior no puede capturarse y para los que el pin no declara operación inversa. Si existe inverso explícito o estado anterior capturable, la clasificación es `Reversible`, con los mínimos de Restore y Confirmation de esta ADR. Las consultas y las acciones transitorias sin estado persistente se declaran `NothingToRestore`.
+Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **21 capacidades `Irreversible`** (antes 17; +4 por `apps.uninstall`, `apps.appx.remove`, `apps.appx.provisioned-remove` y `apps.edge.manage`, sección 15, etapa 23). La tabla siguiente identifica el efecto no recuperable y el hecho fijado que lo sustenta; las 24 capacidades de sección 14 están detalladas después, sin excepción. `Irreversible` se reserva para cambios persistentes cuyo estado anterior no puede capturarse y para los que el pin no declara operación inversa. Si existe inverso explícito o estado anterior capturable, la clasificación es `Reversible`, con los mínimos de Restore y Confirmation de esta ADR. Las consultas y las acciones transitorias sin estado persistente se declaran `NothingToRestore`.
 
 ### Capacidades irreversibles fuera de sección 14
 
@@ -104,6 +104,10 @@ Conteo medido con `python3` sobre `catalog/capabilities/*.json`: **17 capacidade
 | `debloat.drivers.logitech` | El pin detiene el asistente y elimina su directorio bajo `Program Files`; no guarda una copia para restaurar los binarios. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksLogiBlock`. |
 | `debloat.network.adobe-blocklist` | El pin añade contenido remoto a `hosts`; no guarda las líneas exactas que añadió para deshacerlas después. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksBlockAdobeNet`. |
 | `debloat.widgets.remove` | El pin elimina paquetes Appx de widgets (WidgetsPlatformRuntime y Client.WebExperience) y detiene procesos Widget; no declara reinstalación. Evidencia del pin: `winutil/config/tweaks.json#WPFTweaksWidget`. |
+| `apps.uninstall` | El pin desinstala la aplicación con `winget uninstall` o `choco uninstall`; no guarda versión, origen ni datos de la aplicación para reinstalarla. Evidencia del pin: `winutil/functions/public/Invoke-WPFUnInstall.ps1`; `winutil/functions/private/Install-WinUtilProgramWinget.ps1` (acción Uninstall). |
+| `apps.appx.remove` | El pin ejecuta `Remove-AppxPackage -AllUsers` sobre los paquetes seleccionados; no declara reinstalación ni respaldo de datos. Evidencia del pin: `winutil/functions/private/Remove-WinUtilAPPX.ps1`; `winutil/functions/public/Invoke-WPFAppxRemoval.ps1`. |
+| `apps.appx.provisioned-remove` | El pin ejecuta `Remove-AppxProvisionedPackage -Online`; no declara cómo volver a aprovisionar el paquete. Evidencia del pin: `winutil/functions/private/Remove-WinUtilProvisionedAPPX.ps1`. |
+| `apps.edge.manage` | La rama de desinstalación del pin quita Microsoft Edge y sus datos de usuario sin copia; el pin no declara restauración del estado anterior. Evidencia del pin: `atlas/Toggles/Software/RemoveEdge.ps1`; `atlas/Scripts/Operations/Remove-Edge.ps1`. |
 
 ### Las 24 capacidades de sección 14: clasificación y evidencia del pin
 

@@ -90,7 +90,6 @@ MAPPED_OVERRIDES no incluye 489; ABSENT_OVERRIDES con rationale medido. Ledger c
 
 ### 7) Otros cambios de provenance de esta etapa
 
-- `background.search-indexing.disable/minimal/full` añaden `| atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1` (validate_reconciliation permite excepción `atlas:tweak-file:...turn-off-windows-search-box.psd1`).
 - `repair.sfc-scan` y `repair.dism-restore-health` añaden `| atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1` a ledger_refs.
 - `repair.disk-check` technicalNote precisa que EVO ejecuta `chkdsk /scan /perf` y captura su salida para informar al usuario.
 

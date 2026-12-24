@@ -615,7 +615,7 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "background.store-archiving.disable/enable lo declaran. Falso negativo del paso 4e."),
     (7, "222"): ("atlas:manifest:performance/config-automatic-maintenance",
                   "línea 222 Automatic Maintenance del bloque AtlasOS: atlas:manifest:performance/config-automatic-maintenance en Scripts/Tweaks/performance/config-automatic-maintenance.psd1; capacidad performance.maintenance.no-wake (Implemented)"),
-    (7, "223"): ("winutil:tweak:WPFTweaksDisableSearchIndexing|atlas:toggle:Indexing|atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1",
+    (7, "223"): ("winutil:tweak:WPFTweaksDisableSearchIndexing|atlas:toggle:Indexing",
                   "línea 223 Windows Search Indexing: winutil:tweak:WPFTweaksDisableSearchIndexing y atlas:toggle:Indexing en Toggles/General/Indexing.psd1; capacidades system.search-indexing.disable y background.search-indexing.*"),
     (7, "224"): ("atlas:manifest:performance/system/disable-service-host-split",
                   "línea 224 Service Host Splitting del bloque AtlasOS: atlas:manifest:performance/system/disable-service-host-split en Scripts/Tweaks/performance/system/disable-service-host-split.psd1; capacidad performance.svchost-split.disable (Specified)"),

@@ -31,7 +31,7 @@
 | sec15 Mapped-To-App | 5 | 1 | mismo |
 | sec15 Absent-At-Pin | 12 | 1 | mismo |
 | sec15 Informative-Header | 3 | 3 | mismo |
-| sha256 inventory-reconciliation.tsv | 59e83ce-base | 09f4b0f91fdade6451a6dee80efa209c164e8ff656554570bb11fc38813da31b | `sha256sum` |
+| sha256 inventory-reconciliation.tsv | 59e83ce-base | bc60822554c0547f4e455c24e9927876ec5e568becee9c60df526d1421e78943 | `sha256sum` |
 
 ## Filas de la sección 15 por estado
 
@@ -127,7 +127,7 @@ python3 tools/ledger_extract/verify_catalog_coverage.py
 4) Conflicto simétrico apps.copilot.install ↔ debloat.copilot.remove.
 5) Fila 489 Absent-At-Pin (grep sin soporte portables, solo reportable en Step-WinUtilJob.ps1).
 6) Corrección provenance repair.winget-trust-verification a atlas:script:Test-TrustedWinget.ps1 y background.store-archiving + atlas:manifest:qol/disable-auto-app-archival.
-7) Otros provenance: background.search-indexing.* + turn-off-windows-search-box.psd1; repair.sfc-scan/dism + MachineState; repair.disk-check captura salida.
+7) Otros provenance: repair.sfc-scan/dism + MachineState; repair.disk-check captura salida.
 
 ## Reservas
 
@@ -145,7 +145,6 @@ python3 tools/ledger_extract/verify_catalog_coverage.py
 - `catalog/capabilities/section2_debloat.json` (conflicto simétrico manual)
 - `catalog/capabilities/section7_memory_background.json` (5 provenances extendidas)
 - `catalog/capabilities/section14_repair_diagnostic.json` (3 provenances extendidas + nota disk-check)
-- `tools/ledger_extract/validate_reconciliation.py` (excepción turn-off-windows-search-box.psd1)
 - `.github/workflows/ledger-verify.yml` (cifras 286 140 296 secciones 15)
 - `tests/*.py` `tests/Evo.Catalog.Tests/*.cs` (cifras 265→286 119→140 268→296)
 - `tests/test_etapa23.py` (nuevo)

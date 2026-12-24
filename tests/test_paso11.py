@@ -299,7 +299,7 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     report = json.loads(subprocess.run(
         [sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"),
          "--json"], capture_output=True, text=True, check=False).stdout)
-    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN P21-5: agrega 7  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
+    assert report["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]  # DESVIACIÓN P21-5: agrega 7  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)  # DESVIACIÓN etapa 23: antes 14 → después 15 secciones (agrega 15)
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing),
@@ -397,7 +397,7 @@ def test_las_relajaciones_del_ci_estan_reparadas() -> None:
     # Hay un barrido de TODO el catálogo que no depende de listas de ids.
     sweep = (ROOT / "tests" / "Evo.Catalog.Tests" / "Wave4CatalogTests.cs").read_text(encoding="utf-8")
     assert "EveryCapabilityInTheCatalogMeetsTheSameInvariants" in sweep
-    assert "Assert.Equal(265, all.Count)" in sweep  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+    assert "Assert.Equal(286, all.Count)" in sweep  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
 
 
 # --------------------------------------------------------------------- ADR-0005

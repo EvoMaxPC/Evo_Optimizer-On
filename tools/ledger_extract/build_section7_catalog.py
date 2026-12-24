@@ -228,7 +228,7 @@ def build() -> dict:
         name="Desactivar la indexación de búsqueda",
         desc="Detiene el servicio de búsqueda y oculta su página de configuración. Las búsquedas dejan de usar el índice.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_disable} (estado Disable) y {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.ps1:{l_index_ps1_disable} (Disable-AtlasSearchIndexing) y {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:{l_machine} (Set-AtlasIndexingMachineState Disable)",
-        ledger_ref="atlas:toggle:Indexing | atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1",
+        ledger_ref="atlas:toggle:Indexing",
         risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Atlas", "Evo"],
         technical_note=(
@@ -248,7 +248,7 @@ def build() -> dict:
         name="Indexación de búsqueda mínima",
         desc="Reinicia las directivas de indexación, indexa la carpeta de programas del menú Inicio común a todos los usuarios, excluye la carpeta Usuarios y activa el valor RespectPowerModes de la búsqueda de Windows.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_minimal} (estado Minimal) y {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:{l_machine} (Minimal)",
-        ledger_ref="atlas:toggle:Indexing | atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1",
+        ledger_ref="atlas:toggle:Indexing",
         risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Atlas", "Evo"],
         technical_note=(
@@ -268,7 +268,7 @@ def build() -> dict:
         name="Indexación de búsqueda completa",
         desc="Indexa la carpeta de usuarios excluyendo datos de aplicaciones y copias de seguridad del navegador, según el modo de energía elegido.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:{l_index_enable} (estado Enable) y {ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/Indexing.ps1:34 (Select-AtlasFullIndexingState) y {ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:{l_machine} (Full)",
-        ledger_ref="atlas:toggle:Indexing | atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/search/turn-off-windows-search-box.psd1",
+        ledger_ref="atlas:toggle:Indexing",
         risk="High", security_impact="Neutral", privilege="TrustedInstaller", restore="RestorePoint", reversibility="Reversible", confirmation="SummaryAndRestorePoint", state="Specified",
         variants=["Atlas", "Evo"],
         technical_note=(
