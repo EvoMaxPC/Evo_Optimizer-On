@@ -372,7 +372,7 @@ public sealed class Wave4CatalogTests
     }
 
     /// <summary>
-    /// Barrido de TODO el catálogo (265). Existe porque cada oleada enumera sólo  // DESVIACIÓN etapa 21: 238→265 // DESVIACIÓN etapa 22: 253→265
+    /// Barrido de TODO el catálogo (286). Existe porque cada oleada enumera sólo  // DESVIACIÓN etapa 21: 238→265 // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286
     /// sus ids: si una capacidad se colara fuera de las listas (o una oleada
     /// dejara de enumerar la suya), ningún test se enteraría. Aquí se exige que
     /// las 169 cumplan lo mismo, sin listas de ids de por medio.
@@ -381,11 +381,11 @@ public sealed class Wave4CatalogTests
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
     {
         var all = LoadAll();
-        Assert.Equal(265, all.Count);  // DESVIACIÓN P21-5: 238→265 // DESVIACIÓN etapa 22: 253→265
+        Assert.Equal(286, all.Count);  // DESVIACIÓN P21-5: 238→265 // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();
-        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 }, sections);  // DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  // DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }, sections);  // DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  // DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)  // DESVIACIÓN etapa 23: antes 14 → después 15 secciones (agrega 15)
 
         var report = new CatalogValidator(KnownBuilds).Validate(
             new CapabilityCatalog(new CatalogMetadata { Version = "1.0.0", SchemaVersion = 1 }, all));

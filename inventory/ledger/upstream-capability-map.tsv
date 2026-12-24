@@ -76,7 +76,7 @@ atlas:manifest:qol/appearance/disallow-theme-changes	atlas-manifest	qol/appearan
 atlas:manifest:qol/bcdedit-tweaks	atlas-manifest	qol/bcdedit-tweaks	8	item-name-rule	boot.configuration.tune	covered	cubierta por boot.configuration.tune (ledger_refs de su provenance)
 atlas:manifest:qol/best-wallpaper-quality	atlas-manifest	qol/best-wallpaper-quality	10	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/config-start-menu	atlas-manifest	qol/config-start-menu	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
-atlas:manifest:qol/disable-auto-app-archival	atlas-manifest	qol/disable-auto-app-archival	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:manifest:qol/disable-auto-app-archival	atlas-manifest	qol/disable-auto-app-archival	15	item-name-rule	background.store-archiving.disable	covered	cubierta por background.store-archiving.disable (ledger_refs de su provenance)
 atlas:manifest:qol/disable-dynamic-lighting	atlas-manifest	qol/disable-dynamic-lighting	10	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/disable-mouse-accel	atlas-manifest	qol/disable-mouse-accel	10	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:manifest:qol/disable-screen-capture-hotkey	atlas-manifest	qol/disable-screen-capture-hotkey	10	item-effect		pending	ninguna capacidad del catalogo la cita todavia
@@ -216,13 +216,13 @@ atlas:toggle:HideAppBrowserControl	atlas-toggle	HideAppBrowserControl	13	categor
 atlas:toggle:HighestMode	atlas-toggle	HighestMode	8	category	boot.highest-mode.disable	covered	cubierta por boot.highest-mode.disable (ledger_refs de su provenance)
 atlas:toggle:Home	atlas-toggle	Home	10	category	explorer.home.hide	covered	cubierta por explorer.home.hide (ledger_refs de su provenance)
 atlas:toggle:Indexing	atlas-toggle	Indexing	9	item-name-rule	background.search-indexing.disable	covered	cubierta por background.search-indexing.disable (ledger_refs de su provenance)
-atlas:toggle:InstallSoftware	atlas-toggle	InstallSoftware	15	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:InstallSoftware	atlas-toggle	InstallSoftware	15	category	apps.picker	covered	cubierta por apps.picker (ledger_refs de su provenance)
 atlas:toggle:KernelParameters	atlas-toggle	KernelParameters	8	category	boot.kernel-parameters.disable	covered	cubierta por boot.kernel-parameters.disable (ledger_refs de su provenance)
 atlas:toggle:KeyboardShortcuts	atlas-toggle	KeyboardShortcuts	10	category	system.keyboard-shortcuts.disable	covered	cubierta por system.keyboard-shortcuts.disable (ledger_refs de su provenance)
 atlas:toggle:LanmanWorkstation	atlas-toggle	LanmanWorkstation	4	category	services.atlas.lanmanworkstation	covered	cubierta por services.atlas.lanmanworkstation (ledger_refs de su provenance)
 atlas:toggle:Location	atlas-toggle	Location	3	item-name-rule	system.location.consent-deny	covered	cubierta por system.location.consent-deny (ledger_refs de su provenance)
 atlas:toggle:LockScreen	atlas-toggle	LockScreen	10	category		pending	ninguna capacidad del catalogo la cita todavia
-atlas:toggle:MicrosoftStore	atlas-toggle	MicrosoftStore	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:MicrosoftStore	atlas-toggle	MicrosoftStore	15	item-name-rule	apps.microsoft-store.restore	covered	cubierta por apps.microsoft-store.restore (ledger_refs de su provenance)
 atlas:toggle:Mitigations	atlas-toggle	Mitigations	13	category	security.mitigations.enable	covered	cubierta por security.mitigations.enable (ledger_refs de su provenance)
 atlas:toggle:ModernBatteryFlyout	atlas-toggle	ModernBatteryFlyout	10	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:ModernDateTime	atlas-toggle	ModernDateTime	10	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -242,7 +242,7 @@ atlas:toggle:QuickAccess	atlas-toggle	QuickAccess	10	category	explorer.quick-acc
 atlas:toggle:Recall	atlas-toggle	Recall	2	item-effect		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RecentItems	atlas-toggle	RecentItems	10	category	explorer.recent-items.disable	covered	cubierta por explorer.recent-items.disable (ledger_refs de su provenance)
 atlas:toggle:RemovableDrivesInSidebar	atlas-toggle	RemovableDrivesInSidebar	10	category	explorer.removable-drives.sidebar	covered	cubierta por explorer.removable-drives.sidebar (ledger_refs de su provenance)
-atlas:toggle:RemoveEdge	atlas-toggle	RemoveEdge	15	category		pending	ninguna capacidad del catalogo la cita todavia
+atlas:toggle:RemoveEdge	atlas-toggle	RemoveEdge	15	category	apps.edge.manage	covered	cubierta por apps.edge.manage (ledger_refs de su provenance)
 atlas:toggle:RemovePythonStorePrompt	atlas-toggle	RemovePythonStorePrompt	15	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RepairWindowsComponents	atlas-toggle	RepairWindowsComponents	14	category		pending	ninguna capacidad del catalogo la cita todavia
 atlas:toggle:RestartExplorer	atlas-toggle	RestartExplorer	10	category		pending	ninguna capacidad del catalogo la cita todavia
@@ -347,17 +347,17 @@ winutil:feature:WPFPanelTimedate	winutil	Time and Date	9	item-name-rule		pending
 winutil:feature:WPFWinUtilInstallPSProfile	winutil	CTT PowerShell Profile - Install	16	category		pending	ninguna capacidad del catalogo la cita todavia
 winutil:feature:WPFWinUtilSSHServer	winutil	OpenSSH Server - Enable	11	category	network.ssh-server.enable	covered	cubierta por network.ssh-server.enable (ledger_refs de su provenance)
 winutil:feature:WPFWinUtilUninstallPSProfile	winutil	CTT PowerShell Profile - Remove	16	category		pending	ninguna capacidad del catalogo la cita todavia
-winutil:nav-entry:ChocoRadioButton	winutil	Chocolatey		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
+winutil:nav-entry:ChocoRadioButton	winutil	Chocolatey	15	text-rule	apps.choco.install	covered	cubierta por apps.choco.install (ledger_refs de su provenance)
 winutil:nav-entry:WPFClearInstallSelection	winutil	Clear Selection		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
 winutil:nav-entry:WPFCollapseAllCategories	winutil	Collapse All Categories		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
 winutil:nav-entry:WPFExpandAllCategories	winutil	Expand All Categories		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
 winutil:nav-entry:WPFGetInstalled	winutil	Show Installed Apps		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
-winutil:nav-entry:WPFInstall	winutil	Install/Upgrade Applications		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
-winutil:nav-entry:WPFInstallFOSSInfo	winutil	Free and Open Source Software		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
-winutil:nav-entry:WPFInstallUpgrade	winutil	Upgrade all Applications		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
-winutil:nav-entry:WPFUninstall	winutil	Uninstall Applications		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
+winutil:nav-entry:WPFInstall	winutil	Install/Upgrade Applications	15	text-rule	apps.catalog	covered	cubierta por apps.catalog (ledger_refs de su provenance)
+winutil:nav-entry:WPFInstallFOSSInfo	winutil	Free and Open Source Software	15	text-rule	apps.catalog	covered	cubierta por apps.catalog (ledger_refs de su provenance)
+winutil:nav-entry:WPFInstallUpgrade	winutil	Upgrade all Applications	15	text-rule	apps.catalog	covered	cubierta por apps.catalog (ledger_refs de su provenance)
+winutil:nav-entry:WPFUninstall	winutil	Uninstall Applications	15	text-rule	apps.uninstall	covered	cubierta por apps.uninstall (ledger_refs de su provenance)
 winutil:nav-entry:WPFselectedAppsButton	winutil	Selected Apps: 0		none		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
-winutil:nav-entry:WingetRadioButton	winutil	WinGet	16	item-name-rule		not-a-capability	entrada de navegacion de la UI de WinUtil (pestana/menu): no tiene efecto propio
+winutil:nav-entry:WingetRadioButton	winutil	WinGet	16	item-name-rule	apps.winget.install	covered	cubierta por apps.winget.install (ledger_refs de su provenance)
 winutil:preset:Advanced	winutil	Advanced		none		pending	ninguna capacidad del catalogo la cita todavia
 winutil:preset:AppxDefault	winutil	AppxDefault	15	item-name-rule		pending	ninguna capacidad del catalogo la cita todavia
 winutil:preset:Minimal	winutil	Minimal		none		pending	ninguna capacidad del catalogo la cita todavia

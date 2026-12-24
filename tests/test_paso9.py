@@ -345,8 +345,8 @@ def test_el_verificador_cubre_las_29_lineas_mapped_de_la_seccion_10() -> None:
     assert report["por_seccion"]["10"]["huecos"] == 0
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
-    assert report["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)
+    assert report["capacidades"] == 286  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27 + 28  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)  # DESVIACIÓN etapa 23: antes 268 → después 296
 
 
 def test_la_seccion_10_del_ledger_tiene_29_mapped_y_ninguna_queda_absente() -> None:
@@ -434,7 +434,7 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     assert result.returncode == 0, result.stderr
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
-    assert "**265** capacidades, 146 `Implemented` y 119 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119
+    assert "**286** capacidades, 146 `Implemented` y 140 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140
     assert "**253**" in text and "**12**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",

@@ -167,7 +167,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     contra los dos JSON que cambian, para que la cifra no pueda quedarse vieja.
     """
     text = RANGES.read_text(encoding="utf-8")
-    assert "**265** capacidades, 146 `Implemented` y 119 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119
+    assert "**286** capacidades, 146 `Implemented` y 140 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140
     for path in sorted(CATALOG.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
         for cap in document["capabilities"]:
@@ -182,7 +182,7 @@ def test_el_catalogo_completo_cambia_de_estado_pero_no_de_tamano() -> None:
     # Etapa 12: +3 Implemented en sec14 (network-reset, store-reset, ntp-fix) y 8 acciones nuevas -> 94/50 y 366.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades (4 nuevas: 404,409,417,420).
     # Etapa 9C v6: sec 14 contiene 24 capacidades (21 Specified tras etapa12 -> 18 tras stage10).
-    assert total == 265  # DESVIACIÓN P21-5: 238→265 (sec7 reconciliation)  # DESVIACIÓN etapa 22: 253→265
+    assert total == 286  # DESVIACIÓN P21-5: 238→265 (sec7 reconciliation)  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
     actions = sum(len(a["actions"])
                   for p in sorted(CATALOG.glob("*.json"))
                   for a in json.loads(p.read_text(encoding="utf-8"))["capabilities"])
@@ -304,13 +304,13 @@ def test_la_cobertura_sigue_en_85_de_85_sin_huecos() -> None:
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 pasa de 5 a 24 Mapped (404,409,417,420 + 411 + existing),
     # así que 119 -> 123.
-    assert report["lineas_mapped_1_3"] == 268  # DESVIACIÓN P21-5: 234→250 (sec7 +8 Mapped)  # DESVIACIÓN etapa 22: 250→268
-    assert report["cubiertas"] == 268  # DESVIACIÓN P21-5: 234→250  # DESVIACIÓN etapa 22: 250→268
+    assert report["lineas_mapped_1_3"] == 296  # DESVIACIÓN P21-5: 234→250 (sec7 +8 Mapped)  # DESVIACIÓN etapa 22: 250→268  # DESVIACIÓN etapa 23: antes 268 → después 296
+    assert report["cubiertas"] == 296  # DESVIACIÓN P21-5: 234→250  # DESVIACIÓN etapa 22: 250→268  # DESVIACIÓN etapa 23: antes 268 → después 296
     assert report["huecos"] == 0
     assert report["huecos_no_declarados"] == 0
     # Paso 7: 88 -> 101 capacidades. Etapa 8 Parte B: +4 sec 12 = 120.
     # Etapa 9C v6 deja 24 capacidades Specified en sección 14 = 144 totales.
-    assert report["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+    assert report["capacidades"] == 286  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
     for section in ("1", "2", "3", "9", "10"):
         assert report["por_seccion"][section]["huecos"] == 0, section
 
@@ -336,7 +336,7 @@ def test_las_cifras_de_los_informes_generados_estan_al_dia() -> None:
     # Etapa 12: 88 -> 144 sigue pero 91/53 -> 94/50 por los 3 nuevos Implemented en sec14.
     # Etapa 8 Parte B: sec 12 pasa de 15 a 19 capacidades = 120 capacidades, 88 Implemented y 47 Specified.
     # Etapa 9C v6: sección 14 contiene 24 capacidades (6 Implemented tras etapa12).
-    assert "**265** capacidades, 146 `Implemented` y 119 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119
+    assert "**286** capacidades, 146 `Implemented` y 140 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140
 
     plan = PLAN.read_text(encoding="utf-8")
     assert "| 9 |" in plan and "| 10 |" in plan
