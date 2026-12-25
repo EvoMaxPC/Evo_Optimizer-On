@@ -80,3 +80,12 @@ def test_subprocess_validators():
     assert result.returncode == 0, f"validate_reconciliation fallo: stdout={result.stdout} stderr={result.stderr}"
     result2 = subprocess.run([sys.executable, str(ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py")], capture_output=True, text=True)
     assert result2.returncode == 0, f"verify_catalog_coverage fallo: stdout={result2.stdout} stderr={result2.stderr}"
+
+def test_repair_winget_trust_provenance_es_script():
+    from pathlib import Path
+    import json
+    d = json.loads((Path("catalog/capabilities/section14_repair_diagnostic.json")).read_text(encoding="utf-8"))
+    cap = [c for c in d["capabilities"] if c["id"] == "repair.winget-trust-verification"][0]
+    pv = cap["provenance"]
+    assert "atlas:effect:.../Scripts/Entry/Test-TrustedWinget.ps1" not in pv
+    assert "atlas:script:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1" in pv

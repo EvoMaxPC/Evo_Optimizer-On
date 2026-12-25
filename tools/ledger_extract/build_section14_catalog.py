@@ -824,7 +824,7 @@ def build() -> dict:
                  "no se expresa como operación del sistema.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/"
                     f"Entry/Test-TrustedWinget.ps1",
-            ledger_ref="atlas:effect:.../Scripts/Entry/Test-TrustedWinget.ps1",
+            ledger_ref="atlas:script:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1",
             risk="Safe",
             security_impact="Neutral",
             privilege="Admin",
