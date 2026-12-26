@@ -1,0 +1,903 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 24, sección 16 (Instalación y administración avanzada). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y las referencias se leen del pin con tools/ledger_extract/build_section16_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 24 (sección 16)"
+   },
+   "capabilities": [
+      {
+         "id": "ame-wizard",
+         "name": "Asistente de instalación",
+         "description": "Guía la instalación inicial del sistema mediante un asistente.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Install-Atlas.ps1:822. ledger_refs: EVO-Exclusive. Línea 530 inventario sección 16. technicalNote: ruta Scripts/Entry/Install-Atlas.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "component.servicing",
+         "name": "Mantenimiento de componentes",
+         "description": "Repara y mantiene el almacén de componentes del sistema.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1:273. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0. Línea 554 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "config.import-export",
+         "name": "Importación y exportación de configuración",
+         "description": "Guarda o restaura la selección de ajustes en un archivo.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFImpex.ps1:1. ledger_refs: EVO-Exclusive. Línea 521 inventario sección 16. technicalNote: ruta Invoke-WPFImpex.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "drift-detection",
+         "name": "Detección de cambios externos",
+         "description": "Detecta ajustes que han sido revertidos fuera de la herramienta.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilTweaksStateReport.ps1:1. ledger_refs: EVO-Exclusive. Línea 524 inventario sección 16. technicalNote: ruta Get-WinUtilTweaksStateReport.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "error-handling",
+         "name": "Gestión de errores",
+         "description": "Captura y notifica los errores durante la ejecución.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Write-WinUtilErrorRecord.ps1:1. ledger_refs: EVO-Exclusive. Línea 525 inventario sección 16. technicalNote: ruta Write-WinUtilErrorRecord.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "health.check",
+         "name": "Comprobación de salud",
+         "description": "Verifica el estado general del sistema instalado.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Test-AtlasHealth.ps1:33. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1. Línea 551 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.build.pipeline",
+         "name": "Compilación de scripts",
+         "description": "Combina los módulos y funciones en un único script de ejecución.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:Compile.ps1:11. ledger_refs: EVO-Exclusive. Línea 515 inventario sección 16. technicalNote: ruta Compile.ps1 comportamiento NO VERIFICADO (no se leyó cuerpo, no se copia código Atlas).",
+         "actions": []
+      },
+      {
+         "id": "install.phase.appx-support",
+         "name": "Fase de compatibilidad de paquetes",
+         "description": "Configura el soporte para paquetes de aplicaciones.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-AppxSupportPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-AppxSupportPhase.ps1::<top>#0. Línea 545 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.choices",
+         "name": "Fase de opciones",
+         "description": "Aplica las opciones elegidas por el usuario.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-ChoicesPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ChoicesPhase.ps1::<top>#0. Línea 538 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.components",
+         "name": "Fase de componentes",
+         "description": "Instala o retira componentes del sistema.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-ComponentsPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ComponentsPhase.ps1::<top>#0. Línea 542 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.environment",
+         "name": "Fase de entorno",
+         "description": "Configura el entorno base del sistema.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-EnvironmentPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-EnvironmentPhase.ps1::<top>#0. Línea 537 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.features",
+         "name": "Fase de características",
+         "description": "Activa o desactiva características del sistema.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-FeaturesPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-FeaturesPhase.ps1::<top>#0. Línea 539 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.services",
+         "name": "Fase de servicios",
+         "description": "Configura los servicios del sistema según el plan.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-ServicesPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1::<top>#0. Línea 540 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.shell-refresh",
+         "name": "Fase de actualización del entorno",
+         "description": "Refresca el entorno gráfico tras los cambios.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-ShellRefreshPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ShellRefreshPhase.ps1::<top>#0. Línea 544 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.software",
+         "name": "Fase de software",
+         "description": "Gestiona la instalación de programas adicionales.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-SoftwarePhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-SoftwarePhase.ps1::<top>#0. Línea 543 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.phase.tweaks",
+         "name": "Fase de ajustes",
+         "description": "Aplica ajustes de comportamiento y apariencia.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-TweaksPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-TweaksPhase.ps1::<top>#0. Línea 541 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "install.pre-install",
+         "name": "Fase de preinstalación",
+         "description": "Prepara el entorno antes de iniciar la instalación.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Phases/Invoke-PreInstallPhase.ps1:1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-PreInstallPhase.ps1::<top>#0. Línea 536 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "iso.create",
+         "name": "Creación de imagen ISO",
+         "description": "Genera una imagen ISO personalizada.",
+         "sectionId": 16,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilISO.ps1:164 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:app/src/services/iso.rs. ledger_refs: EVO-Exclusive. Línea 547 inventario sección 16. technicalNote: rutas Invoke-WinUtilISO.ps1 y app/src/services/iso.rs comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "iso.inject",
+         "name": "Inyección en imagen ISO",
+         "description": "Inyecta ajustes y controladores en la imagen ISO.",
+         "sectionId": 16,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Invoke-WinUtilISOScript.ps1:1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:app/src/services/windows_iso.rs. ledger_refs: EVO-Exclusive. Línea 548 inventario sección 16. technicalNote: rutas Invoke-WinUtilISOScript.ps1 y app/src/services/windows_iso.rs comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "manager.playbook",
+         "name": "Gestor y libro de configuración",
+         "description": "Orquesta la instalación mediante un gestor y su libro de pasos.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/package-format.md + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/install-state.md. ledger_refs: EVO-Exclusive. Líneas 528 y 529 inventario sección 16. technicalNote: rutas docs/package-format.md y docs/install-state.md comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "operations.log",
+         "name": "Registro de operaciones",
+         "description": "Registra el progreso y los resultados de cada operación.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Write-WinUtilLog.ps1:1. ledger_refs: EVO-Exclusive. Líneas 522 y 526 inventario sección 16. technicalNote: ruta Write-WinUtilLog.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "package.verification",
+         "name": "Verificación de paquetes",
+         "description": "Comprueba la integridad de los paquetes a instalar.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1:273. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Install-AtlasCbsPackage#0. Línea 553 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "powershell.module-initialization",
+         "name": "Inicialización de módulos de PowerShell",
+         "description": "Prepara los módulos necesarios para la instalación.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:app/src/services/powershell.rs. ledger_refs: atlas:rust:app/src/services/powershell.rs. Línea 555 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "presets.apply",
+         "name": "Aplicación de preajustes",
+         "description": "Aplica un conjunto predefinido de ajustes al sistema.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFPresets.ps1:1. ledger_refs: EVO-Exclusive. Línea 520 inventario sección 16. technicalNote: ruta Invoke-WPFPresets.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "session.plan",
+         "name": "Planificación de la sesión de instalación",
+         "description": "Define y ejecuta el plan de acciones de la sesión.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Install-Plan.ps1:3 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Install/Invoke-AtlasInstallSession.ps1:166 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Install-Atlas.ps1:822. ledger_refs: EVO-Exclusive. Líneas 533, 534, 535 inventario sección 16. technicalNote: rutas Install-Plan.ps1, Invoke-AtlasInstallSession.ps1, Install-Atlas.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "state.persistence",
+         "name": "Persistencia de estado",
+         "description": "Guarda y restaura el estado de la instalación.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:app/src/services/atlas_state.rs. ledger_refs: atlas:rust:app/src/services/atlas_state.rs. Línea 552 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "system.upgrade",
+         "name": "Actualización del sistema",
+         "description": "Actualiza el sistema a una versión más reciente.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/upgrading.md. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Install/Invoke-AtlasInstallSession.ps1::<top>#0. Línea 549 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "tasks.background",
+         "name": "Gestión de tareas en segundo plano",
+         "description": "Ejecuta operaciones en hilos separados y controla su concurrencia.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Initialize-WinUtilRunspacePool.ps1:1. ledger_refs: EVO-Exclusive. Líneas 517, 518, 519 inventario sección 16. technicalNote: ruta Initialize-WinUtilRunspacePool.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "trustedinstaller.broker",
+         "name": "Intermediario del instalador privilegiado",
+         "description": "Delega operaciones que requieren privilegios elevados del sistema.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1:3. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1::<top>#0. Líneas 531 y 532 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "ui.initialization",
+         "name": "Inicialización de la interfaz",
+         "description": "Carga la interfaz principal y prepara los controles interactivos.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:scripts/main.ps1:39. ledger_refs: EVO-Exclusive. Línea 516 inventario sección 16. technicalNote: ruta scripts/main.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "undo",
+         "name": "Reversión de ajustes",
+         "description": "Deshace los cambios aplicados por la herramienta.",
+         "sectionId": 16,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFundoall.ps1:1. ledger_refs: EVO-Exclusive. Línea 523 inventario sección 16. technicalNote: ruta Invoke-WPFundoall.ps1 comportamiento NO VERIFICADO.",
+         "actions": []
+      },
+      {
+         "id": "users.initialize",
+         "name": "Inicialización de usuarios",
+         "description": "Crea y configura las cuentas de usuario iniciales.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Initialize-NewUser.ps1:159. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Initialize-NewUser.ps1::<top>#0. Línea 550 inventario sección 16.",
+         "actions": []
+      },
+      {
+         "id": "windows.transition",
+         "name": "Transición de Windows",
+         "description": "Migra la configuración durante la instalación.",
+         "sectionId": 16,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Preparation/WindowsTransition.ps1:9 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:docs/windows-transition.md. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0. Línea 546 inventario sección 16.",
+         "actions": []
+      }
+   ]
+}

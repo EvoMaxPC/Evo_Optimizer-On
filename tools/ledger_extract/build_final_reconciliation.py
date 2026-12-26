@@ -708,7 +708,82 @@ MAPPED_OVERRIDES: dict[tuple[int, str], tuple[str, str]] = {
                   "medido en la etapa 23: Test-TrustedWinget.ps1 verifica fuente confiable de Winget; línea 510 anuncia Winget Trust Verification y el pin lo implementa."),
     (15, "511"): ("atlas:script:package/Executables/AtlasModules/Scripts/Operations/Initialize-AtlasLibreWolfUser.ps1",
                   "medido en la etapa 23: Initialize-AtlasLibreWolfUser.ps1 inicializa usuario de LibreWolf; línea 511 anuncia Initialize LibreWolf User y el pin lo implementa."),
+    # ===================== Etapa 24 — sección 16 (Instalación y administración avanzada) ===
+    # Correcciones medidas en la etapa 24: el paso 4e dejó 37 líneas en Absent-At-Pin
+    # y 5 en Mapped con ids erróneos (537 OneDrive, 540 test, 552 Desktop, 553 Removal).
+    # Se corrigen a Mapped con el id real del pin (ver inventario-reconciliation.tsv).
+    (16, "530"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Install-Atlas.ps1::Invoke-AtlasInstallPhase#0",
+                  "línea 530 Instalación mediante AME Wizard: Install-Atlas.ps1 contiene Invoke-AtlasInstallPhase y el pin lo implementa."),
+    (16, "531"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1::<top>#0",
+                  "línea 531 Instalación mediante TrustedInstaller: Invoke-AtlasTrustedInstallerBroker.ps1 y el pin lo implementa."),
+    (16, "532"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1::<top>#0",
+                  "línea 532 TrustedInstaller Broker: Invoke-AtlasTrustedInstallerBroker.ps1 y el pin lo implementa."),
+    (16, "533"): ("atlas:script:package/Executables/AtlasModules/Scripts/Install/Install-Plan.ps1",
+                  "línea 533 Install Plan: Scripts/Install/Install-Plan.ps1 contiene Get-AtlasInstallPlan y el pin lo implementa."),
+    (16, "534"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Invoke-AtlasInstallSession.ps1::<top>#0",
+                  "línea 534 Install Session: Scripts/Install/Invoke-AtlasInstallSession.ps1 y el pin lo implementa."),
+    (16, "535"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Install-Atlas.ps1::Invoke-AtlasInstallPhase#0",
+                  "línea 535 Installation Phases: Install-Atlas.ps1 contiene Invoke-AtlasInstallPhase y el pin lo implementa."),
+    (16, "536"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-PreInstallPhase.ps1::<top>#0",
+                  "línea 536 Pre-Install: Invoke-PreInstallPhase.ps1 y el pin lo implementa."),
+    (16, "537"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-EnvironmentPhase.ps1::<top>#0",
+                  "línea 537 Environment Phase: Invoke-EnvironmentPhase.ps1 y el pin lo implementa; corrige mapeo a Remove-OneDriveCurrentUserData."),
+    (16, "538"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ChoicesPhase.ps1::<top>#0",
+                  "línea 538 Choices Phase: Invoke-ChoicesPhase.ps1 y el pin lo implementa."),
+    (16, "539"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-FeaturesPhase.ps1::<top>#0",
+                  "línea 539 Features Phase: Invoke-FeaturesPhase.ps1 y el pin lo implementa."),
+    (16, "540"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1::<top>#0",
+                  "línea 540 Services Phase: Invoke-ServicesPhase.ps1 y el pin lo implementa; corrige mapeo a tests/Atlas.Toggles.Tests.ps1."),
+    (16, "541"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-TweaksPhase.ps1::<top>#0",
+                  "línea 541 Tweaks Phase: Invoke-TweaksPhase.ps1 y el pin lo implementa."),
+    (16, "542"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ComponentsPhase.ps1::<top>#0",
+                  "línea 542 Components Phase: Invoke-ComponentsPhase.ps1 y el pin lo implementa."),
+    (16, "543"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-SoftwarePhase.ps1::<top>#0",
+                  "línea 543 Software Phase: Invoke-SoftwarePhase.ps1 y el pin lo implementa."),
+    (16, "544"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ShellRefreshPhase.ps1::<top>#0",
+                  "línea 544 Shell Refresh Phase: Invoke-ShellRefreshPhase.ps1 y el pin lo implementa."),
+    (16, "545"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-AppxSupportPhase.ps1::<top>#0",
+                  "línea 545 AppX Support Phase: Invoke-AppxSupportPhase.ps1 y el pin lo implementa."),
+    (16, "546"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0",
+                  "línea 546 Windows Transition: WindowsTransition.ps1 contiene Set-AtlasFeatureUpdateTarget y el pin lo implementa."),
+    (16, "547"): ("atlas:rust:app/src/services/iso.rs",
+                  "línea 547 ISO Creation: app/src/services/iso.rs y el pin lo implementa."),
+    (16, "548"): ("atlas:rust:app/src/services/windows_iso.rs",
+                  "línea 548 ISO Injection: app/src/services/windows_iso.rs y el pin lo implementa."),
+    (16, "549"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Install/Invoke-AtlasInstallSession.ps1::<top>#0",
+                  "línea 549 Upgrade System: Invoke-AtlasInstallSession.ps1 y el pin lo implementa."),
+    (16, "550"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Entry/Initialize-NewUser.ps1::<top>#0",
+                  "línea 550 New User Initialization: Initialize-NewUser.ps1 y el pin lo implementa."),
+    (16, "551"): ("atlas:script:package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1",
+                  "línea 551 Atlas Health: Test-AtlasHealth.ps1 y el pin lo implementa."),
+    (16, "552"): ("atlas:rust:app/src/services/atlas_state.rs",
+                  "línea 552 Toggle State Persistence: app/src/services/atlas_state.rs y el pin lo implementa; corrige mapeo a Desktop.ps1/tests."),
+    (16, "553"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Install-AtlasCbsPackage#0",
+                  "línea 553 Package Verification: CbsPackages.ps1 contiene Install-AtlasCbsPackage y el pin lo implementa; corrige mapeo a Removal.ps1."),
+    (16, "554"): ("atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0",
+                  "línea 554 Component Servicing: CbsPackages.ps1 contiene Remove-AtlasCbsRepairSourcePolicy y el pin lo implementa."),
+    (16, "555"): ("atlas:rust:app/src/services/powershell.rs",
+                  "línea 555 PowerShell Module Initialization: app/src/services/powershell.rs y el pin lo implementa."),
 
+}
+
+# Etapa 24 — sección 16: líneas sin id real en los ledgers de origen (WinUtil infra)
+# se declaran EVO-Exclusive con ruta en rationale (convención sec6-7).
+SEC16_EVO: dict[tuple[int, str], str] = {
+    (16, "515"): "requisito propio de EVO: Compilación de scripts mediante Compile.ps1 (pin tiene Compile.ps1 con Get-ChildItem functions, sin id en los ledgers de origen)",
+    (16, "516"): "requisito propio de EVO: Inicialización de interfaz WPF (pin tiene scripts/main.ps1 con Remove-WinUtilTempScript, sin id en los ledgers)",
+    (16, "517"): "requisito propio de EVO: Ejecución de tareas en Runspaces (pin tiene functions/private/Initialize-WinUtilRunspacePool.ps1, sin id en los ledgers)",
+    (16, "518"): "requisito propio de EVO: Gestión de trabajos en segundo plano (pin tiene Initialize-WinUtilRunspacePool.ps1 y Start-WinUtilJob, sin id en los ledgers)",
+    (16, "519"): "requisito propio de EVO: Control de ejecución concurrente (pin tiene Initialize-WinUtilRunspacePool.ps1, sin id en los ledgers)",
+    (16, "520"): "requisito propio de EVO: Aplicación de presets (pin tiene functions/public/Invoke-WPFPresets.ps1, sin id en los ledgers)",
+    (16, "521"): "requisito propio de EVO: Importación y exportación (pin tiene functions/public/Invoke-WPFImpex.ps1, sin id en los ledgers)",
+    (16, "522"): "requisito propio de EVO: Seguimiento de operaciones (pin tiene functions/private/Write-WinUtilLog.ps1, sin id en los ledgers)",
+    (16, "523"): "requisito propio de EVO: Deshacer ajustes (pin tiene functions/public/Invoke-WPFundoall.ps1, sin id en los ledgers)",
+    (16, "524"): "requisito propio de EVO: Detección de cambios revertidos (pin tiene functions/private/Get-WinUtilTweaksStateReport.ps1, sin id en los ledgers)",
+    (16, "525"): "requisito propio de EVO: Gestión de errores (pin tiene functions/private/Write-WinUtilErrorRecord.ps1, sin id en los ledgers)",
+    (16, "526"): "requisito propio de EVO: Registro de ejecución (pin tiene functions/private/Write-WinUtilLog.ps1, sonda dudosa atlas=48 winutil=99)",
+    (16, "528"): "requisito propio de EVO: Atlas Manager (pin tiene docs/package-format.md y app/src/services/atlas_state.rs, sin id en los ledgers)",
+    (16, "529"): "requisito propio de EVO: Atlas Playbook (pin tiene docs/package-format.md, sin id en los ledgers)",
 }
 
 # Confianza corregida en la etapa 19: la línea 448 no tiene definición precisa
@@ -1033,6 +1108,17 @@ def main(argv: list[str] | None = None) -> int:
                 "texto": texto[:bc.TEXTO_MAX], "status": "Mapped",
                 "mapped_ids": forced[0], "confidence": conf,
                 "rationale": forced[1],
+            })
+            continue
+
+        # --- E0b sección 16 EVO-Exclusive (etapa 24)
+        evo16 = SEC16_EVO.get((cur_sec, str(idx)))
+        if evo16:
+            rows.append({
+                "seccion": cur_sec, "linea": idx, "fuente_declarada": fuente,
+                "texto": texto[:bc.TEXTO_MAX], "status": "EVO-Exclusive",
+                "mapped_ids": "", "confidence": "alta",
+                "rationale": evo16,
             })
             continue
 

@@ -10,10 +10,10 @@ Total: **588** líneas no vacías.
 
 | estado | líneas | qué significa |
 |---|---:|---|
-| `Mapped` | 300 | existe como tweak/toggle/servicio/clave en el pin, con id |
+| `Mapped` | 321 | existe como tweak/toggle/servicio/clave en el pin, con id |
 | `Mapped-To-App` | 1 | entrada de `winutil-apps.tsv` (sección 15) |
-| `EVO-Exclusive` | 37 | requisito propio de EVO |
-| `Absent-At-Pin` | 179 | nombrado en el inventario, no existe en el pin |
+| `EVO-Exclusive` | 51 | requisito propio de EVO |
+| `Absent-At-Pin` | 144 | nombrado en el inventario, no existe en el pin |
 | `Informative-Header` | 71 | encabezado, nota o cabecera de tabla |
 
 ## Tabla 17 × 5
@@ -35,9 +35,9 @@ Total: **588** líneas no vacías.
 | 13 | SEGURIDAD Y PROTECCIÓN | 20 | 0 | 0 | 2 | 3 | 25 |
 | 14 | REPARACIÓN Y DIAGNÓSTICO | 27 | 0 | 0 | 0 | 2 | 29 |
 | 15 | ADMINISTRACIÓN DE APLICACIONES | 27 | 1 | 0 | 1 | 3 | 32 |
-| 16 | FUNCIONES DE INSTALACIÓN Y ADMINISTRACIÓN AV | 5 | 0 | 0 | 35 | 4 | 44 |
+| 16 | FUNCIONES DE INSTALACIÓN Y ADMINISTRACIÓN AV | 26 | 0 | 14 | 0 | 4 | 44 |
 | 17 | CAPACIDADES ADICIONALES QUE NO DEBEMOS PERDE | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Σ** | | 300 | 1 | 37 | 179 | 71 | **588** |
+| **Σ** | | 321 | 1 | 51 | 144 | 71 | **588** |
 
 ## Reglas aplicadas
 

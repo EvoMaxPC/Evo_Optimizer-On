@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15")  # DESVIACIÓN etapa 23: antes 14 secciones sin 15 → después 15 secciones con 15
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16")  # DESVIACIÓN etapa 24: antes 15 secciones sin 16 → después 16 secciones con 16
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -222,6 +222,35 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("15", "505"): "repair.process-explorer-install-removal",
     ("15", "508"): "apps.copilot.install",
     ("15", "510"): "repair.winget-trust-verification",
+    # Etapa 24 — sección 16 (Instalación y administración avanzada): mapeos forzados.
+    # Cada línea Mapped se asocia a la capacidad que la cubre; líneas con mismo
+    # capability comparten id (ej. 531-532 trustedinstaller.broker).
+    ("16", "530"): "ame-wizard",
+    ("16", "531"): "trustedinstaller.broker",
+    ("16", "532"): "trustedinstaller.broker",
+    ("16", "533"): "session.plan",
+    ("16", "534"): "session.plan",
+    ("16", "535"): "session.plan",
+    ("16", "536"): "install.pre-install",
+    ("16", "537"): "install.phase.environment",
+    ("16", "538"): "install.phase.choices",
+    ("16", "539"): "install.phase.features",
+    ("16", "540"): "install.phase.services",
+    ("16", "541"): "install.phase.tweaks",
+    ("16", "542"): "install.phase.components",
+    ("16", "543"): "install.phase.software",
+    ("16", "544"): "install.phase.shell-refresh",
+    ("16", "545"): "install.phase.appx-support",
+    ("16", "546"): "windows.transition",
+    ("16", "547"): "iso.create",
+    ("16", "548"): "iso.inject",
+    ("16", "549"): "system.upgrade",
+    ("16", "550"): "users.initialize",
+    ("16", "551"): "health.check",
+    ("16", "552"): "state.persistence",
+    ("16", "553"): "package.verification",
+    ("16", "554"): "component.servicing",
+    ("16", "555"): "powershell.module-initialization",
 }
 
 
