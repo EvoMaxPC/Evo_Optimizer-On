@@ -119,7 +119,7 @@ def test_el_adr_0003_tiene_el_anexo_de_las_irreversibles() -> None:
     adr = (ROOT / "docs" / "adr" / "ADR-0003-reversibilidad-y-restauracion.md").read_text(
         encoding="utf-8")
     irreversibles = [c for c in capabilities() if c["reversibility"] == "Irreversible"]
-    assert len(irreversibles) == 17  # DESVIACIÓN P21-5: 16→17 (+debloat.widgets.remove sec7)
+    assert len(irreversibles) == 21  # DESVIACIÓN P21-5: 16→17 (+debloat.widgets.remove sec7)  # DESVIACIÓN etapa 23: antes 17 → después 21 (+4 irreversibles de sección 15)
     for cap in irreversibles:
         assert f"`{cap['id']}`" in adr, f"falta {cap['id']} en el anexo"
     assert "NO VERIFICADO" in adr
@@ -288,12 +288,12 @@ def test_la_cobertura_1_3_sigue_siendo_26_de_26() -> None:
     # Lo que este test protege sigue siendo lo mismo: que 1+2+3 no pierdan ni
     # una línea Mapped al añadir secciones al verificador.
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
-    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)
+    assert report["lineas_mapped_1_3"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27 + 28  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)  # DESVIACIÓN etapa 23: antes 268 → después 296
     assert report["por_seccion"]["1"]["lineas_mapped"] == 3
     assert report["por_seccion"]["2"]["lineas_mapped"] == 17
     assert report["por_seccion"]["3"]["lineas_mapped"] == 6
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): sec 4 pasa de 12 a 13 Mapped.
-    assert report["cubiertas"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)
+    assert report["cubiertas"] == 3 + 17 + 6 + 14 + 25 + 18 + 16 + 18 + 31 + 29 + 20 + 24 + 20 + 27 + 28  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)  # DESVIACIÓN etapa 23: antes 268 → después 296
     assert report["huecos"] == 0
     assert len(report["por_seccion_17"]) == 17
 

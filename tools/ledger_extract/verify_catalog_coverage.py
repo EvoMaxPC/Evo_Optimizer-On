@@ -42,7 +42,7 @@ SECTIONS = ("1", "2", "3")
 # La 10 entra en el paso 9 (oleada 2). La 4 entra en el paso 7 (oleada 1).
 # La 12 entra en la Etapa 8 Parte B (seccion Windows Update y Mantenimiento).
 # La 14 entra en la Etapa 9 (seccion Reparacion y Diagnostico).
-COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14")  # DESVIACIÓN etapa 22: antes 13 secciones sin 6 → después 14 secciones con 6 (sección 6 gaming terminada)
+COMPLETED_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15")  # DESVIACIÓN etapa 23: antes 14 secciones sin 15 → después 15 secciones con 15
 # Las 17 secciones del inventario, para el plan de oleadas (paso 8c). El
 # veredicto y los huecos siguen calculandose SOLO sobre SECTIONS, de modo que
 # esta lista amplia el informe pero no cambia el comportamiento en 1-3.
@@ -208,6 +208,20 @@ DECLARED_SOURCES: dict[tuple[str, str], str | tuple[str, ...]] = {
     ("5", "171"): ("power.fast-startup.disable", "power.plan-file-association.add"),
     ("5", "172"): "performance.search-power-modes.respect",
     ("5", "173"): "performance.folder-discovery.disable",
+    ("15", "487"): "apps.catalog.categories",
+    ("15", "488"): "apps.catalog.search",
+    ("15", "490"): "apps.appx.install",
+    ("15", "491"): "apps.appx.remove",
+    ("15", "492"): "apps.appx.provisioned-remove",
+    ("15", "493"): "apps.selection.import-export",
+    ("15", "494"): "apps.catalog",
+    ("15", "495"): "apps.catalog",
+    ("15", "496"): "apps.catalog",
+    ("15", "497"): "apps.catalog",
+    ("15", "504"): "repair.process-explorer-install-removal",
+    ("15", "505"): "repair.process-explorer-install-removal",
+    ("15", "508"): "apps.copilot.install",
+    ("15", "510"): "repair.winget-trust-verification",
 }
 
 

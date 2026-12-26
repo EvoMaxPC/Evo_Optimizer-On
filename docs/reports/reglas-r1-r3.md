@@ -6,6 +6,27 @@ Columnas: `id | seccion | state | reversibility | risk | securityImpact | privil
 
 ```
 id | seccion | state | reversibility | risk | securityImpact | privilege | confirmation | restore | supportedBuilds | actionTypes | R1_ok | R2_ok | R3_aplica | R3_ok
+apps.appx.install | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.appx.package-management | 15 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+apps.appx.provisioned-remove | 15 | Specified | Irreversible | High | Neutral | Admin | SummaryAndRestorePoint | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.appx.remove | 15 | Specified | Irreversible | High | Neutral | Admin | SummaryAndRestorePoint | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.catalog | 15 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.catalog.categories | 15 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.catalog.search | 15 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.choco.install | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.copilot.install | 15 | Specified | Reversible | Low | Neutral | User | SimpleClick | SessionUndo | 22631,26100,26200 |  | si | si | no | -
+apps.edge.manage | 15 | Specified | Irreversible | High | Neutral | Admin | SummaryAndRestorePoint | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.librewolf.init-user | 15 | Specified | Reversible | Low | Neutral | User | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.microsoft-store.restore | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.openshell.install | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.openshell.theme | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.picker | 15 | Specified | Reversible | Low | Neutral | User | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.selection.import-export | 15 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.toolbox.install | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.uninstall | 15 | Specified | Irreversible | High | Neutral | Admin | SummaryAndRestorePoint | None | 19045,22631,26100,26200 |  | si | si | no | -
+apps.update | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+apps.update-all | 15 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
+apps.winget.install | 15 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 background.search-indexing.disable | 7 | Specified | Reversible | High | Neutral | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 background.search-indexing.full | 7 | Specified | Reversible | High | Neutral | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 background.search-indexing.minimal | 7 | Specified | Reversible | High | Neutral | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
@@ -274,11 +295,32 @@ updates.windows-update.reset-tasks-and-files | 12 | Specified | Reversible | Low
 ```
 
 ### Totales
-- Capacidades totales: 265  (Implemented=146, Specified=119, Stub=0)
+- Capacidades totales: 286  (Implemented=146, Specified=140, Stub=0)
 - securityImpact=Improves: 19
 - R3 aplica (Admin + tarea/servicio): 18, de las cuales R3_ok=18
 
 ### Capacidades `Specified` con motivo literal
+- `apps.appx.install`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilAPPX.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFAppxInstall.ps1:1. ledger_refs: apps.appx.install. Línea 490 inventario sección 15.
+- `apps.appx.package-management`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Modules/Atlas.Appx/Domain/Removal.ps1:573. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1::Invoke-AtlasAppxPerUserRemoval#0. Línea 512 inventario sección 15.
+- `apps.appx.provisioned-remove`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Remove-WinUtilProvisionedAPPX.ps1:1. ledger_refs: apps.appx.provisioned-remove. Línea 492 inventario sección 15.
+- `apps.appx.remove`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Remove-WinUtilAPPX.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFAppxRemoval.ps1:1. ledger_refs: apps.appx.remove. Línea 491 inventario sección 15.
+- `apps.catalog`: winutil@70c23c80641d7370532af2f619b2842658600842:config/applications.json + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1. ledger_refs: apps.catalog. Líneas 494, 495, 496, 497 inventario sección 15. ledger_refs: winutil:nav-entry:WPFInstall | winutil:catalog-entry:nvclean
+- `apps.catalog.categories`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Set-WinUtilAppCategoryFilter.ps1:1. ledger_refs: apps.catalog.categories. Línea 487 inventario sección 15.
+- `apps.catalog.search`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Find-AppsByNameOrDescription.ps1:1. ledger_refs: apps.catalog.search. Línea 488 inventario sección 15.
+- `apps.choco.install`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilProgramChoco.ps1:1. ledger_refs: winutil:nav-entry:ChocoRadioButton. Línea 483 inventario sección 15.
+- `apps.copilot.install`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/General/Copilot.ps1:1. ledger_refs: apps.copilot.install. Línea 508 inventario sección 15. ledger_refs: atlas:script:package/Executables/AtlasModules/Toggles/General/Copilot.ps1
+- `apps.edge.manage`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/RemoveEdge.psd1:2 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/RemoveEdge.ps1:1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Operations/Remove-Edge.ps1:30. ledger_refs: atlas:toggle:RemoveEdge. Línea 501 inventario sección 15.
+- `apps.librewolf.init-user`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Operations/Initialize-AtlasLibreWolfUser.ps1:3. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Operations/Initialize-AtlasLibreWolfUser.ps1. Línea 511 inventario sección 15.
+- `apps.microsoft-store.restore`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Advanced/MicrosoftStore.psd1:2 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Advanced/MicrosoftStore.ps1:1. ledger_refs: atlas:toggle:MicrosoftStore. Línea 509 inventario sección 15.
+- `apps.openshell.install`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Install-OpenShell.ps1:55. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Entry/Install-OpenShell.ps1. Línea 502 inventario sección 15.
+- `apps.openshell.theme`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Operations/Install-OpenShellTheme.ps1:74. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Operations/Install-OpenShellTheme.ps1. Línea 503 inventario sección 15.
+- `apps.picker`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/InstallSoftware.psd1:3 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/InstallSoftware.ps1:1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Modules/Atlas.Software/Domain/SoftwarePicker.ps1:6. ledger_refs: atlas:toggle:InstallSoftware. Línea 500 inventario sección 15.
+- `apps.selection.import-export`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFImpex.ps1:1. ledger_refs: apps.selection.import-export. Línea 493 inventario sección 15.
+- `apps.toolbox.install`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Install-Toolbox.ps1:46. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Entry/Install-Toolbox.ps1. Línea 506 inventario sección 15.
+- `apps.uninstall`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFUnInstall.ps1:1. ledger_refs: winutil:nav-entry:WPFUninstall. Línea 486 inventario sección 15.
+- `apps.update`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1. ledger_refs: winutil:nav-entry:WPFInstall. Línea 484 inventario sección 15.
+- `apps.update-all`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstallUpgrade.ps1:1. ledger_refs: winutil:nav-entry:WPFInstallUpgrade. Línea 485 inventario sección 15.
+- `apps.winget.install`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilProgramWinget.ps1:151. ledger_refs: winutil:nav-entry:WingetRadioButton. Línea 482 inventario sección 15.
 - `background.search-indexing.disable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:10 (estado Disable) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.ps1:8 (Disable-AtlasSearchIndexing) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Set-AtlasIndexingMachineState Disable). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Disable (Stop: oculta página y detiene WSearch).
 - `background.search-indexing.full`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:24 (estado Enable) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.ps1:34 (Select-AtlasFullIndexingState) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Full). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Full con RespectPowerModes variable (Enable + internos).
 - `background.search-indexing.minimal`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17 (estado Minimal) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Minimal). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Minimal (CleanPolicies, Include Programs/AtlasDesktop, Exclude Users, RespectPowerModes 1).
@@ -362,7 +404,7 @@ updates.windows-update.reset-tasks-and-files | 12 | Specified | Reversible | Low
 - `repair.tweak-state-detection`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Get-WinUtilTweaksStateReport.ps1. ledger_refs: winutil:feature:Get-WinUtilTweaksStateReport. Línea 462 inventario sección 14.
 - `repair.windows-installer-errors`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1. ledger_refs: atlas:effect:.../Modules/Atlas.Security/Domain/Permissions.ps1. Línea 469 inventario sección 14.
 - `repair.winget-reinstall`: winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFFixesWinget.ps1:12 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilWinget.ps1:26-28. ledger_refs: winutil:feature:WPFFixesWinget. Línea 457 inventario sección 14.
-- `repair.winget-trust-verification`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1. ledger_refs: atlas:effect:.../Scripts/Entry/Test-TrustedWinget.ps1. Línea 477 inventario sección 14.
+- `repair.winget-trust-verification`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1. Línea 477 inventario sección 14.
 - `security.adobe-url-blocklist.enable`: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksBlockAdobeNet:1139. ledger_refs: winutil:tweak:WPFTweaksBlockAdobeNet. Línea 433 inventario sección 13. NO VERIFICADO: script de hosts no expresable como registro.
 - `security.bitlocker.disable`: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksDisableBitLocker:657. ledger_refs: winutil:tweak:WPFTweaksDisableBitLocker. Línea 426 inventario sección 13. Nota R1: pin deshace con Enable-BitLocker; motor registra command como NotReversible, deshacer completo no expresado.
 - `security.defender.disable`: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263. ledger_refs: atlas:toggle:ToggleDefender. Línea 435 inventario sección 13. Cita Defender.psd1, ToggleDefender.psd1, Defender.ps1:35-54.

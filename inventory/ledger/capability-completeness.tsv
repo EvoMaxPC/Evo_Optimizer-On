@@ -107,6 +107,27 @@ repair.tweak-state-detection	14	Specified	winutil	functions/private/Get-WinUtilT
 repair.windows-installer-errors	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1.	0	0	0		0	no	OK
 repair.winget-reinstall	14	Specified	winutil	functions/public/Invoke-WPFFixesWinget.ps1:12	0	0	0		0	no	OK
 repair.winget-trust-verification	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1.	0	0	0		0	no	OK
+apps.appx.install	15	Specified	winutil	functions/private/Install-WinUtilAPPX.ps1:1	0	0	0		0	no	OK
+apps.appx.package-management	15	Specified	atlas	Scripts/Modules/Atlas.Appx/Domain/Removal.ps1:573.	0	0	0		0	no	OK
+apps.appx.provisioned-remove	15	Specified	winutil	functions/private/Remove-WinUtilProvisionedAPPX.ps1:1.	0	0	0		0	no	OK
+apps.appx.remove	15	Specified	winutil	functions/private/Remove-WinUtilAPPX.ps1:1	0	0	0		0	no	OK
+apps.catalog	15	Specified	winutil	config/applications.json	0	0	0		0	no	OK
+apps.catalog.categories	15	Specified	winutil	functions/private/Set-WinUtilAppCategoryFilter.ps1:1.	0	0	0		0	no	OK
+apps.catalog.search	15	Specified	winutil	functions/private/Find-AppsByNameOrDescription.ps1:1.	0	0	0		0	no	OK
+apps.choco.install	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1	0	0	0		0	no	OK
+apps.copilot.install	15	Specified	atlas	Toggles/General/Copilot.ps1:1.	0	0	0		0	no	OK
+apps.edge.manage	15	Specified	atlas	Toggles/Software/RemoveEdge.psd1:2	0	0	2	command,machine-action	0	no	OK
+apps.librewolf.init-user	15	Specified	atlas	Scripts/Operations/Initialize-AtlasLibreWolfUser.ps1:3.	0	0	0		0	no	OK
+apps.microsoft-store.restore	15	Specified	atlas	Toggles/Advanced/MicrosoftStore.psd1:2	0	0	3	command,machine-action,user-action	0	no	OK
+apps.openshell.install	15	Specified	atlas	Scripts/Entry/Install-OpenShell.ps1:55.	0	0	0		0	no	OK
+apps.openshell.theme	15	Specified	atlas	Scripts/Operations/Install-OpenShellTheme.ps1:74.	0	0	0		0	no	OK
+apps.picker	15	Specified	atlas	Toggles/Software/InstallSoftware.psd1:3	0	0	1	command	0	no	OK
+apps.selection.import-export	15	Specified	winutil	functions/public/Invoke-WPFImpex.ps1:1.	0	0	0		0	no	OK
+apps.toolbox.install	15	Specified	atlas	Scripts/Entry/Install-Toolbox.ps1:46.	0	0	0		0	no	OK
+apps.uninstall	15	Specified	winutil	functions/public/Invoke-WPFUnInstall.ps1:1.	0	0	0		0	no	OK
+apps.update	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1.	0	0	0		0	no	OK
+apps.update-all	15	Specified	winutil	functions/public/Invoke-WPFInstallUpgrade.ps1:1.	0	0	0		0	no	OK
+apps.winget.install	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1	0	0	0		0	no	OK
 cleanup.temp.user	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.temp.system	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.delivery.optimization	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeliveryOptimization	0	1	0		0	no	OK

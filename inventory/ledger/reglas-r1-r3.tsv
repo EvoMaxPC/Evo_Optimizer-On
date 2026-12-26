@@ -1,4 +1,25 @@
 id	seccion	state	reversibility	risk	securityImpact	privilege	confirmation	restore	supportedBuilds	actionTypes	R1_ok	R2_ok	R3_aplica	R3_ok
+apps.appx.install	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.appx.package-management	15	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+apps.appx.provisioned-remove	15	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
+apps.appx.remove	15	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
+apps.catalog	15	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+apps.catalog.categories	15	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+apps.catalog.search	15	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+apps.choco.install	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.copilot.install	15	Specified	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	22631,26100,26200		si	si	no	-
+apps.edge.manage	15	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
+apps.librewolf.init-user	15	Specified	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.microsoft-store.restore	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.openshell.install	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.openshell.theme	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.picker	15	Specified	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.selection.import-export	15	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+apps.toolbox.install	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.uninstall	15	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
+apps.update	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
+apps.update-all	15	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
+apps.winget.install	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 background.search-indexing.disable	7	Specified	Reversible	High	Neutral	TrustedInstaller	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
 background.search-indexing.full	7	Specified	Reversible	High	Neutral	TrustedInstaller	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
 background.search-indexing.minimal	7	Specified	Reversible	High	Neutral	TrustedInstaller	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-

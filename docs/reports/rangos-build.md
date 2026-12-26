@@ -2,7 +2,7 @@
 
 Generado por `tools/ledger_extract/build_build_ranges_report.py` a partir de `catalog/capabilities/*.json`. No editar a mano: CI compara el fichero con el generado.
 
-Catálogo: **265** capacidades, 146 `Implemented` y 119 `Specified`.
+Catálogo: **286** capacidades, 146 `Implemented` y 140 `Specified`.
 
 ## Método
 
@@ -12,16 +12,17 @@ Se agrupa por la tupla exacta de `supportedBuilds` (sin normalizar ni reordenar)
 
 | `supportedBuilds` | Capacidades |
 |---|---:|
-| `[19045, 22631, 26100, 26200]` | 253 |
-| `[22631, 26100, 26200]` | 11 |
+| `[19045, 22631, 26100, 26200]` | 273 |
+| `[22631, 26100, 26200]` | 12 |
 | `[26100, 26200]` | 1 |
 
-Con las cuatro builds del catálogo: **253**. Con rango recortado: **12**.
+Con las cuatro builds del catálogo: **273**. Con rango recortado: **13**.
 
 ## Capacidades con rango recortado
 
 | Capacidad | `supportedBuilds` | `state` | Motivo (de su `provenance`) |
 |---|---|---|---|
+| `apps.copilot.install` | `[22631, 26100, 26200]` | Specified | sin nota 'Builds:' en la procedencia — NO VERIFICADO |
 | `debloat.copilot.remove` | `[22631, 26100, 26200]` | Specified | el pin NO declara un numero de build para la politica mas alla de 25H2+ (que en este pin es 26200, app/src/services/windows_release.rs:48); 26100 aparece en el pin como la build a partir de la cual NO hay boton de barra de tareas y 22631 solo como build de ejemplo en pruebas (tests/Atlas.AiFeatureToggles.Tests.ps1:127,161) |
 | `debloat.widgets.remove` | `[22631, 26100, 26200]` | Specified | sin nota 'Builds:' en la procedencia — NO VERIFICADO |
 | `debloat.windows.ai.recall` | `[26100, 26200]` | Specified | NO VERIFICADO: 24H2+ por la política WindowsAI; el rango de ClickToDo y SettingsAgent es NO VERIFICADO (sin MinBuild/MaxBuild ni guardas en el pin), de ahí State=Specified |

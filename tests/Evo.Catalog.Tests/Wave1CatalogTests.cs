@@ -121,14 +121,14 @@ public sealed class Wave1CatalogTests
         // + 1 neta del 8c (debloat.windows.ai se parte en .recall y .remove)
         // + 29 de la oleada 2 (sección 10, paso 9)
         // + 18 de la oleada 3 (sección 9, paso 10) = 86, + 2 del paso 12 = 88.
-        Assert.Equal(265, catalog.Count);  // DESVIACIÓN P21-5: 238→265 (sec7 reconciliation 9 Mapped +250 coverage) // DESVIACIÓN etapa 22: 253→265
+        Assert.Equal(286, catalog.Count);  // DESVIACIÓN P21-5: 238→265 (sec7 reconciliation 9 Mapped +250 coverage) // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286
 
         // Las 39 de las secciones 1-3 siguen ahí; las oleadas 2 y 3 añaden las
         // secciones 10 y 9, que este test no enumera (tienen sus propios tests).
         // La sección 4 (servicios) tampoco se enumera aquí.
         var wave1 = Section1.Concat(Section2).Concat(Section3).ToList();
         Assert.Equal(wave1.OrderBy(i => i, StringComparer.Ordinal),
-            catalog.Definitions.Where(d => d.SectionId is not 10 and not 9 and not 8 and not 7 and not 6 and not 5 and not 4 and not 11 and not 12 and not 13 and not 14)  // DESVIACIÓN etapa 22: and not 7 → and not 6 and not 7 (excluye sección 6)
+            catalog.Definitions.Where(d => d.SectionId is not 10 and not 9 and not 8 and not 7 and not 6 and not 5 and not 4 and not 11 and not 12 and not 13 and not 14 and not 15)  // DESVIACIÓN etapa 22: and not 7 → and not 6 and not 7 (excluye sección 6)  // DESVIACIÓN etapa 23: antes not 14 → después not 14 and not 15
                 .Select(d => d.Id).OrderBy(i => i, StringComparer.Ordinal));
         // Paso 12: 29 -> 30 en la seccion 10 (`explorer.home.restore`) y
         // 18 -> 19 en la 9 (`system.network.location-wizard.disable`).

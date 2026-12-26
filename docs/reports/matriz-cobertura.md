@@ -3,17 +3,17 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `e62caf5677280a04aadb80de6bcc0363a601c710d0404417992583b9951c6866`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `bc60822554c0547f4e455c24e9927876ec5e568becee9c60df526d1421e78943`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
 
 | Estado | Filas | % |
 |---|---:|---:|
-| `Mapped` | 274 | 46.6 % |
-| `Mapped-To-App` | 5 | 0.9 % |
+| `Mapped` | 300 | 51.0 % |
+| `Mapped-To-App` | 1 | 0.2 % |
 | `EVO-Exclusive` | 37 | 6.3 % |
-| `Absent-At-Pin` | 201 | 34.2 % |
+| `Absent-At-Pin` | 179 | 30.4 % |
 | `Informative-Header` | 71 | 12.1 % |
 | **Total** | **588** | 100.0 % |
 
@@ -35,18 +35,18 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 12 | 24 | 0 | 0 | 2 | 2 | 28 |
 | 13 | 20 | 0 | 0 | 2 | 3 | 25 |
 | 14 | 27 | 0 | 0 | 0 | 2 | 29 |
-| 15 | 1 | 5 | 0 | 23 | 3 | 32 |
+| 15 | 27 | 1 | 0 | 1 | 3 | 32 |
 | 16 | 5 | 0 | 0 | 35 | 4 | 44 |
 | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Total** | **274** | **5** | **37** | **201** | **71** | **588** |
+| **Total** | **300** | **1** | **37** | **179** | **71** | **588** |
 
 ## 3. Cobertura WinUtil
 
 | Conjunto | Total | Mapeados | Cobertura |
 |---|---:|---:|---:|
-| Items de WinUtil | 162 | 56 | 34.6 % |
+| Items de WinUtil | 162 | 61 | 37.7 % |
 | Operaciones de tweak de WinUtil | 179 | 14 | 7.8 % |
-| Apps de WinUtil | 239 | 5 | 2.1 % |
+| Apps de WinUtil | 239 | 2 | 0.8 % |
 
 Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; los items con `winutil:item:*` / `winutil:tweak-op:*` / `winutil:feature:*`.
 
@@ -54,8 +54,8 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Conjunto | Total | Mapeados | Cobertura |
 |---|---:|---:|---:|
-| Toggles | 91 | 48 | 52.7 % |
-| Entradas de manifiesto | 182 (177 habilitadas) | 16 | 8.8 % |
+| Toggles | 91 | 51 | 56.0 % |
+| Entradas de manifiesto | 182 (177 habilitadas) | 17 | 9.3 % |
 | Valores `.reg` (`atlas-reg-entries.tsv`) | 327 | 0 | 0.0 % |
 | Ficheros `.reg` | 11 | — | n/d |
 | Efectos de script (`atlas-effects.tsv`) | 986 | 10 | 1.0 % |
@@ -65,11 +65,11 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 239 |
-| De ellos, apps de WinUtil | 5 |
-| De ellos, items de WinUtil | 56 |
-| De ellos, toggles Atlas | 48 |
-| De ellos, entradas de manifiesto Atlas | 16 |
+| `mapped_ids` distintos en toda la conciliacion | 257 |
+| De ellos, apps de WinUtil | 2 |
+| De ellos, items de WinUtil | 61 |
+| De ellos, toggles Atlas | 51 |
+| De ellos, entradas de manifiesto Atlas | 17 |
 | De ellos, operaciones de tweak de WinUtil | 14 |
 | De ellos, efectos de script de Atlas | 10 |
 | De ellos, valores `.reg` de Atlas | 0 |

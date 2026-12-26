@@ -1,0 +1,578 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 23, sección 15 (Administración de aplicaciones). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y las referencias se leen del pin con tools/ledger_extract/build_section15_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 23 (sección 15)"
+   },
+   "capabilities": [
+      {
+         "id": "apps.appx.install",
+         "name": "Instalación de paquetes AppX",
+         "description": "Instala los paquetes AppX seleccionados desde el manifiesto local o desde Microsoft Store.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilAPPX.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFAppxInstall.ps1:1. ledger_refs: apps.appx.install. Línea 490 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.appx.package-management",
+         "name": "Gestión de paquetes AppX por usuario",
+         "description": "Quita paquetes AppX para el usuario actual como parte de la gestión de paquetes.",
+         "sectionId": 15,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Modules/Atlas.Appx/Domain/Removal.ps1:573. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1::Invoke-AtlasAppxPerUserRemoval#0. Línea 512 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.appx.provisioned-remove",
+         "name": "Eliminación de paquetes AppX provisionados",
+         "description": "Quita el paquete provisionado de AppX seleccionado.",
+         "sectionId": 15,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Remove-WinUtilProvisionedAPPX.ps1:1. ledger_refs: apps.appx.provisioned-remove. Línea 492 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.appx.remove",
+         "name": "Eliminación de paquetes AppX",
+         "description": "Elimina los paquetes AppX seleccionados para todos los usuarios.",
+         "sectionId": 15,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Remove-WinUtilAPPX.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFAppxRemoval.ps1:1. ledger_refs: apps.appx.remove. Línea 491 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.catalog",
+         "name": "Catálogo de aplicaciones",
+         "description": "Catálogo de aplicaciones para instalar por categorías: desarrollo, utilidades, navegadores y juegos.",
+         "sectionId": 15,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/applications.json + winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1. ledger_refs: apps.catalog. Líneas 494, 495, 496, 497 inventario sección 15. ledger_refs: winutil:nav-entry:WPFInstall | winutil:catalog-entry:nvclean",
+         "actions": []
+      },
+      {
+         "id": "apps.catalog.categories",
+         "name": "Selección de aplicaciones por categoría",
+         "description": "Filtra el catálogo de aplicaciones por categoría.",
+         "sectionId": 15,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Set-WinUtilAppCategoryFilter.ps1:1. ledger_refs: apps.catalog.categories. Línea 487 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.catalog.search",
+         "name": "Búsqueda de aplicaciones",
+         "description": "Busca aplicaciones en el catálogo por nombre o descripción.",
+         "sectionId": 15,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Find-AppsByNameOrDescription.ps1:1. ledger_refs: apps.catalog.search. Línea 488 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.choco.install",
+         "name": "Instalación de aplicaciones con Chocolatey",
+         "description": "Instala o actualiza las aplicaciones seleccionadas con Chocolatey.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilProgramChoco.ps1:1. ledger_refs: winutil:nav-entry:ChocoRadioButton. Línea 483 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.copilot.install",
+         "name": "Instalación de Microsoft Copilot",
+         "description": "Instala Microsoft Copilot cuando se habilita la función en Windows.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "debloat.copilot.remove"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/General/Copilot.ps1:1. ledger_refs: apps.copilot.install. Línea 508 inventario sección 15. ledger_refs: atlas:script:package/Executables/AtlasModules/Toggles/General/Copilot.ps1",
+         "actions": []
+      },
+      {
+         "id": "apps.edge.manage",
+         "name": "Instalación o eliminación de Microsoft Edge",
+         "description": "Instala o quita Microsoft Edge mediante un asistente interactivo en una ventana de administrador.",
+         "sectionId": 15,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/RemoveEdge.psd1:2 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/RemoveEdge.ps1:1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Operations/Remove-Edge.ps1:30. ledger_refs: atlas:toggle:RemoveEdge. Línea 501 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.librewolf.init-user",
+         "name": "Inicialización del usuario de LibreWolf",
+         "description": "Inicializa la configuración de usuario de LibreWolf.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Operations/Initialize-AtlasLibreWolfUser.ps1:3. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Operations/Initialize-AtlasLibreWolfUser.ps1. Línea 511 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.microsoft-store.restore",
+         "name": "Restauración de Microsoft Store",
+         "description": "Registra Microsoft Store para la cuenta y, si el paquete no está sano, lo descarga e instala.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Advanced/MicrosoftStore.psd1:2 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Advanced/MicrosoftStore.ps1:1. ledger_refs: atlas:toggle:MicrosoftStore. Línea 509 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.openshell.install",
+         "name": "Instalación de Open-Shell",
+         "description": "Instala Open-Shell y reinicia el Explorador para aplicar el cambio.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Install-OpenShell.ps1:55. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Entry/Install-OpenShell.ps1. Línea 502 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.openshell.theme",
+         "name": "Tema de Open-Shell",
+         "description": "Aplica el preajuste de Open-Shell para el menú Inicio.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Operations/Install-OpenShellTheme.ps1:74. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Operations/Install-OpenShellTheme.ps1. Línea 503 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.picker",
+         "name": "Selector de software",
+         "description": "Abre el selector de software para instalar aplicaciones con WinGet.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/InstallSoftware.psd1:3 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Toggles/Software/InstallSoftware.ps1:1 + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Modules/Atlas.Software/Domain/SoftwarePicker.ps1:6. ledger_refs: atlas:toggle:InstallSoftware. Línea 500 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.selection.import-export",
+         "name": "Importación y exportación de selecciones",
+         "description": "Importa o exporta en un archivo JSON la selección de aplicaciones, ajustes y paquetes.",
+         "sectionId": 15,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFImpex.ps1:1. ledger_refs: apps.selection.import-export. Línea 493 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.toolbox.install",
+         "name": "Instalación de la caja de herramientas",
+         "description": "Instala la caja de herramientas de escritorio que acompaña al sistema.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:Scripts/Entry/Install-Toolbox.ps1:46. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Entry/Install-Toolbox.ps1. Línea 506 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.uninstall",
+         "name": "Desinstalación de aplicaciones",
+         "description": "Desinstala las aplicaciones seleccionadas.",
+         "sectionId": 15,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFUnInstall.ps1:1. ledger_refs: winutil:nav-entry:WPFUninstall. Línea 486 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.update",
+         "name": "Actualización de aplicaciones",
+         "description": "Actualiza las aplicaciones seleccionadas que tengan una versión más nueva.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1. ledger_refs: winutil:nav-entry:WPFInstall. Línea 484 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.update-all",
+         "name": "Actualización masiva de aplicaciones",
+         "description": "Actualiza todas las aplicaciones instaladas con el gestor configurado.",
+         "sectionId": 15,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstallUpgrade.ps1:1. ledger_refs: winutil:nav-entry:WPFInstallUpgrade. Línea 485 inventario sección 15.",
+         "actions": []
+      },
+      {
+         "id": "apps.winget.install",
+         "name": "Instalación de aplicaciones con WinGet",
+         "description": "Instala o actualiza las aplicaciones seleccionadas con WinGet.",
+         "sectionId": 15,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFInstall.ps1:1 + winutil@70c23c80641d7370532af2f619b2842658600842:functions/private/Install-WinUtilProgramWinget.ps1:151. ledger_refs: winutil:nav-entry:WingetRadioButton. Línea 482 inventario sección 15.",
+         "actions": []
+      }
+   ]
+}

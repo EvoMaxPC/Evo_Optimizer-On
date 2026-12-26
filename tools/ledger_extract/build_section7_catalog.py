@@ -176,7 +176,7 @@ def build() -> dict:
         name="Desactivar el archivado automático de apps de la Tienda",
         desc="Evita que Windows archive de forma automática las apps de la Tienda que casi no se usan.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:{l_appstore_disable} (estado Disable)",
-        ledger_ref="atlas:toggle:AppStoreArchiving",
+        ledger_ref="atlas:toggle:AppStoreArchiving | atlas:manifest:qol/disable-auto-app-archival",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Atlas", "Evo"],
         technical_note=(
@@ -199,7 +199,7 @@ def build() -> dict:
         name="Activar el archivado automático de apps de la Tienda",
         desc="Permite que Windows archive de forma automática las apps de la Tienda que casi no se usan, para liberar espacio.",
         pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:{l_appstore_enable} (estado Enable)",
-        ledger_ref="atlas:toggle:AppStoreArchiving",
+        ledger_ref="atlas:toggle:AppStoreArchiving | atlas:manifest:qol/disable-auto-app-archival",
         risk="Low", security_impact="Neutral", privilege="Admin", restore="SessionUndo", reversibility="Reversible", confirmation="SimpleClick", state="Implemented",
         variants=["Atlas", "Evo"],
         technical_note=(

@@ -166,9 +166,9 @@ def test_r1_no_queda_ninguna_violacion() -> None:
     rows = mcc.measure()
     violations = [r for r in rows if r["verdict"] == "R1-VIOLATION"]
     assert violations == []
-    assert len(rows) == 265  # DESVIACIÓN P21-5: 238→265 (sec7 9 Mapped)  # DESVIACIÓN etapa 22: 253→265
-    assert sum(1 for r in rows if r["state"] == "Implemented") == 146  # DESVIACIÓN P21-5: 144→146
-    assert sum(1 for r in rows if r["state"] == "Specified") == 119  # DESVIACIÓN P21-5: 94→107 (9 EVO sec7)  # DESVIACIÓN etapa 22: 107→119
+    assert len(rows) == 286  # DESVIACIÓN P21-5: 238→265 (sec7 9 Mapped)  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
+    assert sum(1 for r in rows if r["state"] == "Implemented") == 146  # DESVIACIÓN P21-5: 144→146  # DESVIACIÓN etapa 23: antes 146 → después 146
+    assert sum(1 for r in rows if r["state"] == "Specified") == 140  # DESVIACIÓN P21-5: 94→107 (9 EVO sec7)  # DESVIACIÓN etapa 22: 107→119  # DESVIACIÓN etapa 23: antes 119 → después 140
 
     # El TSV versionado (reglas R1/R2/R3) es consistente con su propio --check.
     assert subprocess.run([sys.executable, str(ROOT / "tools" / "ledger_extract"
@@ -320,33 +320,33 @@ def test_las_listas_de_ids_de_los_xunit_incluyen_las_dos_capacidades_nuevas() ->
 
 # ------------------------------------------------------------------- cifras
 def test_las_cifras_del_ledger_son_las_medidas() -> None:
-    """265 capacidades, 447 acciones; §9 20/48 y §10 30/60. Ninguna cifra del  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+    """286 capacidades, 447 acciones; §9 20/48 y §10 30/60. Ninguna cifra del  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
     paso 11 (86 / 238 / 45 / 57) puede sobrevivir donde importa."""
     caps = all_capabilities()
-    assert len(caps) == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
-    assert sum(len(c["actions"]) for c in caps.values()) == 447  # DESVIACIÓN etapa 21: 445→447
+    assert len(caps) == 286  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
+    assert sum(len(c["actions"]) for c in caps.values()) == 447  # DESVIACIÓN etapa 21: 445→447  # DESVIACIÓN etapa 23: antes 447 → después 447
     assert len(CAPS9) == 20 and sum(len(c["actions"]) for c in CAPS9.values()) == 48
     assert len(CAPS10) == 30 and sum(len(c["actions"]) for c in CAPS10.values()) == 60
-    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 146  # DESVIACIÓN P21-5: 144→146
-    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 119  # DESVIACIÓN P21-5: 94→107 (9 EVO sec7)  # DESVIACIÓN etapa 22: 107→119
+    assert sum(1 for c in caps.values() if c["state"] == "Implemented") == 146  # DESVIACIÓN P21-5: 144→146  # DESVIACIÓN etapa 23: antes 146 → después 146
+    assert sum(1 for c in caps.values() if c["state"] == "Specified") == 140  # DESVIACIÓN P21-5: 94→107 (9 EVO sec7)  # DESVIACIÓN etapa 22: 107→119  # DESVIACIÓN etapa 23: antes 119 → después 140
 
     cov = json.loads(run("verify_catalog_coverage.py", "--json"))
-    assert cov["capacidades"] == 265  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+    assert cov["capacidades"] == 286  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
     # DESVIACIÓN (etapa 7, línea 121 ahora Mapped vía WPFTweaksServices): una
     # línea más del inventario queda cubierta, así que 98 -> 99.
     # Etapa 8 Parte B: sec 12 añade 5 Mapped (404,409,417,420 + 411 corregida),
     # así que 119 -> 123.
     # Etapa 9B: sec 14 añade 10 Mapped, así que 123 -> 133.
-    assert cov["cubiertas"] == 268 and cov["lineas_mapped_1_3"] == 268  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)  # DESVIACIÓN etapa 22: 250→268
+    assert cov["cubiertas"] == 296 and cov["lineas_mapped_1_3"] == 296  # DESVIACIÓN etapa 22: 250→268 (+18 sec6)  # DESVIACIÓN etapa 23: antes 268 → después 296
     assert cov["huecos"] == 0 and cov["huecos_no_declarados"] == 0
-    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]  # DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)
+    assert cov["secciones_terminadas"] == ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]  # DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  # DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)  # DESVIACIÓN etapa 23: antes 14 → después 15 secciones (agrega 15)
 
     # Los tres tests xUnit que fijan el total ya dicen 88, no 86.
     for name in ("Wave1CatalogTests.cs", "Wave2CatalogTests.cs",
                  "Wave3CatalogTests.cs", "Wave4CatalogTests.cs"):
         text = (ROOT / "tests" / "Evo.Catalog.Tests" / name).read_text(encoding="utf-8")
         assert "Assert.Equal(88, " not in text, name
-        assert "Assert.Equal(265, " in text, name  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+        assert "Assert.Equal(286, " in text, name  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
 
 
 def test_la_auditoria_de_valores_sigue_a_cero_sin_excepcion() -> None:
@@ -483,7 +483,7 @@ def test_el_ci_tiene_el_job_del_paso_12_con_doble_ejecucion() -> None:
     assert "build_section10_catalog.py --check" in job
     assert 'a["type"] == "registryCreateKey"' in job
     # Las cifras del job son las del paso 12.
-    assert "r1[\"capacidades\"] == 265" in job  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265
+    assert "r1[\"capacidades\"] == 286" in job  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286
     assert "len(caps9) == 20 and acts9 == 48" in job
     assert "len(caps10) == 30 and acts10 == 60" in job
     assert 'aud["filas"] == 291' in job  # DESVIACIÓN etapa 21: 289→291
