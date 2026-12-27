@@ -154,8 +154,10 @@ python3 tools/ledger_extract/verify_catalog_coverage.py
 
 ## Reservas
 
+- Todo es **Specified sin ejecutar**: las 33 capacidades documentan la intención del pin (provenance con ledger_refs y rel_line verificado) pero el motor no las ejecuta; estado Specified sin acciones por falta de orquestador/TrustedInstaller/ISO.
 - Descripciones de install.phase.*, trustedinstaller.broker, windows.transition, iso.*, state.persistence, powershell.module-initialization redactadas desde nombres de archivo y el inventario: NO VERIFICADO contra el cuerpo completo del pin (solo asserts de existencia con rel_line).
 - Ejecución real del instalador Atlas/ISO no probada en VM.
+- La fase **Defaults** del pin (`Install/Phases/Invoke-DefaultsPhase.ps1`, re-aplica toggles tras `Choices`) **no figura en el inventario** (no hay línea 513–557 que la nombre); se documenta aquí como hallazgo del pin y no se crea capacidad ni ledger para ella (inventario manda).
 - 33 capacidades sin acciones requieren futuros módulos de instalación en el motor (ADR-0005 pendiente).
 
 ## Archivos tocados

@@ -483,7 +483,7 @@ def test_el_ci_tiene_el_job_del_paso_12_con_doble_ejecucion() -> None:
     assert "build_section10_catalog.py --check" in job
     assert 'a["type"] == "registryCreateKey"' in job
     # Las cifras del job son las del paso 12.
-    assert "r1[\"capacidades"] == 319" in job  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286  # DESVIACIÓN etapa 24: antes 286 → después 319
+    assert "r1[\"capacidades\"] == 319" in job  # DESVIACIÓN P21-5: 238→265  # DESVIACIÓN etapa 22: 253→265  # DESVIACIÓN etapa 23: antes 265 → después 286  # DESVIACIÓN etapa 24: antes 286 → después 319
     assert "len(caps9) == 20 and acts9 == 48" in job
     assert "len(caps10) == 30 and acts10 == 60" in job
     assert 'aud["filas"] == 291' in job  # DESVIACIÓN etapa 21: 289→291

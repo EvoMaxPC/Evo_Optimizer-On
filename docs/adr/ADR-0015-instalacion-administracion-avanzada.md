@@ -96,8 +96,10 @@ La orquestación de instalación no conflicta con tweaks reversibles; no se decl
 
 ## Consecuencias y Reservas
 
+- Todo es **Specified sin ejecutar**: las 33 capacidades documentan la intención del pin (provenance con ledger_refs y rel_line verificado) pero el motor no las ejecuta; estado Specified sin acciones por falta de orquestador/TrustedInstaller/ISO.
 - Descripciones de install.phase.*, trustedinstaller.broker, windows.transition, iso.*, state.persistence, powershell.module-initialization, health.check redactadas desde el inventario y nombres de archivo: NO VERIFICADO contra el cuerpo completo del pin (solo asserts de existencia).
 - Ejecución real del instalador Atlas/ISO no probada en VM.
+- La fase **Defaults** del pin (`Install/Phases/Invoke-DefaultsPhase.ps1`, re-aplica toggles tras `Choices`) **no figura en el inventario** (no hay línea 513–557 que la nombre); se documenta aquí como hallazgo del pin y no se crea capacidad ni ledger para ella (inventario manda).
 - 33 capacidades sin acciones: requieren módulos de instalación en el motor (ADR-0005 pendiente).
 - Cifras medidas: 319 capacidades 146 Implemented 173 Specified 447 acciones secciones 1-16 ledger 588 filas 321 Mapped 144 Absent 71 Informative 51 EVO 1 Mapped-To-App.
 
