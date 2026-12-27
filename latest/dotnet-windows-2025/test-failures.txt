@@ -1,32 +1,8 @@
-Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates (Evo.Catalog.Tests): [R-ID] ame-wizard: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-[R-ID] drift-detection: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-[R-ID] error-handling: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-[R-ID] undo: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-   at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 126
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-
 Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd (Evo.Catalog.Tests): [R-ID] ame-wizard: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
 [R-ID] drift-detection: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
 [R-ID] error-handling: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
 [R-ID] undo: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
    at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd() in /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs:line 99
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-
-Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist (Evo.Catalog.Tests): [R-ID] ame-wizard: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-[R-ID] drift-detection: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-[R-ID] error-handling: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-[R-ID] undo: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
-   at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 24
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-
-Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
-Expected: [···, 12, 13, 14, 15]
-Actual:   [···, 12, 13, 14, 15, 16]
-                                ↑ (pos 15)
-   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 388
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
@@ -43,6 +19,30 @@ Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares (Evo.Ca
 [R-ID] error-handling: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
 [R-ID] undo: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
    at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares() in /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs:line 89
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants (Evo.Catalog.Tests): Assert.Equal() Failure: Collections differ
+Expected: [···, 12, 13, 14, 15]
+Actual:   [···, 12, 13, 14, 15, 16]
+                                ↑ (pos 15)
+   at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants() in /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs:line 388
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates (Evo.Catalog.Tests): [R-ID] ame-wizard: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+[R-ID] drift-detection: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+[R-ID] error-handling: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+[R-ID] undo: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+   at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 126
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist (Evo.Catalog.Tests): [R-ID] ame-wizard: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+[R-ID] drift-detection: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+[R-ID] error-handling: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+[R-ID] undo: Id inválido: debe casar con ^[a-z0-9]+(\.[a-z0-9\-]+)+$ (minúsculas, dígitos y guiones, al menos dos segmentos separados por punto).
+   at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 24
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
