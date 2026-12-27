@@ -136,9 +136,17 @@ public sealed class MainViewModel
         var detector = new WindowsDetector(environment, registry, releaseCatalog);
         var compatibility = detector.Detect();
 
-        var capabilitiesPath = Path.Combine(AppContext.BaseDirectory, "capabilities");
+        var capabilitiesPath = Path.Combine(AppContext.BaseDirectory, "catalog", "capabilities");
+        if (!Directory.Exists(capabilitiesPath))
+        {
+            var alt = Path.Combine(AppContext.BaseDirectory, "capabilities");
+            if (Directory.Exists(alt))
+                capabilitiesPath = alt;
+        }
         var catalogLoader = new CatalogLoader();
         var documents = catalogLoader.LoadDirectory(capabilitiesPath);
+        if (documents.Count == 0)
+            throw new InvalidDataException($"No se encontró ningún catálogo JSON en '{capabilitiesPath}'.");
         var capabilities = documents
             .SelectMany(d => d.Capabilities)
             .OrderBy(c => c.SectionId)

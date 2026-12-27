@@ -152,10 +152,10 @@ public sealed partial class CatalogValidator
             }
         }
 
-        if (definition.SectionId is < 0 or > 17)
+        if (definition.SectionId is < 1 or > 17)
         {
             issues.Add(Error(
-                "R-RISK", definition.Id, $"SectionId {definition.SectionId} fuera de 0-17."));
+                "R-RISK", definition.Id, $"SectionId {definition.SectionId} fuera de 1-17."));
         }
 
         if (definition.Variants.Count == 0)

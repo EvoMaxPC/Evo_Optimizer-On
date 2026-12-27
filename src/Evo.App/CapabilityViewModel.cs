@@ -57,9 +57,8 @@ public sealed class CapabilityViewModel
     /// <summary>True si se puede simular (DryRun).</summary>
     public bool CanSimulate => State == CapabilityState.Implemented && IsExecutable;
 
-    /// <summary>True si se puede aplicar (Execute).</summary>
-    public bool CanApply => State == CapabilityState.Implemented &&
-        IsExecutable && Confirmation != ConfirmationType.TypeOperationName;
+    /// <summary>True si se puede aplicar (Execute). La confirmación crítica (TypeOperationName) sí es aplicable: el <see cref="WpfConfirmationProvider"/> la soporta con diálogo de escritura.</summary>
+    public bool CanApply => State == CapabilityState.Implemented && IsExecutable;
 
     /// <summary>True si se puede deshacer.</summary>
     public bool CanUndo => State == CapabilityState.Implemented && IsExecutable;

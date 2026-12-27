@@ -80,13 +80,14 @@ public sealed class EngineCoordinator
     {
         get
         {
+            if (_environment.IsTrustedInstaller)
+                return PrivilegeLevel.TrustedInstaller;
+
             if (!_environment.IsAdmin || !_environment.IsElevated)
             {
                 return PrivilegeLevel.User;
             }
 
-            // TrustedInstaller no se puede asumir: se declara solo si el propio
-            // entorno lo indica mediante un contrato explícito (no implementado).
             return PrivilegeLevel.Admin;
         }
     }
