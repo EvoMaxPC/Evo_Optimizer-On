@@ -372,7 +372,7 @@ public sealed class Wave4CatalogTests
     }
 
     /// <summary>
-    /// Barrido de TODO el catálogo (286). Existe porque cada oleada enumera sólo  // DESVIACIÓN etapa 21: 238→265 // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286
+    /// Barrido de TODO el catálogo (319). Existe porque cada oleada enumera sólo  // DESVIACIÓN etapa 21: 238→265 // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286  // DESVIACIÓN etapa 24: antes 286 → después 319
     /// sus ids: si una capacidad se colara fuera de las listas (o una oleada
     /// dejara de enumerar la suya), ningún test se enteraría. Aquí se exige que
     /// las 169 cumplan lo mismo, sin listas de ids de por medio.
@@ -381,7 +381,7 @@ public sealed class Wave4CatalogTests
     public void TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
     {
         var all = LoadAll();
-        Assert.Equal(286, all.Count);  // DESVIACIÓN P21-5: 238→265 // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286
+        Assert.Equal(319, all.Count);  // DESVIACIÓN P21-5: 238→265 // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286  # DESVIACIÓN etapa 24: antes 286 → después 319
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();

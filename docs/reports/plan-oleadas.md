@@ -4,7 +4,7 @@ Generado por `tools/ledger_extract/build_wave_plan.py`. No editar a mano: CI com
 
 ## Tabla por sección
 
-MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/inventory-reconciliation.tsv` (588 líneas); «Mapped cubiertas» cruza esas líneas con `ledger_refs` de las 286 capacidades del catálogo; «pending upstream» cuenta las filas `pending` de `upstream-capability-map.tsv` con `section_guess` igual a esa sección.
+MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/inventory-reconciliation.tsv` (588 líneas); «Mapped cubiertas» cruza esas líneas con `ledger_refs` de las 319 capacidades del catálogo; «pending upstream» cuenta las filas `pending` de `upstream-capability-map.tsv` con `section_guess` igual a esa sección.
 
 | § | Título | Líneas | Mapped | Mapped-To-App | EVO-Exclusive | Absent-At-Pin | Informative | Mapped cubiertas | Mapped sin cubrir | Trabajo (medido) | Pending upstream |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -23,9 +23,9 @@ MEDIDO: las cuatro primeras columnas de estado salen de `inventory/ledger/invent
 | 13 | Seguridad y protección | 25 | 20 | 0 | 0 | 2 | 3 | 20 | 0 | 2 | 4 |
 | 14 | Reparación y diagnóstico | 29 | 27 | 0 | 0 | 0 | 2 | 27 | 0 | 0 | 8 |
 | 15 | Administración de aplicaciones | 32 | 27 | 1 | 0 | 1 | 3 | 28 | 0 | 1 | 37 |
-| 16 | Funciones de instalación y administración avanzada | 44 | 5 | 0 | 0 | 35 | 4 | 3 | 2 | 37 | 6 |
+| 16 | Funciones de instalación y administración avanzada | 44 | 26 | 0 | 14 | 0 | 4 | 26 | 0 | 14 | 6 |
 | 17 | Capacidades adicionales que no debemos perder | 49 | 0 | 0 | 15 | 2 | 32 | 0 | 0 | 17 | 0 |
-| **Σ** | **17 secciones** | **588** | **300** | **1** | **37** | **179** | **71** | **299** | **2** | **218** | **216** |
+| **Σ** | **17 secciones** | **588** | **321** | **1** | **51** | **144** | **71** | **322** | **0** | **195** | **216** |
 
 Pendientes upstream **sin sección**: 16. Desde el paso 8d la sección sale también de `inventory/partition/item-section-map.tsv` (435 filas, regla y evidencia escritas). Lo que queda sin sección no tiene efecto propio: entradas de navegación, presets, paneles heredados y scripts cuyo efecto no está medido en el pin.
 
@@ -50,7 +50,7 @@ PROPUESTA (no medida): el orden y los motivos son del agente; las cifras de cada
 | W13 | 6 Optimización gaming | 11 | Gaming: 11 EVO-Exclusive propios y 12 Absent-At-Pin; depende de 7. |
 | W14 | 8 Administración de inicio y apagado | 1 | Inicio y apagado: 4 Mapped, riesgo alto (arranque). Va tarde. |
 | W15 | 15 Administración de aplicaciones | 1 | Administración de aplicaciones: 5 Mapped-To-App y 23 Absent-At-Pin; depende del instalador (16). |
-| W16 | 16 Funciones de instalación y administración avanzada | 37 | Funciones de instalación: 35 Absent-At-Pin, casi todo tooling propio; sólo tiene sentido con 15 cerrada. |
+| W16 | 16 Funciones de instalación y administración avanzada | 14 | Funciones de instalación: 35 Absent-At-Pin, casi todo tooling propio; sólo tiene sentido con 15 cerrada. |
 | W17 | 17 Capacidades adicionales que no debemos perder | 17 | Capacidades adicionales: 32 cabeceras informativas y 15 EVO-Exclusive; es un cajón de requisitos, se cierra al final. |
 
 ## Cómo leer las cifras

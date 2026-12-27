@@ -121,7 +121,7 @@ public sealed class Wave1CatalogTests
         // + 1 neta del 8c (debloat.windows.ai se parte en .recall y .remove)
         // + 29 de la oleada 2 (sección 10, paso 9)
         // + 18 de la oleada 3 (sección 9, paso 10) = 86, + 2 del paso 12 = 88.
-        Assert.Equal(286, catalog.Count);  // DESVIACIÓN P21-5: 238→265 (sec7 reconciliation 9 Mapped +250 coverage) // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286
+        Assert.Equal(319, catalog.Count);  // DESVIACIÓN P21-5: 238→265 (sec7 reconciliation 9 Mapped +250 coverage) // DESVIACIÓN etapa 22: 253→265  // DESVIACIÓN etapa 23: antes 265 → después 286  # DESVIACIÓN etapa 24: antes 286 → después 319
 
         // Las 39 de las secciones 1-3 siguen ahí; las oleadas 2 y 3 añaden las
         // secciones 10 y 9, que este test no enumera (tienen sus propios tests).
