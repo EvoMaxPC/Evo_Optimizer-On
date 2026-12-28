@@ -101,5 +101,6 @@ La orquestación de instalación no conflicta con tweaks reversibles; no se decl
 - Ejecución real del instalador Atlas/ISO no probada en VM.
 - La fase **Defaults** del pin (`Install/Phases/Invoke-DefaultsPhase.ps1`, re-aplica toggles tras `Choices`) **no figura en el inventario** (no hay línea 513–557 que la nombre); se documenta aquí como hallazgo del pin y no se crea capacidad ni ledger para ella (inventario manda).
 - 33 capacidades sin acciones: requieren módulos de instalación en el motor (ADR-0005 pendiente).
+- **Validación en Windows real pendiente** (2026-12-28): `dotnet-ci` en `windows-2025`/`windows-11-arm` cubre build y tests unitarios con fakes, pero no acredita instalación real, Explorer/AppX/Store ni RestorePoint en cliente Windows 10 (19045) / 11 (22631/26100/26200) x64. Pendiente checklist manual `docs/PRUEBA_EN_VM.md` antes de merge.
 - Cifras medidas: 319 capacidades 146 Implemented 173 Specified 447 acciones secciones 1-16 ledger 588 filas 321 Mapped 144 Absent 71 Informative 51 EVO 1 Mapped-To-App.
 

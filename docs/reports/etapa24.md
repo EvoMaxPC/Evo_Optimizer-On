@@ -1,7 +1,7 @@
 # Etapa 24 — Sección 16: funciones de instalación y administración avanzada
 
 - **Fecha**: 2026-12-27T00:00:00+00:00
-- **Commit base**: e64c80e9a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e
+- **Commit base**: 5e7bc86913c35930879f53bdc6661762a992f022 (etapa23/base para diff; el placeholder anterior `e64c80e9a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e` era un SHA de ejemplo — corregido tras auditoría 2026-12-27; el primer commit real de etapa24 es `e64c80eb634852ff5ee61ad36fa3a0914106dc7a`)
 - **Rama**: arena/5e6b0783-evo-optimizer-on
 - **Cifras medidas**: 319 capacidades, 146 Implemented, 173 Specified, 447 acciones, secciones 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
 
@@ -159,6 +159,7 @@ python3 tools/ledger_extract/verify_catalog_coverage.py
 - Ejecución real del instalador Atlas/ISO no probada en VM.
 - La fase **Defaults** del pin (`Install/Phases/Invoke-DefaultsPhase.ps1`, re-aplica toggles tras `Choices`) **no figura en el inventario** (no hay línea 513–557 que la nombre); se documenta aquí como hallazgo del pin y no se crea capacidad ni ledger para ella (inventario manda).
 - 33 capacidades sin acciones requieren futuros módulos de instalación en el motor (ADR-0005 pendiente).
+- **Validación en Windows real pendiente**: los runners actuales (`windows-2025` y `windows-11-arm` del `dotnet-ci.yml`) acreditan build + tests unitarios (ver `Evo.Windows.Tests` con fakes), pero **no** sustituyen una validación en cliente real **Windows 10 22H2 (19045) y Windows 11 22H2/24H2 x64 (22631/26100/26200)** con perfil de usuario estándar. Quedan pendientes en VM física o lab: instalación del `Evo.App.exe` publicado (`release-exe.yml`), navegación Explorer (claves de `section10_explorer_ui.json`), AppX/Store (`section15_applications.json` y `section4_services.json`), y recuperación/RestorePoint (`Evo.Windows.Tests.WindowsRestorePointServiceTests` es fake en CI). Ver `docs/PRUEBA_EN_VM.md` — añadir checklist manual para estos 4 bloques antes de cierre de PR.
 
 ## Archivos tocados
 
