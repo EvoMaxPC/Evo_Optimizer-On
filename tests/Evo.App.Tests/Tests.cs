@@ -144,7 +144,8 @@ public class Tests
         IReadOnlyList<CapabilityDefinition> capabilities,
         IConfirmationProvider? confirmations = null,
         IRestorePointService? restorePoints = null,
-        IServiceAccessor? services = null)
+        IServiceAccessor? services = null,
+        ITaskAccessor? tasks = null)
     {
         return MainViewModel.CreateForTest(
             ClientEnv(),
@@ -153,7 +154,8 @@ public class Tests
             confirmations ?? new FakeConfirmationProvider(),
             restorePoints ?? new FakeRestorePointService(),
             new FakeCommandRunner(),
-            services: services);
+            services: services,
+            tasks: tasks);
     }
 
     #region Detección de Windows
@@ -447,6 +449,7 @@ public class Tests
     [Fact]
     public async Task Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta()
     {
+        var tasks = new FakeTaskAccessor().Seed("\\", "t", enabled: true);
         var capsTarea = new List<CapabilityDefinition>
         {
             SafeCapability("cap.tarea", sectionId: 1)
@@ -464,10 +467,11 @@ public class Tests
                     },
                 },
         };
-        var vmTarea = CreateVm(SupportedResult(), capsTarea);
+        var vmTarea = CreateVm(SupportedResult(), capsTarea, tasks: tasks);
         var capTarea = Assert.Single(vmTarea.Sections.SelectMany(s => s.Capabilities));
         var resultTarea = await vmTarea.ApplyAsync(capTarea);
-        Assert.Contains("no disponible todavía", resultTarea.ResultsText);
+        Assert.Contains("Éxito: 1", resultTarea.ResultsText);
+        Assert.False(tasks.IsTaskEnabled("\\", "t"));
 
         var capsComando = new List<CapabilityDefinition>
         {

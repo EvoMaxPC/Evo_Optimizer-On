@@ -34,6 +34,7 @@ public sealed class MainViewModel
     private readonly ICommandRunner _commands;
     private readonly IRegistryAccessor? _registry;
     private readonly IServiceAccessor? _services;
+    private readonly ITaskAccessor? _tasks;
     private readonly IBcdAccessor? _bcd;
     private readonly IShellAccessor? _shell;
     private readonly IReadOnlyDictionary<ActionKind, IActionExecutor> _executors;
@@ -59,6 +60,7 @@ public sealed class MainViewModel
         bool canApplyAny,
         IRegistryAccessor? registry = null,
         IServiceAccessor? services = null,
+        ITaskAccessor? tasks = null,
         IBcdAccessor? bcd = null,
         IShellAccessor? shell = null)
     {
@@ -84,6 +86,7 @@ public sealed class MainViewModel
 
         _byCapabilityId = capabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
         _services = services;
+        _tasks = tasks;
         _bcd = bcd;
         _shell = shell;
     }
@@ -128,6 +131,7 @@ public sealed class MainViewModel
         IConfirmationProvider confirmations,
         IRestorePointService restorePoints,
         ICommandRunner commands,
+        ITaskAccessor? tasks = null,
         IBcdAccessor? bcd = null,
         IShellAccessor? shell = null)
     {
@@ -184,7 +188,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, bcd: bcd, shell: shell);
+            sections, string.Empty, false, canApplyAny, registry, services, tasks, bcd, shell);
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -197,6 +201,7 @@ public sealed class MainViewModel
         ICommandRunner commands,
         IRegistryAccessor? registry = null,
         IServiceAccessor? services = null,
+        ITaskAccessor? tasks = null,
         IBcdAccessor? bcd = null,
         IShellAccessor? shell = null)
     {
@@ -247,7 +252,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry, services, bcd, shell);
+            sections, string.Empty, false, canApplyAny, registry, services, tasks, bcd, shell);
     }
 
     private static ObservableCollection<SectionViewModel> BuildSections(
@@ -427,9 +432,8 @@ public sealed class MainViewModel
             {
                 var context = new UndoContext(
                     _registry ?? new WindowsRegistryAccessor(),
-                    new WindowsServiceAccessor(),
-                    new UnavailableTaskAccessor(),
-                    new WindowsProcessAccessor(),
+                    _services ?? new WindowsServiceAccessor(),
+                    _tasks ?? new WindowsTaskAccessor(),
                     _commands,
                     dryRun: false,
                     bcd: _bcd);
@@ -479,15 +483,6 @@ public sealed class MainViewModel
         if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
             return null;
 
-        foreach (var accion in definition.Actions)
-        {
-            if (accion is TaskAction)
-            {
-                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
-                return null;
-            }
-        }
-
         var contract = definition.ToContract();
         var steps = definition.Actions
             .Select((a, i) => new PlannedStep
@@ -512,7 +507,7 @@ public sealed class MainViewModel
         {
             Registry = _registry ?? new WindowsRegistryAccessor(),
             Services = _services ?? new WindowsServiceAccessor(),
-            Tasks = new UnavailableTaskAccessor(),
+            Tasks = _tasks ?? new WindowsTaskAccessor(),
             Processes = new WindowsProcessAccessor(),
             Commands = _commands,
             Mode = mode,

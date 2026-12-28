@@ -121,10 +121,27 @@ public sealed record CommandAction : CapabilityAction
     [JsonPropertyName("timeoutSeconds")]
     public int TimeoutSeconds { get; init; } = 600;
 
+    /// <summary>
+    /// Comando inverso opcional y verificable. Si se declara, el deshacer ejecuta este
+    /// comando y el resultado se reporta como Restored; si no se declara, el deshacer
+    /// es NotReversible por definición (no se inventa una inversa).
+    /// </summary>
+    public string? RevertFileName { get; init; }
+
+    [JsonPropertyName("revertArguments")]
+    public IReadOnlyList<string>? RevertArguments { get; init; }
+
     [JsonIgnore]
     public string CommandLine => Arguments.Count == 0
         ? FileName
         : $"{FileName} {string.Join(' ', Arguments)}";
+
+    [JsonIgnore]
+    public string? RevertCommandLine => RevertFileName is null
+        ? null
+        : (RevertArguments is null || RevertArguments.Count == 0
+            ? RevertFileName
+            : $"{RevertFileName} {string.Join(' ', RevertArguments)}");
 
     protected override string Fingerprint => CommandLine;
 }

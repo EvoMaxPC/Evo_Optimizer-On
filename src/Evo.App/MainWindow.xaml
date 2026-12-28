@@ -43,15 +43,16 @@
                                                         <StackPanel Grid.Column="0">
                                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
                                                             <TextBlock Text="{Binding Description}" Foreground="#555555" TextWrapping="Wrap" Margin="0,2,0,0" />
-                                                            <TextBlock x:Name="MetaText" Foreground="#777777" FontSize="11" Margin="0,4,0,0" />
+                                                            <TextBlock Text="{Binding MetaText}" Foreground="#777777" FontSize="11" Margin="0,4,0,0" />
+                                                            <TextBlock Text="{Binding NotAvailableText}" Foreground="#B00020" FontSize="11" Margin="0,2,0,0" />
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
-                                                            <Button Content="Simular" Click="Simulate_Click" Margin="0,0,6,0" Padding="8,4" />
-                                                            <Button Content="Aplicar" Click="Apply_Click" Margin="0,0,6,0" Padding="8,4" />
-                                                            <Button Content="Deshacer" Click="Undo_Click" Padding="8,4" />
+                                                            <Button Content="Simular" Click="Simulate_Click" Margin="0,0,6,0" Padding="8,4" IsEnabled="{Binding CanSimulate}" ToolTip="{Binding ReasonText}" />
+                                                            <Button Content="Aplicar" Click="Apply_Click" Margin="0,0,6,0" Padding="8,4" IsEnabled="{Binding CanApply}" ToolTip="{Binding ReasonText}" />
+                                                            <Button Content="Deshacer" Click="Undo_Click" Padding="8,4" IsEnabled="{Binding CanUndo}" ToolTip="Deshace solo lo aplicado de esta capacidad" />
                                                         </StackPanel>
                                                     </Grid>
-                                                    <TextBlock x:Name="ReasonText" Foreground="#B00020" FontStyle="Italic" FontSize="11" Margin="0,6,0,0" />
+                                                    <TextBlock Text="{Binding ReasonText}" Foreground="#B00020" FontStyle="Italic" FontSize="11" Margin="0,6,0,0" />
                                                 </StackPanel>
                                             </Border>
                                         </DataTemplate>

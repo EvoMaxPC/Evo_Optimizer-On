@@ -82,7 +82,9 @@ public sealed class CommandActionExecutor : IActionExecutor
             CapabilityId = context.CapabilityId,
             ActionKey = action.Key,
             Description = Describe(commandAction),
-            PreviousState = null,
+            PreviousState = commandAction.RevertCommandLine,
+            RevertFileName = commandAction.RevertFileName,
+            RevertArguments = commandAction.RevertArguments,
         });
 
         return ActionResult.Ok(
@@ -94,21 +96,60 @@ public sealed class CommandActionExecutor : IActionExecutor
     private static string Describe(CommandAction action) => $"Comando: {action.CommandLine}";
 }
 
-/// <summary>Entrada de diario para comandos: no hay operación inversa.</summary>
+/// <summary>Entrada de diario para comandos: reversible solo si se declaró inversa verificable.</summary>
 public sealed record CommandUndoEntry : UndoJournalEntry
 {
+    public string? RevertFileName { get; init; }
+
+    public IReadOnlyList<string>? RevertArguments { get; init; }
+
     public override UndoEntryOutcome Restore(IUndoContext context)
     {
-        // Un comando arbitrario no tiene inversa declarada; el rollback no
-        // inventa una. Es no reversible por definición. Documentado como
-        // limitación en docs/reports/paso7.md.
         ArgumentNullException.ThrowIfNull(context);
 
-        return new UndoEntryOutcome
+        if (string.IsNullOrWhiteSpace(RevertFileName) || RevertArguments is null)
         {
-            ActionKey = ActionKey,
-            Description = Description,
-            Result = UndoRestoreResult.NotReversible,
-        };
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description,
+                Result = UndoRestoreResult.NotReversible,
+            };
+        }
+
+        if (context.DryRun)
+        {
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description,
+                Result = UndoRestoreResult.NotReversible,
+            };
+        }
+
+        try
+        {
+            var result = context.Commands
+                .RunCommandAsync(RevertFileName, RevertArguments, CancellationToken.None)
+                .GetAwaiter().GetResult();
+            var isOk = result.ExitCode == 0;
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description + $" → revert: {RevertFileName} {string.Join(' ', RevertArguments)}",
+                Result = isOk ? UndoRestoreResult.Restored : UndoRestoreResult.Failed,
+                FailureMessage = isOk ? null : $"Revert devolvió {result.ExitCode}: {result.StandardError ?? result.StandardOutput}",
+            };
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return new UndoEntryOutcome
+            {
+                ActionKey = ActionKey,
+                Description = Description,
+                Result = UndoRestoreResult.Failed,
+                FailureMessage = ex.Message,
+            };
+        }
     }
 }
