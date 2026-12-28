@@ -47,14 +47,14 @@ def build() -> dict:
         _base("evo.environment.report", "Informes de entorno", "Genera un informe del entorno actual de Windows para diagnóstico.", "575", "Safe","User","None","NothingToRestore","None"),
         _base("evo.iso.install", "Instalación desde ISO", "Prepara o valida una ISO de Windows para instalación.", "578", "Low","Admin","None","NothingToRestore","SimpleClick"),
         _base("evo.usb.create", "Creación de USB booteable", "Crea un USB booteable a partir de una ISO.", "581", "Low","Admin","None","NothingToRestore","SimpleClick"),
-        _base("evo.repair.windows", "Reparación de Windows", "Ejecuta rutinas de reparación del sistema Windows.", "584", "Medium","Admin","SessionUndo","Reversible","Summary"),
-        _base("evo.privilege.control", "Control de privilegios", "Valida y solicita elevación o TrustedInstaller cuando corresponde.", "587", "Medium","Admin","None","NothingToRestore","None"),
+        _base("evo.repair.windows", "Reparación de Windows", "Ejecuta rutinas de reparación del sistema Windows.", "584", "Medium","Admin","RestorePoint","Reversible","Summary"),
+        _base("evo.privilege.control", "Control de privilegios", "Valida y solicita elevación o TrustedInstaller cuando corresponde.", "587", "Medium","Admin","None","NothingToRestore","Summary"),
         _base("evo.trustedinstaller.operations", "Operaciones TrustedInstaller", "Envuelve operaciones que requieren TrustedInstaller vía broker.", "590", "High","TrustedInstaller","RestorePoint","Reversible","SummaryAndRestorePoint"),
         _base("evo.controls.individual", "Controles individuales", "Ofrece controles por capacidad individual con confirmación y rollback.", "593", "Safe","User","None","NothingToRestore","None"),
-        _base("evo.program.update", "Actualización del programa", "Comprueba y aplica actualizaciones de EVO Optimizer-On.", "596", "Low","User","None","NothingToRestore","None"),
+        _base("evo.program.update", "Actualización del programa", "Comprueba y aplica actualizaciones de EVO Optimizer-On.", "596", "Low","User","None","NothingToRestore","SimpleClick"),
         _base("evo.diagnostics.install", "Diagnóstico de instalación", "Valida la instalación y repara inconsistencias detectadas.", "599", "Low","Admin","SessionUndo","Reversible","SimpleClick"),
         _base("evo.compatibility.versions", "Compatibilidad por versiones", "Filtra capacidades según build y versión de Windows.", "602", "Safe","User","None","NothingToRestore","None"),
-        _base("evo.automation", "Automatización", "Automatiza secuencias de optimización con confirmación única.", "605", "Medium","Admin","SessionUndo","Reversible","Summary"),
+        _base("evo.automation", "Automatización", "Automatiza secuencias de optimización con confirmación única.", "605", "Medium","Admin","RestorePoint","Reversible","Summary"),
     ]
     caps.sort(key=lambda c: c["id"])
     return {

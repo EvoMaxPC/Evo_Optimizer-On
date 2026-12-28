@@ -81,7 +81,7 @@ debloat.widgets.disable | 2 | Implemented | Reversible | Low | Neutral | Admin |
 debloat.widgets.remove | 7 | Specified | Irreversible | High | Neutral | Admin | SummaryAndRestorePoint | None | 22631,26100,26200 |  | si | si | no | -
 debloat.windows.ai.recall | 2 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 26100,26200 | registry | si | si | no | -
 detection.drift-detection | 16 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
-evo.automation | 17 | Specified | Reversible | Medium | Neutral | Admin | Summary | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+evo.automation | 17 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 evo.changes.detect | 17 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 evo.compatibility.versions | 17 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 evo.controls.individual | 17 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
@@ -89,9 +89,9 @@ evo.diagnostics.install | 17 | Specified | Reversible | Low | Neutral | Admin | 
 evo.environment.report | 17 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 evo.install.options | 17 | Specified | NothingToRestore | Low | Neutral | Admin | SimpleClick | None | 19045,22631,26100,26200 |  | si | si | no | -
 evo.iso.install | 17 | Specified | NothingToRestore | Low | Neutral | Admin | SimpleClick | None | 19045,22631,26100,26200 |  | si | si | no | -
-evo.privilege.control | 17 | Specified | NothingToRestore | Medium | Neutral | Admin | None | None | 19045,22631,26100,26200 |  | si | si | no | -
-evo.program.update | 17 | Specified | NothingToRestore | Low | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
-evo.repair.windows | 17 | Specified | Reversible | Medium | Neutral | Admin | Summary | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
+evo.privilege.control | 17 | Specified | NothingToRestore | Medium | Neutral | Admin | Summary | None | 19045,22631,26100,26200 |  | si | si | no | -
+evo.program.update | 17 | Specified | NothingToRestore | Low | Neutral | User | SimpleClick | None | 19045,22631,26100,26200 |  | si | si | no | -
+evo.repair.windows | 17 | Specified | Reversible | Medium | Neutral | Admin | Summary | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -
 evo.settings.restore | 17 | Specified | Reversible | Low | Neutral | Admin | SimpleClick | SessionUndo | 19045,22631,26100,26200 |  | si | si | no | -
 evo.state.registry | 17 | Specified | NothingToRestore | Safe | Neutral | User | None | None | 19045,22631,26100,26200 |  | si | si | no | -
 evo.trustedinstaller.operations | 17 | Specified | Reversible | High | Neutral | TrustedInstaller | SummaryAndRestorePoint | RestorePoint | 19045,22631,26100,26200 |  | si | si | no | -

@@ -14,7 +14,7 @@
          "risk": "Medium",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "SessionUndo",
+         "restore": "RestorePoint",
          "reversibility": "Reversible",
          "confirmation": "Summary",
          "state": "Specified",
@@ -224,7 +224,7 @@
          "privilege": "Admin",
          "restore": "None",
          "reversibility": "NothingToRestore",
-         "confirmation": "None",
+         "confirmation": "Summary",
          "state": "Specified",
          "variants": [
             "Evo"
@@ -250,7 +250,7 @@
          "privilege": "User",
          "restore": "None",
          "reversibility": "NothingToRestore",
-         "confirmation": "None",
+         "confirmation": "SimpleClick",
          "state": "Specified",
          "variants": [
             "Evo"
@@ -274,7 +274,7 @@
          "risk": "Medium",
          "securityImpact": "Neutral",
          "privilege": "Admin",
-         "restore": "SessionUndo",
+         "restore": "RestorePoint",
          "reversibility": "Reversible",
          "confirmation": "Summary",
          "state": "Specified",
