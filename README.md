@@ -6,7 +6,7 @@ C# / .NET 10 LTS (`net10.0-windows`) con UI WPF. Licencia **GPL-3.0-only**
 catálogo — **confirmado por el responsable** el 2026-11-24 (reloj del agente, UTC),
 `docs/legal/upstream-licenses.md`).
 
-> Estado: **Etapa 24** — 319 capacidades (146 Implemented, 173 Specified, 447 acciones) en 16 secciones, ledger de conciliación 588 filas (321 Mapped, 51 EVO-Exclusive, 144 Absent-At-Pin, 71 Informative-Header), cobertura verificada 322/322 sin huecos. Ver `docs/reports/etapa24.md` para el corte actual y `docs/reports/` para el histórico por etapa.
+> Estado: **Etapa 25** — 334 capacidades (146 Implemented, 188 Specified, 447 acciones) en 17 secciones, ledger de conciliación 588 filas (321 Mapped, 51 EVO-Exclusive, 144 Absent-At-Pin, 71 Informative-Header), cobertura verificada 322/322 sin huecos. Ver `docs/reports/etapa25.md` para el corte actual y `docs/reports/` para el histórico por etapa.
 
 ## Documentos que mandan
 
@@ -59,7 +59,7 @@ Los runners hosted de Windows son **Server** salvo `windows-11-arm` (único Clie
 ## Estructura
 
 - `src/` — 7 proyectos .NET (Evo.Core, Evo.Detection, Evo.Engine, Evo.Catalog, Evo.Windows, Evo.Testing, Evo.App)
-- `catalog/` — catálogo declarativo (16 JSON, 319 capacidades) + `windows-releases.json`
+- `catalog/` — catálogo declarativo (17 JSON, 334 capacidades) + `windows-releases.json`
 - `inventory/` — ledger de conciliación y mapeos upstream
 - `tools/ledger_extract/` — 40+ scripts Python de extracción y verificación (deterministas, stdlib-only)
 - `tests/` — tests Python + xUnit C#

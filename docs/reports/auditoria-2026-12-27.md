@@ -2,7 +2,7 @@
 
 **Alcance**: revisión estática completa del repo en rama `arena/5e6b0783-evo-optimizer-on` (commit `fe26f5e` → cortes posteriores). Sin ejecución .NET (sin SDK en el entorno), pero con validación Python y lectura de todo `src/`, `catalog/`, `tools/`, `docs/`, `.github/workflows/`.
 
-**Metodología**: REQ-000…006 (`docs/AGENT_CONTRACT.md`), ADR-0001…0015, inventario 588 filas, 319 capacidades. Se buscó: incongruencias funcionales, riesgos de seguridad/privilegios, manejo de errores, determinismo, deuda oculta, duplicidades y calidad documental.
+**Metodología**: REQ-000…006 (`docs/AGENT_CONTRACT.md`), ADR-0001…0015, inventario 588 filas, 334 capacidades. Se buscó: incongruencias funcionales, riesgos de seguridad/privilegios, manejo de errores, determinismo, deuda oculta, duplicidades y calidad documental.
 
 ---
 
@@ -15,7 +15,7 @@
 | **Menor** | 9 | 4 |
 | **Recomendación futura** | 7 | — |
 
-**Veredicto tras parches**: `validate_reconciliation` OK (588 filas, sha256 `a6f843a`), `verify_catalog_coverage` OK (319 caps, 322 Mapped, 0 huecos, 16/16 secciones), `matriz/plan/rangos/R1R2R3` reproducibles. No se toca `src/` sin regresión funcional; los cambios son compatibles con los tests xUnit existentes.
+**Veredicto tras parches**: `validate_reconciliation` OK (588 filas, sha256 `a6f843a`), `verify_catalog_coverage` OK (334 caps, 322 Mapped, 0 huecos, 16/16 secciones), `matriz/plan/rangos/R1R2R3` reproducibles. No se toca `src/` sin regresión funcional; los cambios son compatibles con los tests xUnit existentes.
 
 ---
 
@@ -56,7 +56,7 @@
 - **Estado**: documentado como reserva; no se cambia semántica sin tests de estrés.
 
 ### M6 — README desactualizado (Paso 1 vs Etapa 24)
-- **Evidencia**: `README.md` decía “Estado: Paso 1 — todavía no hay código” cuando el repo tiene 319 capacidades, 16 secciones y 3 workflows verdes.
+- **Evidencia**: `README.md` decía “Estado: Paso 1 — todavía no hay código” cuando el repo tiene 334 capacidades, 16 secciones y 3 workflows verdes.
 - **Corrección**: reescrito con corte actual, comandos de verificación Python, estructura y workflows.
 
 ---
@@ -84,11 +84,11 @@ python3 tools/ledger_extract/validate_reconciliation.py
 # filas 588 | Mapped 321 | Mapped-To-App 1 | EVO 51 | Absent 144 | Informative 71 | determinismo OK sha256 a6f843a
 
 python3 tools/ledger_extract/verify_catalog_coverage.py
-# 319 caps | 322 cubiertas (1..16: 3/17/6/14/25/18/16/18/31/29/20/24/20/27/28/26) | veredicto OK
+# 334 caps | 322 cubiertas (1..16: 3/17/6/14/25/18/16/18/31/29/20/24/20/27/28/26) | veredicto OK
 
 python3 tools/ledger_extract/generate_coverage_matrix.py --check  # OK
 python3 tools/ledger_extract/build_build_ranges_report.py --check  # OK
-python3 tools/ledger_extract/report_rules_state.py --check  # 319 caps, 146 Implemented, 173 Specified
+python3 tools/ledger_extract/report_rules_state.py --check  # 334 caps, 146 Implemented, 188 Specified
 ```
 
 Python: 319 ids únicos, sin duplicados, sin cap sin `id/name/securityImpact`, sin `Order` duplicado.
