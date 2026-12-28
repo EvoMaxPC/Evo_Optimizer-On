@@ -1,96 +1,54 @@
-Build started 12/27/2026 4:46:55 PM.
+Build started 12/27/2026 4:47:02 PM.
 Test run for D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\bin\Release\net10.0-windows\Evo.Catalog.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.04]   Discovering: Evo.Catalog.Tests
-[xUnit.net 00:00:00.07]   Discovered:  Evo.Catalog.Tests
-[xUnit.net 00:00:00.07]   Starting:    Evo.Catalog.Tests
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ElementoFueraDePolitica_ProduceRBcdPolicy [84 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_CadaParTieneExactamenteDosCapacidadesEnConflictoMutuo [84 ms]
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_Valido_NoProduceRBcdPolicy [< 1 ms]
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionInexistente_ProduceRShellOperation [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.DefaultAllowlistEqualsImplementedCatalogCommands [89 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [2 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.dism-restore-health", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [< 1 ms]
-[xUnit.net 00:00:00.22]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.22]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.22]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.22]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.22]       Stack Trace:
-[xUnit.net 00:00:00.22]         /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs(99,0): at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd()
-[xUnit.net 00:00:00.22]     Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [FAIL]
-[xUnit.net 00:00:00.22]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.22]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.sfc-scan", fileName: "cmd.exe", arg1: "/c", arg2: "whoami", arg3: "") [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithOutOfRangeTimeoutIsRejected [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithEmptyExitCodeListIsRejected [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_ConflictsWithSimetrico [6 ms]
-  Failed Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [9 ms]
-  Error Message:
-   [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-  Stack Trace:
-     at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd() in /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs:line 99
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionMinusculas_ProduceRShellOperation [< 1 ms]
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_ExplorerRefresh_ValidaSinErrores [< 1 ms]
-[xUnit.net 00:00:00.22]     Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [FAIL]
-[xUnit.net 00:00:00.22]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.22]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.22]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.22]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.22]       Stack Trace:
-[xUnit.net 00:00:00.22]         /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs(24,0): at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist()
-[xUnit.net 00:00:00.22]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.22]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-[xUnit.net 00:00:00.23]     Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [FAIL]
-[xUnit.net 00:00:00.23]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.23]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.23]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.23]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.23]       Stack Trace:
-[xUnit.net 00:00:00.23]         /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs(89,0): at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares()
-[xUnit.net 00:00:00.23]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.23]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ValorFueraDePolitica_ProduceRBcdPolicy [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.sfc-scan", fileName: "sfc.exe", argumentText: "/scannow", successExitCodes: "0", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [17 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.disk-check", fileName: "chkdsk.exe", argumentText: "/scan /perf", successExitCodes: "0,1,2", state: Implemented, risk: Safe, confirmation: None) [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.dism-restore-health", fileName: "dism.exe", argumentText: "/online /cleanup-image /restorehealth", successExitCodes: "0,3010", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [< 1 ms]
-  Failed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [6 ms]
-  Error Message:
-   [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-  Stack Trace:
-     at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 24
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.SafeMode_SigueSpecifiedSinAcciones [17 ms]
-  Failed Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [36 ms]
-  Error Message:
-   [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-  Stack Trace:
-     at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares() in /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs:line 89
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-[xUnit.net 00:00:00.24]     Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [FAIL]
-[xUnit.net 00:00:00.24]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.24]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.24]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.24]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.24]       Stack Trace:
-[xUnit.net 00:00:00.24]         /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs(141,0): at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates()
-[xUnit.net 00:00:00.24]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.24]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Failed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [15 ms]
+[xUnit.net 00:00:00.09]   Discovering: Evo.Catalog.Tests
+[xUnit.net 00:00:00.15]   Discovered:  Evo.Catalog.Tests
+[xUnit.net 00:00:00.16]   Starting:    Evo.Catalog.Tests
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.DanglingDependencyFailsValidation [164 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy..telemetry") [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry.") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry/DiagTrack") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: ".privacy.telemetry") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "Privacy.Telemetry.DiagTrack") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy telemetry") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry_diagtrack") [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCyclicDependency_FailsValidation [3 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.SymmetricConflictPassesValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.ThrowIfInvalidLanzaConDetalle [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.SelfDependencyIsACycle [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.DuplicateIdsFailValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_LoadsAndIndexes [1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.InsufficientRestoreForReversibleRiskFails [2 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.ValidIdWithDashesPassesThePattern [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.IrreversibleHighWithNoneIsValidUnderAdr0003 [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.UnknownBuildIsAWarningNotAnError [9 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.CriticalRiskWithTypeOperationNamePasses [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_PassesValidation [6 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.AcyclicDependencyChainPassesValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCriticalRiskWithoutTypeConfirmation_FailsValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestAsymmetricConflict_FailsValidation [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogValidatorTests.MissingReversibilityFailsValidation [< 1 ms]
+[xUnit.net 00:00:00.46]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.46]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:00.46]     Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:00.46]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:00.46]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.46]       Stack Trace:
+[xUnit.net 00:00:00.47]         /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs(141,0): at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates()
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.48]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:00.48]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.48]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:00.48]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:00.48]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(126,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates()
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates [229 ms]
   Error Message:
    [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
 [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
@@ -100,50 +58,7 @@ A total of 1 test files matched the specified pattern.
      at Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave1CatalogTests.cs:line 141
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.StoreReset_TieneWsresetConTimeoutDe300 [10 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.ExplorerRestart_AhoraImplementedConShell [6 ms]
-  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_IdsAreUniqueAndActionsAreSupported [11 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.DanglingDependencyFailsValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_SpecifiedTienenActionsVaciasYNotaNoExpresableOVerificado [19 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NetworkReset_TieneLosDosComandosExactos [4 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy..telemetry") [9 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry.") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry/DiagTrack") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: ".privacy.telemetry") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "Privacy.Telemetry.DiagTrack") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy telemetry") [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestInvalidId_FailsValidation(id: "privacy.telemetry_diagtrack") [< 1 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFix_EstadoYAccionesCoinciden [10 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_BcdActionsCumplenPolicy [10 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCyclicDependency_FailsValidation [2 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.SymmetricConflictPassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.ThrowIfInvalidLanzaConDetalle [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.SelfDependencyIsACycle [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.DuplicateIdsFailValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_LoadsAndIndexes [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.InsufficientRestoreForReversibleRiskFails [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.ValidIdWithDashesPassesThePattern [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.IrreversibleHighWithNoneIsValidUnderAdr0003 [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.UnknownBuildIsAWarningNotAnError [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.CriticalRiskWithTypeOperationNamePasses [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestValidCatalog_PassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.AcyclicDependencyChainPassesValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestCriticalRiskWithoutTypeConfirmation_FailsValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.TestAsymmetricConflict_FailsValidation [< 1 ms]
-[xUnit.net 00:00:00.28]     Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [FAIL]
-[xUnit.net 00:00:00.28]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.28]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.28]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.28]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.28]       Stack Trace:
-[xUnit.net 00:00:00.28]         /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs(126,0): at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates()
-[xUnit.net 00:00:00.28]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.28]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.CatalogValidatorTests.MissingReversibilityFailsValidation [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_Carga25CapacidadesConIdsExactos [6 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NingunaNotaTecnicaDicePendienteDeAdr0005 [11 ms]
-  Failed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [11 ms]
+  Failed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates [229 ms]
   Error Message:
    [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
 [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
@@ -153,23 +68,37 @@ A total of 1 test files matched the specified pattern.
      at Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave2CatalogTests.cs:line 126
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [20 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [17 ms]
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.LosComandosNuevosEstanEnLaListaPermitida [26 ms]
-[xUnit.net 00:00:00.35]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [FAIL]
-[xUnit.net 00:00:00.35]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.35]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.35]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.35]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.35]       Stack Trace:
-[xUnit.net 00:00:00.35]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(392,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
-[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFixYNtpServersEstanEnConflictoSimetrico [10 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [24 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [15 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [10 ms]
-  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [9 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.ContractProjectionKeepsEveryField [54 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.UnknownEnumValueThrows [3 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingSecurityImpactThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingIdThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsAllActionTypesAndMetadata [1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.InvalidJsonThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave1CatalogTests.TestWave1Catalog_IdsAreUniqueAndActionsAreSupported [42 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsFromStreamAndFile [8 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingNameThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingDirectoryThrows [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_PrivilegeMatchesTheHivesItWrites [55 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.SafeMode_SigueSpecifiedSinAcciones [17 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.StoreReset_TieneWsresetConTimeoutDe300 [32 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SecurityReductionIsNeverUnderMediumRisk [39 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.ExplorerRestart_AhoraImplementedConShell [13 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyCreations [72 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NetworkReset_TieneLosDosComandosExactos [17 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LocationDeclaresStartupTypeAndStop [17 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EveryActionTouchesExactlyOneValue [49 ms]
+[xUnit.net 00:00:00.63]     Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [FAIL]
+[xUnit.net 00:00:00.63]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.63]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:00.63]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:00.63]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.63]       Stack Trace:
+[xUnit.net 00:00:00.63]         /_/tests/Evo.Catalog.Tests/Wave4CatalogTests.cs(392,0): at Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants()
+[xUnit.net 00:00:00.63]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.63]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFix_EstadoYAccionesCoinciden [22 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ClassicContextMenuIsWindows11Only [19 ms]
+  Failed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_EveryCapabilityInTheCatalogMeetsTheSameInvariants [35 ms]
   Error Message:
    [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
 [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
@@ -180,35 +109,122 @@ A total of 1 test files matched the specified pattern.
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NewActionTypesRoundTripThroughTheLoader [1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EveryActionTouchesExactlyOneValue [28 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands [8 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NingunaNotaTecnicaDicePendienteDeAdr0005 [17 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EngineContractIsClean [9 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_Section14HasOnlyTheThreeImplementedCommands [16 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "execute") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "trigger") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "runLevel") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "userId") [< 1 ms]
   Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsIncompleteTasks(field: "taskName") [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ClassicContextMenuIsWindows11Only [10 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [74 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_TimeServersStartTheServiceAndSayWhatIsLeftOut [5 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_EngineContractIsClean [5 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_BatteryPercentageImplemented [7 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsBadTriggersAndTimes [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorKeepsServiceOperationsSeparate [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_IdsFollowTheContract [14 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_AtlasCapabilitiesQuoteTheirState [5 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ValuesAreCopiedFromThePinLiterally [29 ms]
-[xUnit.net 00:00:00.40]     Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [FAIL]
-[xUnit.net 00:00:00.40]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.40]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
-[xUnit.net 00:00:00.40]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
-[xUnit.net 00:00:00.40]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
-[xUnit.net 00:00:00.40]       Stack Trace:
-[xUnit.net 00:00:00.40]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(100,0): at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates()
-[xUnit.net 00:00:00.40]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
-[xUnit.net 00:00:00.40]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyDeletions [18 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ValueDeviationsAreDeclared [7 ms]
-  Failed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [6 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_TimeServersStartTheServiceAndSayWhatIsLeftOut [11 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_IdsFollowTheContract [45 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.LosComandosNuevosEstanEnLaListaPermitida [50 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_AtlasCapabilitiesQuoteTheirState [13 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_ValueDeviationsAreDeclared [13 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_BatteryPercentageImplemented [52 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsBadTriggersAndTimes [1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorKeepsServiceOperationsSeparate [1 ms]
+  Passed Evo.Catalog.Tests.StageTwelveCommandCatalogTests.NtpFixYNtpServersEstanEnConflictoSimetrico [41 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_ValidatorRejectsMalformedKeyDeletions [45 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_UndoRestoresPreviousValuesExactly [54 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NetworkLocationWizardCoversItsManifestLine [15 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_SinEntry_CargaConCurrent [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoDanglingReferences [66 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_RegistryBackupDeclaresItsTaskAndStaysSpecified [19 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LoaderReadsKeyCreationActions [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_HomeRestoreIsTheExactInverseOfHomeHide [19 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_ConEntry_GlobalSettings_CargaConEsaEntrada [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave4CatalogTests.AccionBcd_SeLeeDelCatalogoJson [2 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.DefaultAllowlistEqualsImplementedCatalogCommands [81 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.disk-check", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.dism-restore-health", fileName: "dism.exe", arg1: "/online", arg2: "/cleanup-image", arg3: "/scanhealth") [< 1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandOutsideAllowlistIsRejected(id: "repair.sfc-scan", fileName: "cmd.exe", arg1: "/c", arg2: "whoami", arg3: "") [< 1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithOutOfRangeTimeoutIsRejected [1 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.ImplementedCommandWithEmptyExitCodeListIsRejected [2 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.sfc-scan", fileName: "sfc.exe", argumentText: "/scannow", successExitCodes: "0", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [1 ms]
+[xUnit.net 00:00:00.97]     Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [FAIL]
+[xUnit.net 00:00:00.97]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.97]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:00.97]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:00.97]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:00.97]       Stack Trace:
+[xUnit.net 00:00:00.97]         /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs(24,0): at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist()
+[xUnit.net 00:00:00.97]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.97]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.disk-check", fileName: "chkdsk.exe", argumentText: "/scan /perf", successExitCodes: "0,1,2", state: Implemented, risk: Safe, confirmation: None) [1 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_NoSpecifiedLeftAndThePinLiteralsStay [172 ms]
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.TargetCapabilityKeepsMetadataAndHasExpectedCommand(id: "repair.dism-restore-health", fileName: "dism.exe", argumentText: "/online /cleanup-image /restorehealth", successExitCodes: "0,3010", state: Implemented, risk: High, confirmation: SummaryAndRestorePoint) [< 1 ms]
+  Failed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist [12 ms]
+  Error Message:
+   [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+  Stack Trace:
+     at Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenValidatesAgainstCompiledCommandAllowlist() in /_/tests/Evo.Catalog.Tests/StageTenCommandCatalogTests.cs:line 24
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.StageTenCommandCatalogTests.SectionFourteenContainsOnlyThreeNewImplementedCapabilities [1 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_CadaParTieneExactamenteDosCapacidadesEnConflictoMutuo [14 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_ConflictsWithSimetrico [45 ms]
+  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SupportedBuildsAreExplicitAndJustified [299 ms]
+[xUnit.net 00:00:01.06]     Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [FAIL]
+[xUnit.net 00:00:01.06]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:01.06]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:01.06]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:01.06]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:01.06]       Stack Trace:
+[xUnit.net 00:00:01.06]         /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs(89,0): at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares()
+[xUnit.net 00:00:01.06]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.06]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.07]     Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [FAIL]
+[xUnit.net 00:00:01.07]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:01.07]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:01.07]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:01.07]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:01.07]       Stack Trace:
+[xUnit.net 00:00:01.07]         /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs(99,0): at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd()
+[xUnit.net 00:00:01.07]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.07]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ElementoFueraDePolitica_ProduceRBcdPolicy [< 1 ms]
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_Valido_NoProduceRBcdPolicy [< 1 ms]
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionInexistente_ProduceRShellOperation [< 1 ms]
+  Failed Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares [28 ms]
+  Error Message:
+   [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+  Stack Trace:
+     at Evo.Catalog.Tests.Wave5CatalogTests.Section8_TodasPasanValidadorConPares() in /_/tests/Evo.Catalog.Tests/Wave5CatalogTests.cs:line 89
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ValuesAreCopiedFromThePinLiterally [118 ms]
+  Failed Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd [15 ms]
+  Error Message:
+   [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+  Stack Trace:
+     at Evo.Catalog.Tests.ShellAndBcdValidatorTests.CatalogoReal_NoProduceErroresShellNiBcd() in /_/tests/Evo.Catalog.Tests/ShellAndBcdValidatorTests.cs:line 99
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_OperacionMinusculas_ProduceRShellOperation [1 ms]
+[xUnit.net 00:00:01.09]     Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [FAIL]
+[xUnit.net 00:00:01.09]       [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:01.09]       [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
+[xUnit.net 00:00:01.09]       [R-RISK] evo.program.update: 'evo.program.update': riesgo Low exige confirmación SimpleClick como mínimo (declarada None).
+[xUnit.net 00:00:01.09]       [R-RISK] evo.repair.windows: 'evo.repair.windows': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
+[xUnit.net 00:00:01.09]       Stack Trace:
+[xUnit.net 00:00:01.09]         /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs(100,0): at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates()
+[xUnit.net 00:00:01.09]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.09]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Shell_ExplorerRefresh_ValidaSinErrores [< 1 ms]
+  Passed Evo.Catalog.Tests.ShellAndBcdValidatorTests.Bcd_ValorFueraDePolitica_ProduceRBcdPolicy [< 1 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_SpecifiedTienenActionsVaciasYNotaNoExpresableOVerificado [20 ms]
+  Failed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates [16 ms]
   Error Message:
    [R-RISK] evo.automation: 'evo.automation': Reversibility=Reversible con riesgo Medium exige restauración >= RestorePoint (declarada SessionUndo).
 [R-RISK] evo.privilege.control: 'evo.privilege.control': riesgo Medium exige confirmación Summary como mínimo (declarada None).
@@ -218,43 +234,27 @@ A total of 1 test files matched the specified pattern.
      at Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_LoadsAndValidates() in /_/tests/Evo.Catalog.Tests/Wave3CatalogTests.cs:line 100
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_NetworkLocationWizardCoversItsManifestLine [6 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_SinEntry_CargaConCurrent [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_UndoRestoresPreviousValuesExactly [9 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_RegistryBackupDeclaresItsTaskAndStaysSpecified [8 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_LoaderReadsKeyCreationActions [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_UndoRestoresPreviousValuesExactly [16 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ProvenanceQuotesPinAndToggleState [11 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.TestWave4Catalog_HomeRestoreIsTheExactInverseOfHomeHide [11 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.Bcd_ConEntry_GlobalSettings_CargaConEsaEntrada [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave4CatalogTests.AccionBcd_SeLeeDelCatalogoJson [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.ContractProjectionKeepsEveryField [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.UnknownEnumValueThrows [1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingSecurityImpactThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingIdThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsAllActionTypesAndMetadata [1 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EveryRegistryActionTouchesExactlyOneValue [7 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.InvalidJsonThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.LoadsFromStreamAndFile [1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingNameThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.CatalogLoaderTests.MissingDirectoryThrows [< 1 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EngineContractIsClean [4 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SecurityReductionIsDeclaredAndBounded [15 ms]
-  Passed Evo.Catalog.Tests.Wave2CatalogTests.TestWave2Catalog_SupportedBuildsAreExplicitAndJustified [48 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceActionsCarryTheStartupType [23 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_PrivilegeMatchesWhatItTouches [14 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceUndoRestoresTheStartupType [7 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SettingsPageVisibilityIsTheWholePinList [4 ms]
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SupportedBuildsAreExplicitAndJustified [21 ms]
-[xUnit.net 00:00:00.53]   Finished:    Evo.Catalog.Tests
-  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_IdsFollowTheContract [9 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_BcdActionsCumplenPolicy [10 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_UndoRestoresPreviousValuesExactly [12 ms]
+  Passed Evo.Catalog.Tests.Wave5CatalogTests.Section8_Carga25CapacidadesConIdsExactos [8 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ProvenanceQuotesPinAndToggleState [19 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EveryRegistryActionTouchesExactlyOneValue [8 ms]
+[xUnit.net 00:00:01.33]   Finished:    Evo.Catalog.Tests
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_EngineContractIsClean [10 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SecurityReductionIsDeclaredAndBounded [27 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceActionsCarryTheStartupType [45 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_PrivilegeMatchesWhatItTouches [25 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_ServiceUndoRestoresTheStartupType [13 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SettingsPageVisibilityIsTheWholePinList [7 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_SupportedBuildsAreExplicitAndJustified [49 ms]
+  Passed Evo.Catalog.Tests.Wave3CatalogTests.TestWave3Catalog_IdsFollowTheContract [17 ms]
 Results File: D:\a\Evo_Optimizer-On\Evo_Optimizer-On\ci-out\test-results\Evo.Catalog.Tests\Evo.Catalog.Tests.trx
 
 Test Run Failed.
 Total tests: 116
      Passed: 109
      Failed: 7
- Total time: 0.8315 Seconds
+ Total time: 1.8987 Seconds
      1>Project "D:\a\Evo_Optimizer-On\Evo_Optimizer-On\tests\Evo.Catalog.Tests\Evo.Catalog.Tests.csproj" on node 1 (VSTest target(s)).
      1>_VSTestConsole:
          MSB4181: The "VSTestTask" task returned false but did not log an error.
@@ -264,4 +264,4 @@ Build FAILED.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.26
+Time Elapsed 00:00:02.72
