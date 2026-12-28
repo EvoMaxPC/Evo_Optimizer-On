@@ -6,12 +6,11 @@ LEDGER = ROOT / "inventory" / "ledger" / "inventory-reconciliation.tsv"
 VERIFY = ROOT / "tools" / "ledger_extract" / "verify_catalog_coverage.py"
 
 EXPECTED_IDS = sorted([
-    "ame-wizard",
     "component.servicing",
     "config.import-export",
-    "drift-detection",
-    "error-handling",
+    "detection.drift-detection",
     "health.check",
+    "install.ame-wizard",
     "install.build.pipeline",
     "install.phase.appx-support",
     "install.phase.choices",
@@ -32,14 +31,15 @@ EXPECTED_IDS = sorted([
     "presets.apply",
     "session.plan",
     "state.persistence",
+    "system.error-handling",
+    "system.undo",
     "system.upgrade",
     "tasks.background",
     "trustedinstaller.broker",
     "ui.initialization",
-    "undo",
     "users.initialize",
     "windows.transition",
-])
+])  # DESVIACIÓN: ame-wizard, drift-detection, error-handling, undo normalizados a IDs válidos con punto
 
 def test_section16_exists_and_33_caps():
     assert CAT16.is_file(), "section16_installation.json no existe"
