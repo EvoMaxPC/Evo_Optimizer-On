@@ -1,0 +1,53 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................F............................... [ 34%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 68%]
+........................................................................ [ 79%]
+........................................................................ [ 91%]
+..................................F.....................                 [100%]
+=================================== FAILURES ===================================
+__________________ test_evo_exclusive_en_secciones_previstas ___________________
+
+    def test_evo_exclusive_en_secciones_previstas():
+        permitidas = {"1", "6", "7", "17"}
+        for r in _rows():
+            if r["status"] == "EVO-Exclusive":
+>               assert r["seccion"] in permitidas, (r["linea"], r["seccion"])
+E               AssertionError: ('515', '16')
+E               assert '16' in {'1', '17', '6', '7'}
+
+tools/ledger_extract/tests/test_paso5.py:98: AssertionError
+__________ test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido __________
+
+    def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "ledger_extract"
+                                 / "build_build_ranges_report.py"), "--check"],
+            capture_output=True, text=True, check=False)
+        assert result.returncode == 0, result.stderr
+        text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
+        # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
+        assert "**319** capacidades, 146 `Implemented` y 173 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140  # DESVIACIÓN etapa 24: antes 286 → después 319
+>       assert "**273**" in text and "**13**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)  # DESVIACIÓN etapa 23: antes 253→273 y 12→13 (+ apps.copilot.install en sección 15)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('**273**' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n')
+
+tests/test_paso9.py:438: AssertionError
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:258
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:258: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:381
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:381: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ledger_extract/tests/test_paso5.py::test_evo_exclusive_en_secciones_previstas - AssertionError: ('515', '16')
+assert '16' in {'1', '17', '6', '7'}
+FAILED tests/test_paso9.py::test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido - AssertionError: assert ('**273**' in '# Rangos de build — capacidades con `supportedBuilds` incompleto\n\nGenerado por `tools/ledger_extract/build_build_ra...ilds:` de la procedencia es obligatoria para cada capacidad recortada (lo comprueban los xUnit y el test de Python).\n')
+2 failed, 630 passed, 2 warnings in 159.52s (0:02:39)
+pytest_exit=1
