@@ -1,5 +1,4 @@
 id	seccion	state	reversibility	risk	securityImpact	privilege	confirmation	restore	supportedBuilds	actionTypes	R1_ok	R2_ok	R3_aplica	R3_ok
-ame-wizard	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 apps.appx.install	15	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 apps.appx.package-management	15	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
 apps.appx.provisioned-remove	15	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	19045,22631,26100,26200		si	si	no	-
@@ -74,8 +73,7 @@ debloat.telemetry.appx	2	Implemented	Irreversible	High	Neutral	Admin	SummaryAndR
 debloat.widgets.disable	2	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	command,registry	si	si	no	-
 debloat.widgets.remove	7	Specified	Irreversible	High	Neutral	Admin	SummaryAndRestorePoint	None	22631,26100,26200		si	si	no	-
 debloat.windows.ai.recall	2	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	26100,26200	registry	si	si	no	-
-drift-detection	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
-error-handling	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+detection.drift-detection	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 explorer.app-icon-thumbnails.hide	10	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 explorer.check-boxes.disable	10	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 explorer.compact-view.enable	10	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
@@ -107,6 +105,7 @@ graphics.mpo.disable-compat	5	Implemented	Reversible	Medium	Neutral	Admin	Summar
 graphics.mpo.disable-full	5	Implemented	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
 graphics.mpo.enable	5	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 health.check	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+install.ame-wizard	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 install.build.pipeline	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 install.phase.appx-support	16	Specified	Reversible	High	Neutral	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
 install.phase.choices	16	Specified	Reversible	High	Neutral	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
@@ -258,6 +257,7 @@ startup.startup-delay.disable	8	Implemented	Reversible	Safe	Neutral	User	None	Se
 startup.user-shell.refresh	8	Implemented	NothingToRestore	Low	Neutral	User	SimpleClick	None	19045,22631,26100,26200	shell	si	si	no	-
 startup.user-upgrade.register	8	Specified	Reversible	Medium	Neutral	Admin	Summary	RestorePoint	19045,22631,26100,26200		si	si	no	-
 state.persistence	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
+system.error-handling	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 system.error-reporting.crash-control	9	Implemented	Reversible	Medium	Reduces	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
 system.error-reporting.wpbt-disable	9	Implemented	Reversible	Medium	Improves	Admin	Summary	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
 system.game-mode.enable	9	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
@@ -278,6 +278,7 @@ system.sleep.s3-enable	9	Implemented	Reversible	Medium	Neutral	Admin	Summary	Res
 system.time.ntp-servers	9	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry,service	si	si	si	si
 system.time.utc-rtc	9	Implemented	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 system.tray.battery-percentage	9	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
+system.undo	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 system.upgrade	16	Specified	Reversible	High	Neutral	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
 tasks.background	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 trustedinstaller.broker	16	Specified	Reversible	High	Neutral	TrustedInstaller	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200		si	si	no	-
@@ -297,7 +298,6 @@ ui.taskbar.task-view-button	10	Implemented	Reversible	Safe	Neutral	User	None	Ses
 ui.theme.dark	10	Implemented	Reversible	Safe	Neutral	User	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 ui.verbose-messages.enable	10	Implemented	Reversible	Safe	Neutral	Admin	None	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
 ui.visual-effects.minimal	10	Implemented	Reversible	Low	Neutral	User	SimpleClick	SessionUndo	19045,22631,26100,26200	registry	si	si	no	-
-undo	16	Specified	NothingToRestore	Safe	Neutral	User	None	None	19045,22631,26100,26200		si	si	no	-
 updates.cbs-repair-source	12	Specified	Reversible	Low	Neutral	Admin	SimpleClick	SessionUndo	19045,22631,26100,26200		si	si	no	-
 updates.defer-feature-updates	12	Implemented	Reversible	Medium	Reduces	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-
 updates.defer-quality-updates	12	Implemented	Reversible	Medium	Reduces	Admin	SummaryAndRestorePoint	RestorePoint	19045,22631,26100,26200	registry	si	si	no	-

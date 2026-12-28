@@ -385,7 +385,7 @@ public sealed class Wave4CatalogTests
 
         // Las siete secciones cerradas, ni una capacidad fuera de ellas.
         var sections = all.Select(d => d.SectionId).Distinct().OrderBy(s => s).ToArray();
-        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }, sections);  // DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  // DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)  // DESVIACIÓN etapa 23: antes 14 → después 15 secciones (agrega 15)
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 }, sections);  // DESVIACIÓN etapa 21: 12→13 secciones (agrega 7)  // DESVIACIÓN etapa 22: 13→14 secciones (agrega 6)  // DESVIACIÓN etapa 23: antes 14 → después 15 secciones (agrega 15)  // DESVIACIÓN etapa 24: antes 15 → después 16 secciones (agrega 16)
 
         var report = new CatalogValidator(KnownBuilds).Validate(
             new CapabilityCatalog(new CatalogMetadata { Version = "1.0.0", SchemaVersion = 1 }, all));

@@ -128,11 +128,11 @@ apps.uninstall	15	Specified	winutil	functions/public/Invoke-WPFUnInstall.ps1:1.	
 apps.update	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1.	0	0	0		0	no	OK
 apps.update-all	15	Specified	winutil	functions/public/Invoke-WPFInstallUpgrade.ps1:1.	0	0	0		0	no	OK
 apps.winget.install	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1	0	0	0		0	no	OK
-ame-wizard	16	Specified	atlas	Scripts/Entry/Install-Atlas.ps1:822.	0	0	0		0	no	OK
+install.ame-wizard	16	Specified	atlas	Scripts/Entry/Install-Atlas.ps1:822.	0	0	0		0	no	OK
 component.servicing	16	Specified	atlas	Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1:273.	0	0	0		0	no	OK
 config.import-export	16	Specified	winutil	functions/public/Invoke-WPFImpex.ps1:1.	0	0	0		0	no	OK
-drift-detection	16	Specified	winutil	functions/private/Get-WinUtilTweaksStateReport.ps1:1.	0	0	0		0	no	OK
-error-handling	16	Specified	winutil	functions/private/Write-WinUtilErrorRecord.ps1:1.	0	0	0		0	no	OK
+detection.drift-detection	16	Specified	winutil	functions/private/Get-WinUtilTweaksStateReport.ps1:1.	0	0	0		0	no	OK
+system.error-handling	16	Specified	winutil	functions/private/Write-WinUtilErrorRecord.ps1:1.	0	0	0		0	no	OK
 health.check	16	Specified	atlas	Scripts/Entry/Test-AtlasHealth.ps1:33.	0	0	0		0	no	OK
 install.build.pipeline	16	Specified	winutil	Compile.ps1:11.	0	0	0		0	si	OK
 install.phase.appx-support	16	Specified	atlas	Scripts/Install/Phases/Invoke-AppxSupportPhase.ps1:1.	0	0	0		0	no	OK
@@ -158,7 +158,7 @@ system.upgrade	16	Specified	atlas	docs/upgrading.md.	0	0	0		0	no	OK
 tasks.background	16	Specified	winutil	functions/private/Initialize-WinUtilRunspacePool.ps1:1.	0	0	0		0	no	OK
 trustedinstaller.broker	16	Specified	atlas	Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1:3.	0	0	0		0	no	OK
 ui.initialization	16	Specified	winutil	scripts/main.ps1:39.	0	0	0		0	no	OK
-undo	16	Specified	winutil	functions/public/Invoke-WPFundoall.ps1:1.	0	0	0		0	no	OK
+system.undo	16	Specified	winutil	functions/public/Invoke-WPFundoall.ps1:1.	0	0	0		0	no	OK
 users.initialize	16	Specified	atlas	Scripts/Entry/Initialize-NewUser.ps1:159.	0	0	0		0	no	OK
 windows.transition	16	Specified	atlas	Scripts/Preparation/WindowsTransition.ps1:9	0	0	0		0	no	OK
 cleanup.temp.user	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK

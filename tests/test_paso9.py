@@ -435,7 +435,7 @@ def test_el_informe_de_rangos_es_reproducible_y_dice_lo_medido() -> None:
     text = (ROOT / "docs" / "reports" / "rangos-build.md").read_text(encoding="utf-8")
     # Etapa 12: 91/53 -> 94/50 (3 nuevos Implemented en sec14).
     assert "**319** capacidades, 146 `Implemented` y 173 `Specified`" in text  # DESVIACIÓN P21-5: 238→265, 144→146, 94→107  # DESVIACIÓN etapa 22: 253→265, 107→119  # DESVIACIÓN etapa 23: antes 265 → después 286, antes 119 → después 140  # DESVIACIÓN etapa 24: antes 286 → después 319
-    assert "**273**" in text and "**13**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)  # DESVIACIÓN etapa 23: antes 253→273 y 12→13 (+ apps.copilot.install en sección 15)
+    assert "**306**" in text and "**13**" in text  # DESVIACIÓN etapa 22: 241→253 (+12 sec6 con rango completo)  # DESVIACIÓN etapa 23: antes 253→273 y 12→13 (+ apps.copilot.install en sección 15)  # DESVIACIÓN etapa 24: antes 273→306 (33 nuevas Specified con rango completo)
     # Las cinco de la sección 10 con rango recortado aparecen cada una.
     for cap_id in ("explorer.gallery.hide", "explorer.home.hide",
                    "explorer.home.restore", "ui.context-menu.classic",
