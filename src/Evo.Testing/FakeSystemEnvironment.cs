@@ -22,8 +22,6 @@ public sealed class FakeSystemEnvironment : ISystemEnvironment
 
     public bool IsElevated { get; set; }
 
-    public bool IsTrustedInstaller { get; set; }
-
     /// <summary>Entorno de Windows 11 24H2 cliente, sin privilegios.</summary>
     public static FakeSystemEnvironment Win11_24H2_Client() => new();
 
@@ -43,15 +41,6 @@ public sealed class FakeSystemEnvironment : ISystemEnvironment
         InstallationType = "Server",
         Architecture = "x64",
     };
-
-    /// <summary>Entorno como TrustedInstaller (para capacidades High+TrustedInstaller).</summary>
-    public FakeSystemEnvironment AsTrustedInstaller()
-    {
-        IsAdmin = true;
-        IsElevated = true;
-        IsTrustedInstaller = true;
-        return this;
-    }
 
     /// <summary>Entorno cliente con token de administrador elevado.</summary>
     public FakeSystemEnvironment AsAdminElevated()

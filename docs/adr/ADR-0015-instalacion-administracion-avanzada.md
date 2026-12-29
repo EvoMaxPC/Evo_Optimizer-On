@@ -49,7 +49,7 @@ La sección 16 del inventario (líneas 513–557, 44 filas) describe funciones d
 | powershell.module-initialization | 555 | Safe | User | None | NothingToRestore | None |
 | manager.playbook | 529 | Safe | User | None | NothingToRestore | None |
 
-Todas variants Evo + Atlas/WinUtil según origen, supportedBuilds DEFAULT_BUILDS, provenance con pin + ledger_refs, technicalNote cita línea y describe efecto. Estado Specified porque no hay acción del motor.
+Todas variants Atlas/WinUtil según origen (sin Evo), supportedBuilds DEFAULT_BUILDS, provenance con pin + ledger_refs, technicalNote cita línea y describe efecto. Estado Specified porque no hay acción del motor.
 
 ### 2) Catorce filas son EVO-Exclusive y no se mapean a id del pin
 
@@ -104,3 +104,4 @@ La orquestación de instalación no conflicta con tweaks reversibles; no se decl
 - **Validación en Windows real pendiente** (2026-12-28): `dotnet-ci` en `windows-2025`/`windows-11-arm` cubre build y tests unitarios con fakes, pero no acredita instalación real, Explorer/AppX/Store ni RestorePoint en cliente Windows 10 (19045) / 11 (22631/26100/26200) x64. Pendiente checklist manual `docs/PRUEBA_EN_VM.md` antes de merge.
 - Cifras medidas: 319 capacidades 146 Implemented 173 Specified 447 acciones secciones 1-16 ledger 588 filas 321 Mapped 144 Absent 71 Informative 51 EVO 1 Mapped-To-App.
 
+Los cambios de motor quedan para una etapa posterior (referencia: commit 0b739105).

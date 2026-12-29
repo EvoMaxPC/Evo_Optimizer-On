@@ -96,39 +96,39 @@ Detalle reconciliación (extracto 513-557):
 
 | id | línea | estado | riesgo | privilegio | restauración | reversibilidad | confirmación | variants | builds |
 |---|---|---|---|---|---|---|---:|---|---|
-| ame-wizard | 530 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| component.servicing | 554 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| config.import-export | 521 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| drift-detection | 524 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| error-handling | 525 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| health.check | 551 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| install.build.pipeline | 547-548 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.appx-support | 545 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.choices | 538 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.components | 542 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.environment | 537 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.features | 539 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.services | 540 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.shell-refresh | 544 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.software | 543 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.phase.tweaks | 541 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| install.pre-install | 536 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| iso.create | 547 | Specified | Low | Admin | None | NothingToRestore | SimpleClick | Evo Atlas | 19045,22631,26100,26200 |
-| iso.inject | 548 | Specified | Low | Admin | None | NothingToRestore | SimpleClick | Evo Atlas | 19045,22631,26100,26200 |
-| manager.playbook | 529 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| operations.log | 522-526 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| package.verification | 553 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| powershell.module-initialization | 555 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| presets.apply | 520 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| session.plan | 533 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| state.persistence | 552 | Specified | Safe | User | None | NothingToRestore | None | Evo Atlas | 19045,22631,26100,26200 |
-| system.upgrade | 549 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| tasks.background | 518-519 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| trustedinstaller.broker | 531-532 | Specified | High | TrustedInstaller | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| ui.initialization | 516 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| undo | 523 | Specified | Safe | User | None | NothingToRestore | None | Evo WinUtil | 19045,22631,26100,26200 |
-| users.initialize | 550 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
-| windows.transition | 546 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Evo Atlas | 19045,22631,26100,26200 |
+| ame-wizard | 530 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| component.servicing | 554 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| config.import-export | 521 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| drift-detection | 524 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| error-handling | 525 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| health.check | 551 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| install.build.pipeline | 547-548 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| install.phase.appx-support | 545 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.choices | 538 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.components | 542 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.environment | 537 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.features | 539 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.services | 540 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.shell-refresh | 544 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.software | 543 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.phase.tweaks | 541 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| install.pre-install | 536 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| iso.create | 547 | Specified | Low | Admin | None | NothingToRestore | SimpleClick | Atlas WinUtil | 19045,22631,26100,26200 |
+| iso.inject | 548 | Specified | Low | Admin | None | NothingToRestore | SimpleClick | Atlas WinUtil | 19045,22631,26100,26200 |
+| manager.playbook | 529 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| operations.log | 522-526 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| package.verification | 553 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| powershell.module-initialization | 555 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| presets.apply | 520 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| session.plan | 533 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| state.persistence | 552 | Specified | Safe | User | None | NothingToRestore | None | Atlas | 19045,22631,26100,26200 |
+| system.upgrade | 549 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| tasks.background | 518-519 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| trustedinstaller.broker | 531-532 | Specified | High | TrustedInstaller | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| ui.initialization | 516 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| undo | 523 | Specified | Safe | User | None | NothingToRestore | None | WinUtil | 19045,22631,26100,26200 |
+| users.initialize | 550 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
+| windows.transition | 546 | Specified | High | Admin | RestorePoint | Reversible | SummaryAndRestorePoint | Atlas | 19045,22631,26100,26200 |
 
 Verificado con:
 
@@ -177,3 +177,4 @@ Sin estimaciones.
 
 CI: pendiente (verificado local: validate_reconciliation 0, verify_catalog_coverage 0, 319 capacidades 322 cubiertas).
 
+Los cambios de motor quedan para una etapa posterior (referencia: commit 0b739105).

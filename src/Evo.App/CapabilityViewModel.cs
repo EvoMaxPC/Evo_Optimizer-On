@@ -68,14 +68,4 @@ public sealed class CapabilityViewModel
     /// Implementada (Specified o Stub): «No disponible todavía».</summary>
     public string NotAvailableText =>
         State != CapabilityState.Implemented ? "No disponible todavía" : string.Empty;
-
-    /// <summary>Texto de metadatos para la fila (privilegio, riesgo, restauración, builds).</summary>
-    public string MetaText =>
-        $"{Risk} | {Privilege} | {Restore} | {Confirmation} | builds: {string.Join(",", SupportedBuilds)} | {State}";
-
-    /// <summary>Texto de razón de bloqueo para ReasonText.</summary>
-    public string ReasonText => NotExecutableReason;
-
-    /// <summary>Visibilidad lógica de ReasonText.</summary>
-    public bool HasReason => !string.IsNullOrWhiteSpace(NotExecutableReason);
 }

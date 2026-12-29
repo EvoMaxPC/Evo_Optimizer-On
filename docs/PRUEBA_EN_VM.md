@@ -88,20 +88,7 @@ Estas funcionalidades existen en el diseño pero **no están habilitadas** en es
 
 ---
 
-## 7. Checklist de validación real Windows 10/11 x64 (pendiente etapa24)
-
-**Runners CI (`windows-2025`, `windows-11-arm` experimental) solo cubren `dotnet build/test` con fakes** — no instalan `Evo.App.exe`, ni tocan Explorer/AppX/Store ni RestorePoint en cliente real. Antes de cerrar PR de etapa24, validar manualmente en VMs x64 limpias:
-
-| Bloque | Capacidades a probar | VM | Qué verificar |
-|---|---|---|---|
-| **Instalación** | `install.*` (Specified en 16) + `Evo.App.exe` standalone | Win10 22H2 19045 + Win11 22H2 22631/24H2 26100 | `PRUEBA_EN_VM.md` §4 sin error de catálogo (`catalog/capabilities/` resuelto), detección Build/UBR/Arch correcta |
-| **Explorer** | `section10_explorer_ui.json` (30 caps) | Win11 24H2 | Simular/Aplicar/Deshacer 2 claves `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` y verificar reversión en Registry Editor |
-| **AppX/Store** | `apps.appx.*`, `apps.microsoft-store.restore`, `debloat.appx.*` (sec2) | Win11 24H2 | Simular lista instalada (`Get-AppxPackage`) sin mutar; Store abre tras `apps.microsoft-store.restore` simulado |
-| **Recuperación** | `system.registry-backup.enable` + `High`+`RestorePoint` | Win11 24H2 con Protección del sistema ON/OFF | Con OFF: Aplicar bloquea “Requiere punto de restauración…”, con ON: crea punto y aplica, Undo revierte |
-
-Registrar capturas + `ci-out/test-per-project.txt` + `ResultsText` en comentario del PR. Ver `docs/reports/etapa24.md` Reservas.
-
-## 8. Cómo volver al estado original
+## 7. Cómo volver al estado original
 
 Si algo salió mal o desea empezar de nuevo:
 
@@ -110,7 +97,7 @@ Si algo salió mal o desea empezar de nuevo:
 
 ---
 
-## 9. Qué datos devolver
+## 8. Qué datos devolver
 
 Después de probar, envíe:
 

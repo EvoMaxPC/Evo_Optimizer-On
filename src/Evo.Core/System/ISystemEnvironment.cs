@@ -26,8 +26,4 @@ public interface ISystemEnvironment
 
     /// <summary>True si el token está elevado (UAC) en este proceso.</summary>
     bool IsElevated { get; }
-
-    /// <summary>True si el proceso corre como TrustedInstaller (solo para capacidades con Privilege=TrustedInstaller).</summary>
-    /// <remarks>Por defecto false; el valor real se resuelve vía broker <c>Invoke-AtlasTrustedInstallerBroker.ps1</c> cuando está disponible.</remarks>
-    bool IsTrustedInstaller => false;
 }

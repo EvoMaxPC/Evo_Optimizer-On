@@ -16,6 +16,6 @@ public static class WindowsAccessors
             new WindowsRegistryAccessor(),
             new WindowsServiceAccessor(),
             new WindowsProcessAccessor(),
-            new WindowsTaskAccessor()
+            new UnavailableTaskAccessor()
         );
 }

@@ -28,8 +28,7 @@ public partial class MainWindow : Window
         var restorePoints = new WindowsRestorePointService();
         var commands = new ProcessCommandRunner(CommandAllowlist.Default);
 
-        var real = WindowsAccessors.CreateReal();
-        _viewModel = MainViewModel.Create(environment, registry, confirmations, restorePoints, commands, real.Tasks, new WindowsBcdAccessor(), new WindowsShellAccessor());
+        _viewModel = MainViewModel.Create(environment, registry, confirmations, restorePoints, commands, new WindowsBcdAccessor(), new WindowsShellAccessor());
 
         DataContext = _viewModel;
 

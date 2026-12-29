@@ -255,12 +255,15 @@ def build() -> dict:
         return f"{WINUTIL_PIN}:{path_rel}:{line}" if line else f"{WINUTIL_PIN}:{path_rel}"
 
     def atlas_ref(path_rel: str, line: int) -> str:
-        return f"{ATLAS_PIN}:{path_rel}:{line}" if line else f"{ATLAS_PIN}:{path_rel}"
+        # Ruta completa dentro del pin: Scripts/ vive bajo package/Executables/AtlasModules/;
+        # app/ y docs/ están en la raíz del repositorio Atlas.
+        full = path_rel if path_rel.startswith(("app/", "docs/")) else f"package/Executables/AtlasModules/{path_rel}"
+        return f"{ATLAS_PIN}:{full}:{line}" if line else f"{ATLAS_PIN}:{full}"
 
     # Helper for variants
-    WINUTIL_VARIANTS = ["Evo", "WinUtil"]
-    ATLAS_VARIANTS = ["Evo", "Atlas"]
-    BOTH_VARIANTS = ["Evo", "WinUtil", "Atlas"]
+    WINUTIL_VARIANTS = ["WinUtil"]
+    ATLAS_VARIANTS = ["Atlas"]
+    BOTH_VARIANTS = ["Atlas", "WinUtil"]
 
     # 515 install.build.pipeline
     pin_ref = win_ref("Compile.ps1", l_compile)
@@ -288,15 +291,15 @@ def build() -> dict:
 
     # 523 undo
     pin_ref = win_ref("functions/public/Invoke-WPFundoall.ps1", l_undo)
-    capabilities.append(_base("undo", "Reversión de ajustes", "Deshace los cambios aplicados por la herramienta.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", WINUTIL_VARIANTS, DEFAULT_BUILDS, "Línea 523 inventario sección 16. technicalNote: ruta Invoke-WPFundoall.ps1 comportamiento NO VERIFICADO."))
+    capabilities.append(_base("system.undo", "Reversión de ajustes", "Deshace los cambios aplicados por la herramienta.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", WINUTIL_VARIANTS, DEFAULT_BUILDS, "Línea 523 inventario sección 16. technicalNote: ruta Invoke-WPFundoall.ps1 comportamiento NO VERIFICADO."))
 
     # 524 drift-detection
     pin_ref = win_ref("functions/private/Get-WinUtilTweaksStateReport.ps1", l_tweak_report)
-    capabilities.append(_base("drift-detection", "Detección de cambios externos", "Detecta ajustes que han sido revertidos fuera de la herramienta.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", WINUTIL_VARIANTS, DEFAULT_BUILDS, "Línea 524 inventario sección 16. technicalNote: ruta Get-WinUtilTweaksStateReport.ps1 comportamiento NO VERIFICADO."))
+    capabilities.append(_base("detection.drift-detection", "Detección de cambios externos", "Detecta ajustes que han sido revertidos fuera de la herramienta.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", WINUTIL_VARIANTS, DEFAULT_BUILDS, "Línea 524 inventario sección 16. technicalNote: ruta Get-WinUtilTweaksStateReport.ps1 comportamiento NO VERIFICADO."))
 
     # 525 error-handling
     pin_ref = win_ref("functions/private/Write-WinUtilErrorRecord.ps1", l_error)
-    capabilities.append(_base("error-handling", "Gestión de errores", "Captura y notifica los errores durante la ejecución.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", WINUTIL_VARIANTS, DEFAULT_BUILDS, "Línea 525 inventario sección 16. technicalNote: ruta Write-WinUtilErrorRecord.ps1 comportamiento NO VERIFICADO."))
+    capabilities.append(_base("system.error-handling", "Gestión de errores", "Captura y notifica los errores durante la ejecución.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", WINUTIL_VARIANTS, DEFAULT_BUILDS, "Línea 525 inventario sección 16. technicalNote: ruta Write-WinUtilErrorRecord.ps1 comportamiento NO VERIFICADO."))
 
     # 528-529 manager.playbook
     pin_ref = f"{atlas_ref('docs/package-format.md', 0)} + {atlas_ref('docs/install-state.md', 0)}"
@@ -304,7 +307,7 @@ def build() -> dict:
 
     # 530 ame-wizard
     pin_ref = atlas_ref("Scripts/Entry/Install-Atlas.ps1", l_install_atlas)
-    capabilities.append(_base("ame-wizard", "Asistente de instalación", "Guía la instalación inicial del sistema mediante un asistente.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", ATLAS_VARIANTS, DEFAULT_BUILDS, "Línea 530 inventario sección 16. technicalNote: ruta Scripts/Entry/Install-Atlas.ps1 comportamiento NO VERIFICADO."))
+    capabilities.append(_base("install.ame-wizard", "Asistente de instalación", "Guía la instalación inicial del sistema mediante un asistente.", pin_ref, "EVO-Exclusive", "Safe", "User", "None", "NothingToRestore", "None", ATLAS_VARIANTS, DEFAULT_BUILDS, "Línea 530 inventario sección 16. technicalNote: ruta Scripts/Entry/Install-Atlas.ps1 comportamiento NO VERIFICADO."))
 
     # 531-532 trustedinstaller.broker
     pin_ref = atlas_ref("Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1", l_trusted)

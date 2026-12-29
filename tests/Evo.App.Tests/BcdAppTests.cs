@@ -69,7 +69,7 @@ public class BcdAppTests
             new FakeCommandRunner(),
             new FakeRegistryAccessor(),
             new FakeServiceAccessor(),
-            bcd: bcd);
+            bcd);
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities).Where(c => c.Id == "test.bcd"));
 
@@ -95,7 +95,7 @@ public class BcdAppTests
             new FakeCommandRunner(),
             new FakeRegistryAccessor(),
             new FakeServiceAccessor(),
-            bcd: bcd);
+            bcd);
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities).Where(c => c.Id == "test.bcd.estado"));
 

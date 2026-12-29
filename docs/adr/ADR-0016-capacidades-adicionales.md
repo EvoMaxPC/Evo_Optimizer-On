@@ -42,3 +42,5 @@ Todas variants Evo, supportedBuilds DEFAULT_BUILDS, provenance `evo:exclusive:17
 - Todo Specified sin ejecutar; sin acciones hasta que exista módulo dedicado (gestor de perfiles, broker TI, instalador ISO/USB, etc.).
 - Validación Windows real pendiente igual que sección 16 (ver etapa25 Reservas).
 - Cifras: 334 capacidades 146 Implemented 188 Specified 447 acciones secciones 1-17 ledger 588 filas 321 Mapped 144 Absent 71 Informative 51 EVO 1 Mapped-To-App. Cobertura 322/322 verificada.
+
+Los cambios de motor quedan para una etapa posterior (referencia: commit 0b739105).

@@ -144,8 +144,7 @@ public class Tests
         IReadOnlyList<CapabilityDefinition> capabilities,
         IConfirmationProvider? confirmations = null,
         IRestorePointService? restorePoints = null,
-        IServiceAccessor? services = null,
-        ITaskAccessor? tasks = null)
+        IServiceAccessor? services = null)
     {
         return MainViewModel.CreateForTest(
             ClientEnv(),
@@ -154,8 +153,7 @@ public class Tests
             confirmations ?? new FakeConfirmationProvider(),
             restorePoints ?? new FakeRestorePointService(),
             new FakeCommandRunner(),
-            services: services,
-            tasks: tasks);
+            services: services);
     }
 
     #region Detección de Windows
@@ -220,7 +218,7 @@ public class Tests
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
         Assert.Equal(ConfirmationType.TypeOperationName, cap.Confirmation);
-        Assert.False(cap.CanApply);
+        Assert.False(cap.CanApply); // TypeOperationName → no ejecutable desde la UI
     }
 
     [Fact]
@@ -449,7 +447,6 @@ public class Tests
     [Fact]
     public async Task Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta()
     {
-        var tasks = new FakeTaskAccessor().Seed("\\", "t", enabled: true);
         var capsTarea = new List<CapabilityDefinition>
         {
             SafeCapability("cap.tarea", sectionId: 1)
@@ -467,11 +464,10 @@ public class Tests
                     },
                 },
         };
-        var vmTarea = CreateVm(SupportedResult(), capsTarea, tasks: tasks);
+        var vmTarea = CreateVm(SupportedResult(), capsTarea);
         var capTarea = Assert.Single(vmTarea.Sections.SelectMany(s => s.Capabilities));
         var resultTarea = await vmTarea.ApplyAsync(capTarea);
-        Assert.Contains("Éxito: 1", resultTarea.ResultsText);
-        Assert.False(tasks.IsTaskEnabled("\\", "t"));
+        Assert.Contains("no disponible todavía", resultTarea.ResultsText);
 
         var capsComando = new List<CapabilityDefinition>
         {

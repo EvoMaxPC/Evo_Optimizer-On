@@ -34,7 +34,6 @@ public sealed class MainViewModel
     private readonly ICommandRunner _commands;
     private readonly IRegistryAccessor? _registry;
     private readonly IServiceAccessor? _services;
-    private readonly ITaskAccessor? _tasks;
     private readonly IBcdAccessor? _bcd;
     private readonly IShellAccessor? _shell;
     private readonly IReadOnlyDictionary<ActionKind, IActionExecutor> _executors;
@@ -60,7 +59,6 @@ public sealed class MainViewModel
         bool canApplyAny,
         IRegistryAccessor? registry = null,
         IServiceAccessor? services = null,
-        ITaskAccessor? tasks = null,
         IBcdAccessor? bcd = null,
         IShellAccessor? shell = null)
     {
@@ -86,7 +84,6 @@ public sealed class MainViewModel
 
         _byCapabilityId = capabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
         _services = services;
-        _tasks = tasks;
         _bcd = bcd;
         _shell = shell;
     }
@@ -131,7 +128,6 @@ public sealed class MainViewModel
         IConfirmationProvider confirmations,
         IRestorePointService restorePoints,
         ICommandRunner commands,
-        ITaskAccessor? tasks = null,
         IBcdAccessor? bcd = null,
         IShellAccessor? shell = null)
     {
@@ -140,17 +136,9 @@ public sealed class MainViewModel
         var detector = new WindowsDetector(environment, registry, releaseCatalog);
         var compatibility = detector.Detect();
 
-        var capabilitiesPath = Path.Combine(AppContext.BaseDirectory, "catalog", "capabilities");
-        if (!Directory.Exists(capabilitiesPath))
-        {
-            var alt = Path.Combine(AppContext.BaseDirectory, "capabilities");
-            if (Directory.Exists(alt))
-                capabilitiesPath = alt;
-        }
+        var capabilitiesPath = Path.Combine(AppContext.BaseDirectory, "capabilities");
         var catalogLoader = new CatalogLoader();
         var documents = catalogLoader.LoadDirectory(capabilitiesPath);
-        if (documents.Count == 0)
-            throw new InvalidDataException($"No se encontró ningún catálogo JSON en '{capabilitiesPath}'.");
         var capabilities = documents
             .SelectMany(d => d.Capabilities)
             .OrderBy(c => c.SectionId)
@@ -188,7 +176,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry: registry, tasks: tasks, bcd: bcd, shell: shell);
+            sections, string.Empty, false, canApplyAny, bcd: bcd, shell: shell);
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -201,7 +189,6 @@ public sealed class MainViewModel
         ICommandRunner commands,
         IRegistryAccessor? registry = null,
         IServiceAccessor? services = null,
-        ITaskAccessor? tasks = null,
         IBcdAccessor? bcd = null,
         IShellAccessor? shell = null)
     {
@@ -252,7 +239,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry, services, tasks, bcd, shell);
+            sections, string.Empty, false, canApplyAny, registry, services, bcd, shell);
     }
 
     private static ObservableCollection<SectionViewModel> BuildSections(
@@ -432,8 +419,8 @@ public sealed class MainViewModel
             {
                 var context = new UndoContext(
                     _registry ?? new WindowsRegistryAccessor(),
-                    _services ?? new WindowsServiceAccessor(),
-                    _tasks ?? new WindowsTaskAccessor(),
+                    new WindowsServiceAccessor(),
+                    new UnavailableTaskAccessor(),
                     new WindowsProcessAccessor(),
                     _commands,
                     dryRun: false,
@@ -484,6 +471,15 @@ public sealed class MainViewModel
         if (!_byCapabilityId.TryGetValue(capability.Id, out var definition))
             return null;
 
+        foreach (var accion in definition.Actions)
+        {
+            if (accion is TaskAction)
+            {
+                AppendResult($"{capability.Name}: no disponible todavía (tareas programadas).");
+                return null;
+            }
+        }
+
         var contract = definition.ToContract();
         var steps = definition.Actions
             .Select((a, i) => new PlannedStep
@@ -508,7 +504,7 @@ public sealed class MainViewModel
         {
             Registry = _registry ?? new WindowsRegistryAccessor(),
             Services = _services ?? new WindowsServiceAccessor(),
-            Tasks = _tasks ?? new WindowsTaskAccessor(),
+            Tasks = new UnavailableTaskAccessor(),
             Processes = new WindowsProcessAccessor(),
             Commands = _commands,
             Mode = mode,

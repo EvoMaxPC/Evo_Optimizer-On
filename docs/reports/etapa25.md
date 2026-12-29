@@ -86,3 +86,5 @@ python3 tools/ledger_extract/verify_catalog_coverage.py
 - `docs/adr/ADR-0016*` (nuevo), `docs/reports/etapa25.md` (este), `README.md` (334/17)
 
 CI: pendiente (verificado local: 334 caps, 322 cubiertas).
+
+Los cambios de motor quedan para una etapa posterior (referencia: commit 0b739105).

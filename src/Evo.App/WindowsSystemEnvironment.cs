@@ -18,7 +18,6 @@ public sealed class WindowsSystemEnvironment : ISystemEnvironment
 
     public bool IsAdmin => IsAdministrator();
     public bool IsElevated => IsElevatedProcess();
-    public bool IsTrustedInstaller => IsTrustedInstallerProcess();
 
     private static int ReadInt(string valueName, int defaultValue)
     {
@@ -70,21 +69,6 @@ public sealed class WindowsSystemEnvironment : ISystemEnvironment
             using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
             var principal = new System.Security.Principal.WindowsPrincipal(identity);
             return principal.IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    private static bool IsTrustedInstallerProcess()
-    {
-        try
-        {
-            // TrustedInstaller corre como NT SERVICE\TrustedInstaller (SID S-1-5-80-...)
-            // Heurística segura: solo true si el usuario actual es exactamente TrustedInstaller
-            using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
-            return string.Equals(identity.Name, @"NT SERVICE\TrustedInstaller", StringComparison.OrdinalIgnoreCase);
         }
         catch
         {
