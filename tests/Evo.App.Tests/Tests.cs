@@ -220,7 +220,7 @@ public class Tests
 
         var cap = Assert.Single(vm.Sections.SelectMany(s => s.Capabilities));
         Assert.Equal(ConfirmationType.TypeOperationName, cap.Confirmation);
-        Assert.True(cap.CanApply); // DESVIACIÓN: CapabilityViewModel.CanApply no bloquea TypeOperationName — el WpfConfirmationProvider muestra diálogo de escritura; la crítica sí es aplicable
+        Assert.False(cap.CanApply);
     }
 
     [Fact]
