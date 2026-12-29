@@ -188,7 +188,7 @@ public sealed class MainViewModel
         return new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
-            sections, string.Empty, false, canApplyAny, registry, services, tasks, bcd, shell);
+            sections, string.Empty, false, canApplyAny, registry: registry, tasks: tasks, bcd: bcd, shell: shell);
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -434,6 +434,7 @@ public sealed class MainViewModel
                     _registry ?? new WindowsRegistryAccessor(),
                     _services ?? new WindowsServiceAccessor(),
                     _tasks ?? new WindowsTaskAccessor(),
+                    new WindowsProcessAccessor(),
                     _commands,
                     dryRun: false,
                     bcd: _bcd);
