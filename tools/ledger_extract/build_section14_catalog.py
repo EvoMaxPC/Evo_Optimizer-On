@@ -121,7 +121,7 @@ PLAIN_DESCRIPTIONS = {
     "repair.recent-logs": "Reúne los registros recientes de la sesión para que puedan revisarse.",
     "repair.safe-mode": "Activa o desactiva el inicio de Windows en modo seguro.",
     "repair.service-state-backup": "Guarda en un archivo el estado actual de los servicios de Windows.",
-    "repair.service-state-restoration": "Restaura los valores predeterminados de los servicios de Atlas y permite aplicar copias de configuración de Windows o Atlas.",
+    "repair.service-state-restoration": "Restaura los valores predeterminados de los servicios y permite aplicar copias de configuración de Windows.",
     "repair.sfc-scan": "Examina y repara archivos protegidos de Windows con SFC; no conserva el estado anterior para restaurarlo.",
     "repair.system-health-check": "Genera un informe sobre la instalación y detecta diferencias respecto del estado documentado.",
     "repair.tweak-state-detection": "Muestra el estado detectado de los ajustes del sistema.",
@@ -555,7 +555,7 @@ def build() -> dict:
         dict(
             id_="repair.service-state-restoration",
             name="Restauración del estado de servicios",
-            desc="Restaura los valores predeterminados de los servicios de Atlas o aplica una copia fija de Windows o Atlas.",
+            desc="Restaura los valores predeterminados de los servicios o aplica una copia fija de Windows.",
             pin_ref=f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Entry/"
                     f"Invoke-AtlasResetServices.ps1:112-114 + "
                     f"{ATLAS_PIN}:package/Executables/AtlasModules/Scripts/Entry/"
@@ -575,6 +575,8 @@ def build() -> dict:
             confirmation="SummaryAndRestorePoint",
             variants=["Evo", "Atlas"],
             technical_note=(
+                "Origen de la descripción original: valores predeterminados de los servicios de Atlas "
+                "y copias de configuración de Atlas. "
                 "Línea 479 inventario sección 14: Invoke-AtlasResetServices envía ResetServices "
                 "al broker (Invoke-AtlasResetServices.ps1:112-114). Restore-AtlasServiceDefaults "
                 "acepta WindowsBackup o AtlasBackup y llama Restore-AtlasServicesBackup sobre la "

@@ -51,7 +51,7 @@
     {
       "id": "debloat.cortana.remove",
       "name": "Quitar Cortana",
-      "description": "Elimina el paquete Microsoft.549981C3F5F10 (Cortana). Atlas lo quita aceptando que falten los ficheros de provisión; EVO replica ese comportamiento para no fallar en builds donde el paquete ya no existe. Irreversible.",
+      "description": "Elimina el paquete Microsoft.549981C3F5F10 (Cortana). La operación acepta que falten los ficheros de provisión, para no fallar en builds donde el paquete ya no existe. Irreversible.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -87,12 +87,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Atlas lo quita aceptando que falten los ficheros de provisión."
     },
     {
       "id": "debloat.onedrive.uninstall",
       "name": "Desinstalar OneDrive",
-      "description": "Ejecuta OneDriveSetup.exe /uninstall y borra los restos en Program Files y en %LOCALAPPDATA%. WinUtil protege la carpeta de datos del usuario con icacls antes de desinstalar para no borrar sus ficheros; EVO no borra la carpeta de datos del usuario: sólo el binario y sus restos de programa. Irreversible.",
+      "description": "Ejecuta OneDriveSetup.exe /uninstall y borra los restos en Program Files y en %LOCALAPPDATA%. No borra la carpeta de datos del usuario: sólo el binario y sus restos de programa. Irreversible.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -127,12 +128,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: WinUtil protege la carpeta de datos del usuario con icacls antes de desinstalar para no borrar sus ficheros."
     },
     {
       "id": "debloat.edge.policies",
       "name": "Debloat de Microsoft Edge por políticas",
-      "description": "Aplica las 17 políticas de máquina de WinUtil WPFTweaksEdgeDebloat: sin recomendaciones, sin asistente de compras, sin Microsoft Rewards, sin widgets web, sin personalización ni telemetría de diagnóstico (DiagnosticData=0), con No rastrear activado. No desinstala Edge ni toca perfiles de usuario. Reversible: cada valor queda en el diario de deshacer.",
+      "description": "Aplica 17 políticas de máquina: sin recomendaciones, sin asistente de compras, sin Microsoft Rewards, sin widgets web, sin personalización ni telemetría de diagnóstico (DiagnosticData=0), con No rastrear activado. No desinstala Edge ni toca perfiles de usuario. Reversible: cada valor queda en el diario de deshacer.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -343,12 +345,13 @@
           "valueType": "String",
           "value": "ofefcgjbeghpigppfmkologfjadafddi"
         }
-      ]
+      ],
+      "technicalNote": "Origen: Son las 17 políticas de WinUtil (WPFTweaksEdgeDebloat)."
     },
     {
       "id": "debloat.start.websearch",
       "name": "Quitar la búsqueda web del menú Inicio",
-      "description": "Aplica las 10 claves de Atlas privacy/search-settings (sin búsqueda en la nube ni historial, sin resultados web con DisableSearchBoxSuggestions=1, sin sugerencias dinámicas, búsqueda como icono) MÁS BingSearchEnabled=0, que en el pin de WinUtil es el estado APAGADO de WPFToggleBingSearch (Toggle: Value=1 = casilla encendida, OriginalValue=0 = apagada; Invoke-WinUtilTweaks.ps1:34-46 y Get-WinUtilToggleStatus.ps1:44). Se copia el estado apagado, no el encendido: el encendido deja la búsqueda web activa. Reversible con el diario.",
+      "description": "Aplica las 10 claves de privacidad y búsqueda del menú Inicio (sin búsqueda en la nube ni historial, sin resultados web con DisableSearchBoxSuggestions=1, sin sugerencias dinámicas, búsqueda como icono) y, además, BingSearchEnabled=0, que es el estado apagado del interruptor de búsqueda web. Se copia el estado apagado, no el encendido: el encendido deja la búsqueda web activa. Reversible con el diario.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -492,7 +495,8 @@
           "valueType": "DWord",
           "value": "0"
         }
-      ]
+      ],
+      "technicalNote": "Origen: Las 10 claves vienen de Atlas (privacy/search-settings). BingSearchEnabled=0 es el estado apagado de WPFToggleBingSearch de WinUtil (Toggle: Value=1 = casilla encendida, OriginalValue=0 = apagada; Invoke-WinUtilTweaks.ps1:34-46 y Get-WinUtilToggleStatus.ps1:44)."
     },
     {
       "id": "debloat.windows.ai.recall",
@@ -579,7 +583,7 @@
     {
       "id": "debloat.copilot.remove",
       "name": "Quitar Microsoft Copilot",
-      "description": "Aplica la política RemoveMicrosoftCopilotApp=1, quita el paquete Copilot de todos los usuarios y oculta su botón de la barra de tareas. Quitar el paquete es irreversible (ni el diario ni un punto de restauración lo devuelven: habría que reinstalarlo desde la Store), por eso la capacidad entera se declara Irreversible. Alcance medido: la política RemoveMicrosoftCopilotApp sólo la honran Enterprise y Education y Atlas la documenta como 25H2+ (qol/taskbar/disable-copilot.psd1:6); en builds < 26100 Copilot es un botón de la barra de tareas y el equivalente de Atlas es ShowCopilotButton=0 (Toggles/General/Copilot.ps1:48-52). Se declaran 22631/26100/26200 porque el paso cubierto por cada acción cambia con la build; el detalle por acción es NO VERIFICADO en el pin.",
+      "description": "Aplica la política RemoveMicrosoftCopilotApp=1, quita el paquete Copilot de todos los usuarios y oculta su botón de la barra de tareas. Quitar el paquete es irreversible (ni el diario ni un punto de restauración lo devuelven: habría que reinstalarlo desde la Store), por eso la capacidad entera se declara Irreversible. La política sólo la honran Enterprise y Education; en builds anteriores a 26100 Copilot es un botón de la barra de tareas y el equivalente es ShowCopilotButton=0. Se declaran 22631/26100/26200 porque el paso cubierto por cada acción cambia con la build; el detalle por acción no está verificado en el pin.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -639,12 +643,13 @@
           "valueType": "DWord",
           "value": "0"
         }
-      ]
+      ],
+      "technicalNote": "Origen: La política la documenta Atlas como 25H2+ (qol/taskbar/disable-copilot.psd1:6); el equivalente de Atlas es ShowCopilotButton=0 (Toggles/General/Copilot.ps1:48-52)."
     },
     {
       "id": "debloat.content.delivery",
       "name": "Desactivar el contenido sugerido y las apps promocionadas",
-      "description": "Aplica los 19 valores de Atlas debloat/config-content-delivery (Content Delivery Manager: sin apps sugeridas, sin sugerencias en Inicio, en Configuración ni en la pantalla de bloqueo) y la política de máquina de WinUtil DisableWindowsConsumerFeatures=1. Atlas deja a propósito las claves Subscriptions y SuggestedApps para poder revertir; EVO hace lo mismo. Reversible.",
+      "description": "Aplica los 19 valores del Content Delivery Manager (sin apps sugeridas, sin sugerencias en Inicio, en Configuración ni en la pantalla de bloqueo) y la política de máquina DisableWindowsConsumerFeatures=1. Se dejan a propósito las claves Subscriptions y SuggestedApps para poder revertir. Reversible.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -888,7 +893,8 @@
           "valueType": "DWord",
           "value": "1"
         }
-      ]
+      ],
+      "technicalNote": "Origen: Los 19 valores vienen de Atlas (debloat/config-content-delivery); la política DisableWindowsConsumerFeatures=1 es de WinUtil."
     },
     {
       "id": "debloat.telemetry.appx",
@@ -935,7 +941,7 @@
     {
       "id": "debloat.edge.remove",
       "name": "Desinstalar Microsoft Edge",
-      "description": "Ejecuta el desinstalador de Edge que WinUtil descubre bajo 'Program Files (x86)\\Microsoft\\Edge\\Application\\*\\Installer\\setup.exe' y, si no lo encuentra, quita el paquete AppX. El pin solo lo expresa como script: CommandAction y State=Specified. Atlas NO desinstala Edge: solo lo debloquea por politicas (debloat.edge.policies).",
+      "description": "Ejecuta el desinstalador de Edge que se localiza bajo 'Program Files (x86)\\Microsoft\\Edge\\Application\\*\\Installer\\setup.exe' y, si no lo encuentra, quita el paquete AppX. Se declara como acción de script con State=Specified porque el pin sólo lo expresa así.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -971,12 +977,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: El desinstalador lo descubre WinUtil. Atlas NO desinstala Edge: sólo lo desbloquea por políticas (debloat.edge.policies)."
     },
     {
       "id": "debloat.widgets.disable",
       "name": "Desactivar Widgets (Noticias e intereses)",
-      "description": "Aplica las tres politicas del toggle Widgets de Atlas en su estado Disable (AllowNewsAndInterests=0, DisableWidgetsOnLockScreen=1, DisableWidgetsBoard=1) y reinicia Explorer. Atlas las aplica via GPO local porque Windows puede rechazar la escritura directa incluso con token de TrustedInstaller; EVO escribe el valor final, sin pasar por gpedit.",
+      "description": "Aplica las tres políticas del interruptor Widgets en estado Desactivado (AllowNewsAndInterests=0, DisableWidgetsOnLockScreen=1, DisableWidgetsBoard=1) y reinicia Explorer. El motor escribe el valor final directamente, sin pasar por la directiva local de grupo, porque Windows puede rechazar esa escritura incluso con token de TrustedInstaller.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1044,12 +1051,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Atlas las aplica mediante GPO local (gpedit)."
     },
     {
       "id": "debloat.explorer.home-gallery",
       "name": "Quitar Inicio y Galeria del Explorador",
-      "description": "Desancla los dos nodos del panel de navegacion (CLSID de Inicio y de Galeria) con System.IsPinnedToNameSpaceTree=0 y deja el Explorador abriendo 'Este equipo' (LaunchTo=1), que es lo que aplica WinUtil WPFTweaksRemoveHomeAndGallery.",
+      "description": "Desancla los dos nodos del panel de navegación (CLSID de Inicio y de Galería) con System.IsPinnedToNameSpaceTree=0 y deja el Explorador abriendo 'Este equipo' (LaunchTo=1).",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1105,12 +1113,13 @@
           "valueType": "DWord",
           "value": "1"
         }
-      ]
+      ],
+      "technicalNote": "Origen: Es lo que aplica WinUtil en WPFTweaksRemoveHomeAndGallery."
     },
     {
       "id": "debloat.start.recommendations",
       "name": "Quitar las recomendaciones del menu Inicio",
-      "description": "Aplica HideRecommendedSection=0 en las dos rutas de directiva del pin y quita la marca de entorno educativo. Aviso de semantica: con HideRecommendedSection=0 la seccion de recomendaciones queda VISIBLE; el valor viene del pin tal cual (OriginalValue 1) y la auditoria de valores lo marca equals-apply. EVO no invierte la etiqueta de upstream sin confirmacion del titular.",
+      "description": "Aplica HideRecommendedSection=0 en las dos rutas de directiva del pin y quita la marca de entorno educativo. Aviso de semántica: con HideRecommendedSection=0 la sección de recomendaciones queda VISIBLE; el valor viene de la fuente tal cual (OriginalValue 1) y la auditoría de valores lo marca equals-apply. El motor no invierte la etiqueta de la fuente sin confirmación del titular.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1178,12 +1187,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": ""
     },
     {
       "id": "debloat.store.search",
       "name": "Quitar las busquedas recomendadas de la Store",
-      "description": "WinUtil deniega a Todos (S-1-1-0) la escritura sobre store.db de la Store, con lo que la app no puede escribir sus busquedas recomendadas. Es una ACL sobre un fichero de usuario, no un valor de registro: CommandAction y State=Specified.",
+      "description": "Deniega a Todos (S-1-1-0) la escritura sobre store.db de la Store, con lo que la app no puede escribir sus búsquedas recomendadas. Es una ACL sobre un fichero de usuario, no un valor de registro: CommandAction y State=Specified.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1218,12 +1228,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: La operación la aplica WinUtil."
     },
     {
       "id": "debloat.explorer.auto-folder-discovery",
       "name": "Desactivar el descubrimiento automatico de carpetas",
-      "description": "WinUtil borra la base de vistas del Explorador (claves Bags y BagMRU) para que no aplique tipos de carpeta descubiertos automaticamente. Borrar esas claves pierde las vistas guardadas por el usuario y no hay copia: destructivo. El pin solo lo expresa como script.",
+      "description": "Borra la base de vistas del Explorador (claves Bags y BagMRU) para que no apliquen tipos de carpeta descubiertos automáticamente. Borrar esas claves pierde las vistas guardadas por el usuario y no hay copia: destructivo. El pin sólo lo expresa como script.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -1259,7 +1270,8 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: La operación la aplica WinUtil."
     },
     {
       "id": "debloat.devices.companion-apps",
@@ -1366,7 +1378,7 @@
     {
       "id": "debloat.drivers.logitech",
       "name": "Bloquear el Logitech Download Assistant",
-      "description": "Mata logi_download_assistant y vacia 'LogiDownloadAssistant' en Program Files, recreando la carpeta con una ACL que niega la escritura a Todos (S-1-1-0), como hace WinUtil. El pin solo lo expresa como script.",
+      "description": "Mata el proceso logi_download_assistant y vacía 'LogiDownloadAssistant' en Program Files, recreando la carpeta con una ACL que niega la escritura a Todos (S-1-1-0). El pin sólo lo expresa como script.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -1402,12 +1414,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Operación tomada de WinUtil."
     },
     {
       "id": "debloat.network.adobe-blocklist",
       "name": "Anadir la lista de bloqueo de Adobe al fichero hosts",
-      "description": "Descarga la lista de hosts de Adobe del repositorio de terceros que usa WinUtil, la anexa al fichero hosts del sistema y vacia la cache DNS. Escribe un fichero del sistema fuera del registro: CommandAction. Su deshacer (recortar por la marca '#New Ver') no es exacto, asi que no se promete restauracion. Cubre las lineas 2:52 y 3:86 del inventario.",
+      "description": "Descarga la lista de hosts de Adobe de un repositorio de terceros, la anexa al fichero hosts del sistema y vacía la caché DNS. Escribe un fichero del sistema fuera del registro: CommandAction. Su deshacer (recortar por la marca '#New Ver') no es exacto, así que no se promete restauración. Cubre las líneas 2:52 y 3:86 del inventario.",
       "sectionId": 2,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -1443,12 +1456,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Repositorio y operación tomados de WinUtil."
     },
     {
       "id": "privacy.browser.brave-debloat",
       "name": "Debloat de Brave por politicas",
-      "description": "Aplica las 12 politicas de Brave de WinUtil WPFTweaksBraveDebloat: sin Rewards, Wallet, VPN, AI Chat, News, Talk, Tor ni P3A, sin telemetria de metricas y con el ping de estadisticas apagado. Cubre la linea de debloat (2:53) y la de telemetria (3:84).",
+      "description": "Aplica las 12 políticas de Brave: sin Rewards, Wallet, VPN, AI Chat, News, Talk, Tor ni P3A, sin telemetría de métricas y con el ping de estadísticas apagado. Cubre la línea de debloat (2:53) y la de telemetría (3:84).",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1603,12 +1617,13 @@
           "valueType": "DWord",
           "value": "0"
         }
-      ]
+      ],
+      "technicalNote": "Origen: Las 12 políticas son las de WinUtil (WPFTweaksBraveDebloat)."
     },
     {
       "id": "debloat.start.layout",
-      "name": "Aplicar el diseno de menu Inicio de Atlas",
-      "description": "El efecto de la linea 2:74 es la funcion Set-AtlasStartLayout del modulo Atlas.Shell, que importa una plantilla de diseno de Inicio. El ledger no la expresa como valores de registro ni como fichero estructurado (atlas-effects.tsv la marca unresolved): la accion es la llamada al modulo y la capacidad queda Specified, sin inventar valores.",
+      "name": "Aplicar una plantilla de diseño del menú Inicio",
+      "description": "Importa una plantilla de diseño del menú Inicio mediante una función de módulo. El ledger no la expresa como valores de registro ni como fichero estructurado (la marca unresolved): la acción es la llamada al módulo y la capacidad queda Specified, sin inventar valores.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1644,12 +1659,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Función Set-AtlasStartLayout del módulo Atlas.Shell (línea 2:74 del inventario); atlas-effects.tsv la marca unresolved."
     },
     {
       "id": "debloat.settings.home",
       "name": "Ocultar la pagina de Inicio de Configuracion",
-      "description": "Fija SettingsPageVisibility='hide:home' en la directiva del Explorador, que es el valor que aplica WinUtil WPFToggleHideSettingsHome (OriginalValue 'show:home'), y reinicia Explorer.",
+      "description": "Fija SettingsPageVisibility='hide:home' en la directiva del Explorador, que oculta la página de Inicio de Configuración, y reinicia Explorer.",
       "sectionId": 2,
       "risk": "Low",
       "securityImpact": "Neutral",
@@ -1695,7 +1711,8 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Valor aplicado por WPFToggleHideSettingsHome de WinUtil (OriginalValue 'show:home')."
     }
   ]
 }

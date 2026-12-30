@@ -9,7 +9,7 @@
     {
       "id": "cleanup.temp.user",
       "name": "Limpiar la carpeta TEMP del usuario",
-      "description": "Vacía el contenido de %TEMP% del usuario que ejecuta la operación. No toca perfiles de otros usuarios ni rutas del sistema. Es irreversible: EVO no guarda copia de los ficheros borrados.",
+      "description": "Vacía el contenido de %TEMP% del usuario que ejecuta la operación. No toca perfiles de otros usuarios ni rutas del sistema. Es irreversible: el motor no guarda copia de los ficheros borrados.",
       "sectionId": 1,
       "risk": "Safe",
       "securityImpact": "Neutral",
@@ -48,7 +48,8 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": ""
     },
     {
       "id": "cleanup.temp.system",
@@ -136,7 +137,7 @@
     {
       "id": "cleanup.wer.reports",
       "name": "Limpiar los informes de Errores de Windows",
-      "description": "Selecciona la categoría 'Windows Error Reporting Files' de Liberador de espacio y la ejecuta con cleanmgr /sagerun:64, igual que Atlas. No desactiva Windows Error Reporting: solo borra los informes acumulados. Irreversible.",
+      "description": "Selecciona la categoría 'Windows Error Reporting Files' de Liberador de espacio y la ejecuta con cleanmgr /sagerun:64. No desactiva Windows Error Reporting: solo borra los informes acumulados. Irreversible.",
       "sectionId": 1,
       "risk": "Safe",
       "securityImpact": "Neutral",
@@ -180,12 +181,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Misma operación que en Atlas (cleanmgr /sagerun:64)."
     },
     {
       "id": "cleanup.recycle.bin",
       "name": "Vaciar la Papelera de reciclaje",
-      "description": "Selecciona la categoría 'Recycle Bin' de Liberador de espacio (nota de Atlas: por defecto viene a 0, es decir, desmarcada) y ejecuta cleanmgr /sagerun:64. Irreversible.",
+      "description": "Selecciona la categoría 'Recycle Bin' de Liberador de espacio y ejecuta cleanmgr /sagerun:64. Irreversible.",
       "sectionId": 1,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -229,12 +231,13 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Nota de Atlas: por defecto viene a 0, es decir, desmarcada."
     },
     {
       "id": "cleanup.winsxs.component",
       "name": "Limpiar componentes de WinSxS",
-      "description": "Ejecuta DISM /Online /Cleanup-Image /StartComponentCleanup, que elimina las versiones sustituidas de los componentes. EVO NO usa /ResetBase (WinUtil sí): con /ResetBase las actualizaciones instaladas dejan de poder desinstalarse. Aun sin /ResetBase la operación no tiene inversa, por eso se exige punto de restauración.",
+      "description": "Ejecuta DISM /Online /Cleanup-Image /StartComponentCleanup, que elimina las versiones sustituidas de los componentes. No usa /ResetBase: con /ResetBase las actualizaciones instaladas dejan de poder desinstalarse. Aun sin /ResetBase la operación no tiene inversa, por eso se exige punto de restauración.",
       "sectionId": 1,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -271,7 +274,8 @@
             "/StartComponentCleanup"
           ]
         }
-      ]
+      ],
+      "technicalNote": "Origen: WinUtil sí usa /ResetBase (ver cleanup.winsxs.resetbase)."
     },
     {
       "id": "cleanup.memory.dumps",
@@ -333,7 +337,7 @@
     {
       "id": "cleanup.winsxs.resetbase",
       "name": "Compactar WinSxS con /ResetBase",
-      "description": "Ejecuta DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase, que ademas de limpiar marca la linea base de componentes: las actualizaciones ya instaladas dejan de poder desinstalarse y el punto de restauracion no las devuelve. Es la variante que usa WinUtil en WPFTweaksDiskCleanup; cleanup.winsxs.component es la misma operacion sin /ResetBase, por eso ambas se declaran en conflicto.",
+      "description": "Ejecuta DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase, que además de limpiar marca la línea base de componentes: las actualizaciones ya instaladas dejan de poder desinstalarse y el punto de restauración no las devuelve. Es la misma operación que cleanup.winsxs.component con /ResetBase, por eso ambas se declaran en conflicto.",
       "sectionId": 1,
       "risk": "High",
       "securityImpact": "Neutral",
@@ -371,7 +375,8 @@
           ],
           "ignoreExitCode": true
         }
-      ]
+      ],
+      "technicalNote": "Origen: Es la variante que usa WinUtil en WPFTweaksDiskCleanup."
     }
   ]
 }

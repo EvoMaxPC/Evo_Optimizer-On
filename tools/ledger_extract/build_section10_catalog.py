@@ -121,8 +121,9 @@ WINUTIL_SPECS = [
          name="Quitar el desenfoque acrílico de la pantalla de inicio de sesión",
          desc="Pone DisableAcrylicBackgroundOnLogon=0 en HKLM, que es el estado que "
               "mantiene el desenfoque acrílico del fondo de la pantalla de inicio de "
-              "sesión. La casilla de WinUtil se llama 'Logon Screen Acrylic Blur' y su "
-              "eje es el contrario: barra apagada = 0 = desenfoque activo.",
+              "sesión. El eje de la casilla de la interfaz es el contrario: barra apagada = "
+              "0 = desenfoque activo.",
+         origen="La casilla de WinUtil se llama 'Logon Screen Acrylic Blur' (WPFToggleLoginBlur).",
          risk="Safe", security="Neutral", builds=[]),
     dict(id="ui.taskbar.end-task", tweak="WPFTweaksEndTaskOnTaskbar",
          name="Añadir «Finalizar tarea» al menú contextual de la barra de tareas",
@@ -233,11 +234,12 @@ ATLAS_SPECS = [
     dict(id="ui.visual-effects.minimal", file="Interface/Animation.psd1", state="Disable",
          name="Reducir las animaciones de la interfaz",
          conflictsWith=["performance.visual-effects.best-performance"],
-         desc="Aplica el conjunto de efectos visuales de Atlas: menos animaciones en la "
+         desc="Aplica el conjunto de efectos visuales reducidos: menos animaciones en la "
               "barra de tareas, menús y vistas en miniatura, y Desenfoque/Peek apagados. "
               "Incluye UserPreferencesMask, un binario de 8 bytes que se escribe tal cual "
-              "viene del pin (base64 en el catálogo). El pin pide cerrar sesión para que "
-              "surta efecto completo; el motor no puede hacerlo por ti.",
+              "viene de la fuente (base64 en el catálogo). Para que surta efecto completo "
+              "hay que cerrar sesión; el motor no puede hacerlo por ti.",
+         origen="Conjunto de efectos visuales de Atlas (Interface/Animation.psd1). El pin pide cerrar sesión para que surta efecto completo.",
          risk="Low", security="Neutral", builds=[]),
     dict(id="explorer.check-boxes.disable", file="Tweaks/qol/explorer/disable-check-boxes.psd1",
          state=None,
@@ -298,9 +300,10 @@ ATLAS_SPECS = [
     dict(id="explorer.shortcut-icon.classic", file="Interface/ShortcutIcon.psd1",
          state="Classic",
          name="Usar la flecha clásica en los accesos directos",
-         desc="Escribe Shell Icons\29 con la flecha clásica de Atlas (ExpandString a un .ico "
-              "del paquete). El estado «None» del pin usa la flecha en blanco y «Default» "
+         desc="Escribe Shell Icons\29 con la flecha clásica (ExpandString a un .ico "
+              "del paquete). El estado «None» usa la flecha en blanco y «Default» "
               "borra el valor.",
+         origen="Flecha clásica de Atlas (Interface/ShortcutIcon.psd1); el estado «None» del pin usa la flecha en blanco.",
          risk="Safe", security="Neutral", builds=[]),
     dict(id="ui.snap-layouts.disable", file="Interface/SnapLayouts.psd1", state="Disable",
          name="Desactivar los diseños de acoplado",
@@ -636,6 +639,51 @@ def apply_r2_r3(capability: dict, spec: dict) -> dict:
     return capability
 
 
+# Texto R1 de `description` SIN nombres de fuentes (la marca de origen va a
+# technicalNote o provenance). Los hechos son los del r1_gap; solo cambia la
+# redaccion. `provenance` sigue usando r1_gap original, que no se toca.
+R1_DESC_LIMPIO = {
+    "explorer.recent-items.disable": (
+        "el pin declara además una acción que OCULTA la página de privacidad general de Configuración "
+        "escribiendo la directiva SettingsPageVisibility, y un aviso que solo muestra un mensaje. La directiva "
+        "es un cambio que PERSISTE y no se declara aquí: ocultar una página de Configuración no es «quitar los "
+        "elementos recientes», y comparte clave con system.settings-page-visibility.hide, que escribiría otro "
+        "valor sobre la MISMA SettingsPageVisibility. Por qué mejora la seguridad: MEJORA la privacidad: sin "
+        "historial de documentos y programas recientes, quien use el equipo después no ve qué ficheros y "
+        "aplicaciones se abrieron. No reduce ninguna protección de seguridad; el efecto es sobre el rastro de "
+        "uso local, y por eso el impacto es `Improves` y no `Neutral`."),
+    "ui.context-menu.classic": (
+        "en la variante de la segunda fuente de referencia el pin hace dos cosas MÁS que no se declaran: crea la "
+        "clave de workaround HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1} con un valor "
+        "de marca de propiedad igual a 1 (el nombre del valor no se reproduce aquí) y le añade InprocServer32 con "
+        "la cadena vacía. La acción declarada es la de la fuente principal, que escribe el MISMO efecto por la vía "
+        "del CLSID {86ca1aa0-...} y no crea el workaround. El motor ya sabe crear claves (registryCreateKey, paso "
+        "12) pero no se declara aquí porque el workaround es específico de la otra fuente y su marca de propiedad "
+        "existe para que su deshacer sepa que la creó él."),
+    "system.hibernation.hide": (
+        "el pin declara además una acción de energía que ejecuta `powercfg /h off` y `powercfg /h on`: apaga o "
+        "enciende la HIBERNACIÓN de verdad, no solo la entrada del menú. Es un cambio que PERSISTE (hiberfil.sys "
+        "desaparece o vuelve) y el motor no tiene acción de energía, así que no se declara. Ocultar la opción del "
+        "menú y desactivar la hibernación son dos efectos distintos: por eso State=Specified."),
+    "system.location.consent-deny": (
+        "el pin declara además una acción que, ADEMÁS de los dos servicios ya declarados, escribe la política de "
+        "Buscar mi dispositivo: AllowFindMyDevice=0 y LocationSyncEnabled=0 bajo "
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\FindMyDevice, y oculta las páginas de privacidad de ubicación y de "
+        "Buscar mi dispositivo. Son valores que PERSISTEN y no se declaran: la política de Buscar mi dispositivo "
+        "no es «denegar la ubicación» y ocultar páginas de Configuración es otro efecto. Por eso State=Specified."),
+    "system.mitigations.disable": (
+        "el pin declara además una acción que hace tres cosas que no son valores de registro y no se declaran: "
+        "`Set-ProcessMitigation -System -Disable CFG` sobre la protección de flujo de control del sistema y "
+        "`-Enable CFG` sobre valorant, valorant-win64-shipping, vgtray y vgc, y `bcdedit /set nx OptIn`, que "
+        "cambia el arranque. Las dos últimas escriben el binario MitigationOptions/MitigationAuditOptions con un "
+        "relleno 0x22 que, si el pin lo escribiera en el .psd1, estaría declarado; aquí lo escribe el script, con "
+        "un tamaño que depende de lo que haya. Por eso State=Specified."),
+    "system.oem-information.identify": (
+        "ejecuta `config-oem-information.ps1` (config-oem-information.psd1, bloque `Script`) que rellena valores "
+        "dinámicos (versión y modelo de la fuente de referencia) no expresados como acción."),
+}
+
+
 def apply_r1(capability: dict, spec: dict) -> dict:
     """Aplica la regla R1 (paso 12) al dict de la capacidad, en su sitio.
 
@@ -649,9 +697,12 @@ def apply_r1(capability: dict, spec: dict) -> dict:
     if not gap:
         return capability
     capability["state"] = "Specified"
+    # description usa R1_DESC_LIMPIO (sin nombres de fuente); provenance conserva
+    # el r1_gap original del pin.
     capability["description"] = (
         capability["description"].rstrip()
-        + " FUERA DE ESTA CAPACIDAD (R1): " + gap
+        + " FUERA DE ESTA CAPACIDAD (R1): "
+        + R1_DESC_LIMPIO.get(capability["id"], gap)
     )
     capability["provenance"] = (
         capability["provenance"].rstrip()
@@ -821,6 +872,8 @@ def build() -> dict:
         # Paso 12: R2 y R3 se aplican TAMBIEN a los tweaks de WinUtil. Antes R2
         # solo dejaba una coletilla en la provenance y la justificacion no
         # llegaba a la descripcion, que es lo que lee quien audita.
+        if spec.get("origen"):
+            capabilities[-1]["technicalNote"] = spec["origen"]
         apply_r2_r3(capabilities[-1], spec)
 
     for spec in ATLAS_SPECS:
@@ -885,6 +938,8 @@ def build() -> dict:
                 "actions": actions,
             }
         )
+        if spec.get("origen"):
+            capabilities[-1]["technicalNote"] = spec["origen"]
         apply_r1(capabilities[-1], spec)
         apply_r2_r3(capabilities[-1], spec)
 
