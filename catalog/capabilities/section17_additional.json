@@ -1,0 +1,400 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Sección 17 (capacidades adicionales) — 15 EVO-Exclusive del inventario líneas 565,566,569,572,575,578,581,584,587,590,593,596,599,602,605. Generado por tools/ledger_extract/build_section17_catalog.py determinista; Specified sin acciones.",
+      "generatedBy": "etapa 25 (sección 17)"
+   },
+   "capabilities": [
+      {
+         "id": "evo.automation",
+         "name": "Automatización",
+         "description": "Automatiza secuencias de optimización con confirmación única. (EVO exclusivo, línea 605 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/605).",
+         "sectionId": 17,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/605. ledger_refs: EVO-Exclusive. Línea 605 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.changes.detect",
+         "name": "Detección de cambios externos",
+         "description": "Detecta cambios hechos fuera de EVO y los marca como drift. (EVO exclusivo, línea 572 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/572).",
+         "sectionId": 17,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/572. ledger_refs: EVO-Exclusive. Línea 572 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.compatibility.versions",
+         "name": "Compatibilidad por versiones",
+         "description": "Filtra capacidades según build y versión de Windows. (EVO exclusivo, línea 602 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/602).",
+         "sectionId": 17,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/602. ledger_refs: EVO-Exclusive. Línea 602 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.controls.individual",
+         "name": "Controles individuales",
+         "description": "Ofrece controles por capacidad individual con confirmación y rollback. (EVO exclusivo, línea 593 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/593).",
+         "sectionId": 17,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/593. ledger_refs: EVO-Exclusive. Línea 593 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.diagnostics.install",
+         "name": "Diagnóstico de instalación",
+         "description": "Valida la instalación y repara inconsistencias detectadas. (EVO exclusivo, línea 599 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/599).",
+         "sectionId": 17,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/599. ledger_refs: EVO-Exclusive. Línea 599 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.environment.report",
+         "name": "Informes de entorno",
+         "description": "Genera un informe del entorno actual de Windows para diagnóstico. (EVO exclusivo, línea 575 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/575).",
+         "sectionId": 17,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/575. ledger_refs: EVO-Exclusive. Línea 575 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.install.options",
+         "name": "Opciones de instalación",
+         "description": "Permite elegir qué componentes y ajustes se aplican durante la instalación. (EVO exclusivo, línea 565 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/565).",
+         "sectionId": 17,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/565. ledger_refs: EVO-Exclusive. Línea 565 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.iso.install",
+         "name": "Instalación desde ISO",
+         "description": "Prepara o valida una ISO de Windows para instalación. (EVO exclusivo, línea 578 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/578).",
+         "sectionId": 17,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/578. ledger_refs: EVO-Exclusive. Línea 578 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.privilege.control",
+         "name": "Control de privilegios",
+         "description": "Valida y solicita elevación o TrustedInstaller cuando corresponde. (EVO exclusivo, línea 587 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/587).",
+         "sectionId": 17,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/587. ledger_refs: EVO-Exclusive. Línea 587 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.program.update",
+         "name": "Actualización del programa",
+         "description": "Comprueba y aplica actualizaciones de EVO Optimizer-On. (EVO exclusivo, línea 596 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/596).",
+         "sectionId": 17,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/596. ledger_refs: EVO-Exclusive. Línea 596 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.repair.windows",
+         "name": "Reparación de Windows",
+         "description": "Ejecuta rutinas de reparación del sistema Windows. (EVO exclusivo, línea 584 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/584).",
+         "sectionId": 17,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/584. ledger_refs: EVO-Exclusive. Línea 584 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.settings.restore",
+         "name": "Restauración de ajustes",
+         "description": "Restaura una configuración guardada previamente con sus valores. (EVO exclusivo, línea 566 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/566).",
+         "sectionId": 17,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/566. ledger_refs: EVO-Exclusive. Línea 566 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.state.registry",
+         "name": "Registro de estados",
+         "description": "Guarda el estado aplicado de cada capacidad para auditoría y deshacer. (EVO exclusivo, línea 569 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/569).",
+         "sectionId": 17,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/569. ledger_refs: EVO-Exclusive. Línea 569 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.trustedinstaller.operations",
+         "name": "Operaciones TrustedInstaller",
+         "description": "Envuelve operaciones que requieren TrustedInstaller vía broker. (EVO exclusivo, línea 590 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/590).",
+         "sectionId": 17,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/590. ledger_refs: EVO-Exclusive. Línea 590 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      },
+      {
+         "id": "evo.usb.create",
+         "name": "Creación de USB booteable",
+         "description": "Crea un USB booteable a partir de una ISO. (EVO exclusivo, línea 581 sec17 — pendiente de implementación; ver inventory-reconciliation.tsv:17/581).",
+         "sectionId": 17,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "evo:exclusive:17/581. ledger_refs: EVO-Exclusive. Línea 581 inventario sección 17. EVO CLEAN — capacidad propia sin equivalente en WinUtil/AtlasOS; sin pin, sin acción motora aún (Specified).",
+         "actions": []
+      }
+   ]
+}

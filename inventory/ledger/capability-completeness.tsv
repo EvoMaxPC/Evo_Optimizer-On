@@ -128,6 +128,54 @@ apps.uninstall	15	Specified	winutil	functions/public/Invoke-WPFUnInstall.ps1:1.	
 apps.update	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1.	0	0	0		0	no	OK
 apps.update-all	15	Specified	winutil	functions/public/Invoke-WPFInstallUpgrade.ps1:1.	0	0	0		0	no	OK
 apps.winget.install	15	Specified	winutil	functions/public/Invoke-WPFInstall.ps1:1	0	0	0		0	no	OK
+component.servicing	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1:273.	0	0	0		0	no	OK
+config.import-export	16	Specified	winutil	functions/public/Invoke-WPFImpex.ps1:1.	0	0	0		0	no	OK
+detection.drift-detection	16	Specified	winutil	functions/private/Get-WinUtilTweaksStateReport.ps1:1.	0	0	0		0	no	OK
+health.check	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1:33.	0	0	0		0	no	OK
+install.ame-wizard	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Install-Atlas.ps1:822.	0	0	0		0	no	OK
+install.build.pipeline	16	Specified	winutil	Compile.ps1:11.	0	0	0		0	si	OK
+install.phase.appx-support	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-AppxSupportPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.choices	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ChoicesPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.components	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ComponentsPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.environment	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-EnvironmentPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.features	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-FeaturesPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.services	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.shell-refresh	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ShellRefreshPhase.ps1:1.	0	0	0		0	no	OK
+install.phase.software	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-SoftwarePhase.ps1:1.	0	0	0		0	no	OK
+install.phase.tweaks	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-TweaksPhase.ps1:1.	0	0	0		0	no	OK
+install.pre-install	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-PreInstallPhase.ps1:1.	0	0	0		0	no	OK
+iso.create	16	Specified	winutil	functions/private/Invoke-WinUtilISO.ps1:164	0	0	0		0	no	OK
+iso.inject	16	Specified	winutil	functions/private/Invoke-WinUtilISOScript.ps1:1	0	0	0		0	no	OK
+manager.playbook	16	Specified	atlas	docs/package-format.md	0	0	0		0	no	OK
+operations.log	16	Specified	winutil	functions/private/Write-WinUtilLog.ps1:1.	0	0	0		0	no	OK
+package.verification	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1:273.	0	0	0		0	no	OK
+powershell.module-initialization	16	Specified	atlas	app/src/services/powershell.rs.	0	0	0		0	no	OK
+presets.apply	16	Specified	winutil	functions/public/Invoke-WPFPresets.ps1:1.	0	0	0		0	no	OK
+session.plan	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Install-Plan.ps1:3	0	0	0		0	no	OK
+state.persistence	16	Specified	atlas	app/src/services/atlas_state.rs.	0	0	0		0	no	OK
+system.error-handling	16	Specified	winutil	functions/private/Write-WinUtilErrorRecord.ps1:1.	0	0	0		0	no	OK
+system.undo	16	Specified	winutil	functions/public/Invoke-WPFundoall.ps1:1.	0	0	0		0	no	OK
+system.upgrade	16	Specified	atlas	docs/upgrading.md.	0	0	0		0	no	OK
+tasks.background	16	Specified	winutil	functions/private/Initialize-WinUtilRunspacePool.ps1:1.	0	0	0		0	no	OK
+trustedinstaller.broker	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasTrustedInstallerBroker.ps1:3.	0	0	0		0	no	OK
+ui.initialization	16	Specified	winutil	scripts/main.ps1:39.	0	0	0		0	no	OK
+users.initialize	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Initialize-NewUser.ps1:159.	0	0	0		0	no	OK
+windows.transition	16	Specified	atlas	package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1:9	0	0	0		0	no	OK
+evo.automation	17	Specified	atlas		0	0	0		0	no	OK
+evo.changes.detect	17	Specified	atlas		0	0	0		0	no	OK
+evo.compatibility.versions	17	Specified	atlas		0	0	0		0	no	OK
+evo.controls.individual	17	Specified	atlas		0	0	0		0	no	OK
+evo.diagnostics.install	17	Specified	atlas		0	0	0		0	no	OK
+evo.environment.report	17	Specified	atlas		0	0	0		0	no	OK
+evo.install.options	17	Specified	atlas		0	0	0		0	no	OK
+evo.iso.install	17	Specified	atlas		0	0	0		0	no	OK
+evo.privilege.control	17	Specified	atlas		0	0	0		0	no	OK
+evo.program.update	17	Specified	atlas		0	0	0		0	no	OK
+evo.repair.windows	17	Specified	atlas		0	0	0		0	no	OK
+evo.settings.restore	17	Specified	atlas		0	0	0		0	no	OK
+evo.state.registry	17	Specified	atlas		0	0	0		0	no	OK
+evo.trustedinstaller.operations	17	Specified	atlas		0	0	0		0	no	OK
+evo.usb.create	17	Specified	atlas		0	0	0		0	no	OK
 cleanup.temp.user	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.temp.system	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
 cleanup.delivery.optimization	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeliveryOptimization	0	1	0		0	no	OK

@@ -92,7 +92,7 @@ def test_mapped_to_app_solo_en_seccion_15():
 
 
 def test_evo_exclusive_en_secciones_previstas():
-    permitidas = {"1", "6", "7", "17"}
+    permitidas = {"1", "6", "7", "16", "17"}  # DESVIACIÓN etapa 24: antes 1,6,7,17 → después añade 16 (líneas 515-524 EVO-Exclusive de sección 16)
     for r in _rows():
         if r["status"] == "EVO-Exclusive":
             assert r["seccion"] in permitidas, (r["linea"], r["seccion"])

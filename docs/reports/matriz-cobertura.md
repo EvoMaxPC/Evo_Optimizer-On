@@ -3,17 +3,17 @@
 Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a mano.
 
 - Filas de la conciliacion: **588**
-- `inventory/ledger/inventory-reconciliation.tsv` sha256 `bc60822554c0547f4e455c24e9927876ec5e568becee9c60df526d1421e78943`
+- `inventory/ledger/inventory-reconciliation.tsv` sha256 `a6f843a31bca31c88082607e5ffcd4b29deab138c2ea4d562402430b4362e39f`
 - Pins: Atlas `ec3c4058`, WinUtil `70c23c80`
 
 ## 1. Totales por estado
 
 | Estado | Filas | % |
 |---|---:|---:|
-| `Mapped` | 300 | 51.0 % |
+| `Mapped` | 321 | 54.6 % |
 | `Mapped-To-App` | 1 | 0.2 % |
-| `EVO-Exclusive` | 37 | 6.3 % |
-| `Absent-At-Pin` | 179 | 30.4 % |
+| `EVO-Exclusive` | 51 | 8.7 % |
+| `Absent-At-Pin` | 144 | 24.5 % |
 | `Informative-Header` | 71 | 12.1 % |
 | **Total** | **588** | 100.0 % |
 
@@ -36,9 +36,9 @@ Generado por `tools/ledger_extract/generate_coverage_matrix.py`. No editar a man
 | 13 | 20 | 0 | 0 | 2 | 3 | 25 |
 | 14 | 27 | 0 | 0 | 0 | 2 | 29 |
 | 15 | 27 | 1 | 0 | 1 | 3 | 32 |
-| 16 | 5 | 0 | 0 | 35 | 4 | 44 |
+| 16 | 26 | 0 | 14 | 0 | 4 | 44 |
 | 17 | 0 | 0 | 15 | 2 | 32 | 49 |
-| **Total** | **300** | **1** | **37** | **179** | **71** | **588** |
+| **Total** | **321** | **1** | **51** | **144** | **71** | **588** |
 
 ## 3. Cobertura WinUtil
 
@@ -58,22 +58,22 @@ Las apps se referencian con `winutil:catalog-entry:<id>` desde la seccion 15; lo
 | Entradas de manifiesto | 182 (177 habilitadas) | 17 | 9.3 % |
 | Valores `.reg` (`atlas-reg-entries.tsv`) | 327 | 0 | 0.0 % |
 | Ficheros `.reg` | 11 | — | n/d |
-| Efectos de script (`atlas-effects.tsv`) | 986 | 10 | 1.0 % |
+| Efectos de script (`atlas-effects.tsv`) | 986 | 22 | 2.2 % |
 | Ficheros inventariados (`atlas-files.tsv`) | 1082 | — | n/d |
 
 ## 5. Capacidades atomicas para el catalogo EVO
 
 | Concepto | Valor |
 |---|---:|
-| `mapped_ids` distintos en toda la conciliacion | 257 |
+| `mapped_ids` distintos en toda la conciliacion | 275 |
 | De ellos, apps de WinUtil | 2 |
 | De ellos, items de WinUtil | 61 |
 | De ellos, toggles Atlas | 51 |
 | De ellos, entradas de manifiesto Atlas | 17 |
 | De ellos, operaciones de tweak de WinUtil | 14 |
-| De ellos, efectos de script de Atlas | 10 |
+| De ellos, efectos de script de Atlas | 22 |
 | De ellos, valores `.reg` de Atlas | 0 |
 | De ellos, sin ledger de origen reconocido | 0 |
 
-Ademas, las filas `EVO-Exclusive` (37) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.
+Ademas, las filas `EVO-Exclusive` (51) son capacidades que el catalogo EVO debe aportar por si mismo, sin contraparte en los pins.
 

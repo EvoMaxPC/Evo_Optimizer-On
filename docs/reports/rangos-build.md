@@ -2,7 +2,7 @@
 
 Generado por `tools/ledger_extract/build_build_ranges_report.py` a partir de `catalog/capabilities/*.json`. No editar a mano: CI compara el fichero con el generado.
 
-Catálogo: **286** capacidades, 146 `Implemented` y 140 `Specified`.
+Catálogo: **334** capacidades, 146 `Implemented` y 188 `Specified`.
 
 ## Método
 
@@ -12,11 +12,11 @@ Se agrupa por la tupla exacta de `supportedBuilds` (sin normalizar ni reordenar)
 
 | `supportedBuilds` | Capacidades |
 |---|---:|
-| `[19045, 22631, 26100, 26200]` | 273 |
+| `[19045, 22631, 26100, 26200]` | 321 |
 | `[22631, 26100, 26200]` | 12 |
 | `[26100, 26200]` | 1 |
 
-Con las cuatro builds del catálogo: **273**. Con rango recortado: **13**.
+Con las cuatro builds del catálogo: **321**. Con rango recortado: **13**.
 
 ## Capacidades con rango recortado
 
