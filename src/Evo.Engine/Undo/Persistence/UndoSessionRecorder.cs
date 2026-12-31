@@ -12,6 +12,9 @@ public sealed class UndoSessionRecorder
     private readonly List<UndoEntryRecord> _records;
     private readonly List<UndoJournalEntry> _runtime;
 
+    // P29-02: true desde BeginRestore hasta que ReleaseRestored confirma la escritura.
+    private bool _restoreInProgress;
+
     /// <summary>Crea una sesión nueva en disco (sin entradas todavía).</summary>
     public UndoSessionRecorder(IUndoJournalStore store, string sessionId, DateTimeOffset createdUtc, string? restorePointId)
     {
@@ -62,7 +65,7 @@ public sealed class UndoSessionRecorder
 
         var record = UndoEntryMapper.ToRecord(entry);
         var next = new List<UndoEntryRecord>(_records) { record };
-        Write(next);
+        Write(next, _restoreInProgress);
 
         _records.Add(record);
         _runtime.Add(entry);
@@ -84,7 +87,7 @@ public sealed class UndoSessionRecorder
 
         var next = new List<UndoEntryRecord>(_records);
         next.RemoveAt(index);
-        Write(next);
+        Write(next, _restoreInProgress);
 
         _records.RemoveAt(index);
         _runtime.RemoveAt(index);
@@ -125,6 +128,13 @@ public sealed class UndoSessionRecorder
 
         if (keepRuntime.Count == _runtime.Count)
         {
+            // Nada se restauró: la marca de inicio se retira y las entradas quedan pendientes.
+            if (_restoreInProgress)
+            {
+                Write(_records, restoreInProgress: false);
+                _restoreInProgress = false;
+            }
+
             return;
         }
 
@@ -134,13 +144,36 @@ public sealed class UndoSessionRecorder
         }
         else
         {
-            Write(keepRecords);
+            // Si esta escritura falla, el archivo conserva la marca de restauración
+            // y no se vuelve a ejecutar al cargar.
+            Write(keepRecords, restoreInProgress: false);
         }
 
+        _restoreInProgress = false;
         _records.Clear();
         _records.AddRange(keepRecords);
         _runtime.Clear();
         _runtime.AddRange(keepRuntime);
+    }
+
+    /// <summary>
+    /// P29-02: marca la sesión en disco como "restauración en curso" ANTES de
+    /// aplicar un deshacer que toca alguna de sus entradas. Si no se puede
+    /// escribir, lanza y el llamante no debe aplicar nada. Si el deshacer no
+    /// llega a confirmarse en disco, el archivo queda marcado y no se ejecuta
+    /// de nuevo al cargar.
+    /// </summary>
+    public void BeginRestore(IEnumerable<UndoJournalEntry> entries)
+    {
+        ArgumentNullException.ThrowIfNull(entries);
+
+        if (_restoreInProgress || !entries.Any(e => IndexOf(e) >= 0))
+        {
+            return;
+        }
+
+        Write(_records, restoreInProgress: true);
+        _restoreInProgress = true;
     }
 
     private int IndexOf(UndoJournalEntry entry)
@@ -156,13 +189,14 @@ public sealed class UndoSessionRecorder
         return -1;
     }
 
-    private void Write(IReadOnlyList<UndoEntryRecord> entries)
+    private void Write(IReadOnlyList<UndoEntryRecord> entries, bool restoreInProgress)
     {
         _store.SaveSession(new UndoSessionFile
         {
             SessionId = SessionId,
             CreatedUtc = CreatedUtc,
             RestorePointId = RestorePointId,
+            RestoreInProgress = restoreInProgress,
             Entries = entries,
         });
     }

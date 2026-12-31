@@ -110,6 +110,30 @@ coordinador y rollback no cambiaron sus aserciones.
   que no hay nada que validar contra la política.
 - No se implementó caducidad de sesiones: un archivo se conserva hasta deshacerlo.
 
+## Auditoría de seguridad (P29-02)
+
+Cada punto se revisó en el código. Lo que fallaba se corrigió y tiene prueba.
+
+| Punto | Estado | Dónde (archivo y línea aproximada) | Prueba |
+|---|---|---|---|
+| 1. Carpeta raíz `%ProgramData%\Evo` creada antes por usuario sin privilegios | Corregido | `WindowsUndoFolderGuard.cs`: `Secure` (verifica la raíz existente y no la reemplaza) y `Verify` (verifica la raíz para toda ruta bajo ella) | `P29_02_Carpeta_raiz_creada_por_usuario_sin_privilegios_no_se_usa` |
+| 2. Junction o enlace simbólico en la carpeta o en un archivo | Corregido | `WindowsUndoFolderGuard.cs`: `Verify` rechaza `FileAttributes.ReparsePoint` | `P29_02_Junction_en_la_carpeta_del_diario_no_se_usa` |
+| 3. Archivos ya existentes con dueño o permisos ajenos | Carga: ya cubierto. Escritura: corregido | Carga: `FileUndoJournalStore.cs`, `LoadSessions` (ya verificaba cada archivo). Escritura: `FileUndoJournalStore.cs`, `SaveSession` (no sobrescribe un archivo final ni usa un temporal con permisos ajenos) | `P29_02_Archivo_con_permisos_ajenos_no_se_carga`, `P29_02_Archivo_existente_con_permisos_ajenos_no_se_sobrescribe` |
+| 4. Archivo alterado con objetivo que ningún catálogo modifica | Corregido | `UndoSessionService.cs`: constructor (`_catalogTargets`) y `Prepare` (comprueba cada registro, servicio o tarea antes de mapear). Cableado en `MainViewModel.cs`, `Create` | `P29_02_Objetivo_fuera_del_catalogo_no_se_ejecuta` |
+| 5. Deshacer bien pero no poder actualizar el diario | Corregido | `UndoSessionRecorder.cs`: `BeginRestore` (marca antes de aplicar) y `ReleaseRestored` (retira la marca solo al confirmar). `UndoSessionService.cs`: `RollbackAsync`. `FileUndoJournalStore.cs`: un archivo marcado no se ejecuta. `MainViewModel.cs`: `UndoAsync` | `P29_02_Fallo_al_marcar_la_sesion_no_aplica_el_deshacer`, `P29_02_Fallo_al_actualizar_el_diario_no_permite_deshacer_dos_veces` |
+
+Hallazgo adicional, corregido: `Verify` exigía que también los archivos cortaran la herencia. Un archivo creado dentro de la carpeta protegida hereda sus reglas, así que la app habría rechazado sus propias sesiones al cargar. Ahora la herencia cortada se exige solo a las carpetas. Prueba: `P29_02_Archivo_propio_se_carga_con_la_guarda_real`.
+
+Decisiones:
+- Formato: `UndoFileEnvelope` y `UndoSessionFile` ganan `RestoreInProgress` (por defecto `false`). Va dentro del checksum. Versión de formato sin cambio, porque el campo es opcional.
+- Catálogo: `UndoSessionService` recibe las acciones del catálogo como parámetro opcional. Con `null` no se comprueba (así siguen funcionando las pruebas de integración con claves de prueba). En la app siempre se pasa el catálogo.
+- Un archivo con `RestoreInProgress` no se ejecuta ni se borra solo: hay que revisarlo a mano. Es el comportamiento pedido ante la duda.
+
+Qué no cubre esta auditoría:
+- La prueba de dueño ajeno (no Administradores ni SYSTEM) no es automatizable en CI sin privilegios para cambiar el propietario. La rama del código existe; la prueba cubre el caso de permisos de escritura ajenos.
+- El caso "un usuario sin privilegios ya es dueño de `%ProgramData%\Evo`" depende de la verificación de dueño, que no se ejercita en CI.
+- Un archivo con `RestoreInProgress` queda bloqueado hasta que alguien con privilegios lo revise y lo borre a mano. No hay pantalla para hacerlo.
+
 ## Fuera de alcance
 
 No se agregaron capacidades. No se tocó `catalog/`. No se fusionó ningún PR.

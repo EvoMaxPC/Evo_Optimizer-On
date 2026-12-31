@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 using Evo.Core.Actions;
 using Evo.Core.System;
@@ -37,6 +40,45 @@ internal sealed class InMemoryUndoJournalStore : IUndoJournalStore
             .ToList();
 
     public void RemoveSession(string sessionId) => Sessions.Remove(sessionId);
+}
+
+/// <summary>
+/// Fake de <see cref="IUndoJournalStore"/> (P29-02) que falla a partir de la escritura
+/// número <see cref="FailFromSave"/> y/o al borrar una sesión si <see cref="FailRemove"/>.
+/// </summary>
+internal sealed class FailFromSaveStore : IUndoJournalStore
+{
+    private readonly InMemoryUndoJournalStore _inner = new();
+    private int _saves;
+
+    public int FailFromSave { get; init; }
+
+    public bool FailRemove { get; init; }
+
+    public InMemoryUndoJournalStore Inner => _inner;
+
+    public void SaveSession(UndoSessionFile session)
+    {
+        _saves++;
+        if (FailFromSave > 0 && _saves >= FailFromSave)
+        {
+            throw new UndoStoreException("fallo simulado de escritura");
+        }
+
+        _inner.SaveSession(session);
+    }
+
+    public IReadOnlyList<UndoSessionLoadResult> LoadSessions() => _inner.LoadSessions();
+
+    public void RemoveSession(string sessionId)
+    {
+        if (FailRemove)
+        {
+            throw new UndoStoreException("fallo simulado al borrar");
+        }
+
+        _inner.RemoveSession(sessionId);
+    }
 }
 
 /// <summary>Guarda de carpeta que acepta todo: para probar el almacén real sin ACL de Windows.</summary>
@@ -281,5 +323,285 @@ public sealed class UndoPersistenceTests : IDisposable
         guard.Secure(_root);
 
         Assert.Empty(guard.Verify(_root));
+    }
+
+    // ---------------------------------------------------------------------
+    // P29-02: auditoría de seguridad del diario de deshacer.
+    // ---------------------------------------------------------------------
+
+    [Fact]
+    public void P29_02_Carpeta_raiz_creada_por_usuario_sin_privilegios_no_se_usa()
+    {
+        // Punto 1: %ProgramData%\Evo creada antes con escritura para Usuarios.
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var evoRoot = Path.Combine(_root, "Evo");
+        Directory.CreateDirectory(evoRoot);
+        var info = new DirectoryInfo(evoRoot);
+        var rootSecurity = info.GetAccessControl();
+        rootSecurity.AddAccessRule(new FileSystemAccessRule(
+            new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null), FileSystemRights.Modify,
+            InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+            PropagationFlags.None, AccessControlType.Allow));
+        info.SetAccessControl(rootSecurity);
+
+        var undoDir = Path.Combine(evoRoot, "undo");
+        var store = new FileUndoJournalStore(undoDir, new WindowsUndoFolderGuard(evoRoot));
+        var recorder = new UndoSessionRecorder(store, "session-p1", DateTimeOffset.UtcNow, null);
+
+        Assert.Throws<UndoStoreException>(() => recorder.Record(PreviousDword(5)));
+        Assert.False(Directory.Exists(undoDir));
+    }
+
+    [Fact]
+    public void P29_02_Junction_en_la_carpeta_del_diario_no_se_usa()
+    {
+        // Punto 2: la carpeta del diario es un junction hacia otro sitio.
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var target = Path.Combine(_root, "destino");
+        Directory.CreateDirectory(target);
+        var link = Path.Combine(_root, "enlace");
+        var psi = new ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"")
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+
+        try
+        {
+            using var proc = Process.Start(psi) ?? throw new InvalidOperationException("no se pudo iniciar mklink");
+            proc.WaitForExit();
+            Assert.Equal(0, proc.ExitCode);
+
+            var guard = new WindowsUndoFolderGuard(Path.Combine(_root, "Evo"));
+            Assert.Contains(guard.Verify(link), p => p.Contains("junction", StringComparison.Ordinal));
+
+            var loaded = new FileUndoJournalStore(link, guard).LoadSessions();
+            Assert.Single(loaded);
+            Assert.Null(loaded[0].Session);
+            Assert.NotNull(loaded[0].Error);
+        }
+        finally
+        {
+            // Quita solo el enlace; el destino no se toca.
+            if (Directory.Exists(link))
+            {
+                Directory.Delete(link);
+            }
+        }
+    }
+
+    [Fact]
+    public void P29_02_Archivo_propio_se_carga_con_la_guarda_real()
+    {
+        // Regresión: un archivo creado dentro de la carpeta protegida hereda sus reglas
+        // y debe poder cargarse. Antes se rechazaba por "herencia no cortada".
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var dir = Path.Combine(_root, "undo-real");
+        var guard = new WindowsUndoFolderGuard(Path.Combine(_root, "Evo"));
+        var store = new FileUndoJournalStore(dir, guard);
+        var recorder = new UndoSessionRecorder(store, "session-real", DateTimeOffset.UtcNow, null);
+        recorder.Record(PreviousDword(5));
+
+        var loaded = store.LoadSessions();
+
+        Assert.Single(loaded);
+        Assert.Null(loaded[0].Error);
+        Assert.NotNull(loaded[0].Session);
+    }
+
+    [Fact]
+    public void P29_02_Archivo_con_permisos_ajenos_no_se_carga()
+    {
+        // Punto 3: un archivo ya existente con escritura para Usuarios no se ejecuta.
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var dir = Path.Combine(_root, "undo-ajeno");
+        var guard = new WindowsUndoFolderGuard(Path.Combine(_root, "Evo"));
+        var store = new FileUndoJournalStore(dir, guard);
+        var recorder = new UndoSessionRecorder(store, "session-ajeno", DateTimeOffset.UtcNow, null);
+        recorder.Record(PreviousDword(5));
+
+        var path = Path.Combine(dir, "session-ajeno.json");
+        var fileInfo = new FileInfo(path);
+        var fileSecurity = fileInfo.GetAccessControl();
+        fileSecurity.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null), FileSystemRights.Modify, AccessControlType.Allow));
+        fileInfo.SetAccessControl(fileSecurity);
+
+        var loaded = store.LoadSessions();
+
+        Assert.Single(loaded);
+        Assert.Null(loaded[0].Session);
+        Assert.NotNull(loaded[0].Error);
+    }
+
+    [Fact]
+    public void P29_02_Archivo_existente_con_permisos_ajenos_no_se_sobrescribe()
+    {
+        // Punto 3 (escritura): no se reemplaza un archivo de sesión con permisos ajenos.
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var dir = Path.Combine(_root, "undo-sobre");
+        var guard = new WindowsUndoFolderGuard(Path.Combine(_root, "Evo"));
+        var store = new FileUndoJournalStore(dir, guard);
+        var recorder = new UndoSessionRecorder(store, "session-sobre", DateTimeOffset.UtcNow, null);
+        recorder.Record(PreviousDword(5));
+
+        var path = Path.Combine(dir, "session-sobre.json");
+        var fileInfo = new FileInfo(path);
+        var fileSecurity = fileInfo.GetAccessControl();
+        fileSecurity.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null), FileSystemRights.Modify, AccessControlType.Allow));
+        fileInfo.SetAccessControl(fileSecurity);
+
+        var session = new UndoSessionFile
+        {
+            SessionId = "session-sobre",
+            CreatedUtc = DateTimeOffset.UtcNow,
+            Entries = [UndoEntryMapper.ToRecord(PreviousDword(7))],
+        };
+
+        Assert.Throws<UndoStoreException>(() => store.SaveSession(session));
+    }
+
+    [Fact]
+    public void P29_02_Objetivo_fuera_del_catalogo_no_se_ejecuta()
+    {
+        // Punto 4: un archivo alterado (con checksum recalculado) pide tocar un registro,
+        // un servicio o una tarea que ninguna capacidad del catálogo modifica.
+        var catalog = new CapabilityAction[]
+        {
+            new RegistryAction
+            {
+                Order = 1,
+                Hive = RegistryHiveKind.LocalMachine,
+                KeyPath = "SOFTWARE\\Evo\\Permitida",
+                ValueName = ValueName,
+                Operation = RegistryOperation.Set,
+            },
+        };
+
+        var store = new FileUndoJournalStore(_root, new PassThroughFolderGuard());
+        var now = DateTimeOffset.UtcNow;
+
+        // Permitido: el registro sí aparece en el catálogo.
+        store.SaveSession(new UndoSessionFile
+        {
+            SessionId = "session-ok",
+            CreatedUtc = now,
+            Entries = [UndoEntryMapper.ToRecord(PreviousDword(5) with { KeyPath = "SOFTWARE\\Evo\\Permitida" })],
+        });
+
+        // Fuera del catálogo: registro, servicio y tarea.
+        store.SaveSession(new UndoSessionFile
+        {
+            SessionId = "session-reg",
+            CreatedUtc = now,
+            Entries = [UndoEntryMapper.ToRecord(PreviousDword(5))],
+        });
+        store.SaveSession(new UndoSessionFile
+        {
+            SessionId = "session-svc",
+            CreatedUtc = now,
+            Entries = [new UndoEntryRecord
+            {
+                Kind = UndoEntryMapper.KindService,
+                CapabilityId = "TEST-PERSIST",
+                ActionKey = "Service:1:test",
+                Description = "servicio ajeno",
+                ServiceName = "Spooler",
+            }],
+        });
+        store.SaveSession(new UndoSessionFile
+        {
+            SessionId = "session-task",
+            CreatedUtc = now,
+            Entries = [new UndoEntryRecord
+            {
+                Kind = UndoEntryMapper.KindTask,
+                CapabilityId = "TEST-PERSIST",
+                ActionKey = "Task:1:test",
+                Description = "tarea ajena",
+                TaskPath = @"\Evo",
+                TaskName = "Ajena",
+                WasEnabled = true,
+            }],
+        });
+
+        var views = new UndoSessionService(store, catalog).Inspect();
+
+        var ok = Assert.Single(views, v => v.SessionId == "session-ok");
+        Assert.NotNull(ok.Prepared);
+        Assert.Null(ok.Error);
+
+        foreach (var id in new[] { "session-reg", "session-svc", "session-task" })
+        {
+            var view = Assert.Single(views, v => v.SessionId == id);
+            Assert.Null(view.Prepared);
+            Assert.Contains("catálogo", view.Error, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public async Task P29_02_Fallo_al_marcar_la_sesion_no_aplica_el_deshacer()
+    {
+        // Punto 5 (antes de aplicar): si la marca de restauración no se guarda, no se toca el sistema.
+        var registry = new FakeRegistryAccessor().Seed(RegistryHive.LocalMachine, KeyPath, ValueName, 99);
+        var store = new FailFromSaveStore { FailFromSave = 2 };
+        var recorder = new UndoSessionRecorder(store, "session-marca", DateTimeOffset.UtcNow, null);
+        recorder.Record(PreviousDword(5));
+
+        var service = new UndoSessionService(store);
+        var view = Assert.Single(service.Inspect());
+
+        await Assert.ThrowsAsync<UndoStoreException>(() =>
+            service.RollbackAsync(view.Prepared!, UndoContextFor(registry)));
+
+        Assert.Equal(99, registry.GetValue(RegistryHive.LocalMachine, KeyPath, ValueName));
+        // La marca nunca llegó a escribirse: la sesión sigue siendo válida y ejecutable.
+        var after = Assert.Single(service.Inspect());
+        Assert.NotNull(after.Prepared);
+        Assert.Null(after.Error);
+    }
+
+    [Fact]
+    public async Task P29_02_Fallo_al_actualizar_el_diario_no_permite_deshacer_dos_veces()
+    {
+        // Punto 5: se deshace bien, pero no se puede borrar la sesión del disco.
+        // La sesión queda marcada: al cargar no se vuelve a ejecutar y se informa.
+        var registry = new FakeRegistryAccessor().Seed(RegistryHive.LocalMachine, KeyPath, ValueName, 99);
+        var store = new FailFromSaveStore { FailRemove = true };
+        var recorder = new UndoSessionRecorder(store, "session-doble", DateTimeOffset.UtcNow, null);
+        recorder.Record(PreviousDword(5));
+
+        var service = new UndoSessionService(store);
+        var view = Assert.Single(service.Inspect());
+
+        await Assert.ThrowsAsync<UndoStoreException>(() =>
+            service.RollbackAsync(view.Prepared!, UndoContextFor(registry)));
+
+        // El deshacer sí se aplicó...
+        Assert.Equal(5, registry.GetValue(RegistryHive.LocalMachine, KeyPath, ValueName));
+
+        // ...pero la sesión no se vuelve a ejecutar al cargar, y el motivo se informa.
+        var again = Assert.Single(service.Inspect());
+        Assert.Null(again.Prepared);
+        Assert.Contains("interrumpida", again.Error, StringComparison.Ordinal);
     }
 }

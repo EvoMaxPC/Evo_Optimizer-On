@@ -104,7 +104,10 @@ public sealed record UndoFileEnvelope
 
     public string? RestorePointId { get; init; }
 
-    /// <summary>SHA-256 (hex) del JSON de <see cref="Entries"/>: detecta corrupción y alteración.</summary>
+    /// <summary>P29-02: restauración en curso o sin confirmar. Va dentro del checksum.</summary>
+    public bool RestoreInProgress { get; init; }
+
+    /// <summary>SHA-256 (hex) del JSON de <see cref="Entries"/> y de la marca de restauración: detecta corrupción y alteración.</summary>
     public required string PayloadSha256 { get; init; }
 
     public required IReadOnlyList<UndoEntryRecord> Entries { get; init; }

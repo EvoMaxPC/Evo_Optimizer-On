@@ -131,10 +131,10 @@ public sealed class MainViewModel
     public IReadOnlyList<SavedUndoSessionView> SavedSessions { get; private set; } = [];
 
     /// <summary>Conecta el almacén en disco del diario de deshacer.</summary>
-    public void AttachUndoStore(IUndoJournalStore? store)
+    public void AttachUndoStore(IUndoJournalStore? store, IEnumerable<CapabilityAction>? catalogActions = null)
     {
         _undoStore = store;
-        _sessionService = store is null ? null : new UndoSessionService(store);
+        _sessionService = store is null ? null : new UndoSessionService(store, catalogActions);
         RefreshSavedSessions();
     }
 
@@ -215,7 +215,7 @@ public sealed class MainViewModel
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
             sections, string.Empty, false, canApplyAny, bcd: bcd, shell: shell);
-        viewModel.AttachUndoStore(undoStore);
+        viewModel.AttachUndoStore(undoStore, capabilities.SelectMany(c => c.Actions));
         return viewModel;
     }
 
@@ -477,6 +477,14 @@ public sealed class MainViewModel
                     bcd: _bcd);
 
                 var before = journal.Entries.ToList();
+
+                // P29-02: la sesión se marca en disco ANTES de deshacer. Si no se puede
+                // escribir la marca, no se deshace nada.
+                foreach (var recorder in _recorders.ToList())
+                {
+                    recorder.BeginRestore(before);
+                }
+
                 var report = await Task.Run(async () => await journal.RollbackAsync(context));
                 ReleaseFromDisk(before, journal.Entries);
 
@@ -496,6 +504,10 @@ public sealed class MainViewModel
             catch (OperationCanceledException)
             {
                 AppendResult("Operación cancelada.");
+            }
+            catch (UndoStoreException ex)
+            {
+                AppendResult($"No se deshizo nada: no se pudo marcar la sesión en disco ({ex.Message}).");
             }
         }
         finally

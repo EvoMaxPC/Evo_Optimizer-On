@@ -59,7 +59,8 @@ public sealed class FileUndoJournalStore : IUndoJournalStore
             SessionId = session.SessionId,
             CreatedUtc = session.CreatedUtc,
             RestorePointId = session.RestorePointId,
-            PayloadSha256 = Sha256Hex(entriesJson),
+            RestoreInProgress = session.RestoreInProgress,
+            PayloadSha256 = Sha256Hex(entriesJson + (session.RestoreInProgress ? "\nrestore=1" : "\nrestore=0")),
             Entries = session.Entries,
         };
 
@@ -67,8 +68,25 @@ public sealed class FileUndoJournalStore : IUndoJournalStore
         var finalPath = PathFor(session.SessionId);
         var tempPath = finalPath + TempExtension;
 
+        // P29-02: no se sobrescribe un archivo existente con permisos o dueño ajenos,
+        // ni se usa un temporal ajeno que ya exista.
+        if (File.Exists(finalPath) && _guard.Verify(finalPath).Count > 0)
+        {
+            throw new UndoStoreException("archivo de sesión existente con permisos inseguros: no se sobrescribe.");
+        }
+
+        if (File.Exists(tempPath) && _guard.Verify(tempPath).Count > 0)
+        {
+            throw new UndoStoreException("archivo temporal existente con permisos inseguros: no se usa.");
+        }
+
         try
         {
+            if (File.Exists(tempPath))
+            {
+                File.Delete(tempPath);
+            }
+
             using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
             {
                 var bytes = Encoding.UTF8.GetBytes(json);
@@ -189,9 +207,17 @@ public sealed class FileUndoJournalStore : IUndoJournalStore
         }
 
         var entriesJson = JsonSerializer.Serialize(envelope.Entries, WriteOptions);
-        if (!string.Equals(Sha256Hex(entriesJson), envelope.PayloadSha256, StringComparison.OrdinalIgnoreCase))
+        var marker = envelope.RestoreInProgress ? "\nrestore=1" : "\nrestore=0";
+        if (!string.Equals(Sha256Hex(entriesJson + marker), envelope.PayloadSha256, StringComparison.OrdinalIgnoreCase))
         {
             throw new UndoStoreException("archivo alterado o dañado (checksum no coincide).");
+        }
+
+        // P29-02: una restauración interrumpida o sin confirmar nunca se vuelve a ejecutar.
+        if (envelope.RestoreInProgress)
+        {
+            throw new UndoStoreException(
+                "restauración interrumpida o sin confirmar: no se ejecuta; revisar el archivo a mano.");
         }
 
         return new UndoSessionFile

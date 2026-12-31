@@ -33,6 +33,12 @@ public sealed record UndoSessionFile
 
     public string? RestorePointId { get; init; }
 
+    /// <summary>
+    /// P29-02: true mientras una restauración está en curso o no pudo confirmarse.
+    /// Un archivo con esta marca nunca se ejecuta: hay que revisarlo a mano.
+    /// </summary>
+    public bool RestoreInProgress { get; init; }
+
     public required IReadOnlyList<UndoEntryRecord> Entries { get; init; }
 }
 

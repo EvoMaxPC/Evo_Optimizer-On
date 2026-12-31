@@ -1,3 +1,5 @@
+using Evo.Core.Actions;
+
 namespace Evo.Engine.Undo.Persistence;
 
 /// <summary>Vista de una sesión guardada: validada y lista para deshacer, o con el motivo del rechazo.</summary>
@@ -35,9 +37,45 @@ public sealed class UndoSessionService
 {
     private readonly IUndoJournalStore _store;
 
-    public UndoSessionService(IUndoJournalStore store)
+    // P29-02: objetivos que alguna capacidad del catálogo modifica. Null = sin comprobación.
+    private readonly HashSet<string>? _catalogTargets;
+
+    /// <param name="catalogActions">
+    /// Acciones de todas las capacidades cargadas. Con ellas, una entrada de registro,
+    /// servicio o tarea cuyo objetivo no aparece en el catálogo no se ejecuta.
+    /// </param>
+    public UndoSessionService(IUndoJournalStore store, IEnumerable<CapabilityAction>? catalogActions = null)
     {
         _store = store ?? throw new ArgumentNullException(nameof(store));
+
+        if (catalogActions is not null)
+        {
+            _catalogTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var action in catalogActions)
+            {
+                switch (action)
+                {
+                    case RegistryAction r:
+                        _catalogTargets.Add($"R|{r.Hive}|{r.KeyPath}|{r.ValueName}");
+                        break;
+                    case RegistryCreateKeyAction c:
+                        _catalogTargets.Add($"K|{c.Hive}|{c.KeyPath}");
+                        break;
+                    case RegistryDeleteKeyAction d:
+                        _catalogTargets.Add($"K|{d.Hive}|{d.KeyPath}");
+                        break;
+                    case ServiceAction s:
+                        _catalogTargets.Add($"S|{s.ServiceName}");
+                        break;
+                    case TaskAction t:
+                        _catalogTargets.Add($"T|{t.TaskPath}|{t.TaskName}");
+                        break;
+                    case TaskCreateAction tc:
+                        _catalogTargets.Add($"T|{tc.TaskPath}|{tc.TaskName}");
+                        break;
+                }
+            }
+        }
     }
 
     /// <summary>Lee y valida todas las sesiones guardadas. No modifica nada.</summary>
@@ -86,6 +124,28 @@ public sealed class UndoSessionService
     {
         ArgumentNullException.ThrowIfNull(file);
 
+        if (_catalogTargets is not null)
+        {
+            for (var i = 0; i < file.Entries.Count; i++)
+            {
+                var record = file.Entries[i];
+                var target = record.Kind switch
+                {
+                    UndoEntryMapper.KindRegistry => $"R|{record.Hive}|{record.KeyPath}|{record.ValueName}",
+                    UndoEntryMapper.KindRegistryCreateKey or UndoEntryMapper.KindRegistryDeleteKey => $"K|{record.Hive}|{record.KeyPath}",
+                    UndoEntryMapper.KindService => $"S|{record.ServiceName}",
+                    UndoEntryMapper.KindTask or UndoEntryMapper.KindTaskCreate => $"T|{record.TaskPath}|{record.TaskName}",
+                    _ => null,
+                };
+
+                if (target is not null && !_catalogTargets.Contains(target))
+                {
+                    throw new UndoStoreException(
+                        $"entrada {i + 1} con objetivo que ninguna capacidad del catálogo modifica ({target}): la sesión no se ejecuta.");
+                }
+            }
+        }
+
         var entries = new List<UndoJournalEntry>(file.Entries.Count);
         for (var i = 0; i < file.Entries.Count; i++)
         {
@@ -119,11 +179,18 @@ public sealed class UndoSessionService
         }
 
         var before = journal.Entries.ToList();
+        var recorder = new UndoSessionRecorder(_store, session.File, session.Entries);
+
+        // P29-02: primero se marca la sesión en disco. Si no se puede escribir, no se aplica nada.
+        if (!context.DryRun)
+        {
+            recorder.BeginRestore(before);
+        }
+
         var report = await journal.RollbackAsync(context).ConfigureAwait(false);
 
         if (!context.DryRun)
         {
-            var recorder = new UndoSessionRecorder(_store, session.File, session.Entries);
             recorder.ReleaseRestored(before, journal.Entries);
         }
 
