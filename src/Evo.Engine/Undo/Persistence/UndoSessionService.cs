@@ -123,6 +123,14 @@ public sealed class UndoSessionService
     /// <summary>Valida cada entrada. Lanza <see cref="UndoStoreException"/> si alguna no es válida.</summary>
     public PreparedUndoSession Prepare(UndoSessionFile file)
     {
+        // P29-02: una restauración interrumpida o sin confirmar nunca se vuelve a ejecutar.
+        // Se comprueba aquí (no solo en el almacén) para que el fake y el real se comporten igual.
+        if (file.RestoreInProgress)
+        {
+            throw new UndoStoreException(
+                "restauración interrumpida o sin confirmar: no se ejecuta; revisar el archivo a mano.");
+        }
+
         ArgumentNullException.ThrowIfNull(file);
 
         if (_catalogTargets is not null)
