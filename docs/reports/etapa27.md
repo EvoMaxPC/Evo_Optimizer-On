@@ -90,8 +90,11 @@ coordinador y rollback no cambiaron sus aserciones.
 
 ## Qué quedó sin probar
 
-- No hay `dotnet` en el sandbox: nada de este cambio se compiló ni se ejecutó
-  localmente. La verificación es CI (`dotnet-ci`).
+- No hay `dotnet` en el sandbox: el código no se compiló ni se ejecutó localmente.
+  La compilación y las pruebas se verificaron solo en CI (`dotnet-ci`, commit
+  `bde3e81a`): 591/591 tests en `windows-2025` y `windows-11-arm`, y `Publish exe`
+  en verde. Antes se corrigieron errores de compilación y un refresco de shell que
+  dejaba una entrada tras fallar (ver el historial de commits).
 - Ida y vuelta de cada tipo de entrada (solo se prueban registro y el rechazo de
   tareas). Falta cubrir `RegistryDeleteKey` con instantánea anidada, `Bcd`, `Service`
   y `TaskCreate` válidas.
