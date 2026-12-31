@@ -546,7 +546,7 @@ public sealed class EngineCoordinator
         var report = await Journal.RollbackAsync(undoContext).ConfigureAwait(false);
 
         // Lo que ya se deshizo sale también del disco; en DryRun no se toca nada.
-        if (!context.DryRun)
+        if (context.Mutates)
         {
             foreach (var recorder in _sessionRecorders.ToList())
             {
