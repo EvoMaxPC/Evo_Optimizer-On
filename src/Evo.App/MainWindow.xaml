@@ -188,10 +188,10 @@
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Padding="11,7" />
                                                             </StackPanel>
+                                                            <TextBlock x:Name="ReasonText" Grid.Row="1" Grid.ColumnSpan="2"
+                                                                       Foreground="#F18A91" FontStyle="Italic"
+                                                                       FontSize="10" Margin="0,7,0,0" />
                                                         </Grid>
-                                                        <TextBlock x:Name="ReasonText" Grid.Row="1"
-                                                                   Foreground="#F18A91" FontStyle="Italic"
-                                                                   FontSize="10" Margin="0,7,0,0" />
                                                     </Border>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
