@@ -3,7 +3,7 @@ namespace Evo.Engine.Undo.Persistence;
 /// <summary>
 /// Lleva en disco una sesión de cambios. Cada entrada se guarda ANTES de
 /// aplicarse (<see cref="Record"/>); si no se puede guardar, lanza y la acción
-/// no se aplica. Tras deshacer, <see cref="Sync"/> refleja en disco solo lo
+/// no se aplica. Tras deshacer, <see cref="ReleaseRestored"/> refleja en disco solo lo
 /// que quedó sin restaurar.
 /// </summary>
 public sealed class UndoSessionRecorder
