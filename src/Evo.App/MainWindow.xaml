@@ -173,24 +173,39 @@
                                                                            Foreground="{StaticResource EvoMuted}"
                                                                            FontSize="10" TextWrapping="Wrap"
                                                                            Margin="0,4,0,0" LineHeight="15" />
-                                                                <TextBlock x:Name="MetaText" Foreground="#6F8299"
-                                                                           FontSize="9" Margin="0,6,0,0" />
+                                                                <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                                                    <TextBlock Text="{Binding State}" Foreground="#82B8E8"
+                                                                               FontSize="9" FontWeight="SemiBold" />
+                                                                    <TextBlock Text="  ·  " Foreground="#53657A" FontSize="9" />
+                                                                    <TextBlock Text="{Binding Risk}" Foreground="#91A0B4" FontSize="9" />
+                                                                    <TextBlock Text="  ·  " Foreground="#53657A" FontSize="9" />
+                                                                    <TextBlock Text="{Binding Privilege}" Foreground="#91A0B4" FontSize="9" />
+                                                                    <TextBlock Text="  ·  " Foreground="#53657A" FontSize="9" />
+                                                                    <TextBlock Text="{Binding Restore}" Foreground="#91A0B4" FontSize="9" />
+                                                                </StackPanel>
                                                             </StackPanel>
                                                             <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal"
                                                                         VerticalAlignment="Center">
                                                                 <Button Content="Simular" Click="Simulate_Click"
+                                                                        IsEnabled="{Binding CanSimulate}"
+                                                                        ToolTip="Ejecutar una simulación sin aplicar cambios"
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Margin="0,0,6,0" Padding="11,7" />
                                                                 <Button Content="Aplicar" Click="Apply_Click"
+                                                                        IsEnabled="{Binding CanApply}"
+                                                                        ToolTip="Aplicar esta capacidad"
                                                                         Style="{StaticResource EvoPrimaryButton}"
                                                                         Margin="0,0,6,0" Padding="12,7" />
                                                                 <Button Content="Deshacer" Click="Undo_Click"
+                                                                        ToolTip="Revertir los cambios de esta capacidad"
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Padding="11,7" />
                                                             </StackPanel>
                                                             <TextBlock x:Name="ReasonText" Grid.Row="1" Grid.ColumnSpan="2"
+                                                                       Text="{Binding NotExecutableReason}"
                                                                        Foreground="#F18A91" FontStyle="Italic"
-                                                                       FontSize="10" Margin="0,7,0,0" />
+                                                                       FontSize="10" TextWrapping="Wrap"
+                                                                       Margin="0,7,0,0" />
                                                         </Grid>
                                                     </Border>
                                                 </DataTemplate>
@@ -198,7 +213,18 @@
                                         </ItemsControl>
                                         <TextBlock Text="Sin capacidades todavía"
                                                    Foreground="{StaticResource EvoMuted}"
-                                                   FontStyle="Italic" FontSize="10" Margin="2,7,0,0" />
+                                                   FontStyle="Italic" FontSize="10" Margin="2,7,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Capabilities.Count}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
