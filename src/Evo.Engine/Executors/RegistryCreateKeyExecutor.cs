@@ -67,20 +67,10 @@ public sealed class RegistryCreateKeyExecutor : IActionExecutor
                 describir));
         }
 
-        creator.EnsureKey(hive, createAction.KeyPath);
-
         // Sólo se apunta el deshacer si la clave NO existía, que es el único caso
         // en el que borrarla devuelve el sistema a su estado anterior.
-        if (!context.Registry.KeyExists(hive, createAction.KeyPath))
-        {
-            return Task.FromResult(ActionResult.Fail(
-                action.Key,
-                $"El accesor no creó la clave '{createAction.Hive}\\{createAction.KeyPath}'.",
-                "absent",
-                describir));
-        }
-
-        context.Journal.Add(new RegistryCreateKeyUndoEntry
+        // P29-01: la entrada se guarda ANTES de crear la clave.
+        var entry = new RegistryCreateKeyUndoEntry
         {
             CapabilityId = context.CapabilityId,
             ActionKey = action.Key,
@@ -88,7 +78,28 @@ public sealed class RegistryCreateKeyExecutor : IActionExecutor
             PreviousState = "absent",
             Hive = hive,
             KeyPath = createAction.KeyPath,
-        });
+        };
+        context.Journal.Add(entry);
+
+        try
+        {
+            creator.EnsureKey(hive, createAction.KeyPath);
+        }
+        catch
+        {
+            context.Journal.Discard(entry);
+            throw;
+        }
+
+        if (!context.Registry.KeyExists(hive, createAction.KeyPath))
+        {
+            context.Journal.Discard(entry);
+            return Task.FromResult(ActionResult.Fail(
+                action.Key,
+                $"El accesor no creó la clave '{createAction.Hive}\\{createAction.KeyPath}'.",
+                "absent",
+                describir));
+        }
 
         return Task.FromResult(ActionResult.Ok(
             action.Key, "absent", "created", true, describir));

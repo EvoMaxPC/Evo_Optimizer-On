@@ -168,7 +168,8 @@ WINUTIL_SPECS = [
              "RegIdleBackup existe. Por eso State=Specified."),
          build_note="los valores son los mismos desde 1803; la tarea existe en todas"),
     dict(id="system.services.manual-profile", winutil="WPFTweaksServices", services=True,
-         name="Pasar a manual o desactivar los servicios del perfil de WinUtil",
+         name="Pasar a manual o desactivar cinco servicios del sistema",
+         origen="El perfil de servicios viene de WinUtil (WPFTweaksServices).",
          desc="Ajusta el tipo de inicio de cinco servicios: CscService (Desactivado), "
               "DiagTrack (Desactivado), MapsBroker (Manual), StorSvc (Manual) y "
               "SharedAccess (Manual). Desactivar DiagTrack reduce la telemetría; "
@@ -198,9 +199,10 @@ WINUTIL_SPECS = [
 WINUTIL_REGISTRY_SPECS = [
     dict(id="system.tray.battery-percentage",
          winutil_tweak="WPFToggleBatteryPercentage",
+         origen="Equivale al tweak WPFToggleBatteryPercentage de WinUtil.",
          inventario_linea=278,
          name="Mostrar el porcentaje de bateria en la bandeja del sistema",
-         desc="Pone IsBatteryPercentageEnabled=1 en HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced (DWord), como el tweak WPFToggleBatteryPercentage de WinUtil. Muestra el porcentaje numerico de bateria junto al icono de bateria en la bandeja del sistema. Reversible.",
+         desc="Pone IsBatteryPercentageEnabled=1 en HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced (DWord). Muestra el porcentaje numerico de bateria junto al icono de bateria en la bandeja del sistema. Reversible.",
          risk="Safe", security="Neutral",
          build_note="la clave existe en 19045 y Windows 11"),
 ]
@@ -274,10 +276,11 @@ ATLAS_TOGGLE_SPECS = [
     dict(id="system.keyboard-shortcuts.disable", atlas_toggle=("Interface/KeyboardShortcuts.psd1",
                                                               "Disable"),
          name="Desactivar los atajos de cambio de idioma del teclado",
+         origen="Atlas requiere cerrar sesión para que el cambio se note.",
          desc="Pone Hotkey='3', 'Language Hotkey'='3' y 'Layout Hotkey'='3' en "
               "HKCU\\Keyboard Layout\\Toggle. Desactiva Alt+Shift y Ctrl+Shift para "
               "cambiar de idioma o de distribución; Win+Space y el resto de métodos de "
-              "entrada siguen funcionando. Atlas requiere cerrar sesión para que el "
+              "entrada siguen funcionando. Hace falta cerrar sesión para que el "
               "cambio se note; el motor no puede forzarlo.",
          risk="Safe", security="Neutral",
          build_note="la clave Keyboard Layout\\Toggle existe en 19045 y en Windows 11",
@@ -341,10 +344,11 @@ ATLAS_TWEAK_SPECS = [
 
     dict(id="system.oem-information.identify", atlas_tweak="misc/config-oem-information.psd1",
          name="Escribir la información OEM del sistema",
+         origen="Los literales son los del pin de Atlas (atribución de Atlas).",
          desc="Escribe Manufacturer, SupportURL y SupportPhone en HKLM\\SOFTWARE\\"
               "Microsoft\\Windows\\CurrentVersion\\OEMInformation, los tres valores que "
-              "Windows muestra en Información del sistema. Los literales son los del pin "
-              "(atribución de Atlas), no una identidad inventada para EVO.",
+              "Windows muestra en Información del sistema. Los literales son los del pin, "
+              "no una identidad inventada para el motor.",
          risk="Safe", security="Neutral",
          r1_gap="ejecuta `config-oem-information.ps1` (config-oem-information.psd1, "
          "bloque `Script`) que rellena valores dinámicos (versión/modelo de Atlas) no "
@@ -379,7 +383,8 @@ ADDKEY_SPECS = [
 STATIC_SCRIPT_SPECS = [
     dict(id="system.settings-page-visibility.hide",
          script="qol/set-hidden-settings-pages.ps1",
-         name="Ocultar las páginas de Configuración que Atlas considera rotas",
+         name="Ocultar páginas de Configuración problemáticas",
+         origen="Páginas que Atlas considera rotas. La ayuda incremental de Atlas edita una página por vez.",
          desc="Escribe SettingsPageVisibility='hide:recovery;maps;maps-downloadmaps;"
               "privacy;privacy-feedback;privacy-activityhistory;search-permissions;"
               "privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;"
@@ -387,8 +392,7 @@ STATIC_SCRIPT_SPECS = [
               "CurrentVersion\\Policies\\Explorer. Muchas de esas páginas son las que "
               "usan los ajustes de privacidad: ocultarlas también las hace más difíciles "
               "de encontrar. El valor del pin es una lista COMPLETA: sobrescribe la que "
-              "el usuario tuviera, no la amplía (a diferencia de la ayuda incremental de "
-              "Atlas, que edita una página por vez). Se puede deshacer porque el motor "
+              "el usuario tuviera, no la amplía. Se puede deshacer porque el motor "
               "guarda el valor previo.",
          risk="Low", security="Neutral",
          build_note="la directiva SettingsPageVisibility existe en 19045 y en Windows 11"),
@@ -946,15 +950,23 @@ def build() -> dict:
             c["conflictsWith"] = ["repair.ntp-fix"]
         if c["id"] == "system.mitigations.disable":
             c["conflictsWith"] = ["security.mitigations.windows-default", "security.mitigations.enable"]
+    # Origen (nombres y fuentes de referencia) fuera de description: va a technicalNote.
+    origenes = {s["id"]: s["origen"]
+                for s in WINUTIL_SPECS + ATLAS_TOGGLE_SPECS + ATLAS_TWEAK_SPECS
+                + WINUTIL_REGISTRY_SPECS + ADDKEY_SPECS + STATIC_SCRIPT_SPECS
+                if s.get("origen")}
+    for capability in capabilities:
+        if capability["id"] in origenes:
+            capability["technicalNote"] = origenes[capability["id"]]
     # R1 (paso 12): las capacidades cuyo pin hace algo mas que lo declarado pasan
     # a Specified y lo dicen en description Y provenance.
-    gaps = {spec["id"]: spec.get("r1_gap")
+    gaps = {spec["id"]: spec
             for spec in WINUTIL_SPECS + ATLAS_TOGGLE_SPECS + ATLAS_TWEAK_SPECS + WINUTIL_REGISTRY_SPECS
             + ADDKEY_SPECS}
     for capability in capabilities:
-        gap = gaps.get(capability["id"])
-        if gap:
-            b10.apply_r1(capability, {"r1_gap": gap})
+        spec = gaps.get(capability["id"])
+        if spec and spec.get("r1_gap"):
+            b10.apply_r1(capability, spec)
 
     return {
         "metadata": {

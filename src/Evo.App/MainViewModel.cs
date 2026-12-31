@@ -12,6 +12,7 @@ using Evo.Engine;
 using Evo.Engine.Execution;
 using Evo.Engine.Executors;
 using Evo.Engine.Undo;
+using Evo.Engine.Undo.Persistence;
 using Evo.Testing;
 using Evo.Windows;
 using System;
@@ -121,6 +122,42 @@ public sealed class MainViewModel
     /// <summary>Indica si hay una operación en curso.</summary>
     public bool IsBusy { get; private set; }
 
+    // P29-01: diario en disco. Sin almacén (tests) no hay persistencia.
+    private IUndoJournalStore? _undoStore;
+    private UndoSessionService? _sessionService;
+    private readonly List<UndoSessionRecorder> _recorders = [];
+
+    /// <summary>Sesiones guardadas en disco tras la última lectura (válidas o rechazadas).</summary>
+    public IReadOnlyList<SavedUndoSessionView> SavedSessions { get; private set; } = [];
+
+    /// <summary>Conecta el almacén en disco del diario de deshacer.</summary>
+    public void AttachUndoStore(IUndoJournalStore? store, IEnumerable<CapabilityAction>? catalogActions = null)
+    {
+        _undoStore = store;
+        _sessionService = store is null ? null : new UndoSessionService(store, catalogActions);
+        RefreshSavedSessions();
+    }
+
+    /// <summary>Vuelve a leer las sesiones guardadas. Nunca lanza: los errores se informan en resultados.</summary>
+    public void RefreshSavedSessions()
+    {
+        if (_sessionService is null)
+        {
+            SavedSessions = [];
+            return;
+        }
+
+        try
+        {
+            SavedSessions = _sessionService.Inspect();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or UndoStoreException)
+        {
+            SavedSessions = [];
+            AppendResult($"No se pudo leer el diario de deshacer: {ex.Message}");
+        }
+    }
+
     /// <summary>Crea el ViewModel detectando Windows y cargando el catálogo del disco.</summary>
     public static MainViewModel Create(
         ISystemEnvironment environment,
@@ -129,7 +166,8 @@ public sealed class MainViewModel
         IRestorePointService restorePoints,
         ICommandRunner commands,
         IBcdAccessor? bcd = null,
-        IShellAccessor? shell = null)
+        IShellAccessor? shell = null,
+        IUndoJournalStore? undoStore = null)
     {
         var catalogPath = Path.Combine(AppContext.BaseDirectory, "catalog", "windows-releases.json");
         var releaseCatalog = WindowsReleaseCatalog.LoadFromFile(catalogPath);
@@ -173,10 +211,12 @@ public sealed class MainViewModel
             .SelectMany(s => s.Capabilities)
             .Any(c => c.IsExecutable && c.CanApply);
 
-        return new MainViewModel(
+        var viewModel = new MainViewModel(
             environment, detector, confirmations, restorePoints, commands,
             executors, contracts, compatibility, capabilities,
             sections, string.Empty, false, canApplyAny, bcd: bcd, shell: shell);
+        viewModel.AttachUndoStore(undoStore, capabilities.SelectMany(c => c.Actions));
+        return viewModel;
     }
 
     /// <summary>Crea un ViewModel para tests con datos inyectados.</summary>
@@ -362,17 +402,27 @@ public sealed class MainViewModel
                 bool requiereRestauracion = capability.Restore == RestoreLevel.RestorePoint
                     || ConfirmationLadder.RequiresRestorePoint(capability.Confirmation);
 
-                ExecutionSummary? summary = await Task.Run(async () =>
+                ExecutionSummary? summary;
+                try
                 {
-                    if (requiereRestauracion)
+                    summary = await Task.Run(async () =>
                     {
-                        var disponible = await _restorePoints.IsAvailableAsync(cancellationToken);
-                        if (!disponible)
-                            return null;
-                    }
+                        if (requiereRestauracion)
+                        {
+                            var disponible = await _restorePoints.IsAvailableAsync(cancellationToken);
+                            if (!disponible)
+                                return null;
+                        }
 
-                    return await prepared.Coordinator.ExecuteAsync(prepared.Plan, ExecutionMode.Execute, prepared.Context, cancellationToken);
-                });
+                        return await prepared.Coordinator.ExecuteAsync(prepared.Plan, ExecutionMode.Execute, prepared.Context, cancellationToken);
+                    });
+                }
+                finally
+                {
+                    // Las sesiones en disco quedan registradas para poder deshacerlas luego.
+                    _recorders.AddRange(prepared.Coordinator.SessionRecorders);
+                    RefreshSavedSessions();
+                }
 
                 if (summary is null)
                 {
@@ -426,7 +476,17 @@ public sealed class MainViewModel
                     dryRun: false,
                     bcd: _bcd);
 
+                var before = journal.Entries.ToList();
+
+                // P29-02: la sesión se marca en disco ANTES de deshacer. Si no se puede
+                // escribir la marca, no se deshace nada.
+                foreach (var recorder in _recorders.ToList())
+                {
+                    recorder.BeginRestore(before);
+                }
+
                 var report = await Task.Run(async () => await journal.RollbackAsync(context));
+                ReleaseFromDisk(before, journal.Entries);
 
                 if (report.Restored.Count > 0)
                 {
@@ -445,6 +505,10 @@ public sealed class MainViewModel
             {
                 AppendResult("Operación cancelada.");
             }
+            catch (UndoStoreException ex)
+            {
+                AppendResult($"No se deshizo nada: no se pudo marcar la sesión en disco ({ex.Message}).");
+            }
         }
         finally
         {
@@ -452,6 +516,102 @@ public sealed class MainViewModel
         }
 
         return this;
+    }
+
+    /// <summary>
+    /// Deshace las sesiones guardadas en disco (también las de ejecuciones
+    /// anteriores a un reinicio). Solo ejecuta las sesiones que pasan la validación.
+    /// </summary>
+    public async Task<MainViewModel> UndoSavedSessionsAsync(CancellationToken cancellationToken = default)
+    {
+        if (!IsWindowsCompatible) return this;
+        if (IsBusy)
+        {
+            AppendResult("Hay otra operación en curso; esperá a que termine.");
+            return this;
+        }
+
+        if (_sessionService is null)
+        {
+            AppendResult("El diario en disco no está activo: no hay sesiones que deshacer.");
+            return this;
+        }
+
+        var service = _sessionService;
+        IsBusy = true;
+        try
+        {
+            RefreshSavedSessions();
+            var validas = SavedSessions.Where(v => v.Prepared is not null)
+                .OrderByDescending(v => v.CreatedUtc)
+                .ToList();
+            foreach (var rechazada in SavedSessions.Where(v => v.Prepared is null))
+            {
+                AppendResult($"Sesión '{rechazada.SourceName}' NO ejecutada: {rechazada.Error}");
+            }
+
+            if (validas.Count == 0)
+            {
+                AppendResult("No hay sesiones guardadas para deshacer.");
+                return this;
+            }
+
+            var context = new UndoContext(
+                _registry ?? new WindowsRegistryAccessor(),
+                new WindowsServiceAccessor(),
+                new UnavailableTaskAccessor(),
+                new WindowsProcessAccessor(),
+                _commands,
+                dryRun: false,
+                bcd: _bcd);
+
+            foreach (var view in validas)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var report = await Task.Run(() => service.RollbackAsync(view.Prepared!, context));
+                AppendResult($"Sesión {view.SessionId}: restaurados {report.Restored.Count}, no reversibles {report.NotReversible.Count}, fallidos {report.Failed.Count}");
+                foreach (var fallo in report.Errors)
+                {
+                    AppendResult($"  fallo: {fallo}");
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            AppendResult("Operación cancelada.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or UndoStoreException)
+        {
+            AppendResult($"Error del diario de deshacer: {ex.Message}");
+        }
+        finally
+        {
+            IsBusy = false;
+            RefreshSavedSessions();
+        }
+
+        return this;
+    }
+
+    /// <summary>Quita del disco lo que se acaba de restaurar; los fallos de disco se informan.</summary>
+    private void ReleaseFromDisk(IEnumerable<UndoJournalEntry> before, IEnumerable<UndoJournalEntry> after)
+    {
+        var beforeList = before.ToList();
+        var afterList = after.ToList();
+        foreach (var recorder in _recorders.ToList())
+        {
+            try
+            {
+                recorder.ReleaseRestored(beforeList, afterList);
+            }
+            catch (UndoStoreException ex)
+            {
+                AppendResult($"La sesión {recorder.SessionId} no se pudo actualizar en disco: {ex.Message}");
+            }
+        }
+
+        _recorders.RemoveAll(r => r.Count == 0);
+        RefreshSavedSessions();
     }
 
     /// <summary>Obtiene (o crea si no existe) el diario de la capacidad dada.</summary>
@@ -496,7 +656,8 @@ public sealed class MainViewModel
             _environment, _detector, _executors.Values,
             catalog: _catalog.Values,
             restorePoints: _restorePoints,
-            confirmations: _confirmations);
+            confirmations: _confirmations,
+            undoStore: mode == ExecutionMode.Execute ? _undoStore : null);
 
         var journal = JournalFor(capability.Id);
 

@@ -31,16 +31,8 @@ public sealed class TaskActionExecutor : IActionExecutor
 
         if (context.Mutates)
         {
-            if (taskAction.Enabled)
-            {
-                context.Tasks.EnableTask(taskAction.TaskPath, taskAction.TaskName);
-            }
-            else
-            {
-                context.Tasks.DisableTask(taskAction.TaskPath, taskAction.TaskName);
-            }
-
-            context.Journal.Add(new TaskUndoEntry
+            // P29-01: la entrada se guarda ANTES de cambiar el estado de la tarea.
+            var entry = new TaskUndoEntry
             {
                 CapabilityId = context.CapabilityId,
                 ActionKey = action.Key,
@@ -49,7 +41,25 @@ public sealed class TaskActionExecutor : IActionExecutor
                 TaskPath = taskAction.TaskPath,
                 TaskName = taskAction.TaskName,
                 WasEnabled = wasEnabled,
-            });
+            };
+            context.Journal.Add(entry);
+
+            try
+            {
+                if (taskAction.Enabled)
+                {
+                    context.Tasks.EnableTask(taskAction.TaskPath, taskAction.TaskName);
+                }
+                else
+                {
+                    context.Tasks.DisableTask(taskAction.TaskPath, taskAction.TaskName);
+                }
+            }
+            catch
+            {
+                context.Journal.Discard(entry);
+                throw;
+            }
         }
 
         return Task.FromResult(ActionResult.Ok(

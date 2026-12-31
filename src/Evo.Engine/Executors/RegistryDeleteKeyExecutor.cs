@@ -159,9 +159,8 @@ catch (Exception ex) when (ex is not OutOfMemoryException)
                 Describe(deleteAction)));
         }
 
-        var deleted = context.Registry.DeleteKey(hive, deleteAction.KeyPath, deleteAction.Recursive);
-
-        context.Journal.Add(new RegistryDeleteKeyUndoEntry
+        // P29-01: la instantánea se guarda ANTES de borrar la clave.
+        var entry = new RegistryDeleteKeyUndoEntry
         {
             CapabilityId = context.CapabilityId,
             ActionKey = action.Key,
@@ -172,7 +171,19 @@ catch (Exception ex) when (ex is not OutOfMemoryException)
             Recursive = deleteAction.Recursive,
             ExistedBefore = true,
             Snapshot = snapshot,
-        });
+        };
+        context.Journal.Add(entry);
+
+        bool deleted;
+        try
+        {
+            deleted = context.Registry.DeleteKey(hive, deleteAction.KeyPath, deleteAction.Recursive);
+        }
+        catch
+        {
+            context.Journal.Discard(entry);
+            throw;
+        }
 
         return Task.FromResult(ActionResult.Ok(
             action.Key,

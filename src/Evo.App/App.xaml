@@ -3,6 +3,116 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Evo.App">
     <Application.Resources>
-        <ResourceDictionary />
+        <ResourceDictionary>
+            <Color x:Key="EvoBackgroundColor">#080B12</Color>
+            <Color x:Key="EvoSurfaceColor">#101722</Color>
+            <Color x:Key="EvoSurfaceRaisedColor">#151F2D</Color>
+            <Color x:Key="EvoBorderColor">#263447</Color>
+            <Color x:Key="EvoTextColor">#F1F5FA</Color>
+            <Color x:Key="EvoMutedColor">#91A0B4</Color>
+            <Color x:Key="EvoAccentColor">#38A5FF</Color>
+            <Color x:Key="EvoAccentHoverColor">#58B5FF</Color>
+            <Color x:Key="EvoDangerColor">#F16D78</Color>
+
+            <SolidColorBrush x:Key="EvoBackground" Color="{StaticResource EvoBackgroundColor}" />
+            <SolidColorBrush x:Key="EvoSurface" Color="{StaticResource EvoSurfaceColor}" />
+            <SolidColorBrush x:Key="EvoSurfaceRaised" Color="{StaticResource EvoSurfaceRaisedColor}" />
+            <SolidColorBrush x:Key="EvoBorder" Color="{StaticResource EvoBorderColor}" />
+            <SolidColorBrush x:Key="EvoText" Color="{StaticResource EvoTextColor}" />
+            <SolidColorBrush x:Key="EvoMuted" Color="{StaticResource EvoMutedColor}" />
+            <SolidColorBrush x:Key="EvoAccent" Color="{StaticResource EvoAccentColor}" />
+            <SolidColorBrush x:Key="EvoDanger" Color="{StaticResource EvoDangerColor}" />
+
+            <Style TargetType="{x:Type TextBlock}">
+                <Setter Property="Foreground" Value="{StaticResource EvoText}" />
+                <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+                <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+            </Style>
+
+            <Style TargetType="{x:Type Button}">
+                <Setter Property="Foreground" Value="{StaticResource EvoText}" />
+                <Setter Property="Background" Value="#1B293A" />
+                <Setter Property="BorderBrush" Value="#34475E" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="13,8" />
+                <Setter Property="MinHeight" Value="36" />
+                <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="ButtonChrome"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="7"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  RecognizesAccessKey="True" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ButtonChrome" Property="Background" Value="#263A52" />
+                                    <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#4D83B5" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#66C2FF" />
+                                    <Setter TargetName="ButtonChrome" Property="BorderThickness" Value="2" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="ButtonChrome" Property="Background" Value="#13263A" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="ButtonChrome" Property="Opacity" Value="0.42" />
+                                    <Setter Property="Cursor" Value="Arrow" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="EvoPrimaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Background" Value="#0879D1" />
+                <Setter Property="BorderBrush" Value="#168FEA" />
+                <Setter Property="Foreground" Value="#FFFFFF" />
+            </Style>
+
+            <Style x:Key="EvoQuietButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Background" Value="#121B27" />
+                <Setter Property="BorderBrush" Value="#263447" />
+                <Setter Property="Foreground" Value="#B9C6D6" />
+            </Style>
+
+            <Style x:Key="EvoDangerButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Background" Value="#2B1B25" />
+                <Setter Property="BorderBrush" Value="#62313D" />
+                <Setter Property="Foreground" Value="#FFADB4" />
+            </Style>
+
+            <Style TargetType="{x:Type ProgressBar}">
+                <Setter Property="Foreground" Value="{StaticResource EvoAccent}" />
+                <Setter Property="Background" Value="#202D3D" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+
+            <Style TargetType="{x:Type ToolTip}">
+                <Setter Property="Background" Value="#182536" />
+                <Setter Property="Foreground" Value="#F1F5FA" />
+                <Setter Property="BorderBrush" Value="#3A526D" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="9,6" />
+                <Setter Property="FontSize" Value="11" />
+            </Style>
+
+            <Style TargetType="{x:Type ScrollBar}">
+                <Setter Property="Width" Value="8" />
+                <Setter Property="Background" Value="Transparent" />
+            </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

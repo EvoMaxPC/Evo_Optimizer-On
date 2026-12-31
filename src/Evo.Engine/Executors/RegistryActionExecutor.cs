@@ -32,12 +32,37 @@ public sealed class RegistryActionExecutor : IActionExecutor
         var previous = Serialize(before);
 
         string? next;
+        var entry = new RegistryUndoEntry
+        {
+            CapabilityId = context.CapabilityId,
+            ActionKey = action.Key,
+            Description = Describe(registryAction),
+            PreviousState = previous,
+            Hive = hive,
+            KeyPath = registryAction.KeyPath,
+            ValueName = registryAction.ValueName,
+            ExistedBefore = before is not null,
+            PreviousValue = before,
+            PreviousKind = beforeKind,
+        };
+
+        // P29-01: la entrada se guarda ANTES de aplicar el cambio. Si no se
+        // puede guardar, Add lanza y no se toca el registro.
         if (registryAction.Operation == RegistryOperation.Delete)
         {
             next = null;
             if (context.Mutates)
             {
-                context.Registry.DeleteValue(hive, registryAction.KeyPath, registryAction.ValueName);
+                context.Journal.Add(entry);
+                try
+                {
+                    context.Registry.DeleteValue(hive, registryAction.KeyPath, registryAction.ValueName);
+                }
+                catch
+                {
+                    context.Journal.Discard(entry);
+                    throw;
+                }
             }
         }
         else
@@ -46,30 +71,22 @@ public sealed class RegistryActionExecutor : IActionExecutor
             next = Serialize(value);
             if (context.Mutates)
             {
-                context.Registry.SetValue(
-                    hive,
-                    registryAction.KeyPath,
-                    registryAction.ValueName,
-                    value!,
-                    ToRegistryKind(registryAction.ValueType));
+                context.Journal.Add(entry);
+                try
+                {
+                    context.Registry.SetValue(
+                        hive,
+                        registryAction.KeyPath,
+                        registryAction.ValueName,
+                        value!,
+                        ToRegistryKind(registryAction.ValueType));
+                }
+                catch
+                {
+                    context.Journal.Discard(entry);
+                    throw;
+                }
             }
-        }
-
-        if (context.Mutates)
-        {
-            context.Journal.Add(new RegistryUndoEntry
-            {
-                CapabilityId = context.CapabilityId,
-                ActionKey = action.Key,
-                Description = Describe(registryAction),
-                PreviousState = previous,
-                Hive = hive,
-                KeyPath = registryAction.KeyPath,
-                ValueName = registryAction.ValueName,
-                ExistedBefore = before is not null,
-                PreviousValue = before,
-                PreviousKind = beforeKind,
-            });
         }
 
         return Task.FromResult(ActionResult.Ok(

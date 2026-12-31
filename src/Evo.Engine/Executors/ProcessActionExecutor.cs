@@ -52,8 +52,21 @@ public sealed class ProcessActionExecutor : IActionExecutor
         }
 
         // Terminate=true: terminar y verificar que realmente se detuvo.
+        // P29-01: la entrada se guarda ANTES de terminar el proceso.
+        var entry = new ProcessUndoEntry
+        {
+            CapabilityId = context.CapabilityId,
+            ActionKey = action.Key,
+            Description = Describe(processAction),
+            PreviousState = previous,
+            ProcessName = processAction.ProcessName,
+        };
+        context.Journal.Add(entry);
+
         if (!context.Processes.TerminateProcess(processAction.ProcessName))
         {
+            // No cambió nada: se retira la entrada.
+            context.Journal.Discard(entry);
             return Task.FromResult(ActionResult.Fail(
                 action.Key,
                 $"El proceso '{processAction.ProcessName}' no se pudo detener.",
@@ -70,16 +83,7 @@ public sealed class ProcessActionExecutor : IActionExecutor
                 Describe(processAction)));
         }
 
-        // Se registra en el diario con estado previo "Running" pero el
-        // rollback de procesos es informativo (no se reinician solos).
-        context.Journal.Add(new ProcessUndoEntry
-        {
-            CapabilityId = context.CapabilityId,
-            ActionKey = action.Key,
-            Description = Describe(processAction),
-            PreviousState = previous,
-            ProcessName = processAction.ProcessName,
-        });
+        // El rollback de procesos es informativo (no se reinician solos).
 
         return Task.FromResult(ActionResult.Ok(
             action.Key, previous, "Stopped", true, Describe(processAction)));
