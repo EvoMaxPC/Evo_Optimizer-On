@@ -48,6 +48,16 @@ public sealed class ShellActionExecutor : IActionExecutor
             return ActionResult.Fail(action.Key, validation ?? $"Operación de shell no permitida: {shellAction.Operation}", null, Describe(shellAction));
         }
 
+        // P29-01: la entrada se guarda ANTES de refrescar el shell. Sin inversa:
+        // se conserva aunque falle, porque el refresco pudo llegar a ejecutarse.
+        context.Journal.Add(new ShellUndoEntry
+        {
+            CapabilityId = context.CapabilityId,
+            ActionKey = action.Key,
+            Description = Describe(shellAction),
+            PreviousState = null,
+        });
+
         // Secuencia que muta dentro de Task.Run
         ActionResult? failureResult = null;
         Exception? accessorException = null;
@@ -173,14 +183,6 @@ public sealed class ShellActionExecutor : IActionExecutor
         {
             return failureResult;
         }
-
-        context.Journal.Add(new ShellUndoEntry
-        {
-            CapabilityId = context.CapabilityId,
-            ActionKey = action.Key,
-            Description = Describe(shellAction),
-            PreviousState = null,
-        });
 
         return ActionResult.Ok(action.Key, null, $"refreshed {shellAction.Operation} en sesión {sessionId}", true, Describe(shellAction));
     }

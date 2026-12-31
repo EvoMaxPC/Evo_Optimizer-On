@@ -20,6 +20,7 @@
             <TextBlock x:Name="EditionText" Foreground="#777777" Margin="0,2,0,0" />
             <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" Height="6"/>
             <Button x:Name="CancelButton" Content="Cancelar" Click="Cancel_Click" IsEnabled="False"/>
+            <Button x:Name="UndoSavedButton" Content="Deshacer sesiones anteriores" Click="UndoSaved_Click" Margin="0,6,0,0" Padding="8,4" HorizontalAlignment="Left"/>
         </StackPanel>
 
         <!-- Secciones del inventario -->

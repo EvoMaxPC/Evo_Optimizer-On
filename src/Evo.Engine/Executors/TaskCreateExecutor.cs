@@ -98,6 +98,21 @@ public sealed class TaskCreateExecutor : IActionExecutor
 
         if (context.Mutates)
         {
+            // P29-01: la entrada se guarda ANTES de crear la tarea.
+            var entry = new TaskCreateUndoEntry
+            {
+                CapabilityId = context.CapabilityId,
+                ActionKey = action.Key,
+                Description = Describe(createAction),
+                PreviousState = previous,
+                TaskPath = createAction.TaskPath,
+                TaskName = createAction.TaskName,
+                ExistedBefore = existed,
+                WasEnabled = wasEnabled,
+                PreviousDefinition = previousDefinition,
+            };
+            context.Journal.Add(entry);
+
             try
             {
                 context.Tasks.CreateTask(new TaskDefinition
@@ -115,8 +130,9 @@ public sealed class TaskCreateExecutor : IActionExecutor
             }
             catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
             {
-                // La tarea NO se creó: no se añade una entrada al diario que
-                // prometa borrar algo que no existe.
+                // La tarea NO se creó: se retira la entrada que ya se había
+                // guardado para no prometer borrar algo que no existe.
+                context.Journal.Discard(entry);
                 return Task.FromResult(ActionResult.Fail(
                     action.Key,
                     $"No se pudo crear la tarea '{createAction.TaskPath}\\{createAction.TaskName}': " +
@@ -124,19 +140,6 @@ public sealed class TaskCreateExecutor : IActionExecutor
                     previous,
                     Describe(createAction)));
             }
-
-            context.Journal.Add(new TaskCreateUndoEntry
-            {
-                CapabilityId = context.CapabilityId,
-                ActionKey = action.Key,
-                Description = Describe(createAction),
-                PreviousState = previous,
-                TaskPath = createAction.TaskPath,
-                TaskName = createAction.TaskName,
-                ExistedBefore = existed,
-                WasEnabled = wasEnabled,
-                PreviousDefinition = previousDefinition,
-            });
         }
 
         return Task.FromResult(ActionResult.Ok(

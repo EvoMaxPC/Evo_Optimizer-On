@@ -27,19 +27,37 @@ public sealed class ServiceActionExecutor : IActionExecutor
         var previousStatus = context.Services.GetStatus(serviceAction.ServiceName);
         var previousStartup = context.Services.GetStartupType(serviceAction.ServiceName);
 
+        var previous = $"status={previousStatus};startup={previousStartup}";
         string? target;
-        bool startupChanged;
-        bool statusChanged;
         bool omitido = false;
         string omitidoReason = string.Empty;
+
+        // P29-01: la entrada se guarda ANTES de mutar. Si no se puede guardar,
+        // Journal.Add lanza, el catch la trata como fallo y el servicio no se toca.
+        ServiceUndoEntry? journaled = null;
+        void Persist(bool startupWillChange, bool statusWillChange)
+        {
+            journaled = new ServiceUndoEntry
+            {
+                CapabilityId = context.CapabilityId,
+                ActionKey = action.Key,
+                Description = Describe(serviceAction),
+                PreviousState = previous,
+                ServiceName = serviceAction.ServiceName,
+                StartupTypeChanged = startupWillChange,
+                PreviousStartupType = previousStartup,
+                StatusChanged = statusWillChange,
+                PreviousStatus = previousStatus,
+            };
+            context.Journal.Add(journaled);
+        }
+
         try
         {
             switch (serviceAction.Operation)
             {
                 case ServiceOperation.SetStartupType:
                     target = serviceAction.StartupType;
-                    startupChanged = true;
-                    statusChanged = false;
                     // Idempotencia: si el tipo de inicio ya es el destino, no hay
                     // nada que hacer (Omitido, sin journal).
                     if (previousStartup == ParseStartup(serviceAction.StartupType) && context.Mutates)
@@ -58,6 +76,7 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     }
                     if (context.Mutates)
                     {
+                        Persist(startupWillChange: true, statusWillChange: false);
                         context.Services.SetStartupType(
                             serviceAction.ServiceName, ParseStartup(serviceAction.StartupType));
                     }
@@ -66,8 +85,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
 
                 case ServiceOperation.Start:
                     target = ServiceStatus.Running.ToString();
-                    startupChanged = false;
-                    statusChanged = true;
                     // Idempotencia: si ya está corriendo, no hay nada que hacer.
                     if (previousStatus == ServiceStatus.Running && context.Mutates)
                     {
@@ -84,6 +101,7 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     }
                     if (context.Mutates)
                     {
+                        Persist(startupWillChange: false, statusWillChange: true);
                         context.Services.StartService(serviceAction.ServiceName);
                     }
 
@@ -91,8 +109,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
 
                 case ServiceOperation.Stop:
                     target = ServiceStatus.Stopped.ToString();
-                    startupChanged = false;
-                    statusChanged = true;
                     // Idempotencia: si ya está detenido (o parándose), no hay nada que hacer.
                     if ((previousStatus == ServiceStatus.Stopped ||
                         previousStatus == ServiceStatus.StopPending) && context.Mutates)
@@ -110,6 +126,7 @@ public sealed class ServiceActionExecutor : IActionExecutor
                     }
                     if (context.Mutates)
                     {
+                        Persist(startupWillChange: false, statusWillChange: true);
                         context.Services.StopService(serviceAction.ServiceName);
                     }
 
@@ -122,6 +139,12 @@ public sealed class ServiceActionExecutor : IActionExecutor
         }
         catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
         {
+            // La mutación no llegó a aplicarse: se retira la entrada guardada.
+            if (journaled is not null)
+            {
+                context.Journal.Discard(journaled);
+            }
+
             // Iniciar o detener puede fallar (dependencias, permisos, servicio que
             // ya no existe). El motor falla la acción y el coordinador revierte lo
             // ya aplicado de la capacidad: no se deja a medias.
@@ -150,24 +173,6 @@ public sealed class ServiceActionExecutor : IActionExecutor
             return Task.FromResult(ActionResult.Skip(
                 action.Key, omitidoReason, Describe(serviceAction),
                 $"status={previousStatus};startup={previousStartup}"));
-        }
-
-        var previous = $"status={previousStatus};startup={previousStartup}";
-
-        if (context.Mutates)
-        {
-            context.Journal.Add(new ServiceUndoEntry
-            {
-                CapabilityId = context.CapabilityId,
-                ActionKey = action.Key,
-                Description = Describe(serviceAction),
-                PreviousState = previous,
-                ServiceName = serviceAction.ServiceName,
-                StartupTypeChanged = startupChanged,
-                PreviousStartupType = previousStartup,
-                StatusChanged = statusChanged,
-                PreviousStatus = previousStatus,
-            });
         }
 
         return Task.FromResult(ActionResult.Ok(

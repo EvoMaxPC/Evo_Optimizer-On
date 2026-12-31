@@ -564,11 +564,45 @@ public sealed class UndoJournal
     /// </summary>
     public string? RestorePointId { get; set; }
 
+    /// <summary>
+    /// Gancho de persistencia (P29-01). Se invoca ANTES de añadir cada entrada:
+    /// si lanza, la entrada no se añade y el ejecutor no debe aplicar el cambio.
+    /// </summary>
+    public Persistence.UndoSessionRecorder? Recorder { get; set; }
+
     /// <summary>Añade una entrada (atómico: o se añade entera o no se añade).</summary>
     public void Add(UndoJournalEntry entry)
     {
         ArgumentNullException.ThrowIfNull(entry);
+        Recorder?.Record(entry);
         _entries.Add(entry);
+    }
+
+    /// <summary>
+    /// Retira una entrada que ya se había añadido pero cuyo cambio no llegó a
+    /// aplicarse (la mutación falló). Lanza si el disco no se puede actualizar.
+    /// </summary>
+    public void Discard(UndoJournalEntry entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+
+        var index = -1;
+        for (var i = 0; i < _entries.Count; i++)
+        {
+            if (ReferenceEquals(_entries[i], entry))
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if (index < 0)
+        {
+            return;
+        }
+
+        Recorder?.Forget(entry);
+        _entries.RemoveAt(index);
     }
 
     /// <summary>Vacía el diario (tras un commit definitivo).</summary>

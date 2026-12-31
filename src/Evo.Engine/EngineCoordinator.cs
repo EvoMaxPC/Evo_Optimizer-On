@@ -51,6 +51,9 @@ public sealed class EngineCoordinator
     private readonly IReadOnlyDictionary<string, CapabilityContract> _catalog;
     private readonly IRestorePointService? _restorePoints;
     private readonly IConfirmationProvider? _confirmations;
+    private readonly Undo.Persistence.IUndoJournalStore? _undoStore;
+    private readonly List<Undo.Persistence.UndoSessionRecorder> _sessionRecorders = [];
+    private readonly List<string> _undoStoreWarnings = [];
 
     public EngineCoordinator(
         ISystemEnvironment environment,
@@ -58,7 +61,8 @@ public sealed class EngineCoordinator
         IEnumerable<IActionExecutor> executors,
         IEnumerable<CapabilityContract>? catalog = null,
         IRestorePointService? restorePoints = null,
-        IConfirmationProvider? confirmations = null)
+        IConfirmationProvider? confirmations = null,
+        Undo.Persistence.IUndoJournalStore? undoStore = null)
     {
         ArgumentNullException.ThrowIfNull(environment);
         ArgumentNullException.ThrowIfNull(detector);
@@ -70,7 +74,17 @@ public sealed class EngineCoordinator
         _catalog = (catalog ?? []).ToDictionary(c => c.Id, StringComparer.Ordinal);
         _restorePoints = restorePoints;
         _confirmations = confirmations;
+        _undoStore = undoStore;
     }
+
+    /// <summary>Registros en disco de las ejecuciones de este coordinador (vacía sin almacén).</summary>
+    public IReadOnlyList<Undo.Persistence.UndoSessionRecorder> SessionRecorders => _sessionRecorders;
+
+    /// <summary>
+    /// Avisos de la persistencia del diario que no impiden el resultado (por
+    /// ejemplo, una sesión que no se pudo actualizar en disco tras deshacer).
+    /// </summary>
+    public IReadOnlyList<string> UndoStoreWarnings => _undoStoreWarnings;
 
     /// <summary>Diario de la última ejecución con cambios aplicados.</summary>
     public UndoJournal Journal { get; } = new();
@@ -351,6 +365,16 @@ public sealed class EngineCoordinator
             executionJournal.RestorePointId = restorePointId;
         }
 
+        // P29-01: en Execute cada entrada se guarda en disco ANTES de aplicarse.
+        // En DryRun/Audit no hay registro: no se escribe nada.
+        if (mode == ExecutionMode.Execute && _undoStore is not null)
+        {
+            var recorder = new Undo.Persistence.UndoSessionRecorder(
+                _undoStore, Guid.NewGuid().ToString("N"), DateTimeOffset.UtcNow, restorePointId);
+            executionJournal.Recorder = recorder;
+            _sessionRecorders.Add(recorder);
+        }
+
         var context = template with { Mode = mode, Journal = executionJournal, CapabilityId = plan.Capability.Id };
         var failed = false;
 
@@ -421,6 +445,7 @@ public sealed class EngineCoordinator
             // fallaron (para reintento); las restauradas y no reversibles se
             // descardan. El estado de los recursos ya se deshizo.
             rollbackReport = await executionJournal.RollbackAsync(undoContext).ConfigureAwait(false);
+            SyncRecorder(executionJournal.Recorder, rollbackEntries, executionJournal.Entries);
         }
 
         if (canceled)
@@ -511,13 +536,48 @@ public sealed class EngineCoordinator
     }
 
     /// <summary>Deshace el diario acumulado del coordinador.</summary>
-    public Task<RollbackReport> RollbackAsync(ActionContext context)
+    public async Task<RollbackReport> RollbackAsync(ActionContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
 
         var undoContext = new UndoContext(
             context.Registry, context.Services, context.Tasks, context.Processes, context.Commands);
-        return Journal.RollbackAsync(undoContext);
+        var before = Journal.Entries.ToList();
+        var report = await Journal.RollbackAsync(undoContext).ConfigureAwait(false);
+
+        // Lo que ya se deshizo sale también del disco; en DryRun no se toca nada.
+        if (!context.DryRun)
+        {
+            foreach (var recorder in _sessionRecorders.ToList())
+            {
+                SyncRecorder(recorder, before, Journal.Entries);
+            }
+
+            _sessionRecorders.RemoveAll(r => r.Count == 0);
+        }
+
+        return report;
+    }
+
+    private void SyncRecorder(
+        Undo.Persistence.UndoSessionRecorder? recorder,
+        IEnumerable<UndoJournalEntry> before,
+        IEnumerable<UndoJournalEntry> after)
+    {
+        if (recorder is null)
+        {
+            return;
+        }
+
+        try
+        {
+            recorder.ReleaseRestored(before, after);
+        }
+        catch (Undo.Persistence.UndoStoreException ex)
+        {
+            _undoStoreWarnings.Add(
+                $"La sesión {recorder.SessionId} no se pudo actualizar en disco; podría reintentarse al deshacer: {ex.Message}");
+        }
     }
 
     private static RollbackOutcome ComputeRollbackOutcome(RollbackReport report)

@@ -47,6 +47,17 @@ public sealed class CommandActionExecutor : IActionExecutor
                 Describe(commandAction));
         }
 
+        // P29-01: el comando se registra ANTES de ejecutarlo. Sin inversa, así
+        // que se conserva aunque falle: un comando que llegó a correr debe quedar
+        // constancia. Si no se puede guardar, Add lanza y el comando no corre.
+        context.Journal.Add(new CommandUndoEntry
+        {
+            CapabilityId = context.CapabilityId,
+            ActionKey = action.Key,
+            Description = Describe(commandAction),
+            PreviousState = null,
+        });
+
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(context.CancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(commandAction.TimeoutSeconds));
         CommandResult result;
@@ -76,14 +87,6 @@ public sealed class CommandActionExecutor : IActionExecutor
                 $"El comando '{commandAction.CommandLine}' devolvió {result.ExitCode}: {detail}".Trim(),
                 description: Describe(commandAction));
         }
-
-        context.Journal.Add(new CommandUndoEntry
-        {
-            CapabilityId = context.CapabilityId,
-            ActionKey = action.Key,
-            Description = Describe(commandAction),
-            PreviousState = null,
-        });
 
         return ActionResult.Ok(
             action.Key, null, $"exit={result.ExitCode}", true, Describe(commandAction));

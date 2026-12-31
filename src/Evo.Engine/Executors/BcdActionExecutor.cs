@@ -78,7 +78,21 @@ public sealed class BcdActionExecutor : IActionExecutor
             }
         }
 
-        // 8) Mutar dentro de try/catch
+        // 8) P29-01: la entrada se guarda ANTES de mutar. Si no se puede
+        // guardar, Add lanza y el BCD no se toca.
+        var entry = new BcdUndoEntry
+        {
+            CapabilityId = context.CapabilityId,
+            ActionKey = action.Key,
+            Description = Describe(bcdAction),
+            PreviousState = current,
+            Entry = bcdAction.Entry,
+            Element = bcdAction.Element,
+            PreviousValue = current,
+        };
+        context.Journal.Add(entry);
+
+        // Mutar dentro de try/catch
         try
         {
             if (bcdAction.Operation == BcdOperation.Set)
@@ -92,19 +106,9 @@ public sealed class BcdActionExecutor : IActionExecutor
         }
         catch (Exception ex)
         {
+            context.Journal.Discard(entry);
             return Task.FromResult(ActionResult.Fail(action.Key, $"No se pudo aplicar la acción BCD '{bcdAction.Element}': {ex.Message}", current, Describe(bcdAction)));
         }
-
-        context.Journal.Add(new BcdUndoEntry
-        {
-            CapabilityId = context.CapabilityId,
-            ActionKey = action.Key,
-            Description = Describe(bcdAction),
-            PreviousState = current,
-            Entry = bcdAction.Entry,
-            Element = bcdAction.Element,
-            PreviousValue = current,
-        });
 
         string? next = bcdAction.Operation == BcdOperation.Set ? bcdAction.Value : null;
         return Task.FromResult(ActionResult.Ok(action.Key, current, next, true, Describe(bcdAction)));

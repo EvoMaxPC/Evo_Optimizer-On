@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Evo.Core.Actions;
 using Evo.Core.System;
+using Evo.Engine.Undo.Persistence;
 using Evo.Windows;
 
 namespace Evo.App;
@@ -28,7 +29,11 @@ public partial class MainWindow : Window
         var restorePoints = new WindowsRestorePointService();
         var commands = new ProcessCommandRunner(CommandAllowlist.Default);
 
-        _viewModel = MainViewModel.Create(environment, registry, confirmations, restorePoints, commands, new WindowsBcdAccessor(), new WindowsShellAccessor());
+        // P29-01: el diario de deshacer vive en %ProgramData%\Evo\undo (solo admin/SYSTEM).
+        var undoGuard = new WindowsUndoFolderGuard();
+        var undoStore = new FileUndoJournalStore(WindowsUndoFolderGuard.DefaultDirectory, undoGuard);
+
+        _viewModel = MainViewModel.Create(environment, registry, confirmations, restorePoints, commands, new WindowsBcdAccessor(), new WindowsShellAccessor(), undoStore);
 
         DataContext = _viewModel;
 
@@ -87,6 +92,27 @@ public partial class MainWindow : Window
                 _cts?.Dispose();
                 _cts = null;
             }
+        }
+    }
+
+    private async void UndoSaved_Click(object sender, RoutedEventArgs e)
+    {
+        _cts = new CancellationTokenSource();
+        SetBusy(true);
+        try
+        {
+            await _viewModel.UndoSavedSessionsAsync(_cts.Token);
+            RefreshResults();
+        }
+        catch (System.Exception ex)
+        {
+            ResultsText.Text = ex.Message;
+        }
+        finally
+        {
+            SetBusy(false);
+            _cts?.Dispose();
+            _cts = null;
         }
     }
 
