@@ -35,6 +35,7 @@
                 <Setter Property="BorderBrush" Value="#34475E" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="Padding" Value="13,8" />
+                <Setter Property="MinHeight" Value="36" />
                 <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
                 <Setter Property="FontSize" Value="12" />
                 <Setter Property="FontWeight" Value="SemiBold" />
@@ -57,6 +58,10 @@
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="ButtonChrome" Property="Background" Value="#263A52" />
                                     <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#4D83B5" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#66C2FF" />
+                                    <Setter TargetName="ButtonChrome" Property="BorderThickness" Value="2" />
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter TargetName="ButtonChrome" Property="Background" Value="#13263A" />
@@ -93,6 +98,15 @@
                 <Setter Property="Foreground" Value="{StaticResource EvoAccent}" />
                 <Setter Property="Background" Value="#202D3D" />
                 <Setter Property="BorderThickness" Value="0" />
+            </Style>
+
+            <Style TargetType="{x:Type ToolTip}">
+                <Setter Property="Background" Value="#182536" />
+                <Setter Property="Foreground" Value="#F1F5FA" />
+                <Setter Property="BorderBrush" Value="#3A526D" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="9,6" />
+                <Setter Property="FontSize" Value="11" />
             </Style>
 
             <Style TargetType="{x:Type ScrollBar}">
