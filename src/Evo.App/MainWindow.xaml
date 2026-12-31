@@ -69,11 +69,14 @@
                         <Border Height="1" Background="{StaticResource EvoBorder}" Margin="0,15,0,13" />
                         <TextBlock x:Name="EditionText" FontSize="11" Foreground="#B5C2D2"
                                    TextWrapping="Wrap" />
-                        <Border Background="#102B25" BorderBrush="#245D4A" BorderThickness="1"
+                        <Border x:Name="SystemDetectionBorder" Background="#102B25"
+                                BorderBrush="#245D4A" BorderThickness="1"
                                 CornerRadius="6" Padding="9,7" Margin="0,15,0,0">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="6" Height="6" Fill="#4BD69A" Margin="0,0,8,0" />
-                                <TextBlock Text="DETECCIÓN DEL SISTEMA" FontSize="9"
+                                <Ellipse x:Name="SystemDetectionIndicator" Width="6" Height="6"
+                                         Fill="#4BD69A" Margin="0,0,8,0" />
+                                <TextBlock x:Name="SystemDetectionText"
+                                           Text="COMPATIBILIDAD CONFIRMADA" FontSize="9"
                                            Foreground="#8BE0B9" FontWeight="Bold" />
                             </StackPanel>
                         </Border>
