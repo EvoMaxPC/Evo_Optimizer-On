@@ -58,7 +58,9 @@
             </Grid.ColumnDefinitions>
 
             <!-- System overview rail -->
-            <StackPanel Grid.Column="0">
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+              <StackPanel>
                 <Border Background="{StaticResource EvoSurface}" BorderBrush="{StaticResource EvoBorder}"
                         BorderThickness="1" CornerRadius="13" Padding="18">
                     <StackPanel>
@@ -116,7 +118,8 @@
                                    TextWrapping="Wrap" LineHeight="15" />
                     </StackPanel>
                 </Border>
-            </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
 
             <!-- Capability catalog -->
             <Grid Grid.Column="2">
@@ -163,6 +166,7 @@
                                                             <Grid.RowDefinitions>
                                                                 <RowDefinition Height="Auto" />
                                                                 <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
                                                             </Grid.RowDefinitions>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="*" />
@@ -187,8 +191,10 @@
                                                                     <TextBlock Text="{Binding Restore}" Foreground="#91A0B4" FontSize="9" />
                                                                 </StackPanel>
                                                             </StackPanel>
-                                                            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal"
-                                                                        VerticalAlignment="Center">
+                                                            <StackPanel Grid.Row="1" Grid.ColumnSpan="2"
+                                                                        Orientation="Horizontal"
+                                                                        HorizontalAlignment="Right"
+                                                                        Margin="0,12,0,0">
                                                                 <Button Content="Simular" Click="Simulate_Click"
                                                                         IsEnabled="{Binding CanSimulate}"
                                                                         ToolTip="Ejecutar una simulación sin aplicar cambios"
@@ -200,12 +206,12 @@
                                                                         Style="{StaticResource EvoPrimaryButton}"
                                                                         Margin="0,0,6,0" Padding="12,7" />
                                                                 <Button Content="Deshacer" Click="Undo_Click"
-                                                                        IsEnabled="{Binding IsExecutable}"
+                                                                        IsEnabled="{Binding CanUndo}"
                                                                         ToolTip="Revertir los cambios de esta capacidad"
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Padding="11,7" />
                                                             </StackPanel>
-                                                            <TextBlock x:Name="ReasonText" Grid.Row="1" Grid.ColumnSpan="2"
+                                                            <TextBlock x:Name="ReasonText" Grid.Row="2" Grid.ColumnSpan="2"
                                                                        Text="{Binding NotExecutableReason}"
                                                                        Foreground="#F18A91" FontStyle="Italic"
                                                                        FontSize="10" TextWrapping="Wrap"
