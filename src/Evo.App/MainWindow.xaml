@@ -197,6 +197,7 @@
                                                                         Style="{StaticResource EvoPrimaryButton}"
                                                                         Margin="0,0,6,0" Padding="12,7" />
                                                                 <Button Content="Deshacer" Click="Undo_Click"
+                                                                        IsEnabled="{Binding IsExecutable}"
                                                                         ToolTip="Revertir los cambios de esta capacidad"
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Padding="11,7" />
@@ -249,9 +250,16 @@
                                Foreground="#5F7893" />
                 </DockPanel>
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                    <TextBlock x:Name="ResultsText" FontFamily="Cascadia Mono, Consolas"
-                               FontSize="10" Foreground="#B9C9DA" TextWrapping="Wrap"
-                               LineHeight="16" />
+                    <Grid>
+                        <TextBlock x:Name="ResultsPlaceholder"
+                                   Text="Todavía no hay actividad. Los resultados de simulaciones, aplicaciones y restauraciones aparecerán acá."
+                                   Foreground="#63758B" FontSize="10" FontStyle="Italic"
+                                   TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Margin="2,5,2,5" />
+                        <TextBlock x:Name="ResultsText" FontFamily="Cascadia Mono, Consolas"
+                                   FontSize="10" Foreground="#B9C9DA" TextWrapping="Wrap"
+                                   LineHeight="16" />
+                    </Grid>
                 </ScrollViewer>
             </Grid>
         </Border>
