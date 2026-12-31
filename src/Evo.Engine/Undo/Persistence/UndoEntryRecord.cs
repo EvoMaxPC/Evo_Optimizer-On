@@ -77,7 +77,7 @@ public sealed record UndoRegistryValueRecord
 
     public string? Base64 { get; init; }
 
-    public string[]? Items { get; init; }
+    public IReadOnlyList<string>? Items { get; init; }
 }
 
 /// <summary>Un nodo de una instantánea de subárbol del registro.</summary>
@@ -112,8 +112,17 @@ public sealed record UndoFileEnvelope
 /// <summary>Un dato del diario que no es válido o no se puede representar.</summary>
 public sealed class UndoRecordException : Exception
 {
+    public UndoRecordException()
+    {
+    }
+
     public UndoRecordException(string message)
         : base(message)
+    {
+    }
+
+    public UndoRecordException(string message, Exception inner)
+        : base(message, inner)
     {
     }
 }
@@ -525,7 +534,7 @@ public static class UndoEntryMapper
                     throw new UndoRecordException("MultiString inválido.");
                 }
 
-                return record.Items;
+                return record.Items.ToArray();
             default:
                 throw new UndoRecordException($"Tipo de valor no permitido: {kind}.");
         }

@@ -50,6 +50,10 @@ public sealed record UndoSessionLoadResult
 /// <summary>Error al guardar, leer o verificar el diario en disco.</summary>
 public sealed class UndoStoreException : Exception
 {
+    public UndoStoreException()
+    {
+    }
+
     public UndoStoreException(string message)
         : base(message)
     {
