@@ -49,6 +49,8 @@ public partial class MainWindow : Window
         CompatibilityStatusBorder.BorderBrush = _viewModel.IsWindowsCompatible
             ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(36, 93, 74))
             : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(111, 53, 64));
+        UndoSavedButton.IsEnabled = _viewModel.IsWindowsCompatible;
+        ResultsPlaceholder.Visibility = _viewModel.HasResults ? Visibility.Collapsed : Visibility.Visible;
         BuildText.Text = $"Build {_viewModel.CurrentBuild}  UBR {_viewModel.UBR}";
         EditionText.Text = $"Edición: {_viewModel.EditionID}  Tipo: {_viewModel.InstallationType}";
 
@@ -157,6 +159,7 @@ public partial class MainWindow : Window
     private void SetBusy(bool busy)
     {
         SectionsList.IsEnabled = !busy;
+        UndoSavedButton.IsEnabled = !busy && _viewModel.IsWindowsCompatible;
         BusyBar.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
         CancelButton.IsEnabled = busy;
     }
@@ -173,5 +176,6 @@ public partial class MainWindow : Window
     private void RefreshResults()
     {
         ResultsText.Text = _viewModel.ResultsText;
+        ResultsPlaceholder.Visibility = _viewModel.HasResults ? Visibility.Collapsed : Visibility.Visible;
     }
 }
