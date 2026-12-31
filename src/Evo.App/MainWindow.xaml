@@ -33,9 +33,9 @@
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="EVO" FontSize="22" FontWeight="Bold" CharacterSpacing="180" />
+                    <TextBlock Text="EVO" FontSize="22" FontWeight="Bold" />
                     <TextBlock Text="OPTIMIZER  /  CONTROL CENTER" FontSize="9" Foreground="{StaticResource EvoMuted}"
-                               FontWeight="SemiBold" CharacterSpacing="130" Margin="1,1,0,0" />
+                               FontWeight="SemiBold" Margin="1,1,0,0" />
                 </StackPanel>
             </StackPanel>
 
@@ -63,7 +63,7 @@
                         BorderThickness="1" CornerRadius="13" Padding="18">
                     <StackPanel>
                         <TextBlock Text="SISTEMA" FontSize="10" Foreground="{StaticResource EvoMuted}"
-                                   FontWeight="Bold" CharacterSpacing="150" />
+                                   FontWeight="Bold" />
                         <TextBlock Text="Windows" FontSize="21" FontWeight="SemiBold" Margin="0,13,0,3" />
                         <TextBlock x:Name="BuildText" FontSize="12" Foreground="{StaticResource EvoMuted}" />
                         <Border Height="1" Background="{StaticResource EvoBorder}" Margin="0,15,0,13" />
@@ -74,7 +74,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <Ellipse Width="6" Height="6" Fill="#4BD69A" Margin="0,0,8,0" />
                                 <TextBlock Text="DETECCIÓN DEL SISTEMA" FontSize="9"
-                                           Foreground="#8BE0B9" FontWeight="Bold" CharacterSpacing="55" />
+                                           Foreground="#8BE0B9" FontWeight="Bold" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -84,7 +84,7 @@
                         BorderThickness="1" CornerRadius="13" Padding="18" Margin="0,14,0,0">
                     <StackPanel>
                         <TextBlock Text="CENTRO DE CONTROL" FontSize="10" Foreground="{StaticResource EvoMuted}"
-                                   FontWeight="Bold" CharacterSpacing="115" />
+                                   FontWeight="Bold" />
                         <TextBlock Text="Operaciones" FontSize="17" FontWeight="SemiBold" Margin="0,12,0,4" />
                         <TextBlock Text="Gestioná las tareas en curso y las restauraciones guardadas."
                                    FontSize="11" Foreground="{StaticResource EvoMuted}" TextWrapping="Wrap"
@@ -104,7 +104,7 @@
                         CornerRadius="13" Padding="16" Margin="0,14,0,0">
                     <StackPanel>
                         <TextBlock Text="EVO  /  ENGINE" FontSize="9" Foreground="#62B9FF"
-                                   FontWeight="Bold" CharacterSpacing="100" />
+                                   FontWeight="Bold" />
                         <TextBlock Text="Control preciso.\nCambios reversibles."
                                    FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4"
                                    LineHeight="20" />
@@ -125,7 +125,7 @@
                 <Grid Grid.Row="0" Margin="0,0,0,14">
                     <StackPanel>
                         <TextBlock Text="OPTIMIZACIÓN" FontSize="10" Foreground="#55B8FF"
-                                   FontWeight="Bold" CharacterSpacing="170" />
+                                   FontWeight="Bold" />
                         <TextBlock Text="Inventario de capacidades" FontSize="25"
                                    FontWeight="SemiBold" Margin="0,5,0,3" />
                         <TextBlock Text="Explorá las secciones y ejecutá cada acción según su disponibilidad."
@@ -157,11 +157,15 @@
                                                             BorderThickness="1" CornerRadius="8"
                                                             Margin="0,0,0,7" Padding="12">
                                                         <Grid>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                            </Grid.RowDefinitions>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="*" />
                                                                 <ColumnDefinition Width="Auto" />
                                                             </Grid.ColumnDefinitions>
-                                                            <StackPanel Grid.Column="0" VerticalAlignment="Center"
+                                                            <StackPanel Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
                                                                         Margin="0,0,16,0">
                                                                 <TextBlock Text="{Binding Name}" FontSize="12"
                                                                            FontWeight="SemiBold" />
@@ -172,7 +176,7 @@
                                                                 <TextBlock x:Name="MetaText" Foreground="#6F8299"
                                                                            FontSize="9" Margin="0,6,0,0" />
                                                             </StackPanel>
-                                                            <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                                            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal"
                                                                         VerticalAlignment="Center">
                                                                 <Button Content="Simular" Click="Simulate_Click"
                                                                         Style="{StaticResource EvoQuietButton}"
@@ -214,9 +218,9 @@
                 </Grid.RowDefinitions>
                 <DockPanel Grid.Row="0" Margin="0,0,0,9">
                     <TextBlock Text="REGISTRO DE ACTIVIDAD" FontSize="10" FontWeight="Bold"
-                               Foreground="{StaticResource EvoMuted}" CharacterSpacing="130" />
+                               Foreground="{StaticResource EvoMuted}" />
                     <TextBlock Text="SALIDA DEL MOTOR" DockPanel.Dock="Right" FontSize="9"
-                               Foreground="#5F7893" CharacterSpacing="80" />
+                               Foreground="#5F7893" />
                 </DockPanel>
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                     <TextBlock x:Name="ResultsText" FontFamily="Cascadia Mono, Consolas"
