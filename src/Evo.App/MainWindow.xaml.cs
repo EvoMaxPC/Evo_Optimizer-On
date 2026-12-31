@@ -49,6 +49,17 @@ public partial class MainWindow : Window
         CompatibilityStatusBorder.BorderBrush = _viewModel.IsWindowsCompatible
             ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(36, 93, 74))
             : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(111, 53, 64));
+        SystemDetectionIndicator.Fill = _viewModel.IsWindowsCompatible
+            ? System.Windows.Media.Brushes.MediumSeaGreen
+            : System.Windows.Media.Brushes.IndianRed;
+        SystemDetectionBorder.Background = CompatibilityStatusBorder.Background;
+        SystemDetectionBorder.BorderBrush = CompatibilityStatusBorder.BorderBrush;
+        SystemDetectionText.Text = _viewModel.IsWindowsCompatible
+            ? "COMPATIBILIDAD CONFIRMADA"
+            : "COMPATIBILIDAD NO CONFIRMADA";
+        SystemDetectionText.Foreground = _viewModel.IsWindowsCompatible
+            ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(139, 224, 185))
+            : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(255, 173, 180));
         UndoSavedButton.IsEnabled = _viewModel.IsWindowsCompatible;
         ResultsPlaceholder.Visibility = _viewModel.HasResults ? Visibility.Collapsed : Visibility.Visible;
         BuildText.Text = $"Build {_viewModel.CurrentBuild}  UBR {_viewModel.UBR}";
