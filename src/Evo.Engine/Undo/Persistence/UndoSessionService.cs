@@ -40,6 +40,7 @@ public sealed class UndoSessionService
     // P29-02: objetivos que alguna capacidad del catálogo modifica. Null = sin comprobación.
     private readonly HashSet<string>? _catalogTargets;
 
+    /// <param name="store">Almacén de sesiones en disco.</param>
     /// <param name="catalogActions">
     /// Acciones de todas las capacidades cargadas. Con ellas, una entrada de registro,
     /// servicio o tarea cuyo objetivo no aparece en el catálogo no se ejecuta.
