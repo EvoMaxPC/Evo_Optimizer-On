@@ -207,7 +207,7 @@
                                                                 <Button Content="Aplicar" Click="Apply_Click"
                                                                         IsEnabled="{Binding CanApply}"
                                                                         ToolTipService.ShowOnDisabled="True"
-                                                                        ToolTip="{Binding NotExecutableReason, TargetNullValue=La capacidad no está disponible}"
+                                                                        ToolTip="{Binding NotExecutableReason}"
                                                                         Style="{StaticResource EvoPrimaryButton}"
                                                                         Margin="0,0,6,0" Padding="12,7" />
                                                                 <Button Content="Deshacer" Click="Undo_Click"
