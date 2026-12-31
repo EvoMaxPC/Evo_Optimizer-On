@@ -40,6 +40,15 @@ public partial class MainWindow : Window
         StatusText.Text = _viewModel.IsWindowsCompatible
             ? "Windows compatible — se pueden aplicar capacidades."
             : _viewModel.CompatibilityMessage;
+        CompatibilityIndicator.Fill = _viewModel.IsWindowsCompatible
+            ? System.Windows.Media.Brushes.MediumSeaGreen
+            : System.Windows.Media.Brushes.IndianRed;
+        CompatibilityStatusBorder.Background = _viewModel.IsWindowsCompatible
+            ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(16, 43, 37))
+            : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(48, 25, 31));
+        CompatibilityStatusBorder.BorderBrush = _viewModel.IsWindowsCompatible
+            ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(36, 93, 74))
+            : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(111, 53, 64));
         BuildText.Text = $"Build {_viewModel.CurrentBuild}  UBR {_viewModel.UBR}";
         EditionText.Text = $"Edición: {_viewModel.EditionID}  Tipo: {_viewModel.InstallationType}";
 
