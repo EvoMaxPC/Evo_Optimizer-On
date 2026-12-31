@@ -180,16 +180,19 @@
                                                                            Foreground="{StaticResource EvoMuted}"
                                                                            FontSize="10" TextWrapping="Wrap"
                                                                            Margin="0,4,0,0" LineHeight="15" />
-                                                                <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                                                <WrapPanel Margin="0,7,0,0">
                                                                     <TextBlock Text="{Binding State}" Foreground="#82B8E8"
-                                                                               FontSize="9" FontWeight="SemiBold" />
-                                                                    <TextBlock Text="  ·  " Foreground="#53657A" FontSize="9" />
-                                                                    <TextBlock Text="{Binding Risk}" Foreground="#91A0B4" FontSize="9" />
-                                                                    <TextBlock Text="  ·  " Foreground="#53657A" FontSize="9" />
-                                                                    <TextBlock Text="{Binding Privilege}" Foreground="#91A0B4" FontSize="9" />
-                                                                    <TextBlock Text="  ·  " Foreground="#53657A" FontSize="9" />
-                                                                    <TextBlock Text="{Binding Restore}" Foreground="#91A0B4" FontSize="9" />
-                                                                </StackPanel>
+                                                                               FontSize="9" FontWeight="SemiBold" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="·" Foreground="#53657A" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="{Binding Risk}" Foreground="#91A0B4" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="·" Foreground="#53657A" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="{Binding Privilege}" Foreground="#91A0B4" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="·" Foreground="#53657A" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="{Binding Restore}" Foreground="#91A0B4" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="·" Foreground="#53657A" FontSize="9" Margin="0,0,7,3" />
+                                                                    <TextBlock Text="{Binding Confirmation}" Foreground="#91A0B4"
+                                                                               FontSize="9" Margin="0,0,0,3" />
+                                                                </WrapPanel>
                                                             </StackPanel>
                                                             <StackPanel Grid.Row="1" Grid.ColumnSpan="2"
                                                                         Orientation="Horizontal"
@@ -197,16 +200,19 @@
                                                                         Margin="0,12,0,0">
                                                                 <Button Content="Simular" Click="Simulate_Click"
                                                                         IsEnabled="{Binding CanSimulate}"
+                                                                        ToolTipService.ShowOnDisabled="True"
                                                                         ToolTip="Ejecutar una simulación sin aplicar cambios"
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Margin="0,0,6,0" Padding="11,7" />
                                                                 <Button Content="Aplicar" Click="Apply_Click"
                                                                         IsEnabled="{Binding CanApply}"
-                                                                        ToolTip="Aplicar esta capacidad"
+                                                                        ToolTipService.ShowOnDisabled="True"
+                                                                        ToolTip="{Binding NotExecutableReason, TargetNullValue=La capacidad no está disponible}"
                                                                         Style="{StaticResource EvoPrimaryButton}"
                                                                         Margin="0,0,6,0" Padding="12,7" />
                                                                 <Button Content="Deshacer" Click="Undo_Click"
                                                                         IsEnabled="{Binding CanUndo}"
+                                                                        ToolTipService.ShowOnDisabled="True"
                                                                         ToolTip="Revertir los cambios de esta capacidad"
                                                                         Style="{StaticResource EvoQuietButton}"
                                                                         Padding="11,7" />
