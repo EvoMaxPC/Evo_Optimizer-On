@@ -82,7 +82,7 @@ public partial class MainWindow : Window
             }
             catch (System.Exception ex)
             {
-                ResultsText.Text = ex.Message;
+                ShowError(ex);
             }
             finally
             {
@@ -106,7 +106,7 @@ public partial class MainWindow : Window
             }
             catch (System.Exception ex)
             {
-                ResultsText.Text = ex.Message;
+                ShowError(ex);
             }
             finally
             {
@@ -128,7 +128,7 @@ public partial class MainWindow : Window
         }
         catch (System.Exception ex)
         {
-            ResultsText.Text = ex.Message;
+            ShowError(ex);
         }
         finally
         {
@@ -151,7 +151,7 @@ public partial class MainWindow : Window
             }
             catch (System.Exception ex)
             {
-                ResultsText.Text = ex.Message;
+                ShowError(ex);
             }
             finally
             {
@@ -188,5 +188,11 @@ public partial class MainWindow : Window
     {
         ResultsText.Text = _viewModel.ResultsText;
         ResultsPlaceholder.Visibility = _viewModel.HasResults ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void ShowError(System.Exception exception)
+    {
+        ResultsText.Text = exception.Message;
+        ResultsPlaceholder.Visibility = Visibility.Collapsed;
     }
 }
