@@ -4,74 +4,226 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="EVO Optimizer — Inventario de capacidades"
-        Width="1000" Height="700">
-    <Grid Margin="12">
+        Title="EVO OPTIMIZER  |  Control Center"
+        Width="1440" Height="900"
+        MinWidth="1040" MinHeight="720"
+        Background="{StaticResource EvoBackground}"
+        Foreground="{StaticResource EvoText}"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Grid Margin="26">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="190" />
         </Grid.RowDefinitions>
 
-        <!-- Barra de estado de detección de Windows -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock x:Name="StatusText" FontWeight="Bold" TextWrapping="Wrap" />
-            <TextBlock x:Name="BuildText" Foreground="#777777" Margin="0,4,0,0" />
-            <TextBlock x:Name="EditionText" Foreground="#777777" Margin="0,2,0,0" />
-            <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" Height="6"/>
-            <Button x:Name="CancelButton" Content="Cancelar" Click="Cancel_Click" IsEnabled="False"/>
-            <Button x:Name="UndoSavedButton" Content="Deshacer sesiones anteriores" Click="UndoSaved_Click" Margin="0,6,0,0" Padding="8,4" HorizontalAlignment="Left"/>
-        </StackPanel>
+        <!-- Product identity and live system status -->
+        <Grid Grid.Row="0" Margin="0,0,0,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <!-- Secciones del inventario -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <ItemsControl x:Name="SectionsList">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderThickness="1" BorderBrush="#CCCCCC" CornerRadius="4" Margin="0,0,0,8" Padding="8">
-                            <StackPanel>
-                                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14" Margin="0,0,0,6" />
-                                <ItemsControl ItemsSource="{Binding Capabilities}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border BorderThickness="0,0,0,1" BorderBrush="#EEEEEE" Margin="0,4,0,4" Padding="0,4,0,4">
-                                                <StackPanel>
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="Auto" />
-                                                        </Grid.ColumnDefinitions>
-                                                        <StackPanel Grid.Column="0">
-                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-                                                            <TextBlock Text="{Binding Description}" Foreground="#555555" TextWrapping="Wrap" Margin="0,2,0,0" />
-                                                            <TextBlock x:Name="MetaText" Foreground="#777777" FontSize="11" Margin="0,4,0,0" />
-                                                        </StackPanel>
-                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
-                                                            <Button Content="Simular" Click="Simulate_Click" Margin="0,0,6,0" Padding="8,4" />
-                                                            <Button Content="Aplicar" Click="Apply_Click" Margin="0,0,6,0" Padding="8,4" />
-                                                            <Button Content="Deshacer" Click="Undo_Click" Padding="8,4" />
-                                                        </StackPanel>
-                                                    </Grid>
-                                                    <TextBlock x:Name="ReasonText" Foreground="#B00020" FontStyle="Italic" FontSize="11" Margin="0,6,0,0" />
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                                <TextBlock Text="Sin capacidades todavía" Foreground="#777777" FontStyle="Italic" Margin="0,8,0,0" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="42" Height="42" CornerRadius="12" Background="#102B45"
+                        BorderBrush="#23649A" BorderThickness="1" Margin="0,0,13,0">
+                    <TextBlock Text="E" Foreground="#55B8FF" FontSize="25" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="EVO" FontSize="22" FontWeight="Bold" CharacterSpacing="180" />
+                    <TextBlock Text="OPTIMIZER  /  CONTROL CENTER" FontSize="9" Foreground="{StaticResource EvoMuted}"
+                               FontWeight="SemiBold" CharacterSpacing="130" Margin="1,1,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Column="1" Background="{StaticResource EvoSurface}" BorderBrush="{StaticResource EvoBorder}"
+                    BorderThickness="1" CornerRadius="9" Padding="15,9" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="#4BD69A" Margin="0,0,9,0" />
+                    <TextBlock x:Name="StatusText" FontSize="11" FontWeight="SemiBold"
+                               TextWrapping="Wrap" MaxWidth="420" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main workspace -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="268" />
+                <ColumnDefinition Width="22" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- System overview rail -->
+            <StackPanel Grid.Column="0">
+                <Border Background="{StaticResource EvoSurface}" BorderBrush="{StaticResource EvoBorder}"
+                        BorderThickness="1" CornerRadius="13" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="SISTEMA" FontSize="10" Foreground="{StaticResource EvoMuted}"
+                                   FontWeight="Bold" CharacterSpacing="150" />
+                        <TextBlock Text="Windows" FontSize="21" FontWeight="SemiBold" Margin="0,13,0,3" />
+                        <TextBlock x:Name="BuildText" FontSize="12" Foreground="{StaticResource EvoMuted}" />
+                        <Border Height="1" Background="{StaticResource EvoBorder}" Margin="0,15,0,13" />
+                        <TextBlock x:Name="EditionText" FontSize="11" Foreground="#B5C2D2"
+                                   TextWrapping="Wrap" />
+                        <Border Background="#102B25" BorderBrush="#245D4A" BorderThickness="1"
+                                CornerRadius="6" Padding="9,7" Margin="0,15,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="6" Height="6" Fill="#4BD69A" Margin="0,0,8,0" />
+                                <TextBlock Text="DETECCIÓN DEL SISTEMA" FontSize="9"
+                                           Foreground="#8BE0B9" FontWeight="Bold" CharacterSpacing="55" />
                             </StackPanel>
                         </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+                    </StackPanel>
+                </Border>
 
-        <!-- Área de resultados -->
-        <Border Grid.Row="2" BorderThickness="1" BorderBrush="#CCCCCC" CornerRadius="4" Padding="8" Margin="0,12,0,0">
-            <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Text="Resultados" FontWeight="Bold" Margin="0,0,0,4" />
-                <TextBlock x:Name="ResultsText" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" />
-            </DockPanel>
+                <Border Background="{StaticResource EvoSurface}" BorderBrush="{StaticResource EvoBorder}"
+                        BorderThickness="1" CornerRadius="13" Padding="18" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="CENTRO DE CONTROL" FontSize="10" Foreground="{StaticResource EvoMuted}"
+                                   FontWeight="Bold" CharacterSpacing="115" />
+                        <TextBlock Text="Operaciones" FontSize="17" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock Text="Gestioná las tareas en curso y las restauraciones guardadas."
+                                   FontSize="11" Foreground="{StaticResource EvoMuted}" TextWrapping="Wrap"
+                                   LineHeight="17" Margin="0,0,0,15" />
+                        <Button x:Name="UndoSavedButton" Content="↶   Deshacer sesiones anteriores"
+                                Click="UndoSaved_Click" HorizontalContentAlignment="Left"
+                                Style="{StaticResource EvoQuietButton}" />
+                        <Button x:Name="CancelButton" Content="Cancelar operación"
+                                Click="Cancel_Click" IsEnabled="False" Margin="0,9,0,0"
+                                HorizontalContentAlignment="Center" Style="{StaticResource EvoDangerButton}" />
+                        <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed"
+                                     Height="4" Margin="0,15,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#0D1B2A" BorderBrush="#1D3B59" BorderThickness="1"
+                        CornerRadius="13" Padding="16" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="EVO  /  ENGINE" FontSize="9" Foreground="#62B9FF"
+                                   FontWeight="Bold" CharacterSpacing="100" />
+                        <TextBlock Text="Control preciso.\nCambios reversibles."
+                                   FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4"
+                                   LineHeight="20" />
+                        <TextBlock Text="Cada capacidad conserva sus controles y reglas de ejecución."
+                                   FontSize="10" Foreground="{StaticResource EvoMuted}"
+                                   TextWrapping="Wrap" LineHeight="15" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Capability catalog -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="OPTIMIZACIÓN" FontSize="10" Foreground="#55B8FF"
+                                   FontWeight="Bold" CharacterSpacing="170" />
+                        <TextBlock Text="Inventario de capacidades" FontSize="25"
+                                   FontWeight="SemiBold" Margin="0,5,0,3" />
+                        <TextBlock Text="Explorá las secciones y ejecutá cada acción según su disponibilidad."
+                                   FontSize="11" Foreground="{StaticResource EvoMuted}" />
+                    </StackPanel>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                    <ItemsControl x:Name="SectionsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource EvoSurface}"
+                                        BorderBrush="{StaticResource EvoBorder}" BorderThickness="1"
+                                        CornerRadius="11" Margin="0,0,0,12" Padding="16">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,10">
+                                            <Border DockPanel.Dock="Left" Width="4" Height="18"
+                                                    Background="{StaticResource EvoAccent}" CornerRadius="2"
+                                                    Margin="0,0,11,0" />
+                                            <TextBlock Text="{Binding Title}" FontSize="14"
+                                                       FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        </DockPanel>
+
+                                        <ItemsControl ItemsSource="{Binding Capabilities}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#0D141E" BorderBrush="#202D3C"
+                                                            BorderThickness="1" CornerRadius="8"
+                                                            Margin="0,0,0,7" Padding="12">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Grid.Column="0" VerticalAlignment="Center"
+                                                                        Margin="0,0,16,0">
+                                                                <TextBlock Text="{Binding Name}" FontSize="12"
+                                                                           FontWeight="SemiBold" />
+                                                                <TextBlock Text="{Binding Description}"
+                                                                           Foreground="{StaticResource EvoMuted}"
+                                                                           FontSize="10" TextWrapping="Wrap"
+                                                                           Margin="0,4,0,0" LineHeight="15" />
+                                                                <TextBlock x:Name="MetaText" Foreground="#6F8299"
+                                                                           FontSize="9" Margin="0,6,0,0" />
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                                                        VerticalAlignment="Center">
+                                                                <Button Content="Simular" Click="Simulate_Click"
+                                                                        Style="{StaticResource EvoQuietButton}"
+                                                                        Margin="0,0,6,0" Padding="11,7" />
+                                                                <Button Content="Aplicar" Click="Apply_Click"
+                                                                        Style="{StaticResource EvoPrimaryButton}"
+                                                                        Margin="0,0,6,0" Padding="12,7" />
+                                                                <Button Content="Deshacer" Click="Undo_Click"
+                                                                        Style="{StaticResource EvoQuietButton}"
+                                                                        Padding="11,7" />
+                                                            </StackPanel>
+                                                        </Grid>
+                                                        <TextBlock x:Name="ReasonText" Grid.Row="1"
+                                                                   Foreground="#F18A91" FontStyle="Italic"
+                                                                   FontSize="10" Margin="0,7,0,0" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="Sin capacidades todavía"
+                                                   Foreground="{StaticResource EvoMuted}"
+                                                   FontStyle="Italic" FontSize="10" Margin="2,7,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- Persistent operation output -->
+        <Border Grid.Row="2" Background="#0B111A" BorderBrush="{StaticResource EvoBorder}"
+                BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,18,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="0,0,0,9">
+                    <TextBlock Text="REGISTRO DE ACTIVIDAD" FontSize="10" FontWeight="Bold"
+                               Foreground="{StaticResource EvoMuted}" CharacterSpacing="130" />
+                    <TextBlock Text="SALIDA DEL MOTOR" DockPanel.Dock="Right" FontSize="9"
+                               Foreground="#5F7893" CharacterSpacing="80" />
+                </DockPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="ResultsText" FontFamily="Cascadia Mono, Consolas"
+                               FontSize="10" Foreground="#B9C9DA" TextWrapping="Wrap"
+                               LineHeight="16" />
+                </ScrollViewer>
+            </Grid>
         </Border>
     </Grid>
 </Window>
