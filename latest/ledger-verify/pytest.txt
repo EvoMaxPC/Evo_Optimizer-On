@@ -1,0 +1,21 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 67%]
+........................................................................ [ 78%]
+........................................................................ [ 90%]
+..............................................................           [100%]
+=============================== warnings summary ===============================
+tools/ledger_extract/build_section10_catalog.py:260
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:260: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+    "(HKLM Shell Extensions\Blocked), que es como Windows desactiva el menú "
+
+tools/ledger_extract/build_section10_catalog.py:384
+  /home/runner/work/Evo_Optimizer-On/Evo_Optimizer-On/tools/ledger_extract/build_section10_catalog.py:384: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+    - las rutas llevan llaves dentro de comillas (`CLSID\{e88865ea-…}`), así que
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+638 passed, 2 warnings in 284.77s (0:04:44)
+pytest_exit=0
